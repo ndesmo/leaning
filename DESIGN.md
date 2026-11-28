@@ -51,6 +51,8 @@ Body text uses old-style figures; tables use lining tabular figures.
   formulas from `<var>`, `<sup>`, `<sub>` or Unicode look-alikes.
 - **Display anything a reader should stop and look at:** definitions, the identity a step proves,
   each line of a chain of inequalities. Inline maths is for short symbols and expressions.
+- **Punctuation:** a display is part of its sentence. End it with a comma if the sentence goes on,
+  and a full stop if the sentence ends there.
 - In HTML, write `<`, `>` and `&` inside maths as `&lt;`, `&gt;` and `&amp;`.
 - Notation: `\binom{n}{k}` for binomial coefficients, `\mathbb{Z}`, `\mathbb{N}`, `\mathrm{cl}` for
   upright subscripts, `\operatorname{sech}`, `\lfloor … \rfloor`.

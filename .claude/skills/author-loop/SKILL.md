@@ -49,6 +49,22 @@ is `CONFLICTING`, CI cannot run and the PR cannot merge:
 
 That is the whole iteration. Go to step 5.
 
+**Failing CI.** For each of your open PRs, check
+`gh pr view <n> --json statusCheckRollup`. If any check's conclusion is `FAILURE`, the PR cannot
+merge:
+- read the failure: `gh run view <run id> --log-failed`, where the run id is in the check's
+  `detailsUrl`;
+- check out its branch from origin (above), and fix the cause in the PR's own files. Never weaken
+  or skip a check, and never edit CI;
+- rerun the failing check locally (for example `.claude/skills/lean-check/check-pages.ps1`, or
+  `/lean-check`), then commit and push;
+- comment on the PR with what failed and how you fixed it.
+
+If the failure is not caused by the PR (it also fails on main), don't change the PR: file one
+`follow-up` issue for it, unless one is already open, and go on.
+
+That is the whole iteration. Go to step 5.
+
 **Reviewer comments.** For each open PR with a reviewer-loop comment (marked `<!-- reviewer-loop`)
 newer than your last push to it:
 - check out its branch from origin (above);

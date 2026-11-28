@@ -24,9 +24,10 @@ Follow the shared rules in `/prove`, including "Claims", and the Lean rules in `
 List your PRs: `gh pr list --state open --author @me --json number,title,headRefName`, keeping
 branches that start with `agent/<me>/lean-`. Handle them exactly as `/author-loop` step 2 says:
 - conflicts with main;
+- failing CI;
 - every reviewer-loop finding, fixed or rebutted.
 
-If you did either, that is the pass. If 2 or more of your PRs are open, do nothing new.
+If you did any of these, that is the pass. If 2 or more of your PRs are open, do nothing new.
 
 ## 2. Pick, or resume, one Lean unit
 

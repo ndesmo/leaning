@@ -108,11 +108,20 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   of r then forces r ≤ s^b). Remaining gap: A7.3 (a) (36, 72, 100), r·s^b with s ∣ r − 1, b ≥ 3,
   r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions such as 26533. Not generalized: A7.6's
   ad hoc steps 7–8 (k = 24, 40, 56) to 16r, 32r.
+- Attack stage 2026-11-28 (#68, 16r): Conjecture 5.2 for k = 2^b·r with r an odd prime ≡ 2
+  (mod 3) (any b ≥ 1), and for k = 48, 112, 208; with A7.6 (i), for every k = 16r, r an odd prime
+  (own argument, unreviewed; notes A7.7: the end values make T_2 the odd positions and T_r the
+  multiples of r; a parity count, odd points of T_m = T_{2m}, then excludes every class of T_3,
+  resp. of T_9 / T_27 for 48, 112, 208). A7.6's steps 3–8 are not used. Exact class-propagation
+  check (`search/weakly-consecutive/wc_16r_cert.py`, Python, not Lean): every 2^b·r with r < 2^b
+  and k ≤ 1100 has no WCS with an interior 1. Remaining gap: A7.3 (a) (36, 72, 100); 2^b·r with
+  r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 5 (96, 192, 224, 384, 416, …) by a uniform argument; odd
+  s with b ≥ 3, s ∣ r − 1, r < s^b (189, 351, 513); b = 2 exceptions such as 26533.
 
 | Id | Item | Status | Where |
 |---|---|---|---|
 | WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, own argument, unreviewed; otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r or 16r and not 2^b·r with r ≡ 2 (mod 3) (96, 189, 224, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
@@ -193,6 +202,9 @@ Don't repeat these without a new ingredient.
 - **WCS: slice lemma alone for k = p^a q^b (#68).** Its divisibility constraints are satisfiable
   in at least one uncovered case (k = 12, (σ(1), σ(12)) = (4, 3)). For k = 12, (2, 3) the hand
   check closes it using the singleton class of 7 ∈ (k/2, k]. (notes, A7.3)
+- **WCS: general form of A7.6 step 7 (slice of T_r) for 16r (#68).** A WCS of length 16 ending
+  with 1 can have 16 at position 15: (2, 3, …, 16, 1), as 17 is prime. So the slice of T_r alone
+  cannot exclude pos(k) = k − r; A7.7 uses parity counts on T_2, T_r, T_3, T_9 instead. (notes, A7.7)
 - **min-modulus MM3: distinct-element families with differences in D (#88).** These include
   anchors, a second anchor and doubled weights. They are capped at 2^{n−1} because the same
   argument applies in (ℤ/2)^{n−1} (notes A1). A new ingredient must fail for (ℤ/2)^{n−1}, for example

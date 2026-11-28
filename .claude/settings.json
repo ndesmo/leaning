@@ -67,7 +67,13 @@
                                       "PowerShell(gh issue create *)",
                                       "PowerShell(gh issue comment *)",
                                       "PowerShell(gh issue edit *)",
-                                      "PowerShell(gh label list*)"
+                                      "PowerShell(gh label list*)",
+                                      "Bash(gh api repos/*/issues/*/sub_issues*)",
+                                      "Bash(gh api repos/*/issues/*/parent*)",
+                                      "Bash(gh api repos/*/issues/*/sub_issues -X POST *)",
+                                      "PowerShell(gh api repos/*/issues/*/sub_issues*)",
+                                      "PowerShell(gh api repos/*/issues/*/parent*)",
+                                      "PowerShell(gh api repos/*/issues/*/sub_issues -X POST *)"
                                   ],
                         "deny":  [
                                      "Bash(git push origin main*)",

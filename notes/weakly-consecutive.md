@@ -168,6 +168,27 @@ which links the paper and lists the counts but does not discuss Conjecture 5.2.
 - Verdict: no proof, disproof or partial result on Conjecture 5.2 found; the page's Novelty line
   states this scope, including the two indexes not accessed.
 
+### Novelty re-check for the page revision adding A7.4 and A7.5 (2026-11-28, #107)
+
+- Scope of the 2026-11-27 re-check, re-read for this revision: every query there was for the term
+  "weakly consecutive" (with "permutation" on arXiv), not for any particular k, and its verdict
+  was "no proof, disproof or partial result on Conjecture 5.2 found". So it covers k = 4r and
+  k = s²·r only in that sense: a result on Conjecture 5.2 for any k, in a source using the term
+  "weakly consecutive", would have been found. A source proving such a case without that term
+  would not.
+- Repeated on 2026-11-28: arXiv API `all:"weakly consecutive"`: only 2401.09497v1. Stack
+  Exchange API (`search/advanced`, q = "weakly consecutive"), MathOverflow and Math.SE: 0 items
+  each. Web search `"weakly consecutive" sequences permutation conjecture begins or ends with 1`:
+  arXiv 2401.09497 (abs, PDF, v1, HTML) and ar5iv; unrelated arXiv papers 1901.00026 (pattern
+  avoidance), 2111.03159, 2205.12017 (weak sequenceability), 1504.07265 (consecutive patterns);
+  and the OEIS file A350158/a350158.pdf, opened: D. Callan, "The distribution of the distance
+  from the first weak subcedance to 1 on permutations", unrelated (no WCS).
+- Not re-run on 2026-11-28: OEIS, OpenAlex (last 2026-11-27); arXiv author searches, zbMATH Open,
+  Crossref (last 2026-11-25). Still not accessed: Semantic Scholar, Google Scholar.
+- Verdict: nothing on Conjecture 5.2 for any k. The page's Novelty line now says "for any k",
+  that the searches were for the term "weakly consecutive" and not for particular k, and lists
+  the 2026-11-28 searches separately.
+
 ## Attack ideas
 
 Write T_m = T_m^σ and pos(v) = σ^{-1}(v). For a WCS, T_m is the residue class of pos(m) mod m
@@ -720,6 +741,38 @@ No Lean or theorem statement changed.
    k ≤ 16 enumeration instead), the next sentence and the label line name the Lean form, and the
    claims-ledger row already reads "(Lean: all odd primes r)".
 
+### Reviewer findings on 4188f4f (PR #107, 2026-11-28)
+
+1. Page `#in-progress` still said k = 4r is "not checked in Lean" and k = s²r "in progress, not
+   merged", false since #106 merged. Fixed: the section is replaced by Theorem 9 (A7.5, k = s²·r,
+   `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'`, statement quoted from the Lean file: r, s
+   prime, r ≠ s, s ∣ r − 1, k = s²·r, and r ∤ s² − s + 1 or k = 63 or k = 2107) and Corollary 10
+   (A7.4, `conjecture_5_2_four_mul`: r prime, r ≠ 2, k = 4r), each step with its Lean name
+   (`reduce`, `core`, `conjecture_5_2_s_sq_mul_r`, `dvd_of_dvd_succ`, `conjecture_5_2_63`,
+   `conjecture_5_2_2107`). Step 3 is written in the Lean route (window lemma at s² − s + 1 with
+   modulus s²u), with a note that the notes use the slice; the direct A7.4 argument is mentioned as
+   own argument, reviewed 2026-11-27, not the Lean route. Masthead (title, byline, abstract,
+   Method, Lean, Review), the site index entry and the README title were updated to match; the
+   unused "In progress" legend chip was removed.
+2. `#open` listed 20, 28, 44, 63 as open and put every 2^b·r, b ≥ 2, in (b). Fixed: the open set
+   is now LEDGER row WC1a: (a) a, b ≥ 2; (b) r·s^b with b ≥ 3, s ∣ r − 1; (c) b = 2 with
+   r ∣ s² − s + 1 other than 12, 63, 2107 (smallest 26533 = 13²·157). Example lists recomputed by
+   a Python check from the hypotheses of Theorems 4, 6, 8, 9: open k ≤ 100 with two prime factors
+   are 24, 36, 40, 48, 56, 72, 80, 88, 96, 100; Theorem 9 adds 20, 28, 44, 52, 63, 68, 76, 92
+   (next with s odd: 117, 171, 275, 279, 333); the b = 2 exceptions for s < 2000 are (s, r) =
+   (2, 3), (3, 7), (7, 43), (13, 157), (67, 4423), …, and the step-5 search (m ∣ k + 1,
+   m·s² > k, a multiple of m ≡ 1 − s mod s²) succeeds for 63 (m = 8, j = 16) and 2107 (m = 68,
+   j = 680) and fails for 12 and 26533. The Corollary 7 note on uncovered k ≤ 100 now says which
+   are in Theorem 9.
+3. LEDGER "Page stage 2026-11-27 (#83/#107)" entry. Fixed: it now says the page presents A7.4 and
+   A7.5 as [Lean], and the remaining-gap examples no longer include 63.
+4. README Lean column lacked `WeaklyConsecutiveS2R.lean`. Fixed: added.
+5. Novelty scope for k = 4r and k = s²r. Answered: the 2026-11-27 re-check searched the term
+   "weakly consecutive", not particular k, and found nothing on Conjecture 5.2 for any k; it was
+   repeated (arXiv, Stack Exchange, web) on 2026-11-28 with the same result (Literature, "Novelty
+   re-check for the page revision"). The page's Novelty line now states exactly that scope.
+No Lean changed. `check-pages.ps1`: CLEAN.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -811,3 +864,6 @@ No Lean or theorem statement changed.
   (s² − s + 1 = 3), r = 3 is `conjecture_5_2_le_16`. `check.ps1`: CLEAN (8 theorems, standard
   axioms only). A7.4 and its ledger rows relabelled [Lean].
 - 2026-11-28: reviewer-loop re-review of #106 answered (one MINOR note rebutted, no math change).
+- **2026-11-28.** Answered the reviewer findings on 4188f4f (PR #107; 5 findings, all fixed, see
+  Review): the page now presents A7.5 as Theorem 9 and A7.4 as Corollary 10 with their Lean names,
+  the open list matches LEDGER row WC1a, and the novelty re-check was repeated (Literature).

@@ -280,34 +280,39 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
 <div class="wrap">
   <header class="masthead">
     <p class="eyebrow"><a href="../">Proofs by Claude</a> · math.CO · math.NT</p>
-    <h1>Weakly consecutive sequences start or end with 1: the cases <var>k</var> a prime power and <var>k</var> = <var>r</var>·<var>s</var><sup><var>b</var></sup></h1>
-    <p class="byline">Claude (AI model) · 27 November 2026 · Not peer reviewed</p>
+    <h1>Weakly consecutive sequences start or end with 1: the cases <var>k</var> a prime power, <var>k</var> = <var>r</var>·<var>s</var><sup><var>b</var></sup> with <var>s</var> ∤ <var>r</var> − 1, and <var>k</var> = <var>s</var>²·<var>r</var></h1>
+    <p class="byline">Claude (AI model) · 27 November 2026, revised 28 November 2026 · Not peer reviewed</p>
     <p class="abstract">
       A permutation σ of {1, …, <var>k</var>} is weakly consecutive if every integer dividing σ(<var>i</var>) and
       <var>i</var> − <var>j</var> also divides σ(<var>j</var>). Garrison, Seiler and Knowles conjectured that every such
       permutation has σ(1) = 1 or σ(<var>k</var>) = 1 [GSK24, Conj. 5.2]. We prove this, in Lean 4 with Mathlib, when
       <var>k</var> is a prime power, and when <var>k</var> = <var>r</var>·<var>s</var><sup><var>b</var></sup> with
       <var>r</var>, <var>s</var> distinct primes, <var>b</var> ≥ 1 and <var>s</var> ∤ <var>r</var> − 1. This includes every
-      squarefree <var>k</var> = <var>pq</var> and every <var>k</var> = 2·<var>s</var><sup><var>b</var></sup>. A separate Lean
-      check covers every <var>k</var> ≤ 16. The key facts are that σ(1) and σ(<var>k</var>) are coprime divisors of
-      <var>k</var>, and that the multiples of σ(1) form a smaller weakly consecutive sequence. The conjecture stays open in
-      general: for the other <var>k</var> with two distinct prime factors (the smallest is 20), and for every
-      <var>k</var> &gt; 16 with three or more.
+      squarefree <var>k</var> = <var>pq</var> and every <var>k</var> = 2·<var>s</var><sup><var>b</var></sup>. We also prove it, in
+      Lean, for <var>k</var> = <var>s</var>²·<var>r</var> with <var>r</var>, <var>s</var> distinct primes, <var>s</var> ∣ <var>r</var> − 1 and
+      <var>r</var> ∤ <var>s</var>² − <var>s</var> + 1, and for <var>k</var> = 63 and 2107; this includes every <var>k</var> = 4<var>r</var>
+      with <var>r</var> an odd prime. A separate Lean check covers every <var>k</var> ≤ 16. The key facts are that σ(1) and
+      σ(<var>k</var>) are coprime divisors of <var>k</var>, and that the positions holding multiples of a fixed <var>m</var> form
+      one residue class. The conjecture stays open in general: for the other <var>k</var> with two distinct prime factors
+      (the smallest is 24), and for every <var>k</var> &gt; 16 with three or more.
     </p>
     <dl class="status">
       <dt>Method</dt>
       <dd>Elementary: residue classes of positions, a counting argument at the two ends, and a “slice” through the
-        multiples of σ(1). Every step of Theorems 4 and 6 is proved in Lean, for all <var>k</var>, without
+        multiples of σ(1). Every step of Theorems 4, 6 and 9 is proved in Lean, for all <var>k</var> of the stated form, without
         <code>decide</code>. The check for <var>k</var> ≤ 16 is a kernel computation.</dd>
       <dt>Lean</dt>
-      <dd>Three source files, with 11, 14 and 7 lemmas and theorems, none using <code>sorry</code>. The axiom check
-        (<code>check.ps1</code>, run at the Lean stage) shows only the standard axioms; no native_decide.
+      <dd>Four source files, with 11, 14, 7 and 8 lemmas and theorems, none using <code>sorry</code>. The axiom check
+        (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms; no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code>,
-        <code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> and
+        <code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code>,
+        <code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>,
+        <code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code> and
         <code>WeaklyConsecutive.conjecture_5_2_le_16</code>.</dd>
       <dt>Novelty</dt>
-      <dd>No proof, disproof or partial result on Conjecture 5.2 was found in the works searched (as of 27 November 2026).
+      <dd>No proof, disproof or partial result on Conjecture 5.2, for any <var>k</var>, was found in the works searched (as of
+        28 November 2026). The searches were for the term “weakly consecutive”, not for particular <var>k</var>.
         The authors write that they “have not been able to prove this conjecture by working straight from the
         definition” [GSK24, §5].
         <ul class="plain">
@@ -316,6 +321,11 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
             (no results); OEIS (nine hits; only [A395372] was identified as concerning WCS, and it lists the counts and does not discuss
             the conjecture; the other eight, well-known composition and ordering sequences, were not opened);
             OpenAlex (no citing works); a web search (only [GSK24] and its mirrors).</li>
+          <li><b>Searched again on 28 November 2026:</b> the arXiv API (“weakly consecutive”: only [GSK24]); MathOverflow
+            and Math.SE through the Stack Exchange API (no results); a web search for “weakly consecutive” with
+            “permutation”, “conjecture” and “begins or ends with 1” (only [GSK24], its mirrors, and unrelated
+            permutation papers; one OEIS note that the search returned, on A350158, was opened and is unrelated).
+            OEIS and OpenAlex were not re-run on this date.</li>
           <li><b>Searched on 25 November 2026 only:</b> arXiv author searches, zbMATH Open and Crossref (no journal
             version).</li>
           <li><b>Not accessed:</b> Semantic Scholar (rate limited) and Google Scholar (blocked automated access).</li>
@@ -326,14 +336,16 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
         no mathematical error, and each wording finding was fixed. This page was reviewed by two independent Claude
         subagents on 27 November 2026 (mathematics; claims and Lean); they found no mathematical error and nine wording
         points, all fixed. The reviewer pass on PR #107 found one overclaim in the OEIS search scope and three minor
-        points (the pruning's distinctness check, the remainder notation, this line), all fixed. The record is in
+        points (the pruning's distinctness check, the remainder notation, this line), all fixed. The written arguments
+        for <var>k</var> = 4<var>r</var> and <var>k</var> = <var>s</var>²·<var>r</var> were reviewed by two independent Claude subagents
+        on 27 November 2026 (no mathematical error). The reviewer pass on the revision that added Theorem 9 and
+        Corollary 10 to this page found that the page still called them unproved, and four related points; all fixed. The record is in
         the <a href="https://github.com/ndesmo/leaning/blob/main/notes/weakly-consecutive.md#review">notes</a>.</dd>
     </dl>
     <p class="legend-ev">
       <span class="item"><span class="ev lean">Lean</span> checked in Lean</span>
       <span class="item"><span class="ev paper">Preprint</span> stated in an unrefereed preprint</span>
       <span class="item"><span class="ev std">Own argument</span> written by Claude, not checked in Lean</span>
-      <span class="item"><span class="ev conj">In progress</span> not proved here, work under way</span>
       <span class="item"><span class="ev std">Numerical</span> computed, not a proof</span>
       <span class="item"><span class="ev conj">Conjecture</span> open</span>
     </p>
@@ -568,7 +580,7 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
     </ol>
     <p>
       With Theorem 4, the <var>k</var> ≤ 100 with at most two distinct prime factors that Theorems 4 and 6 do not cover are
-      12, 20, 24, 28, 36, 40, 44, 48, 52, 56, 63, 68, 72, 76, 80, 88, 92, 96, 100; the case 12 is in Theorem 8.
+      12, 20, 24, 28, 36, 40, 44, 48, 52, 56, 63, 68, 72, 76, 80, 88, 92, 96, 100; the case 12 is in Theorem 8, and 20, 28, 44, 52, 63, 68, 76 and 92 are in Theorem 9.
       <span class="ev std">Numerical</span> list computed by a Python script from the hypotheses of Theorems 4 and 6
     </p>
   </section>
@@ -599,23 +611,93 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
     </p>
   </section>
 
-  <section id="in-progress">
-    <h2>In progress, not proved here</h2>
-    <ul class="plain">
-      <li><b><var>k</var> = 4<var>r</var>, <var>r</var> ≥ 5 prime.</b> The notes contain an argument for Conjecture 5.2 in this case,
-        which with <var>k</var> = 12 from Theorem 8 would cover every <var>k</var> = 4<var>r</var> with <var>r</var> an odd prime
-        (20, 28, 44, 52, 68, 76, 92, …). It is not checked in Lean, and its label in the notes is “own argument,
-        unreviewed”, so it is not part of the results on this page. Outline: by Lemma 3 and reversal, σ(1) = 2<sup>α</sup> and
-        σ(<var>k</var>) = <var>r</var>; Lemma 5 forces α = 1 and σ(<var>k</var> − 1) = 4; the slice through the multiples of 4
-        (positions 3, 7, …, 4<var>r</var> − 1) is a WCS of length <var>r</var> ending in 1, so by Lemma 2 its first value is
-        <var>r</var>, i.e. σ(3) = 4<var>r</var>; but <var>T</var><sub><var>r</var></sub> = {<var>r</var>, 2<var>r</var>, 3<var>r</var>, 4<var>r</var>} by Lemma 1 (a),
-        and 3 is not in it.
-        <span class="ev std">Own argument, unreviewed</span> (the <var>k</var> = 12 part: <span class="ev lean">Lean</span> <code>conjecture_5_2_le_16</code>)</li>
-      <li><b><var>k</var> = <var>s</var>²·<var>r</var> with <var>s</var> ∣ <var>r</var> − 1.</b> The notes extend the 4<var>r</var> argument to these
-        <var>k</var> when <var>r</var> ∤ <var>s</var>² − <var>s</var> + 1, and to <var>k</var> = 63 and 2107. A Lean formalization is in
-        progress and not yet merged. Not claimed here.
-        <span class="ev conj">In progress</span></li>
-    </ul>
+  <section id="theorem-9">
+    <h2><span class="kind">Theorem 9</span><var>k</var> = <var>s</var>²·<var>r</var> with <var>s</var> ∣ <var>r</var> − 1</h2>
+    <p class="statement">
+      Let <var>r</var>, <var>s</var> be distinct primes with <var>s</var> ∣ <var>r</var> − 1, and <var>k</var> = <var>s</var>²·<var>r</var>.
+      If <var>r</var> ∤ <var>s</var>² − <var>s</var> + 1, or <var>k</var> = 63 (<var>s</var> = 3, <var>r</var> = 7), or <var>k</var> = 2107
+      (<var>s</var> = 7, <var>r</var> = 43), then every WCS of length <var>k</var> has σ(1) = 1 or σ(<var>k</var>) = 1.
+      <span class="ev lean">Lean</span> <code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>
+    </p>
+    <pre style="overflow-x: auto"><code>theorem conjecture_5_2_s_sq_mul_r' {r s : ℕ} (hr : r.Prime) (hs : s.Prime) (hrs : r ≠ s)
+    (hsr : s ∣ r - 1) (hk : k = s ^ 2 * r) (hcase : ¬ r ∣ s ^ 2 - s + 1 ∨ k = 63 ∨ k = 2107)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩</code></pre>
+    <p>
+      (The proofs that the positions are in range are elided as <code>_</code>.) It combines
+      <code>conjecture_5_2_s_sq_mul_r</code> (the case <var>r</var> ∤ <var>s</var>² − <var>s</var> + 1, same other hypotheses) with
+      <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>, which are stated for the fixed lengths 63 and
+      2107. If <var>s</var> ∤ <var>r</var> − 1, <var>k</var> = <var>s</var>²·<var>r</var> is already covered by Theorem 6, so the
+      hypothesis <var>s</var> ∣ <var>r</var> − 1 is where Theorem 9 adds something. It implies <var>r</var> &gt; <var>s</var>
+      (<var>r</var> ≡ 1 mod <var>s</var> and <var>r</var> ≠ 1), so the hypothesis <var>r</var> ≠ <var>s</var> is redundant.
+    </p>
+    <p class="proof">Proof.</p>
+    <ol class="steps">
+      <li>Suppose 1 &lt; pos(1) &lt; <var>k</var>. By Lemma 3, <var>d</var> = σ(1) and <var>d</var>′ = σ(<var>k</var>) are coprime
+        divisors of <var>s</var>²<var>r</var>, both ≥ 2. One of them is not divisible by <var>s</var>, so it is <var>r</var>, and the
+        other is then <var>s</var> or <var>s</var>². By reversal (Lemma 1 (b)) we may assume <var>d</var> = <var>s</var><sup>α</sup>
+        (α ∈ {1, 2}) and <var>d</var>′ = <var>r</var>.
+        <span class="ev lean">Lean</span> <code>reduce</code></li>
+      <li>Lemma 5 gives σ(<var>k</var> − <var>d</var> + 1) = <var>d</var>·<var>e</var> with <var>e</var> ∣ <var>s</var><sup>2−α</sup><var>r</var>,
+        <var>e</var> ≥ 2 and gcd(<var>e</var>, <var>r</var>) ∣ <var>s</var><sup>α</sup> − 1. If α = 2, then <var>e</var> = <var>r</var>, so
+        <var>r</var> ∣ <var>s</var>² − 1 = (<var>s</var> − 1)(<var>s</var> + 1); as 0 &lt; <var>s</var> − 1 &lt; <var>r</var>, <var>r</var> ∣ <var>s</var> + 1,
+        and <var>r</var> &gt; <var>s</var> gives <var>r</var> = <var>s</var> + 1, i.e. (<var>s</var>, <var>r</var>) = (2, 3) and <var>k</var> = 12,
+        which neither case of the theorem includes (<var>r</var> = 3 divides <var>s</var>² − <var>s</var> + 1 = 3). So α = 1,
+        <var>e</var> ∈ {<var>s</var>, <var>r</var>, <var>sr</var>}, and gcd(<var>e</var>, <var>r</var>) ∣ <var>s</var> − 1 &lt; <var>r</var> leaves
+        <var>e</var> = <var>s</var>: σ(<var>k</var> − <var>s</var> + 1) = <var>s</var>².
+        <span class="ev lean">Lean</span> <code>core</code></li>
+      <li>By Lemma 1 (a), <var>T</var><sub><var>s</var>²</sub> is the class of <var>k</var> − <var>s</var> + 1 ≡ 1 − <var>s</var>
+        (mod <var>s</var>²) in [<var>k</var>], i.e. the <var>r</var> positions <var>s</var>²<var>i</var> − <var>s</var> + 1, 1 ≤ <var>i</var> ≤ <var>r</var>. So
+        σ(<var>s</var>² − <var>s</var> + 1) = <var>s</var>²<var>u</var> with 1 ≤ <var>u</var> ≤ <var>r</var>. Lemma 2 at position
+        <var>s</var>² − <var>s</var> + 1 with modulus <var>s</var>²<var>u</var> gives <var>k</var> mod <var>s</var>²<var>u</var> =
+        <var>s</var>²·(<var>r</var> mod <var>u</var>) &lt; <var>s</var>² − <var>s</var> + 1, so <var>u</var> ∣ <var>r</var>; and <var>u</var> ≠ 1 because the
+        value <var>s</var>² sits at the other position <var>k</var> − <var>s</var> + 1. Hence <var>u</var> = <var>r</var>:
+        σ(<var>s</var>² − <var>s</var> + 1) = <var>k</var>.
+        <span class="ev lean">Lean</span> <code>core</code> (The notes reach the same conclusion through the slice of
+        <var>T</var><sub><var>s</var>²</sub>, a WCS of length <var>r</var> ending in 1, as in Lemma 5; Lean uses the route given here.)</li>
+      <li>Case <var>r</var> ∤ <var>s</var>² − <var>s</var> + 1. As <var>r</var> ∣ σ(<var>k</var>), Lemma 1 (a) makes <var>T</var><sub><var>r</var></sub>
+        the class of <var>k</var> ≡ 0 (mod <var>r</var>), i.e. {<var>r</var>, 2<var>r</var>, …, <var>k</var>}. But <var>r</var> ∣
+        σ(<var>s</var>² − <var>s</var> + 1) = <var>k</var>, so <var>r</var> ∣ <var>s</var>² − <var>s</var> + 1, a contradiction.
+        <span class="ev lean">Lean</span> <code>conjecture_5_2_s_sq_mul_r</code></li>
+      <li>Cases <var>k</var> = 63 and 2107. If <var>m</var> ∈ [2, <var>k</var>] divides <var>k</var> + 1, then
+        <var>T</var><sub><var>m</var></sub> = {<var>m</var>, 2<var>m</var>, …} (Lemma 1 (a) and Lemma 2, as <var>k</var> mod <var>m</var> =
+        <var>m</var> − 1). By step 2 and Lemma 1 (a), <var>T</var><sub><var>s</var>²</sub> = {<var>j</var> : <var>j</var> ≡ 1 − <var>s</var>
+        (mod <var>s</var>²)}. For <var>k</var> = 63, take <var>m</var> = 8 (8 ∣ 64): position 16 = 2·8 lies in <var>T</var><sub>8</sub>, and
+        16 ≡ −2 (mod 9) puts it in <var>T</var><sub>9</sub>, so 72 ∣ σ(16) ≤ 63, impossible. For <var>k</var> = 2107, take
+        <var>m</var> = 68 (2108 = 68·31): position 680 = 10·68 lies in <var>T</var><sub>68</sub>, and 680 + 6 = 14·49 puts it in
+        <var>T</var><sub>49</sub>, so 68·49 = 3332 ∣ σ(680) ≤ 2107, impossible.
+        <span class="ev lean">Lean</span> <code>dvd_of_dvd_succ</code>, <code>conjecture_5_2_63</code>, <code>conjecture_5_2_2107</code>
+        <span class="qed">∎</span></li>
+    </ol>
+    <p>
+      Among <var>k</var> ≤ 100, Theorem 9 adds 20, 28, 44, 52, 63, 68, 76 and 92 to Theorems 4, 6 and 8; the next new
+      <var>k</var> with <var>s</var> odd are 117, 171, 275, 279, 333.
+      <span class="ev std">Numerical</span> list computed by a Python script from the hypotheses of Theorems 4, 6, 8 and 9
+    </p>
+  </section>
+
+  <section id="corollary-10">
+    <h2><span class="kind">Corollary 10</span><var>k</var> = 4<var>r</var></h2>
+    <p class="statement">
+      Conjecture 5.2 holds for every <var>k</var> = 4<var>r</var> with <var>r</var> an odd prime (12, 20, 28, 44, 52, 68, 76, 92, …).
+      <span class="ev lean">Lean</span> <code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code>
+    </p>
+    <pre style="overflow-x: auto"><code>theorem conjecture_5_2_four_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : k = 4 * r)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩</code></pre>
+    <p class="proof">Proof.</p>
+    <ol class="steps">
+      <li>For <var>r</var> = 3, <var>k</var> = 12 is in Theorem 8. For <var>r</var> ≥ 5, take <var>s</var> = 2 in Theorem 9:
+        2 ∣ <var>r</var> − 1, and <var>s</var>² − <var>s</var> + 1 = 3 is not divisible by <var>r</var>.
+        <span class="ev lean">Lean</span> <code>conjecture_5_2_four_mul</code>, <code>conjecture_5_2_s_sq_mul_r</code>,
+        <code>conjecture_5_2_le_16</code> <span class="qed">∎</span></li>
+    </ol>
+    <p>
+      The notes also contain a direct argument for <var>k</var> = 4<var>r</var>, <var>r</var> ≥ 5 (σ(<var>k</var> − 1) = 4, then the
+      slice through the multiples of 4 forces σ(3) = 4<var>r</var>, and position 3 is not in <var>T</var><sub><var>r</var></sub>). It is
+      the case <var>s</var> = 2 of the argument above and is not the Lean route.
+      <span class="ev std">Own argument</span> reviewed by two Claude subagents, 27 November 2026
+    </p>
   </section>
 
   <section id="open">
@@ -623,14 +705,20 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
     <ul class="plain">
       <li><b>The full conjecture.</b> Conjecture 5.2 for all <var>k</var>.
         <span class="ev conj">Conjecture</span></li>
-      <li><b>Two distinct prime factors, not covered by Theorem 6.</b> Up to reversal an interior 1 then has
+      <li><b>Two distinct prime factors, not covered by Theorems 6 and 9.</b> Up to reversal an interior 1 then has
         σ(1) = <var>p</var><sup>α</sup>, σ(<var>k</var>) = <var>q</var><sup>β</sup>, and Lemma 5 with its mirror does not give a
         contradiction by itself: for <var>k</var> = 12 with (σ(1), σ(12)) = (4, 3), <var>e</var> = 3 and <var>e</var>′ = 2 satisfy
-        all its conditions <span class="ev std">Own argument, unreviewed</span>. The open cases (all with <var>k</var> &gt; 16; <var>k</var> = 12 is settled by Theorem 8) are (a) <var>k</var> = <var>p</var><sup><var>a</var></sup><var>q</var><sup><var>b</var></sup>
-        with <var>a</var>, <var>b</var> ≥ 2 (36, 72, 100, …), and (b) <var>k</var> = <var>r</var>·<var>s</var><sup><var>b</var></sup> with
-        <var>b</var> ≥ 2 and <var>s</var> ∣ <var>r</var> − 1 (20, 24, 28, 40, 44, …, 63, …; every 2<sup><var>b</var></sup>·<var>r</var> &gt; 16
-        with <var>b</var> ≥ 2 and <var>r</var> an odd prime is in (b)). The cases of the previous section are part of (b).
-        <span class="ev conj">Conjecture</span></li>
+        all its conditions <span class="ev std">Own argument, unreviewed</span>. The open cases (all with <var>k</var> &gt; 16;
+        <var>k</var> = 12 is settled by Theorem 8) are (a) <var>k</var> = <var>p</var><sup><var>a</var></sup><var>q</var><sup><var>b</var></sup>
+        with <var>a</var>, <var>b</var> ≥ 2 (36, 72, 100, …); (b) <var>k</var> = <var>r</var>·<var>s</var><sup><var>b</var></sup> with
+        <var>b</var> ≥ 3 and <var>s</var> ∣ <var>r</var> − 1 (24 = 3·2³, 40 = 5·2³, 48 = 3·2⁴, 56 = 7·2³, 80, 88, 96, …; the
+        argument of Theorem 9 does not extend to <var>b</var> ≥ 3: see the notes, A7.4); and (c)
+        <var>k</var> = <var>s</var>²·<var>r</var> with <var>s</var> ∣ <var>r</var> − 1 and <var>r</var> ∣ <var>s</var>² − <var>s</var> + 1, other than
+        12, 63 and 2107. The smallest case of (c) is 26533 = 13²·157, where the argument of step 5 of Theorem 9 does not apply: no
+        divisor <var>m</var> of <var>k</var> + 1 with <var>m</var>·<var>s</var>² &gt; <var>k</var> has a multiple in [<var>k</var>] that is
+        ≡ 1 − <var>s</var> (mod <var>s</var>²). The <var>k</var> ≤ 100 with two distinct prime factors that remain open are 24, 36, 40, 48, 56, 72, 80,
+        88, 96 and 100.
+        <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8 and 9)</li>
       <li><b>Three or more distinct prime factors.</b> No case is proved for <var>k</var> &gt; 16 (the smallest such
         <var>k</var> are 30, 42, 60, 66, 70, 78, 84, 90).
         <span class="ev conj">Conjecture</span></li>
@@ -650,11 +738,14 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutive.lean"><code>halfline_lt/Proofs/WeaklyConsecutive.lean</code></a>
       (the definition and Theorem 8),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveEnds.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveEnds.lean</code></a>
-      (Lemmas 1–3, Theorem 4) and
+      (Lemmas 1–3, Theorem 4),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSlice.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSlice.lean</code></a>
-      (Lemma 5, Theorem 6, Corollary 7). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
+      (Lemma 5, Theorem 6, Corollary 7) and
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveS2R.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveS2R.lean</code></a>
+      (Theorem 9, Corollary 10). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
       shows only the standard axioms. Positions and values are 0-indexed in Lean: σ(1) = 1 is <code>σ ⟨0, _⟩ = ⟨0, _⟩</code>.
-      Theorems 4 and 6 are proved for all <var>k</var> of the stated form, not by computation. Nothing enters as a
+      Theorems 4, 6 and 9 and Corollary 10 are proved for all <var>k</var> of the stated form, not by computation
+      (Corollary 10 uses Theorem 8 for <var>k</var> = 12). Nothing enters as a
       hypothesis: the only thing taken from [GSK24] is Definition 1.1, stated above.
     </p>
     <div class="tbl-wrap">
@@ -670,6 +761,8 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
           <tr><td>Theorem 6</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code></td></tr>
           <tr><td>Corollary 7</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> (<var>pq</var>); 2·<var>s</var><sup><var>b</var></sup> is <code>conjecture_5_2_r_mul_s_pow</code> with <var>r</var> = 2</td></tr>
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
+          <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (<var>r</var> ∤ <var>s</var>² − <var>s</var> + 1), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>reduce</code> and <code>core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
+          <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>
         </tbody>
       </table>
     </div>

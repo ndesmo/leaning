@@ -773,6 +773,17 @@ No Lean or theorem statement changed.
    re-check for the page revision"). The page's Novelty line now states exactly that scope.
 No Lean changed. `check-pages.ps1`: CLEAN.
 
+### Reviewer findings on 877cf97 (PR #107, 2026-11-28)
+
+1. BLOCKER, masthead "Method" said Theorems 4, 6 and 9 are proved "without decide"; false for
+   Theorem 9 (`conjecture_5_2_63`, `conjecture_5_2_2107` use `by decide` at S2R lines 240, 242,
+   260, 262). Fixed: now "without a computer search: decide appears only for four fixed arithmetic
+   facts in the cases k = 63 and 2107".
+2. BLOCKER, abstract said the s²r family plus 63, 2107 "includes every k = 4r with r an odd prime";
+   k = 12 is in neither (3 ∣ 2² − 2 + 1). Fixed: "every k = 4r with r ≥ 5 prime" (k = 12 is in the
+   k ≤ 16 check, as the next sentence and Corollary 10's proof say).
+3. MINOR, Lean counts named no files. Fixed: each count is now given with its file name.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -867,3 +878,5 @@ No Lean changed. `check-pages.ps1`: CLEAN.
 - **2026-11-28.** Answered the reviewer findings on 4188f4f (PR #107; 5 findings, all fixed, see
   Review): the page now presents A7.5 as Theorem 9 and A7.4 as Corollary 10 with their Lean names,
   the open list matches LEDGER row WC1a, and the novelty re-check was repeated (Literature).
+- **2026-11-28.** Answered the reviewer findings on 877cf97 (PR #107; 3 findings, all fixed,
+  wording only, see Review).

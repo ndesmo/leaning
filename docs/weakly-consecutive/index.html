@@ -291,7 +291,7 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
       squarefree <var>k</var> = <var>pq</var> and every <var>k</var> = 2·<var>s</var><sup><var>b</var></sup>. We also prove it, in
       Lean, for <var>k</var> = <var>s</var>²·<var>r</var> with <var>r</var>, <var>s</var> distinct primes, <var>s</var> ∣ <var>r</var> − 1 and
       <var>r</var> ∤ <var>s</var>² − <var>s</var> + 1, and for <var>k</var> = 63 and 2107; this includes every <var>k</var> = 4<var>r</var>
-      with <var>r</var> an odd prime. A separate Lean check covers every <var>k</var> ≤ 16. The key facts are that σ(1) and
+      with <var>r</var> ≥ 5 prime. A separate Lean check covers every <var>k</var> ≤ 16. The key facts are that σ(1) and
       σ(<var>k</var>) are coprime divisors of <var>k</var>, and that the positions holding multiples of a fixed <var>m</var> form
       one residue class. The conjecture stays open in general: for the other <var>k</var> with two distinct prime factors
       (the smallest is 24), and for every <var>k</var> &gt; 16 with three or more.
@@ -299,10 +299,12 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
     <dl class="status">
       <dt>Method</dt>
       <dd>Elementary: residue classes of positions, a counting argument at the two ends, and a “slice” through the
-        multiples of σ(1). Every step of Theorems 4, 6 and 9 is proved in Lean, for all <var>k</var> of the stated form, without
-        <code>decide</code>. The check for <var>k</var> ≤ 16 is a kernel computation.</dd>
+        multiples of σ(1). Every step of Theorems 4, 6 and 9 is proved in Lean, for all <var>k</var> of the stated form, without a
+        computer search: <code>decide</code> appears only for four fixed arithmetic facts in the cases <var>k</var> = 63
+        and 2107 of Theorem 9 (two residue facts and the divisibilities 8 ∣ 16 and 68 ∣ 680). The check for <var>k</var> ≤ 16 is a kernel computation.</dd>
       <dt>Lean</dt>
-      <dd>Four source files, with 11, 14, 7 and 8 lemmas and theorems, none using <code>sorry</code>. The axiom check
+      <dd>Four source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveEnds.lean</code> (14),
+        <code>WeaklyConsecutiveSlice.lean</code> (7) and <code>WeaklyConsecutiveS2R.lean</code> (8), none using <code>sorry</code>. The axiom check
         (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms; no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code>,

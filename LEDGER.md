@@ -102,11 +102,17 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   r ∤ s² − s + 1, and for k = 63 and 2107 (own argument, unreviewed; notes A7.5: A7.4's chain with
   s for 2, plus T_m = multiples of m for m ∣ k + 1). Remaining gap: A7.3 (a) (36, 72, 100),
   r·s^b with b ≥ 3 (24, 40, 48, 56, 80, 88, 96), and b = 2 exceptions such as 26533 = 13²·157.
+- Attack stage 2026-11-28 (#68): Conjecture 5.2 for k = s^b·r whenever r > s^b, and for
+  k = 24, 40, 56, hence for every k = 8r, r an odd prime (own argument, unreviewed; notes A7.6:
+  the slice of T_{s^b} has prime length r, so by A6.3 it ends in s^b and k, and T_r = multiples
+  of r then forces r ≤ s^b). Remaining gap: A7.3 (a) (36, 72, 100), r·s^b with s ∣ r − 1, b ≥ 3,
+  r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions such as 26533. Not generalized: A7.6's
+  ad hoc steps 7–8 (k = 24, 40, 56) to 16r, 32r.
 
 | Id | Item | Status | Where |
 |---|---|---|---|
 | WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
@@ -166,7 +172,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 |---|---|---|---|
 | MM1 (#23) | **Conjecture 1** for all n | open | notes, Statement |
 | MM2 (#87) | n = 8: no valid set for N < 248 (the scout wrote 252; the threshold is 248) | done by exhaustive search for all 8 ≤ N ≤ 247, valid sets exist at 248 [numerical, exact exhaustive search; Rust, not Lean; symmetry step own argument, reviewed 2026-11-28]; not a proof or Lean certificate | notes, N4 |
-| MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded | notes, L3–L4 |
+| MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded. /attack 2026-11-28 gave a negative result. The barrier A1: (ℤ/2)^{n−1} carries a valid n-family, so arguments that only use "finite abelian group", including the anchor and other distinct-element families, stop at 2^{n−1}. The lifting lemma A2 and A2′: ℤ/2 × ℤ_{2^{n−1}−2^{⌊log₂(n−1)⌋}} carries a valid n-family of order below 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound (about ℤ_N) has no analogue for these non-cyclic groups. A1, A2, A2′ [own argument, reviewed 2026-11-28]; A2′ conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]. The gap (an input that fails for (ℤ/2)^{n−1} is needed, for example one using cyclicity such as |G[2]| ≤ 2) is stated in the notes [own argument, unreviewed] | notes, L3–L4, Attack on #88 |
 
 ## Approaches that failed
 
@@ -187,5 +193,11 @@ Don't repeat these without a new ingredient.
 - **WCS: slice lemma alone for k = p^a q^b (#68).** Its divisibility constraints are satisfiable
   in at least one uncovered case (k = 12, (σ(1), σ(12)) = (4, 3)). For k = 12, (2, 3) the hand
   check closes it using the singleton class of 7 ∈ (k/2, k]. (notes, A7.3)
+- **min-modulus MM3: distinct-element families with differences in D (#88).** These include
+  anchors, a second anchor and doubled weights. They are capped at 2^{n−1} because the same
+  argument applies in (ℤ/2)^{n−1} (notes A1). A new ingredient must fail for (ℤ/2)^{n−1}, for example
+  one using cyclicity such as |G[2]| ≤ 2. Even |G[2]| ≤ 4 with rank 2 cannot give Conjecture 1's bound: ℤ/2 × ℤ_M has a
+  valid n-family below it unless n is a power of 2 (notes A2′; A2′ conditional on
+  [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]).
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test
   claims, not as a proof strategy.

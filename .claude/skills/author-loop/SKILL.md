@@ -40,7 +40,9 @@ work, leave all state in files and PRs, then schedule the next wakeup.
 copy.
 
 **Conflicts with main.** For each of your open PRs, check `gh pr view <n> --json mergeable`. If it
-is `CONFLICTING`, CI cannot run and the PR cannot merge:
+is `CONFLICTING`, CI cannot run and the PR cannot merge. GitHub computes this lazily, so the first
+answer is often `UNKNOWN`: wait about 10 seconds and ask again, up to 3 times, and never read
+`UNKNOWN` as no conflict. On a conflict:
 - check out its branch from origin (above);
 - `git merge origin/main`, then resolve each conflict by keeping both sides' intent (usually main's
   structure plus the PR's new content);

@@ -88,7 +88,16 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   notes A7.4: A7.1 forces σ(1) = 2, σ(k − 1) = 4 up to reversal, the slice of T_4 forces
   σ(3) = 4r, contradicting T_r = multiples of r); with k = 12 from Lean, every k = 4r is done.
   Failed: extending the chain to 2^b·r, b ≥ 3 (the second slice need not end in a multiple of r).
-  Remaining gap: A7.3 (a) and (b) with k ≠ 4r (e.g. (a) 36, 72, 100; (b) 24, 40, 63).
+- Page stage 2026-11-27 (#83/#107), revised 2026-11-28: page `docs/weakly-consecutive/index.html`,
+  listed in the site index and the README. It presents A6.0–A6.3, A7.1–A7.2 (k = r·s^b with
+  s ∤ r − 1, all k = pq), `conjecture_5_2_le_16`, A7.5 (Theorem 9: k = s²·r, s ∣ r − 1, with
+  r ∤ s² − s + 1 or k ∈ {63, 2107}; `conjecture_5_2_s_sq_mul_r'`) and A7.4 (Corollary 10: k = 4r,
+  r an odd prime; `conjecture_5_2_four_mul`) as [Lean]; the counts N(k), k ≤ 23, and the uncovered
+  k ≤ 100 as [numerical]. /review: two fresh reviewers found no mathematical error and 9 wording
+  points; the PR reviewer found one overclaim (OEIS scope), 3 minor points, and (on 4188f4f) that
+  the page still called A7.4/A7.5 unproved after #106 merged; all fixed (notes, Review).
+  Remaining gap: A7.3 (a) a, b ≥ 2 (36, 72, 100); (b) r·s^b with b ≥ 3, s ∣ r − 1 (24, 40, 48);
+  b = 2 exceptions with r ∣ s² − s + 1 other than 12, 63, 2107 (smallest 26533).
 - Attack stage 2026-11-27 (#68, later): Conjecture 5.2 for k = s²·r, s ∣ r − 1, when
   r ∤ s² − s + 1, and for k = 63 and 2107 (own argument, unreviewed; notes A7.5: A7.4's chain with
   s for 2, plus T_m = multiples of m for m ∣ k + 1). Remaining gap: A7.3 (a) (36, 72, 100),
@@ -97,7 +106,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | Id | Item | Status | Where |
 |---|---|---|---|
 | WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4 + Lean k = 12; k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5; own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |

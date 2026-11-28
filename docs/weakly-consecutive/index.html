@@ -477,7 +477,7 @@
           divisors of \(s^2 r\), both \(\ge 2\). One of them is not divisible by \(s\), so it is \(r\), and the
           other is then \(s\) or \(s^2\). By reversal (Lemma 1 (b)) we may assume \(d = s^\alpha\)
           (\(\alpha \in \{1, 2\}\)) and \(d' = r\).</p>
-        <p class="evidence"><span class="ev lean">Lean</span> <code>reduce</code></p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveS2R.reduce</code></p>
       </div>
 
       <div class="step">
@@ -490,7 +490,7 @@
           \(e \in \{s, r, sr\}\), and \(\gcd(e, r) \mid s - 1 &lt; r\) leaves
           \(e = s\):</p>
         \[ \sigma(k - s + 1) = s^2. \]
-        <p class="evidence"><span class="ev lean">Lean</span> <code>core</code></p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveS2R.core</code></p>
       </div>
 
       <div class="step">
@@ -503,7 +503,7 @@
         <p>so \(u \mid r\); and \(u \ne 1\) because the
           value \(s^2\) sits at the other position \(k - s + 1\). Hence \(u = r\):</p>
         \[ \sigma(s^2 - s + 1) = k. \]
-        <p class="evidence"><span class="ev lean">Lean</span> <code>core</code> (The notes reach the same conclusion through the slice of
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveS2R.core</code> (The notes reach the same conclusion through the slice of
           \(T_{s^2}\), a WCS of length \(r\) ending in 1, as in Lemma 5; Lean uses the route given here.)</p>
       </div>
 
@@ -765,7 +765,7 @@
           <tr><td>Theorem 6</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code></td></tr>
           <tr><td>Corollary 7</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> (\(pq\)); \(2 \cdot s^b\) is <code>conjecture_5_2_r_mul_s_pow</code> with \(r = 2\)</td></tr>
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
-          <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>reduce</code> and <code>core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
+          <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>WeaklyConsecutiveS2R.reduce</code> and <code>WeaklyConsecutiveS2R.core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
           <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>
         </tbody>
       </table>

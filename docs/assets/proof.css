@@ -89,7 +89,8 @@ code {
 /* Maths (KaTeX). Inline maths matches the text size; displays are centred, on their own lines. */
 .katex { font-size: 1.05em; }
 /* Punctuation after inline maths, moved by proof.js into the formula so a line never starts with it. */
-.katex .punct { font-family: var(--font-body); font-size: calc(1em / 1.05); font-style: normal; }
+.katex .punct { font-family: var(--font-body); font-size: calc(1em / 1.05); font-style: normal;
+  -webkit-user-select: none; user-select: none; }  /* the .sr-only copy is the one that is copied */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .katex-display {
   margin: 0.9rem 0;

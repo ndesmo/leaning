@@ -942,3 +942,66 @@ Next ideas, ranked:
    Φ45 ∤ B′, C_s/D_t fibres. Alternatively, prove F for all R-tilings using the per-row sign
    freedom.
 3. A second program for (c_{2,2}) (CP-SAT), then (c_{3,3}) and (c_{4,2}).
+
+### 2026-11-28: pass 16
+
+The gtile7 hd = 243 run finished. I started the hd = 625 run detached and ran two parallel
+subagents. There is no PR yet.
+
+1. **gtile7 hd = 243 (p = 3, level 4) at n = 195 is complete: 400/400 parts NONE.**
+   - Label: [numerical: second program, agreeing with the dfs3 NONE of pass 9].
+   - The top p = 3 level therefore rests on two programs.
+2. **gtile7 hd = 625 (p = 5, level 3) at n = 195** (`general/out/g7_n195_hd625/`).
+   - One part takes about 370 s. The driver runs detached with 14 workers.
+   - At the end of the pass **249 of 400 parts were done, all NONE.**
+   - To resume, first check with `tasklist` that no gtile7_p13.exe is running. Then run
+     `sh run.sh 14 400` in that directory from a login bash (`bash -lc`); it skips finished
+     parts.
+3. **Exact search restricted to case R** (`structure/pass16_R/`, with SPEC.md and a README of
+   commands).
+   - **The finite system** [own argument, unreviewed]. Find ψ into Z9×Z25×Z13, injective on
+     [195], such that every Z13-fibre projects to a translate of a C_s or a D_t shape.
+     - The grid Q = {0,1,2}×{0..4} is a common complement, so every solution is a genuine
+       tiling.
+     - The conditions on B′ only select shapes, so the union covers pure-C, pure-D, doubly
+       mixed, and Theorem 4(ii).
+   - **Result:** rsearch.rs gives **NONE at n = 195, 6831/6831 tasks** (Aut(G) symmetry
+     breaking, 635 s).
+     - Label: [numerical: single program].
+     - A `--nosym` cross-check is partial: 1433/841272 tasks, all NONE. It needs about 50 h;
+       the resume command is in the README.
+   - **Controls:**
+     - At n = 30, exact counts satisfy inclusion–exclusion, and the only-P counts equal c22's.
+     - Five fixed-ψ(2) counts agree with the independent `brute_r.py`.
+     - Counts are invariant on Aut(G) orbits.
+     - Of the 290 pass-13 tilings, 260 are accepted by both the checker and the search. The
+       30 rejects are all from the case-(ii) seed.
+     - Witnesses pass the independent `check_r.py`, and a perturbed witness is rejected.
+     - There is a genuine-C R witness at n = 105 on the same H, so R is not empty in general.
+   - **Consequence** [own argument, unreviewed]. Combined with Theorem 4, no periodic tiling
+     has m_π = 15 with cyclic H = Z9×Z25. Theorem 4 itself is unreviewed, and it cites Sands
+     from secondary sources only.
+   - Naming note: in NOTE.md's convention, pass 15's "all pure-C" at n = 30 was probably
+     D-type for seed 1.
+   - `tmp/` holds regenerable scratch files and is not committed.
+4. **Second program for (c_{2,2}): CP-SAT** (`structure/pass16_cpsat_c/`, README has proofs and
+   commands).
+   - The model is validated:
+     - Seven count controls match `brute_c.py`.
+     - Witnesses at n = 30, 42 and 105 pass two checkers.
+     - Genuine (2,2) at n = 105 is INFEASIBLE in all 18 splits, agreeing with c22.
+   - **At n = 195 it is inconclusive:**
+     - 5 of the 18 ψ(2) splits are INFEASIBLE, all in presolve.
+     - 4 splits are UNKNOWN at 360 s, with very few conflicts.
+     - 9 splits were not run.
+
+Dead ends: the integer/AllDifferent CP-SAT model for (c_{2,2}), as formulated, will not close
+195 within a reasonable budget.
+
+Next ideas, ranked:
+1. Finish hd = 625, then run /review and open the finite-level PR with both tiers. The PR should
+   also report the R-search NONE, labelled as resting on the unreviewed Theorem 4.
+2. Get a second program for R and (c_{2,2}): a boolean SAT encoding with one-hot fibre-position
+   slots, or continue the rsearch `--nosym` run.
+3. /review Theorem 4 (pass14_struct/NOTE.md) together with the R SPEC.
+4. The non-cyclic H (Z3²×Z25, Z9×Z5², Z3²×Z5²) for mixed m_π = 15.

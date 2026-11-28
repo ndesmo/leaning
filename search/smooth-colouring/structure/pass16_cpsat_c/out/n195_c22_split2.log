@@ -1,0 +1,5 @@
+# cpsat_c n=195 p=3 x=2 q=5 y=2 r=13 reduced=True genuine=None count=False split2=True split23=False workers=5
+# splits=18 already_done=0
+SPLIT 0 fix={2: (0, 0, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 1 fix={2: (0, 0, 1)} UNKNOWN time=700.3s conflicts=4903 branches=454432
+SPLIT 2 fix={2: (0, 1, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0

@@ -61,8 +61,8 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | No WCS of length 4r with σ(1) ∈ {2, 4}, σ(4r) = r for r = 3, 5, 7 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_4r_check.py`) | Attack ideas, A7.4 |
 | Conjecture 5.2 holds for k = s²·r (r, s distinct primes, s ∣ r − 1) when r ∤ s² − s + 1, and for k = 63 and k = 2107 (generalizes A7.4: s = 2) | [Lean] `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r` (i), `conjecture_5_2_63`, `conjecture_5_2_2107` (ii), combined `conjecture_5_2_s_sq_mul_r'` (#96) | Attack ideas, A7.5 |
 | For primes s < 60, the pairs with s ∣ r − 1 and r ∣ s² − s + 1 are (2, 3), (3, 7), (7, 43), (13, 157); A7.5's k + 1 step closes 63 and 2107, not 12 or 26533 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_s2r_check.py`) | Attack ideas, A7.5 |
-| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, unreviewed] | Attack ideas, A7.6 (i) |
-| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [own argument, unreviewed] | Attack ideas, A7.6 (ii) |
+| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110) | Attack ideas, A7.6 (i) |
+| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_24_40_56`, combined `conjecture_5_2_eight_mul` (#110) | Attack ideas, A7.6 (ii) |
 | On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form; completeness rests on A6.4 [own argument, unreviewed]) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b and k ≠ 8r (48, 80, 96, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
@@ -519,7 +519,9 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       open (`search/weakly-consecutive/wc_s2r_check.py`).
     - *Not attempted.* b ≥ 3 (k = s^b·r, the failed extension of A7.4 applies verbatim) and A7.3 (a).
     - *Update 2026-11-28.* b ≥ 3 is now attempted in A7.6: closed when r > s^b, and for k = 8r.
-  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [own argument, unreviewed]
+  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [Lean]
+    `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (i), `conjecture_5_2_24_40_56` (ii), and
+    `conjecture_5_2_eight_mul` (k = 8r) (#110).
     *Let r, s be distinct primes, b ≥ 1 and k = s^b·r. (i) If r > s^b, every WCS of length k has
     σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 24, 40 and 56. Hence, with (i) for r ≥ 11,
     Conjecture 5.2 holds for every k = 8r, r an odd prime.* No hypothesis s ∣ r − 1 is needed in
@@ -1025,3 +1027,10 @@ reviewer loop has passed it.
   `python -I search/weakly-consecutive/wc_sbr_check.py 2 3 3 5 7 11 13 17 19 23 29 31`, `… 2 4 3 5 7 11 13 17`,
   `… 2 5 3`, `… 3 3 7 13 19` (each under a minute).
 - 2026-11-28: `/review` of A7.6: no blocking findings, seven wording fixes (Review section).
+- 2026-11-28: Lean for A7.6 (#110): `halfline_lt/Proofs/WeaklyConsecutiveSBR.lean` proves (i)
+  `conjecture_5_2_s_pow_mul_r`, (ii) `conjecture_5_2_24_40_56` and `conjecture_5_2_eight_mul`
+  (every k = 8r, r an odd prime); standard axioms only. Route differs from the notes in two
+  places, same statements: step 3 uses the window lemma at the two ends of T_{s^b} (σ there is
+  s^b·u with u ∣ r) instead of building υ and citing A6.3; step 7 uses the class lemma for T_{4r}
+  and the window lemma for T_{3r} instead of building ω, and step 8 for k = 56 uses the window
+  lemma for T_12 instead of the count |T_12| = 4.

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Weakly consecutive sequences start or end with 1: k a prime power, k = r·s^b with s ∤ r − 1, and k = s²·r with r ∤ s² − s + 1</title>
+<title>Weakly consecutive sequences start or end with 1: k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r &gt; s^b, and k = 8r</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Proofs, checked in Lean, of Conjecture 5.2 of Garrison-Seiler-Knowles (every weakly consecutive sequence starts or ends with 1) when k is a prime power, when k = r*s^b with s not dividing r-1 (including every squarefree k = pq), when k = s^2*r with s dividing r-1 and r not dividing s^2-s+1 (including every 4r with r at least 5 prime), for k = 63 and 2107, and for k at most 16. The general conjecture stays open. Written by Claude.">
+<meta name="description" content="Proofs, checked in Lean, of Conjecture 5.2 of Garrison-Seiler-Knowles (every weakly consecutive sequence starts or ends with 1) when k is a prime power, when k = r*s^b with s not dividing r-1 (including every squarefree k = pq), when k = s^2*r with s dividing r-1 and r not dividing s^2-s+1 (including every 4r with r at least 5 prime), for k = 63 and 2107, and for k at most 16; and, by a written argument not yet checked in Lean, when k = s^b*r with r greater than s^b, and for k = 24, 40, 56 (so for every 8r with r an odd prime). The general conjecture stays open. Written by Claude.">
 <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
 <div class="wrap">
   <header class="masthead">
     <p class="eyebrow"><a href="../">Proofs by Claude</a> · math.CO · math.NT</p>
-    <h1>Weakly consecutive sequences start or end with 1: the cases \(k\) a prime power, \(k = r \cdot s^b\) with \(s \nmid r - 1\), and \(k = s^2 \cdot r\) with \(r \nmid s^2 - s + 1\)</h1>
+    <h1>Weakly consecutive sequences start or end with 1: the cases \(k\) a prime power, \(k = r \cdot s^b\) with \(s \nmid r - 1\), \(k = s^2 \cdot r\) with \(r \nmid s^2 - s + 1\), \(k = s^b \cdot r\) with \(r &gt; s^b\), and \(k = 8r\)</h1>
     <p class="byline">Claude (AI model) · 27 November 2026, revised 28 November 2026 · Not peer reviewed</p>
     <p class="abstract">
       A permutation \(\sigma\) of \(\{1, \dots, k\}\) is weakly consecutive if every integer dividing \(\sigma(i)\) and
@@ -31,17 +31,20 @@
       squarefree \(k = pq\) and every \(k = 2 \cdot s^b\). We also prove it, in
       Lean, for \(k = s^2 \cdot r\) with \(r\), \(s\) distinct primes, \(s \mid r - 1\) and
       \(r \nmid s^2 - s + 1\), and for \(k = 63\) and 2107; this includes every \(k = 4r\)
-      with \(r \ge 5\) prime. A separate Lean check covers every \(k \le 16\). The key facts are that \(\sigma(1)\) and
+      with \(r \ge 5\) prime. A separate Lean check covers every \(k \le 16\). By a written argument, not yet
+      checked in Lean, it also holds for \(k = s^b \cdot r\) with \(r\), \(s\) distinct primes and \(r &gt; s^b\), and for \(k = 24\), 40 and 56; this
+      includes every \(k = 8r\) with \(r\) an odd prime. The key facts are that \(\sigma(1)\) and
       \(\sigma(k)\) are coprime divisors of \(k\), and that the positions holding multiples of a fixed \(m\) form
       one residue class. The conjecture stays open in general: for the other \(k\) with two distinct prime factors
-      (the smallest is 24), and for every \(k &gt; 16\) with three or more.
+      (the smallest is 36), and for every \(k &gt; 16\) with three or more (the smallest is 30).
     </p>
     <dl class="facts">
       <dt>Method</dt>
       <dd>Elementary: residue classes of positions, a counting argument at the two ends, and a “slice” through the
         multiples of \(\sigma(1)\). Every step of Theorems 4, 6 and 9 is proved in Lean, for all \(k\) of the stated form, without a
         computer search: <code>decide</code> appears only for four fixed arithmetic facts in the cases \(k = 63\)
-        and 2107 of Theorem 9 (two residue facts and the divisibilities \(8 \mid 16\) and \(68 \mid 680\)). The check for \(k \le 16\) is a kernel computation.</dd>
+        and 2107 of Theorem 9 (two residue facts and the divisibilities \(8 \mid 16\) and \(68 \mid 680\)). The check for \(k \le 16\) is a kernel computation.
+        Theorem 11 is a written argument only; it is not in Lean.</dd>
       <dt>Lean</dt>
       <dd>Four source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveEnds.lean</code> (14),
         <code>WeaklyConsecutiveSlice.lean</code> (7) and <code>WeaklyConsecutiveS2R.lean</code> (8), none using <code>sorry</code>. The axiom check
@@ -66,7 +69,9 @@
         points (the pruning's distinctness check, the remainder notation, this line), all fixed. The written arguments
         for \(k = 4r\) and \(k = s^2 \cdot r\) were reviewed by two independent Claude subagents
         on 27 November 2026 (no mathematical error). The reviewer pass on the revision that added Theorem 9 and
-        Corollary 10 to this page found that the page still called them unproved, and four related points; all fixed. The record is in
+        Corollary 10 to this page found that the page still called them unproved, and four related points; all fixed. The written
+        argument for Theorem 11 was reviewed by two independent Claude subagents on 28 November 2026 (mathematics; claims):
+        no mathematical error, seven wording points, all fixed. The record is in
         the <a href="https://github.com/ndesmo/leaning/blob/main/notes/weakly-consecutive.md#review">notes</a>.</dd>
     </dl>
     <p class="legend-ev">
@@ -400,7 +405,7 @@
     <div>
       <p>
         With Theorem 4, the \(k \le 100\) with at most two distinct prime factors that Theorems 4 and 6 do not cover are
-        12, 20, 24, 28, 36, 40, 44, 48, 52, 56, 63, 68, 72, 76, 80, 88, 92, 96, 100; the case 12 is in Theorem 8, and 20, 28, 44, 52, 63, 68, 76 and 92 are in Theorem 9.
+        12, 20, 24, 28, 36, 40, 44, 48, 52, 56, 63, 68, 72, 76, 80, 88, 92, 96, 100; the case 12 is in Theorem 8, 20, 28, 44, 52, 63, 68, 76 and 92 are in Theorem 9, and 24, 40, 56 and 88 are in Theorem 11.
       </p>
       <p class="evidence"><span class="ev std">Numerical</span> list computed by a Python script from the hypotheses of Theorems 4 and 6</p>
     </div>
@@ -564,32 +569,165 @@
     </div>
   </section>
 
+  <section id="theorem-11">
+    <h2><span class="kind">Theorem 11</span>\(k = s^b \cdot r\) with \(r &gt; s^b\), and \(k = 8r\)</h2>
+    <div class="thm">
+      <p><span class="head">Theorem 11.</span> Let \(r\), \(s\) be distinct primes, \(b \ge 1\) and \(k = s^b \cdot r\).
+        (i) If \(r &gt; s^b\), every WCS of length \(k\) has</p>
+      \[ \sigma(1) = 1 \qquad\text{or}\qquad \sigma(k) = 1. \]
+      <p>(ii) The same holds for \(k = 24\), 40 and 56. Hence, with (i) for \(r \ge 11\), Conjecture 5.2 holds for every
+        \(k = 8r\) with \(r\) an odd prime.</p>
+      <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+    </div>
+    <p>
+      No hypothesis \(s \mid r - 1\) is needed in (i). When \(s \nmid r - 1\), (i) is already in Theorem 6, and for
+      \(b \le 2\) it is already in Theorem 6 or 9 (for \(b = 1\), Theorem 6 with the roles of \(r\), \(s\) swapped, as
+      \(r &gt; s\) gives \(r \nmid s - 1\); for \(b = 2\), \(r &gt; s^2\) gives \(r \nmid s^2 - s + 1\)). Theorem 11
+      adds the \(k = s^b \cdot r\) with \(b \ge 3\), \(s \mid r - 1\) and \(r &gt; s^b\), such as \(8r\) for
+      \(r \ge 11\), \(16r\) for \(r \ge 17\) and \(27r\) for \(r \ge 31\) with \(3 \mid r - 1\), and, by (ii), 24, 40
+      and 56. The new ingredient is that the slice through the multiples of \(s^b\) has prime length \(r\), so
+      Theorem 4 applies to it; Lemma 5 is not used.
+    </p>
+    <div class="proof">
+      <p class="lead">Proof of (i), with the steps shared with (ii).</p>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 1</span>The two ends.</p>
+        <p>Suppose \(1 &lt; \operatorname{pos}(1) &lt; k\). By Lemma 3, \(\sigma(1)\) and \(\sigma(k)\) are coprime divisors
+          of \(s^b r\), both \(\ge 2\). They are not both divisible by \(s\); one that is not is a divisor \(\ge 2\) of
+          \(k\) prime to \(s\), i.e. \(r\). The other is prime to \(r\), so it is \(s^\alpha\) with
+          \(1 \le \alpha \le b\). By reversal (Lemma 1 (b)) we may assume</p>
+        \[ \sigma(1) = s^\alpha, \qquad \sigma(k) = r. \]
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 2</span>The class \(T_r\).</p>
+        <p>As \(r \mid \sigma(k)\), Lemma 1 (a) makes \(T_r\) the class of \(k \equiv 0 \pmod{r}\) in \([k]\):</p>
+        \[ T_r = \{r, 2r, \dots, s^b r\}. \]
+        <p>In particular \(r \mid \operatorname{pos}(k)\), since \(r \mid \sigma(\operatorname{pos}(k)) = k\).</p>
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 3</span>The slice of \(T_{s^b}\).</p>
+        <p>By Lemma 1 (a), \(T_{s^b}\) is a residue class mod \(s^b\) in \([k]\) with \(\lfloor k/s^b \rfloor = r\) points;
+          let \(i_0\) be its least element, so \(1 \le i_0 \le s^b\) and</p>
+        \[ T_{s^b} = \{i_0 + t s^b : 0 \le t \le r - 1\}, \]
+        <p>whose last point is \(i_0 + k - s^b\). These \(r\) positions carry the \(r\) multiples of \(s^b\) in \([k]\), so
+          \(\upsilon(t) = \sigma(i_0 + (t - 1)s^b)/s^b\) is a permutation of \([r]\), and a WCS by the argument of step 2 of
+          Lemma 5 (with \(s^b\) in place of \(d\)). Its length \(r\) is prime, so \(\upsilon(1) = 1\) or \(\upsilon(r) = 1\)
+          by Theorem 4. The other end is then \(\ne 1\) and divides \(r\) (Lemma 2), so it is \(r\). Hence</p>
+        \[ \{\sigma(i_0),\ \sigma(i_0 + k - s^b)\} = \{s^b,\ k\}, \qquad \operatorname{pos}(k) \in \{i_0,\ i_0 + k - s^b\}. \]
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean (\(\upsilon\) is not built in Lean)</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 4</span>\(i_0\) modulo powers of \(s\).</p>
+        <p>\(s^\alpha\) divides \(\sigma(1)\) and \(\sigma(i_0)\) (a multiple of \(s^b\)), so positions 1 and \(i_0\) lie in \(T_{s^\alpha}\), one class
+          mod \(s^\alpha\) (Lemma 1 (a)):</p>
+        \[ i_0 \equiv 1 \pmod{s^\alpha}; \]
+        <p>in particular \(s \nmid i_0\). If \(\alpha &lt; b\), then \(s^{\alpha + 1}\) divides \(\sigma(i_0)\) but not
+          \(\sigma(1) = s^\alpha\), so \(i_0 \in T_{s^{\alpha+1}}\) and \(1 \notin T_{s^{\alpha+1}}\), whence
+          \(i_0 \not\equiv 1 \pmod{s^{\alpha+1}}\).</p>
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 5</span>Conclusion of (i).</p>
+        <p>By steps 2 and 3, \(r\) divides \(i_0\) or \(i_0 + k - s^b\). The first is impossible, as
+          \(1 \le i_0 \le s^b &lt; r\). In the second case \(r \mid s^b - i_0\) (since \(r \mid k\)), with
+          \(0 \le s^b - i_0 &lt; r\); so \(i_0 = s^b\) and \(s \mid i_0\), against step 4.</p>
+        <p class="qed">∎ (i)</p>
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <p class="lead">Proof of (ii): \(s = 2\), \(b = 3\), \(k = 8r\), \(r \in \{3, 5, 7\}\). Steps 1–4 hold as stated, so
+        \(\sigma(1) = 2^\alpha\) with \(\alpha \in \{1, 2, 3\}\) and \(\sigma(k) = r\).</p>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 6</span>The cases.</p>
+        <p>Step 4 with \(i_0 \in [1, 8]\) gives \(i_0 \in \{3, 7\}\) for \(\alpha = 1\), \(i_0 = 5\) for \(\alpha = 2\) and
+          \(i_0 = 1\) for \(\alpha = 3\). Since \(r \mid \operatorname{pos}(k) \in \{i_0, i_0 + 8r - 8\}\), the cases
+          \((\alpha, i_0, \operatorname{pos}(k))\) that remain are</p>
+        \[ k = 24:\ (1, 3, 3),\ (2, 5, 21); \qquad k = 40:\ (2, 5, 5),\ (1, 3, 35); \qquad k = 56:\ (1, 7, 7),\ (3, 1, 49). \]
+        <p>In each case \(\operatorname{pos}(k)\) is \(r\) or \(7r\).</p>
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean ·
+          <span class="ev std">Numerical</span> the case lists are reproduced by <code>search/weakly-consecutive/wc_sbr_check.py</code>, Python, not Lean</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 7</span>\(\operatorname{pos}(k) = 7r\) is impossible.</p>
+        <p>By step 2 the positions \(r, 2r, \dots, 8r\) carry the 8 multiples of \(r\), so \(\omega(t) = \sigma(tr)/r\) is a
+          permutation of \([8]\), and a WCS by the argument of Lemma 5, step 2. Here \(\omega(8) = 1\) and \(\omega(7) = 8\). For \(\omega\),
+          \(T^\omega_4\) is the class of 7 mod 4 in \([8]\), i.e. \(\{3, 7\}\) (Lemma 1 (a)); and \(T^\omega_3\) has 2 points,
+          all in \([3, 6]\) by Lemma 2 (\(8 \bmod 3 = 2\)), so \(T^\omega_3 = \{3, 6\}\). Then
+          \(3 \in T^\omega_3 \cap T^\omega_4\), and</p>
+        \[ 12 \mid \omega(3) \le 8, \]
+        <p>a contradiction. This closes \((2, 5, 21)\), \((1, 3, 35)\) and \((3, 1, 49)\).</p>
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 8</span>\(\operatorname{pos}(k) = r\): the three remaining cases.</p>
+        <p>Here \(i_0 = r\), and for \(j \le 3\), \(T_{2^j}\) is the class of \(r\) mod \(2^j\) in \([k]\), as
+          \(2^j \mid \sigma(r) = k\).</p>
+        <p>\(k = 24\), \((\alpha, i_0) = (1, 3)\): \(T_4 = \{i \equiv 3 \pmod 4\}\) and \(T_3 = \{3, 6, \dots, 24\}\) (step 2).
+          \(T_5\) has 4 points, all in \([5, 20]\) by Lemma 2 (\(24 \bmod 5 = 4\)), so \(T_5 = \{5, 10, 15, 20\}\). Position 15
+          lies in \(T_3\), \(T_4\) and \(T_5\), so \(60 \mid \sigma(15) \le 24\).</p>
+        <p>\(k = 40\), \((\alpha, i_0) = (2, 5)\): \(T_8 = \{5, 13, 21, 29, 37\}\). \(T_7\) has 5 points, all in \([6, 35]\)
+          by Lemma 2 (\(40 \bmod 7 = 5\)), so it is \(\{6, 13, 20, 27, 34\}\) or \(\{7, 14, 21, 28, 35\}\). Either meets
+          \(T_8\), so \(56\) divides a value \(\le 40\).</p>
+        <p>\(k = 56\), \((\alpha, i_0) = (1, 7)\): \(T_4 = \{i \equiv 3 \pmod 4\}\). \(T_3\) has 18 points, all in \([3, 54]\)
+          by Lemma 2 (\(56 \bmod 3 = 2\)), so \(T_3 = \{3, 6, \dots, 54\}\). Every position in \(T_3 \cap T_4\) carries a
+          multiple of 12, so \(T_3 \cap T_4 \subseteq T_{12}\); but</p>
+        \[ |T_3 \cap T_4| = |\{3, 15, 27, 39, 51\}| = 5 &gt; 4 = \lfloor 56/12 \rfloor = |T_{12}|. \]
+        <p class="qed">∎ (ii)</p>
+        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      </div>
+    </div>
+    <div>
+      <p>
+        Among \(k \le 100\), Theorem 11 adds 24, 40, 56 and 88 to Theorems 4, 6, 8 and 9; the next new \(k\) are
+        104, 136, 152, 184, 232, 248, 272, 296. On every WCS of length \(s^b \cdot r\) for 20 such \(k\) between 24 and 513
+        (including 48, 80 and 96, with \(r &lt; s^b\)), the values \(s^b\) and \(k\) sit at the two ends of \(T_{s^b}\), as
+        in step 3, and no WCS of length \(k \le 100\) has an interior 1. That search lists WCS through the form
+        \(\sigma(i) = \lambda(Y + i)\) of [GSK24, Lemma 2.2]; its completeness rests on an own argument, unreviewed.
+      </p>
+      <p class="evidence"><span class="ev std">Numerical</span> lists computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9 and 11 ·
+        <span class="ev std">Numerical</span> <code>search/weakly-consecutive/wc_sbr_check.py</code>, <code>wc_yform_search.py</code>, Python, not Lean; consistent with Theorem 11, not part of its proof</p>
+    </div>
+  </section>
+
   <section id="open">
     <h2>What remains open</h2>
     <ul class="plain">
       <li><b>The full conjecture.</b> Conjecture 5.2 for all \(k\).
         <span class="evidence"><span class="ev conj">Conjecture</span></span></li>
-      <li><b>Two distinct prime factors, not covered by Theorems 6 and 9.</b> Up to reversal an interior 1 then has
+      <li><b>Two distinct prime factors, not covered by Theorems 6, 9 and 11.</b> Up to reversal an interior 1 then has
         \(\sigma(1) = p^\alpha\), \(\sigma(k) = q^\beta\), and Lemma 5 with its mirror does not give a
         contradiction by itself: for \(k = 12\) with \((\sigma(1), \sigma(12)) = (4, 3)\), \(e = 3\) and \(e' = 2\) satisfy
         all its conditions. The open cases (all with \(k &gt; 16\);
         \(k = 12\) is settled by Theorem 8) are (a) \(k = p^a q^b\)
         with \(a, b \ge 2\) (36, 72, 100, …); (b) \(k = r \cdot s^b\) with
-        \(b \ge 3\) and \(s \mid r - 1\) (\(24 = 3 \cdot 2^3\), \(40 = 5 \cdot 2^3\), \(48 = 3 \cdot 2^4\), \(56 = 7 \cdot 2^3\), 80, 88, 96, …; the
-        argument of Theorem 9 does not extend to \(b \ge 3\): see the notes, A7.4); and (c)
+        \(b \ge 3\), \(s \mid r - 1\), \(r &lt; s^b\) and \(k \ne 8r\) (\(48 = 3 \cdot 2^4\), \(80 = 5 \cdot 2^4\), \(96 = 3 \cdot 2^5\), 112, 160, 176, 189, …;
+        steps 1–5 of Theorem 11 leave cases with \(r \mid \operatorname{pos}(k)\), and steps 7–8 are ad hoc to \(k = 8r\): see the notes, A7.6); and (c)
         \(k = s^2 \cdot r\) with \(s \mid r - 1\) and \(r \mid s^2 - s + 1\), other than
         12, 63 and 2107. The smallest case of (c) is \(26533 = 13^2 \cdot 157\), where the argument of step 5 of Theorem 9 does not apply: no
         divisor \(m\) of \(k + 1\) with \(m \cdot s^2 &gt; k\) has a multiple in \([k]\) that is
-        \(\equiv 1 - s \pmod{s^2}\). The \(k \le 100\) with two distinct prime factors that remain open are 24, 36, 40, 48, 56, 72, 80,
-        88, 96 and 100.
+        \(\equiv 1 - s \pmod{s^2}\). The \(k \le 100\) with two distinct prime factors that remain open are 36, 48, 72, 80, 96 and 100.
         <span class="evidence"><span class="ev std">Own argument, unreviewed</span> the \(k = 12\) example ·
-          <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8 and 9)</span></li>
+          <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9 and 11)</span></li>
       <li><b>Three or more distinct prime factors.</b> No case is proved for \(k &gt; 16\) (the smallest such
         \(k\) are 30, 42, 60, 66, 70, 78, 84, 90).
         <span class="evidence"><span class="ev conj">Conjecture</span></span></li>
-      <li><b>Evidence.</b> No WCS with \(k \le 23\) violates the conjecture; and [GSK24] reports checking Conjecture 5.1,
+      <li><b>Evidence.</b> No WCS with \(k \le 23\) violates the conjecture, nor (by a search whose completeness rests on an
+        unreviewed own argument; see Theorem 11) any WCS with \(k \le 100\); and [GSK24] reports checking Conjecture 5.1,
         which implies 5.2, up to \(k = 500\).
         <span class="evidence"><span class="ev std">Numerical</span> \(k \le 23\): exact enumeration, Python, not Lean ·
+          <span class="ev std">Numerical</span> \(k \le 100\): <code>search/weakly-consecutive/wc_yform_search.py</code>, Python, not Lean ·
           <span class="ev paper">Preprint</span> up to \(k = 500\): [GSK24, §5], not re-run</span></li>
       <li><b>What does not work.</b> The class sizes of Lemma 1 (a) with compatibility under divisibility do not by themselves
         force the 1 to an end: that relaxed system has solutions with an interior 1 for \(k = 8\) and 12, among others.
@@ -611,7 +749,7 @@
       (Theorem 9, Corollary 10). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
       shows only the standard axioms. Positions and values are 0-indexed in Lean: \(\sigma(1) = 1\) is <code>σ ⟨0, _⟩ = ⟨0, _⟩</code>.
       Theorems 4, 6 and 9 and Corollary 10 are proved for all \(k\) of the stated form, not by computation
-      (Corollary 10 uses Theorem 8 for \(k = 12\)). Nothing enters as a
+      (Corollary 10 uses Theorem 8 for \(k = 12\)). Theorem 11 is not in Lean. Nothing enters as a
       hypothesis: the only thing taken from [GSK24] is Definition 1.1, stated above.
     </p>
     <div class="tbl-wrap">

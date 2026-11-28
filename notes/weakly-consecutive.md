@@ -61,8 +61,8 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | No WCS of length 4r with σ(1) ∈ {2, 4}, σ(4r) = r for r = 3, 5, 7 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_4r_check.py`) | Attack ideas, A7.4 |
 | Conjecture 5.2 holds for k = s²·r (r, s distinct primes, s ∣ r − 1) when r ∤ s² − s + 1, and for k = 63 and k = 2107 (generalizes A7.4: s = 2) | [Lean] `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r` (i), `conjecture_5_2_63`, `conjecture_5_2_2107` (ii), combined `conjecture_5_2_s_sq_mul_r'` (#96) | Attack ideas, A7.5 |
 | For primes s < 60, the pairs with s ∣ r − 1 and r ∣ s² − s + 1 are (2, 3), (3, 7), (7, 43), (13, 157); A7.5's k + 1 step closes 63 and 2107, not 12 or 26533 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_s2r_check.py`) | Attack ideas, A7.5 |
-| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, unreviewed] | Attack ideas, A7.6 (i) |
-| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [own argument, unreviewed] | Attack ideas, A7.6 (ii) |
+| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)] | Attack ideas, A7.6 (i) |
+| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)] | Attack ideas, A7.6 (ii) |
 | On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form; completeness rests on A6.4 [own argument, unreviewed]) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b and k ≠ 8r (48, 80, 96, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
@@ -416,7 +416,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       and also k = 63 and 2107 among those exceptions ([Lean], #96). Still open in
       (b): b ≥ 3, and b = 2 exceptions such as 26533 = 13²·157. The uncovered k ≤ 100 are now
       (a) 36, 72, 100 and (b) 24, 40, 48, 56, 80, 88, 96 (all 2^b·r with b ≥ 3).
-    - *Update 2026-11-28.* A7.6 (own argument, unreviewed) closes k = s^b·r whenever r > s^b
+    - *Update 2026-11-28.* A7.6 (own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)) closes k = s^b·r whenever r > s^b
       (any b ≥ 1), and k = 24, 40, 56; so every k = 8r is covered. Still open in (b): s ∣ r − 1,
       b ≥ 3, r < s^b, k ≠ 8r, and the b = 2 exceptions such as 26533. The uncovered k ≤ 100 are
       now (a) 36, 72, 100 and (b) 48, 80, 96.
@@ -519,7 +519,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       open (`search/weakly-consecutive/wc_s2r_check.py`).
     - *Not attempted.* b ≥ 3 (k = s^b·r, the failed extension of A7.4 applies verbatim) and A7.3 (a).
     - *Update 2026-11-28.* b ≥ 3 is now attempted in A7.6: closed when r > s^b, and for k = 8r.
-  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [own argument, unreviewed]
+  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)]
     *Let r, s be distinct primes, b ≥ 1 and k = s^b·r. (i) If r > s^b, every WCS of length k has
     σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 24, 40 and 56. Hence, with (i) for r ≥ 11,
     Conjecture 5.2 holds for every k = 8r, r an odd prime.* No hypothesis s ∣ r − 1 is needed in
@@ -933,6 +933,19 @@ s^b r with b ≥ 3, s ∣ r − 1, r > s^b (the b ≤ 2 part is already in Lean)
 24 and 513" not checkable from the repo. Rebutted: the runs are listed as commands in the Log entry
 of the A7.6 attack (2026-11-28).
 
+### 2026-11-28: reviewer-loop on PR #118 (sha 0d70703)
+
+No blocking findings; the reviewer re-derived Theorem 11 (A7.6) Steps 1–8, the overlap with
+Theorems 6 and 9 and the coverage lists. Four minor findings, all fixed: (1) LEDGER WC1a and the
+notes still said A7.6 "[own argument, unreviewed]" although the page records the review. Fixed:
+A7.6 has now passed both `/review` and the reviewer loop, the condition set in the A7.6 review entry
+above, so its labels (Claims rows, A7.6 header, the 2026-11-28 update, LEDGER WC1a) now read
+[own argument, reviewed 2026-11-28]. The other stale labels (A6–A7.5) stay with #108. (2) Title,
+h1, index heading and README row omitted the 8r case: "and k = 8r" added. (3) Index chip named
+"Theorem 11", which the card never names: now names the s^b r (r > s^b) and 8r cases. (4) The
+abstract now restates "r, s distinct primes" for k = s^b·r; Step 7 now says "a WCS by the
+argument of Lemma 5, step 2" instead of "as in step 3".
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1041,3 +1054,4 @@ of the A7.6 attack (2026-11-28).
   `… 2 5 3`, `… 3 3 7 13 19` (each under a minute).
 - 2026-11-28: `/review` of A7.6: no blocking findings, seven wording fixes (Review section).
 - 2026-11-28: proof page updated with A7.6 as Theorem 11 and the narrowed open set (#111); `/review`: no mathematical errors, two wording fixes, one rebuttal (Review section).
+- 2026-11-28: answered reviewer-loop review of PR #118 (four minor findings fixed; A7.6 relabelled reviewed; Review section).

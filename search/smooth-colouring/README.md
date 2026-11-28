@@ -81,6 +81,16 @@ whenever (−A) ⊕ B = G, and the checker tests that directly.
     checker.
 - `independent/out/p9/` (pass 9): the n = 195 runs Z625×Z39 at level 3 and Z243×Z65 at level 4,
   both NONE. The commands are in `independent/out/pass9_runs.txt`.
+- `general/out/g7_n195_hd243/` and `g7_n195_hd625/` (passes 13–17): gtile7 as the second program for the
+  two top levels, p = 3 level 4 (Z243×Z65) and p = 5 level 3 (Z625×Z39). Both are 400/400 parts NONE.
+  Each directory has a resumable `run.sh` and the controls (`ctl_splits.txt`; hd625's `ctl_run.sh` was
+  added in pass 18).
+  (updated pass 18: with these, every searched level is NONE by two program families. The entry above for
+  `independent/out/p9/` lists the dfs3 half.)
+- **`FINITE_LEVEL.md`** (pass 18): a self-contained statement of the finite-level negative result. It has
+  the reduction chain with labels, a table of every (p, level, group, program), the controls, the
+  reproduction commands, and what the result does and does not prove. `audit_finite_level.py`
+  re-derives every completeness claim in it from the raw output files.
 - `structure/pass12_pern/` (pass 12): the per-n level-conjecture sweep (n ≤ 194, plus n = 205) with
   dfs3 `--level 0..`. Nothing violates the conjecture, but every p ‖ n case below 195 is already
   solvable at level 0.

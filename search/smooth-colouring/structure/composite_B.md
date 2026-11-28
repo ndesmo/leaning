@@ -51,7 +51,10 @@ for all x ≠ y in the same block. (No unbounded group appears.)
 label updated pass 13: the three NONE results below are now confirmed by a second, independent program
 family, dfs3 (`independent/dfs3.rs`), so they are two-program results. Levels above these, p = 3 level 4
 (Z243 × Z65) and p = 5 level 3 (Z625 × Z39), are NONE by dfs3 only (single program, lex-leader symmetry);
-see `independent/out/p13/README.md` for their controls]:
+see `independent/out/p13/README.md` for their controls.
+(updated pass 18: second program gtile7 hd=243, 400/400 parts NONE, `general/out/g7_n195_hd243/`, and
+gtile7 hd=625, 400/400 parts NONE, `general/out/g7_n195_hd625/`; so p = 3 levels 1–4, p = 5 levels 1–3
+and p = 13 level 1 are all two-program results. Audit and table: `../FINITE_LEVEL.md`)]:
 - (b_2^3), G = Z_27 × Z_65: **NONE**, 20/20 splits, 1.40·10^10 nodes, 37 s wall.
   Hence (Theorems 1, 2, plus CCP/FP90) **no periodic tiling has m_π ∈ {3, 9}**; in particular none
   of index 195·9. (Since (b_1^3) ⇒ (b_2^3), this NONE also implies the earlier Z9 × Z65 NONE, by
@@ -236,13 +239,19 @@ here, not cited as verified*) unions of five 3-gons or three 5-gons, again with 
     NONE at level 2 (hd=27, 20/20, 9.9·10⁹ nodes, `out/x162_hd27_g7.txt`) but EXISTS at level 3
     (hd=81, 2.4·10⁹ nodes, 194 s). The witness passes `check_general.py` (G = Z81 × Z54,
     x ≤ 2000), and a direct check confirms that all 54 fibres are cosets of 27Z81. So, if the level-2 NONE
-    is right [numerical: single implementation, with symmetry breaking], the hierarchy of
+    is right [numerical: single implementation, with symmetry breaking (updated pass 18: dfs3 also
+    gives level-2 NONE at n = 162, `independent/out/dfs3_controls_extra.txt`, so two programs)], the hierarchy of
     Theorem 1 is strict at n = 162, and the level-3 code finds solutions that no lower level has.
     The EXISTS half needs no such caveat: it is certified by the independent checker.
 - Label (as of pass 7): [numerical: single implementation]; the search core is shared with gtile5/6 and had no
   independent second checker (the CP-SAT checker of pass 4 was too weak). **Updated pass 13:** dfs2/dfs3
   are an independent second program family, so p = 3 levels 1–3, p = 5 levels 1–2 and p = 13 level 1 are
   two-program NONE results. p = 3 level 4 and p = 5 level 3 are NONE by dfs3 alone (single program).
+  (updated pass 18: second program gtile7 hd=243 (p = 3 level 4, 400/400 NONE) and hd=625 (p = 5 level 3,
+  400/400 NONE), with gtile7 controls at both settings: genuine level-4 witnesses at n = 12, 30, 60
+  (`general/out/g7_n195_hd243/ctl_splits.txt`) and genuine level-3 witnesses at n = 25, 40, 50
+  (`general/out/g7_n195_hd625/ctl_splits.txt`). All levels searched are now two-program results; see
+  `../FINITE_LEVEL.md`.)
 
 ## 7. Cited statements
 

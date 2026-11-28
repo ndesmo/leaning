@@ -70,5 +70,10 @@ Main run:
 VERDICT: INCOMPLETE (80.7% of tasks, no witness). Z625 x Z39 level 3 at n=195 is NOT settled.
 [UPDATE pass 13: superseded. The run was completed in pass 9 (out/pass9_runs.txt, out/p9/): NONE, by dfs3
  with lex-leader symmetry. This is a single-program result; controls in out/p13/README.md.]
+[UPDATE pass 18: second program gtile7 hd=625, 400/400 parts NONE (../general/out/g7_n195_hd625/), with gtile7
+ hd=625 controls (genuine level-3 witnesses at n = 25, 40, 50; ctl_splits.txt there). Now a two-program result;
+ see ../../FINITE_LEVEL.md.]
 
 == 3. n=195, p=3, level 4 (Z243 x Z65): NOT RUN (|G|=15795, same setup cost; no time left).
+[UPDATE pass 18: run in pass 9 by dfs3 (out/p9/, NONE, 22703/22703 tasks) and in passes 13-16 by gtile7 hd=243
+ (../general/out/g7_n195_hd243/, 400/400 parts NONE). Two programs; see ../../FINITE_LEVEL.md.]

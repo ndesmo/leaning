@@ -1068,3 +1068,67 @@ Next ideas, ranked:
 3. Apply the review fixes to pass14 NOTE.md and SPEC §5, and write out the Sands-free proof
    from finding 5. Then run a full /review of Theorem 4.
 4. The non-cyclic H (Z3²×Z25, Z9×Z5², Z3²×Z5²) for mixed m_π = 15.
+
+### 2026-11-28: pass 18
+
+Three parallel subagents worked on the finite-level PR document, a Sands-free rewrite of
+Theorem 4, and the non-cyclic H. There is no PR this pass: /review is the next step.
+
+1. **The rsat second program for case R is still running: 6841 of 9435 tasks done, all
+   UNSAT.** Thirteen of the 18 ψ(2) groups are complete. The five groups (3,0,1), (3,1,0),
+   (3,1,1), (3,5,0) and (3,5,1) remain. The resume command is in the pass-17 entry.
+2. **`search/smooth-colouring/FINITE_LEVEL.md`** is the self-contained finite-level claim for
+   the PR: the exact statement, the reduction chain with the label of each step, a table of 19
+   runs, the controls and their gaps, reproduction commands, and what the result does and does
+   not prove.
+   - `audit_finite_level.py` re-derives every completeness claim from the raw output files and
+     prints `ALL CHECKS PASSED`.
+   - **New controls for gtile7 at hd = 625:** 52 of 80 split runs found witnesses at n = 25,
+     40, 45 and 50. All 52 pass direct_check3, and 36 of them are genuine (not lifts) by
+     liftcheck3. Before this, the hd = 625 setting had no positive control.
+   - The stale labels are annotated "updated pass 18".
+   - **Discrepancies found:**
+     - the hd = 125 controls quoted in composite_B §6 have no raw output file in the repo;
+     - Lemma C/P were never tested on a group of order 125, which corrects the pass-5 claim;
+     - pass 7's "159 level-2 controls" is the total over levels 2 and 3;
+     - the dfs2 `--nosym` p = 3 run keeps only a merged coverage file and the last raw log.
+   - Weak points for the reviewers:
+     - the reduction notes have never had a formal two-reviewer /review;
+     - there are no negative controls at p = 5 or p = 13;
+     - every top-level run uses symmetry breaking.
+3. **Theorem 4 rewritten without Sands** (`structure/pass18_thm4/THEOREM4.md`)
+   [own argument, unreviewed].
+   - It uses CM Lemma 2.1, Lemma 2.4 and Theorem B2 (quoted verbatim from arXiv math/9802122)
+     and the elementary lemmas E0–E7. Prop G1 covers Z_{pq²} (Z75, Z45) and Prop G2 covers
+     Z_{p²q²} (Z225). The cases {3,25} and {9,5} are both written out. All the pass-17 review
+     fixes are applied, and §7 gives replacement text for SPEC §5.
+   - **Small-group facts** [numerical: brute force]: `python -u small_groups.py 8` prints ALL
+     CHECKS PASSED. It covers every factorization of Z9, Z15, Z25, Z45 and Z75 that has an
+     aperiodic small factor, up to 578,125 per case, with 0 violations. A negative self-test
+     shows the predicates can fail.
+   - **Gaps:**
+     - Z225 has no direct check; it rests on G2 reducing to G1.
+     - CM Lemma 2.4 and Theorem B2 are used as black boxes.
+     - Some quotes had symbols restored after pdftotext dropped them.
+4. **Non-cyclic H** (`structure/pass18_noncyclic/`, with SPEC.md and README.md)
+   [own argument, unreviewed].
+   - Theorem 4 and Σ_R do not carry over to non-cyclic H. The right finite system is the
+     general Σ_H: ψ on the primes ≤ 195 into H×Z13, plus a set B′ ⊆ H of size 15, with ψ([195])
+     ⊕ (B′×0) = G. It also covers cyclic H without using Theorem 4.
+   - `ncsat.py` agrees with the independent `brute_nc.py` on 11 counts. Witnesses at n = 30 and
+     n = 105 (lifted to all four H) pass `check_nc.py`.
+   - **The encoding is too weak.** Even at n = 105 it does not find the known solution in
+     300 s with only ψ(2) and ψ(3) fixed.
+   - At n = 195 on Z3²×Z5²: 48 tasks UNSAT (all trivial), 34 UNKNOWN, none SAT, out of 720.
+     The detached run may still be going (parent PID 39760); stop it with
+     `taskkill /PID 39760 /T`, because it is unlikely to settle anything.
+
+Dead ends: the plain SAT encoding of Σ_H, with B′ free, at n = 195.
+
+Next ideas, ranked:
+1. Run the full two-reviewer /review on FINITE_LEVEL.md, then open the finite-level PR
+   (`Part of #31`).
+2. Run /review on THEOREM4.md, with gaps 1 and 2 stated up front.
+3. Let rsat finish (2594 tasks remain), then record that the R NONE rests on two programs.
+4. Non-cyclic H: enumerate the size-15 tiles B′ of each H up to Aut and translation, then solve
+   one fixed-B′ instance per class, which is fast.

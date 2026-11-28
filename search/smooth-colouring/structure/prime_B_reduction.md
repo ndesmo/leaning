@@ -162,6 +162,9 @@ This proves the Theorem. ∎
     independent program families (gtile5/6 and dfs2; label updated pass 13). For Z9 × Z65 there are
     also runs without symmetry breaking.
   - The reduction itself has no known gap. It has not been independently reviewed.
+    (updated pass 18: it has since been read by an independent referee subagent in pass 6 and again
+    in pass 12, with no error found; see the Revision sections below. The formal two-reviewer
+    /review has still not been run. Summary for the PR: `../FINITE_LEVEL.md`.)
 - **Scope.** This excludes only the periodic tilings whose period group has index 195p. Composite
   |B| (9, 15, 25, …) and non-periodic tilings are untouched. As the journal says, this does not
   settle whether 195 is satisfactory.

@@ -1,5 +1,7 @@
 P11 smooth-colouring, pass 3 subtask: periodic tilings with |B| = 5 (and |B| = 13), n = 195.
 Labels: reductions [own argument, unreviewed]; searches [numerical: single implementation].
+(updated pass 18: the Z25 x Z39 and Z169 x Z15 NONEs are confirmed by dfs2 (independent/out/dfs2_n195_p{5,13}.txt),
+ a second independent program; reductions refereed in passes 6 and 12. See ../../FINITE_LEVEL.md.)
 
 REDUCTION (|B| = p prime, p in {5, 13}; same as the pass-2 |B| = 3 argument)
 - |G| = 195p. H = p-Sylow of G, |H| = p^2; G = H x K, |K| = 195/p (39 or 15), squarefree so K cyclic.

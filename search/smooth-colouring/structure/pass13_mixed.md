@@ -25,7 +25,8 @@ For m_π = 15, ord g ∈ {3, 5, 15}:
 - 3: |B̄''| = 5 is prime, so `prime_B_reduction.md` gives (a) or (b_1^5).
 - 5: likewise (a) or (b_1^3).
 
-All three are excluded (CCP/FP90 for (a); passes 2–3 for (b_1^p) [numerical: single implementation]).
+All three are excluded (CCP/FP90 for (a); passes 2–3 for (b_1^p) [numerical: single implementation] (updated pass 18: two programs, gtile5/6 and
+dfs2, since pass 5; see `../FINITE_LEVEL.md`)).
 More generally, **a period of B' of order d reduces m_π to m_π/d**. Inducting on |B'| and using
 Theorem 2 of `composite_B.md`, the remaining gap is exactly: **B' aperiodic and m_π mixed.**
 

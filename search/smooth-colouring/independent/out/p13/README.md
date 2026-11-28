@@ -1,5 +1,9 @@
 # Pass 13: controls for the two single-program levels (dfs3), p = 3 level 4 and p = 5 level 3
 
+(updated pass 18: both levels now have a second program, gtile7 hd=243 (400/400 NONE, finished pass 16) and
+gtile7 hd=625 (400/400 NONE, finished pass 17), so they are no longer single-program; see `../../../FINITE_LEVEL.md`.
+The "Progress at end of pass 13" numbers in §3 are historical.)
+
 Scope: the n = 195 NONE results for (b_4^3), G = Z243 × Z65, and (b_3^5), G = Z625 × Z39
 (`../pass9_runs.txt`). Both are dfs3 runs with lex-leader symmetry. Before this pass they had no genuine
 controls at those levels. All commands below run from `search/smooth-colouring/independent/`. Binaries

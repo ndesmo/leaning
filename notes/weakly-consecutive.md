@@ -946,6 +946,13 @@ h1, index heading and README row omitted the 8r case: "and k = 8r" added. (3) In
 abstract now restates "r, s distinct primes" for k = s^b·r; Step 7 now says "a WCS by the
 argument of Lemma 5, step 2" instead of "as in step 3".
 
+### 2026-11-28: reviewer-loop on PR #118 (sha cca1d70)
+
+No blocking findings. One finding, fixed: the PR body's "Still open" paragraph still said the notes
+and ledger label A7.6 "[own argument, unreviewed]", which 504d415 had changed. Fixed in the PR body:
+A7.6 is now labelled "[own argument, reviewed 2026-11-28]" in the notes and LEDGER WC1a, and #108
+covers only the stale labels of A6–A7.5 and WC2. No change to the page, notes' mathematics or labels.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1055,3 +1062,4 @@ argument of Lemma 5, step 2" instead of "as in step 3".
 - 2026-11-28: `/review` of A7.6: no blocking findings, seven wording fixes (Review section).
 - 2026-11-28: proof page updated with A7.6 as Theorem 11 and the narrowed open set (#111); `/review`: no mathematical errors, two wording fixes, one rebuttal (Review section).
 - 2026-11-28: answered reviewer-loop review of PR #118 (four minor findings fixed; A7.6 relabelled reviewed; Review section).
+- 2026-11-28: answered reviewer-loop review of PR #118 at cca1d70 (one finding, PR body only; Review section).

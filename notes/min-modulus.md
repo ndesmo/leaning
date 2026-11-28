@@ -439,6 +439,9 @@ not read); a 2-torsion-sensitive version of Inal's argument.
     [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)].
   - P5 (claim about unread L3): fixed; "the definition as reported for L3".
   - P6 (LEDGER omits "for n ≥ 8"): fixed in LEDGER MM3 and the failed-approaches bullet.
+  - Reviewer-loop comment on PR #116 (sha 12b5429), answered 2026-11-28; not rebutted.
+  - Q1 (blocking; the PR body's A2′ bullet still says "no analogue" without "for n not a power
+    of 2"): fixed in the PR body. The notes and LEDGER already carried the restriction.
 
 ## Log
 

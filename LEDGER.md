@@ -102,11 +102,17 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   r ∤ s² − s + 1, and for k = 63 and 2107 (own argument, unreviewed; notes A7.5: A7.4's chain with
   s for 2, plus T_m = multiples of m for m ∣ k + 1). Remaining gap: A7.3 (a) (36, 72, 100),
   r·s^b with b ≥ 3 (24, 40, 48, 56, 80, 88, 96), and b = 2 exceptions such as 26533 = 13²·157.
+- Attack stage 2026-11-28 (#68): Conjecture 5.2 for k = s^b·r whenever r > s^b, and for
+  k = 24, 40, 56, hence for every k = 8r, r an odd prime (own argument, unreviewed; notes A7.6:
+  the slice of T_{s^b} has prime length r, so by A6.3 it ends in s^b and k, and T_r = multiples
+  of r then forces r ≤ s^b). Remaining gap: A7.3 (a) (36, 72, 100), r·s^b with s ∣ r − 1, b ≥ 3,
+  r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions such as 26533. Not generalized: A7.6's
+  ad hoc steps 7–8 (k = 24, 40, 56) to 16r, 32r.
 
 | Id | Item | Status | Where |
 |---|---|---|---|
 | WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, own argument, unreviewed; otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |

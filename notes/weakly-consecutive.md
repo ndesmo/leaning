@@ -61,7 +61,10 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | No WCS of length 4r with σ(1) ∈ {2, 4}, σ(4r) = r for r = 3, 5, 7 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_4r_check.py`) | Attack ideas, A7.4 |
 | Conjecture 5.2 holds for k = s²·r (r, s distinct primes, s ∣ r − 1) when r ∤ s² − s + 1, and for k = 63 and k = 2107 (generalizes A7.4: s = 2) | [Lean] `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r` (i), `conjecture_5_2_63`, `conjecture_5_2_2107` (ii), combined `conjecture_5_2_s_sq_mul_r'` (#96) | Attack ideas, A7.5 |
 | For primes s < 60, the pairs with s ∣ r − 1 and r ∣ s² − s + 1 are (2, 3), (3, 7), (7, 43), (13, 157); A7.5's k + 1 step closes 63 and 2107, not 12 or 26533 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_s2r_check.py`) | Attack ideas, A7.5 |
-| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1 and b ≥ 3, or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 2^b·r, b ≥ 3; 26533) | [conjecture] | Attack ideas, A7.3, A7.4, A7.5 |
+| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; new for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, unreviewed] | Attack ideas, A7.6 (i) |
+| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [own argument, unreviewed] | Attack ideas, A7.6 (ii) |
+| On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
+| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b and k ≠ 8r (48, 80, 96, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
 
 ## Literature (2026-11-25)
@@ -413,6 +416,10 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       and also k = 63 and 2107 among those exceptions ([Lean], #96). Still open in
       (b): b ≥ 3, and b = 2 exceptions such as 26533 = 13²·157. The uncovered k ≤ 100 are now
       (a) 36, 72, 100 and (b) 24, 40, 48, 56, 80, 88, 96 (all 2^b·r with b ≥ 3).
+    - *Update 2026-11-28.* A7.6 (own argument, unreviewed) closes k = s^b·r whenever r > s^b
+      (any b ≥ 1), and k = 24, 40, 56; so every k = 8r is covered. Still open in (b): s ∣ r − 1,
+      b ≥ 3, r < s^b, k ≠ 8r, and the b = 2 exceptions such as 26533. The uncovered k ≤ 100 are
+      now (a) 36, 72, 100 and (b) 48, 80, 96.
   - **A7.4. k = 4r (2026-11-27, #68).** [Lean] `conjecture_5_2_four_mul` (2026-11-27, #106; the
     own argument below is not the Lean route: Lean uses A7.5 (i) with s = 2) *Let r ≥ 5 be a prime and
     k = 4r. Then every WCS of length k has σ(1) = 1 or σ(k) = 1.* With k = 12 (r = 3) from the
@@ -460,6 +467,8 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       r ∣ f, but f may be a power of 2 when b − α − c ≥ 1 (for b = 2, α = c = 1 this is
       L = r, which forced f = r). Iterating the slice (now one starting with 1 at position j)
       did not close it in this stage. Also open: r ∣ 2^α − 1 (e.g. r = 3, 7) and A7.3 (a).
+      (Superseded in part by A7.6, 2026-11-28, by a different route: the slice of T_{2^b} has
+      prime length r, which closes 2^b·r for r > 2^b and, with ad hoc steps, k = 24, 40, 56.)
   - **A7.5. k = s²·r (2026-11-27, #68).** [Lean] `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r`
     (i), `conjecture_5_2_63` and `conjecture_5_2_2107` (ii) (#96). *Let r, s be distinct
     primes with s ∣ r − 1 and k = s²·r. (i) If r ∤ s² − s + 1, every WCS of length k has
@@ -509,6 +518,115 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       k = 63 and 2107 but not to k = 12 (Lean covers it) nor k = 26533 = 13²·157, which stays
       open (`search/weakly-consecutive/wc_s2r_check.py`).
     - *Not attempted.* b ≥ 3 (k = s^b·r, the failed extension of A7.4 applies verbatim) and A7.3 (a).
+    - *Update 2026-11-28.* b ≥ 3 is now attempted in A7.6: closed when r > s^b, and for k = 8r.
+  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [own argument, unreviewed]
+    *Let r, s be distinct primes, b ≥ 1 and k = s^b·r. (i) If r > s^b, every WCS of length k has
+    σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 24, 40 and 56. Hence, with (i) for r ≥ 11,
+    Conjecture 5.2 holds for every k = 8r, r an odd prime.* No hypothesis s ∣ r − 1 is needed in
+    (i). When s ∤ r − 1, (i) is already in A7.2, and for b ≤ 2 it is already in A7.2 or A7.5 (i)
+    (b = 1 is squarefree; for b = 2, r > s² gives r ∤ s² − s + 1). New are the k = s^b·r with
+    b ≥ 3, s ∣ r − 1 and r > s^b, e.g. 8r for r ≥ 11 (88, 104, 136, 152, 184, 232, 248, …), 16r
+    for r ≥ 17 (272, 304, 368, …), 27r for r ≥ 31 with 3 ∣ r − 1 (837, …), and, by (ii), 24, 40
+    and 56. The new ingredient compared with A7.4: the slice of T_{s^b} has *prime* length r, so
+    A6.3 applies to it and puts the values s^b and k at the two ends of T_{s^b}; A7.1 is not
+    needed. No GSK24 lemma is used beyond those re-proved in A6.0 and A7.1 (ii).
+    *Proof of (i), with the steps shared with (ii).* Suppose 1 < pos(1) < k.
+    1. (End values.) By A6.2, d = σ(1) and d′ = σ(k) are coprime divisors of k = s^b·r, both ≥ 2.
+       They are not both divisible by s; one that is not is a divisor ≥ 2 of k prime to s, i.e. r
+       (r² ∤ k). The other is prime to r, so it is s^α with 1 ≤ α ≤ b. By reversal (A6.0 (b)) we
+       may assume σ(1) = s^α and σ(k) = r.
+    2. (T_r.) r ∈ [2, k] and r ∣ σ(k), so by A6.0 (a) T_r is the class of k ≡ 0 (mod r) inside
+       [k]: T_r = {r, 2r, …, s^b·r}. In particular r ∣ pos(k), since r ∣ σ(pos(k)) = k.
+    3. (Slice of T_{s^b}.) s^b ∈ [2, k] (as r ≥ 2). By A6.0 (a) T_{s^b} is a residue class mod s^b
+       inside [k] with ⌊k/s^b⌋ = r points; let i_0 be its least element. Then 1 ≤ i_0 ≤ s^b and,
+       as s^b ∣ k, T_{s^b} = {i_0 + t·s^b : 0 ≤ t ≤ r − 1}, whose last point is i_0 + k − s^b.
+       These r positions carry exactly the r multiples s^b·j (j ∈ [r]) of s^b in [k], so
+       υ(t) = σ(i_0 + (t − 1)s^b)/s^b is a permutation of [r]. It is a WCS (as in A7.1 (ii): if
+       m ∣ υ(t) and m ∣ t − t′, then s^b·m divides σ(i_0 + (t − 1)s^b) and the position
+       difference (t − t′)s^b, so s^b·m ∣ σ(i_0 + (t′ − 1)s^b) by Def. 1.1). Its length r is a
+       prime, so υ(1) = 1 or υ(r) = 1 by A6.3. If υ(1) = 1, then υ(r) ≠ 1 (r ≥ 2, υ injective)
+       and υ(r) ∣ r by A6.1's corollary, so υ(r) = r; symmetrically if υ(r) = 1. Hence
+       **{σ(i_0), σ(i_0 + k − s^b)} = {s^b, k}**, and pos(k) ∈ {i_0, i_0 + k − s^b}.
+    4. (i_0 modulo powers of s.) s^α ∈ [2, k] divides σ(1) = s^α and σ(i_0) (a multiple of s^b),
+       so 1 and i_0 lie in T_{s^α}, one class mod s^α (A6.0 (a)): i_0 ≡ 1 (mod s^α); in
+       particular s ∤ i_0. If α < b, then s^{α+1} ≤ s^b ≤ k divides σ(i_0) but not σ(1) = s^α, so
+       i_0 ∈ T_{s^{α+1}} and 1 ∉ T_{s^{α+1}}; as T_{s^{α+1}} is the class of i_0 mod s^{α+1},
+       i_0 ≢ 1 (mod s^{α+1}).
+    5. (Conclusion of (i).) By steps 2 and 3, r divides i_0 or i_0 + k − s^b. If r ∣ i_0: impossible,
+       as 1 ≤ i_0 ≤ s^b < r. If r ∣ i_0 + k − s^b, then r ∣ s^b − i_0 (since r ∣ k) with
+       0 ≤ s^b − i_0 ≤ s^b − 1 < r, so i_0 = s^b and s ∣ i_0, against step 4. ∎ (i)
+    *Proof of (ii)* (s = 2, b = 3, k = 8r, r ∈ {3, 5, 7}). Steps 1–4 hold as stated, so
+    σ(1) = 2^α with α ∈ {1, 2, 3} and σ(k) = r.
+    6. (Cases.) Step 4 with i_0 ∈ [1, 8]: α = 1 gives i_0 ≡ 1 (mod 2) and i_0 ≢ 1 (mod 4), i.e.
+       i_0 ∈ {3, 7}; α = 2 gives i_0 = 5; α = 3 gives i_0 = 1. By steps 2–3, r divides
+       pos(k) ∈ {i_0, i_0 + 8r − 8}, and i_0 + 8r − 8 ≡ i_0 − 8 (mod r). The pairs
+       (i_0, i_0 − 8) are (1, −7), (3, −5), (5, −3), (7, −1), so:
+       - r = 3: only i_0 = 3 (pos(k) = 3) and i_0 = 5 (pos(k) = 21). Cases (α, i_0, pos(24)) =
+         (1, 3, 3) and (2, 5, 21).
+       - r = 5: only i_0 = 5 (pos(k) = 5) and i_0 = 3 (pos(k) = 35). Cases (α, i_0, pos(40)) =
+         (2, 5, 5) and (1, 3, 35).
+       - r = 7: only i_0 = 7 (pos(k) = 7) and i_0 = 1 (pos(k) = 49). Cases (α, i_0, pos(56)) =
+         (1, 7, 7) and (3, 1, 49).
+       In each case pos(k) is r or 7r = k − r.
+    7. (pos(k) = 7r is impossible: the slice of T_r.) By step 2 the positions r, 2r, …, 8r = k
+       carry exactly the 8 multiples r·j (j ∈ [8]) of r in [k], so ω(t) = σ(tr)/r is a
+       permutation of [8], and a WCS by the argument of step 3 (with r in place of s^b).
+       ω(8) = σ(k)/r = 1 and, if pos(k) = 7r, ω(7) = k/r = 8. Then, for ω: T^ω_4 is the class of
+       7 mod 4 inside [8], i.e. {3, 7} (A6.0 (a) for ω, 4 ∈ [2, 8], 4 ∣ ω(7)). T^ω_3 has
+       ⌊8/3⌋ = 2 points and lies in [3, 6] by A6.1 for ω (8 mod 3 = 2 < t and 2 < 9 − t); a
+       class mod 3 with 2 points in [3, 6] is {3, 6}. So 3 ∈ T^ω_3 ∩ T^ω_4 and 12 ∣ ω(3) ≤ 8:
+       contradiction. This closes (2, 5, 21) for k = 24, (1, 3, 35) for k = 40 and (3, 1, 49) for
+       k = 56.
+    8. (pos(k) = r: the three remaining cases.) Here i_0 = r, and for j ≤ 3, T_{2^j} is the class
+       of r mod 2^j inside [k] (A6.0 (a); 2^j ∣ σ(r) = k).
+       - k = 24, (α, i_0) = (1, 3): T_4 = {i ∈ [24] : i ≡ 3 (mod 4)} and T_3 = {3, 6, …, 24}
+         (step 2). T_5 has ⌊24/5⌋ = 4 points, all in [5, 20] by A6.1 (24 mod 5 = 4); its least
+         element c satisfies c ≥ 5 and c ≤ 5 (a class mod 5 meets [1, 5]), so
+         T_5 = {5, 10, 15, 20}. Position 15 is ≡ 3 (mod 4) and a multiple of 3 and of 5, so
+         60 ∣ σ(15) ≤ 24: contradiction.
+       - k = 40, (α, i_0) = (2, 5): T_8 = {5, 13, 21, 29, 37}. T_7 has ⌊40/7⌋ = 5 points, all in
+         [6, 35] by A6.1 (40 mod 7 = 5), so its least element c ∈ {6, 7} and T_7 is
+         {6, 13, 20, 27, 34} or {7, 14, 21, 28, 35}. Either meets T_8 (in 13, resp. 21), so 56
+         divides a value ≤ 40: contradiction.
+       - k = 56, (α, i_0) = (1, 7): T_4 = {i ∈ [56] : i ≡ 3 (mod 4)}. T_3 has ⌊56/3⌋ = 18 points,
+         all in [3, 54] by A6.1 (56 mod 3 = 2), so its least element is 3 and T_3 = {3, 6, …, 54}.
+         Every position in T_3 ∩ T_4 carries a multiple of 12, so T_3 ∩ T_4 ⊆ T_12. But
+         T_3 ∩ T_4 = {i ∈ [56] : i ≡ 3 (mod 12)} = {3, 15, 27, 39, 51} has 5 points, while
+         |T_12| = ⌊56/12⌋ = 4 (A6.0 (a)): contradiction. ∎ (ii)
+    - *Edge cases audited.* Step 1: r, s prime and distinct; r² ∤ k. Step 3: s^b ≤ k needs
+      r ≥ 2; υ has length r ≥ 2, so its ends differ; A6.3 needs r a prime (power). Step 4:
+      s^{α+1} is used only when α < b (for α = b, i_0 ≡ 1 mod s^b and i_0 ∈ [1, s^b] give
+      i_0 = 1, which step 5 does not need). Step 5 uses r > s^b twice (r ∤ i_0, and
+      s^b − i_0 < r); for r < s^b both alternatives can occur (step 6). r = 2 cannot satisfy
+      r > s^b, so in (i) r is odd. Step 7: ω has length 8 and the moduli used (3, 4) are in
+      [2, 8]. Step 8: each T_m used has m ∈ [2, k], and m·m′ > k for the two classes forced to
+      meet (60 > 24, 56 > 40), resp. the count 5 ≠ 4 (k = 56). A7.1 is not used: step 1 alone
+      fixes the end values, and step 3 replaces A7.4's use of A7.1 and of the slice of T_4.
+      Hypotheses used: Def. 1.1 (the two slices), A6.0 (a), (b), A6.1 (window and corollary),
+      A6.2, A6.3, uniqueness of the value 1, primality of r and s.
+    - *Numerics.* [numerical, Python, not Lean] `search/weakly-consecutive/wc_sbr_check.py`
+      reproduces the case lists of step 6 for k = 24, 40, 56 and finds none for 8r with
+      r = 11, …, 31 (as step 5 says). It also checks step 3 in general form (no interior 1
+      assumed: on every WCS of length s^b·r the values s^b and k sit at the two ends of T_{s^b})
+      on all WCS of length 24, 40, 56, 88, 104, 136, 152, 184, 232, 248 (8r), 48, 80, 112, 176,
+      208, 272 (16r), 96 (32·3), 189, 351, 513 (27r), and finds no WCS with an interior 1 for
+      these k. The WCS are listed by `search/weakly-consecutive/wc_yform_search.py` (prime-by-prime
+      search over Y mod q^e in the single-residue form of A6.4, leaves re-checked against
+      Def. 1.1); it reproduces N(k) for k ≤ 23 (the earlier enumeration) and k = 24, 25 (N = 2,
+      4, also found by plain backtracking), and finds no WCS with an interior 1 for any k ≤ 100.
+      Its completeness rests on A6.4 [own argument, unreviewed]. These runs are consistent with
+      A7.6 but not part of the proof.
+    - *Remaining gap: k = s^b·r, s ∣ r − 1, b ≥ 3, r < s^b, k ≠ 8r.* [conjecture] Steps 1–5
+      leave the cases (α, i_0, pos(k)) with i_0 as in step 4 and r ∣ pos(k) ∈
+      {i_0, i_0 + k − s^b}. For k ≤ 100 these k are 48 = 16·3, with cases (1, 3, 3),
+      (1, 7, 39), (1, 15, 15), (2, 13, 45), (3, 9, 9), (4, 1, 33); 80 = 16·5, with (1, 11, 75),
+      (1, 15, 15), (2, 5, 5), (4, 1, 65); and 96 = 32·3, with ten cases (lists from
+      `wc_sbr_check.py`). Steps 7–8 are ad hoc: step 7 uses that a WCS of length 8 ending with 1
+      cannot have 8 at position 7, and step 8 a collision of two explicit classes in each case.
+      Neither was generalized. What would close the family: a general form of step 7 (where can
+      s^b sit in a WCS ω of length s^b ending with 1, with pos(k) = r·t forcing ω(t) = s^b),
+      together with a uniform replacement for step 8. Not found in this stage. A7.3 (a) and the
+      b = 2 exceptions (e.g. 26533) are not touched.
 - **A8. Citation check (#80) (2026-11-27).** Finishing item 2 for A6.1–A6.3 and A7.1–A7.2. Each
   [GSK24] ingredient these steps used is now re-proved in the notes, so none is cited; the only
   thing taken from the paper is Definition 1.1 itself (the statement of the problem, quoted
@@ -880,3 +998,13 @@ No Lean changed. `check-pages.ps1`: CLEAN.
   the open list matches LEDGER row WC1a, and the novelty re-check was repeated (Literature).
 - **2026-11-28.** Answered the reviewer findings on 877cf97 (PR #107; 3 findings, all fixed,
   wording only, see Review).
+- **2026-11-28.** Attack stage A7.6 (#68, k = s^b·r with b ≥ 3): the slice of T_{s^b} has prime
+  length r, so (A6.3) the values s^b and k sit at its two ends; with T_r = multiples of r this
+  proves Conjecture 5.2 for every k = s^b·r with r > s^b, and ad hoc class collisions close
+  k = 24, 40, 56, so every k = 8r is covered (own argument, unreviewed). Open in A7.3 (b):
+  s ∣ r − 1, b ≥ 3, r < s^b, k ≠ 8r (48, 80, 96 for k ≤ 100). New scripts
+  `search/weakly-consecutive/wc_yform_search.py` (exhaustive WCS search through the A6.4 form;
+  reproduces N(k), k ≤ 25; no interior 1 for k ≤ 100) and `wc_sbr_check.py` (A7.6 case lists and
+  step 3), [numerical, Python, not Lean]. Reproduce: `python -I search/weakly-consecutive/wc_yform_search.py count 1 100`;
+  `python -I search/weakly-consecutive/wc_sbr_check.py 2 3 3 5 7 11 13 17 19 23 29 31`, `… 2 4 3 5 7 11 13 17`,
+  `… 2 5 3`, `… 3 3 7 13 19` (each under a minute).

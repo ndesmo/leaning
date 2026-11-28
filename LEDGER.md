@@ -173,6 +173,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | MM1 (#23) | **Conjecture 1** for all n | open | notes, Statement |
 | MM2 (#87) | n = 8: no valid set for N < 248 (the scout wrote 252; the threshold is 248) | done by exhaustive search for all 8 ≤ N ≤ 247, valid sets exist at 248 [numerical, exact exhaustive search; Rust, not Lean; symmetry step own argument, reviewed 2026-11-28]; not a proof or Lean certificate | notes, N4 |
 | MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded. /attack 2026-11-28 gave a negative result. The barrier A1: (ℤ/2)^{n−1} carries a valid n-family, so arguments that only use "finite abelian group", including the anchor and other distinct-element families, stop at 2^{n−1}. The lifting lemma A2 and A2′: ℤ/2 × ℤ_{2^{n−1}−2^{⌊log₂(n−1)⌋}} carries a valid n-family of order below 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound (about ℤ_N) has no analogue for these non-cyclic groups. A1, A2, A2′ [own argument, reviewed 2026-11-28]; A2′ conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]. The gap (an input that fails for (ℤ/2)^{n−1} is needed, for example one using cyclicity such as |G[2]| ≤ 2) is stated in the notes [own argument, unreviewed] | notes, L3–L4, Attack on #88 |
+| MM4 (#23) | Use cyclicity / 2-torsion (\|G[2]\| ≤ 2) to beat 2^{n−1} | /attack 2026-11-28: additive gain only. T1 (differences in a valid family repeat only as reversed 2-torsion pairs) and T2: N ≥ 2^{n−1} + n − 1 for N odd, N ≥ 2^{n−1} + n − 2 for N even, \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| [own argument, unreviewed; checked on all valid families in small groups, numerical, exact]. Above L4's claimed bound only for 4 ≤ n ≤ 17. No c·2^{n−1}, c > 1. Numerics (Python, not Lean): for n = 3, 4, 5 the least order with \|G[2]\| ≤ 2 is 6, 12, 28 and the least odd order is 7, 15, 31 = 2^n − 1; conjecture: odd \|G\| needs \|G\| ≥ 2^n − 1 [conjecture]. Refined gap (a dyadic distinct-values family of size c·2^{n−1} for odd groups; a substitute for even N) in the notes [own argument, unreviewed] | notes, Attack on #23 |
 
 ## Approaches that failed
 
@@ -199,5 +200,9 @@ Don't repeat these without a new ingredient.
   one using cyclicity such as |G[2]| ≤ 2. Even |G[2]| ≤ 4 with rank 2 cannot give Conjecture 1's bound: ℤ/2 × ℤ_M has a
   valid n-family below it unless n is a power of 2 (notes A2′; A2′ conditional on
   [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]).
+- **min-modulus MM4: 2-torsion on the anchor set (#23).** Adding the doubles 2(g_j − g_i) gives only
+  +O(n) (notes T2). Higher multiples 3(g_j − g_i), the doubled anchor set 2X, and the dyadic safe set
+  2^a D for even N (where 2D is not collision-free) all fail (notes, Attack on #23). Open lead: a
+  dyadic family of size c·2^{n−1} for odd groups (notes T3).
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test
   claims, not as a proof strategy.

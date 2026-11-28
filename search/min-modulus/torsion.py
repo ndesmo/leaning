@@ -1,6 +1,6 @@
 """Checks for notes/min-modulus.md, "Attack on #23 (cyclicity)" (T1-T4).
 
-Usage: python -I torsion.py lemma     (T1: check the doubling lemma on every valid family, small groups)
+Usage: python -I torsion.py lemma     (T1/T2: check the doubling lemma on every valid family, small groups)
        python -I torsion.py clique    (T3: largest F in L with F - F inside D u 2D u 4D, small n)
        python -I torsion.py clique N B S1,S2,..  (T3: same for one n, box |c_i| <= B, scales S; prints F)
        python -I torsion.py pow2      (T3: test the subset family c_A for n = 2, 3, 4, 5, 6, 8)
@@ -53,9 +53,9 @@ def g2size(mods):
 
 
 def lemma():
-    """T1: for every valid family and anchor j, X_j = {sum_{i in S}(g_j - g_i)} has 2^{n-1}
+    """T1/T2: for every valid family and anchor j, X_j = {sum_{i in S}(g_j - g_i)} has 2^{n-1}
     distinct values, Y_j = {2(g_j - g_i) : i != j} meets X_j at most in 0, and
-    |X_j u Y_j| = 2^{n-1} + k - 1 with k = #{2 g_i}; also k >= n/|G[2]|."""
+    |X_j u Y_j| = 2^{n-1} + k - 1 with k = #{2 g_i}; also k >= n/|G[2]| and k >= n - |G[2]| + 1."""
     cases = [(3, [(6,), (7,), (8,), (2, 2), (2, 6), (3, 3), (9,), (10,)]),
              (4, [(12,), (13,), (14,), (15,), (16,), (2, 2, 2), (2, 6), (3, 9), (5, 5)]),
              (5, [(28,), (29,), (30,), (31,), (32,), (2, 2, 2, 2), (2, 12), (2, 2, 6), (2, 14)])]
@@ -71,6 +71,7 @@ def lemma():
                 dbl = {tuple((2 * x) % m for x, m in zip(g, mods)) for g in fam}
                 k = len(dbl)
                 assert k * g2size(mods) >= n
+                assert k >= n - g2size(mods) + 1
                 for j in range(n):
                     others = [i for i in range(n) if i != j]
                     X = set()
@@ -87,10 +88,11 @@ def lemma():
                     U = len(X | Y)
                     assert U == 2 ** (n - 1) + k - 1, (mods, fam, j, U)
                     worst = U if worst is None else min(worst, U)
-            bnd = 2 ** (n - 1) + -(-n // g2size(mods)) - 1
+            bnd = 2 ** (n - 1) + max(n - g2size(mods), -(-n // g2size(mods)) - 1)
+            assert not fams or worst >= bnd, (mods, worst, bnd)
             print(f"n={n} G=Z{'xZ'.join(map(str, mods))} |G|={order} |G[2]|={g2size(mods)}: "
                   f"{len(fams)} valid families (g_0=0), lemma OK; min |X u Y| = {worst}; "
-                  f"bound 2^(n-1)+ceil(n/|G[2]|)-1 = {bnd}")
+                  f"bound 2^(n-1)+max(n-|G[2]|, ceil(n/|G[2]|)-1) = {bnd}")
             sys.stdout.flush()
 
 

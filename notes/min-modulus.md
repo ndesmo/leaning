@@ -60,9 +60,9 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | ℤ/2 × ℤ_M, M = 2^{n−1} − 2^{⌊log₂(n−1)⌋}, carries a valid n-family; its order is < 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound has no analogue for these non-cyclic groups | [own argument, reviewed 2026-11-28], conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact] | A2′ |
 | Least order of an abelian group with a valid n-family: 4, 8, 16 (n = 3, 4, 5); next orders 6, 12, 24 | [numerical, exact exhaustive search over orders ≤ 31; Python], reviewed 2026-11-28; subfamily pruning [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)] | A3 |
 | No bound beating L4 found (negative result); the gap as stated | [own argument, unreviewed] | Attack on #88 |
-| T1: in a valid family, g_a − g_b = g_c − g_d only for equal or reversed 2-torsion pairs; so k := #{2g_i} ≥ max(n − \|G[2]\| + 1, ⌈n/\|G[2]\|⌉) | [own argument, unreviewed] | Attack on #23 |
-| T2: \|G\| ≥ 2^{n−1} + k − 1; so N ≥ 2^{n−1} + n − 1 (N odd), N ≥ 2^{n−1} + n − 2 (N even), and \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| | [own argument, unreviewed]; disjointness and count checked on all valid families in the groups listed, n = 3..5 [numerical, exact] | Attack on #23 |
-| T2 exceeds L4's claimed bound for 4 ≤ n ≤ 17 (all N) and is below it from n = 19 | [arithmetic], L4 not re-checked | Attack on #23 |
+| T1: in a valid family, g_a − g_b = g_c − g_d only for equal or reversed 2-torsion pairs; so k := #{2g_i} ≥ max(n − \|G[2]\| + 1, ⌈n/\|G[2]\|⌉) | [own argument, reviewed 2026-11-28] | Attack on #23 |
+| T2: \|G\| ≥ 2^{n−1} + k − 1; so N ≥ 2^{n−1} + n − 1 (N odd), N ≥ 2^{n−1} + n − 2 (N even), and \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| | [own argument, reviewed 2026-11-28]; disjointness and count checked on all valid families in the groups listed, n = 3..5 [numerical, exact]; odd-N case coincides with the s66lem claim (L3, not re-checked) | Attack on #23 |
+| T2 exceeds L4's claimed bound for 4 ≤ n ≤ 17 (all N) and is below it from n = 19 | [own argument, unreviewed], L4 not re-checked | Attack on #23 |
 | T3: for odd \|G\|, any F ⊆ L with F − F ⊆ {0} ∪ ⋃ 2^a D gives \|G\| ≥ \|F\|; largest such F in the boxes searched: 7, 15, 25 for n = 3, 4, 5 | [own argument, unreviewed]; [numerical, exact within each box] | Attack on #23 |
 | T4: for n = 3, 4, 5 no group with \|G[2]\| ≤ 2 of order below 6, 12, 28 has a valid n-family; least odd orders 7, 15, 31 | [numerical, exact exhaustive search; Python, not Lean] | Attack on #23 |
 | Odd-order G with a valid n-family has \|G\| ≥ 2^n − 1 | [conjecture], numerical evidence n ≤ 5 only | Attack on #23, T4 |
@@ -348,7 +348,8 @@ not read); a 2-torsion-sensitive version of Inal's argument.
 
 **Outcome: a small additive gain from 2-torsion, no constant factor.** Write G[2] = {x : 2x = 0}.
 We prove |G| ≥ 2^{n−1} + n − 1 for odd |G| and |G| ≥ 2^{n−1} + n − 2 when |G[2]| = 2, so a valid
-n-set in ℤ_N needs N ≥ 2^{n−1} + n − 1 (N odd) and N ≥ 2^{n−1} + n − 2 (N even) (T2). For odd N
+n-set in ℤ_N needs N ≥ 2^{n−1} + n − 1 (N odd) and N ≥ 2^{n−1} + n − 2 (N even) (T2).
+[own argument, reviewed 2026-11-28] For odd N
 this is the +⌈n/gcd(2, N)⌉ − 1 claimed in L3 (s66lem, proof not read); for even N and n ≥ 4 it is
 larger. It is far from Conjecture 1 and from any c·2^{n−1} with c > 1. For odd-order groups a
 dyadic version of the distinct-values method reaches the true minimum for n ≤ 4, but in the boxes
@@ -363,12 +364,12 @@ pair {a, b} has g_a − g_b = t.
 entry of v is ≥ 2 only if a = d, and ≤ −2 only if b = c. If both hold, v = 2e_a − 2e_b: the second
 alternative. Otherwise min v ≥ −1 or max v ≤ 1, so v ∈ D, against validity. For the consequence,
 t = −t lets both pairs be oriented with difference t, and the first part makes them equal as
-unordered pairs. ∎ [own argument, unreviewed]
+unordered pairs. ∎ [own argument, reviewed 2026-11-28]
 *Count.* Let k := #{2g_i : i ∈ [n]}. The relation 2g_a = 2g_b (g_a − g_b ∈ G[2]) splits [n] into k
 classes of sizes s_1, …, s_k ≤ |G[2]|. Each of the Σ C(s_r, 2) pairs inside a class has a nonzero
 2-torsion difference, and by T1 these differences are pairwise distinct, so
 Σ C(s_r, 2) ≤ |G[2]| − 1. Since C(s, 2) ≥ s − 1, n − k ≤ |G[2]| − 1. Hence
-k ≥ max(n − |G[2]| + 1, ⌈n/|G[2]|⌉). [own argument, unreviewed]
+k ≥ max(n − |G[2]| + 1, ⌈n/|G[2]|⌉). [own argument, reviewed 2026-11-28]
 
 **T2 (doubling lemma).** For a valid n-family in a finite abelian group G (n ≥ 2),
 |G| ≥ 2^{n−1} + k − 1, with k as in T1. Hence |G| ≥ 2^{n−1} + max(n − |G[2]|, ⌈n/|G[2]|⌉ − 1); in
@@ -381,20 +382,20 @@ c = (2 − |S|)e_j − 2e_i + 1_S. If i ∈ S, then c = (2 − |S|)e_j − e_i +
 entries are ≤ 1 and c_i = −1, so c ∈ D. If i ∉ S and S ≠ ∅: all entries are ≤ 1 and c_i = −2, so
 c ∈ D. So y_i = x_S forces S = ∅, that is y_i = 0. Thus Y ∖ {0} is disjoint from X. Also
 Y ∪ {0} = 2g_j − {2g_i : i ∈ [n]} has k elements, so |X ∪ Y| = 2^{n−1} + k − 1. The Count of T1
-finishes the proof. ∎ [own argument, unreviewed]
+finishes the proof. ∎ [own argument, reviewed 2026-11-28]
 *Consistency.* (ℤ/2)^{n−1} (|G[2]| = 2^{n−1}) gives +0, as A1 requires. ℤ/2 × ℤ_M (|G[2]| = 4)
 gives +max(n − 4, ⌈n/4⌉ − 1), consistent with A2′.
 *Checks.* `python -I search/min-modulus/torsion.py lemma` takes every valid family with g_0 = 0 in
-ℤ6, ℤ7, ℤ8, ℤ9, ℤ10, ℤ2², ℤ2×ℤ6, ℤ3² (n = 3); ℤ12 to ℤ16, ℤ2³, ℤ2×ℤ6, ℤ3×ℤ9, ℤ5² (n = 4); ℤ28 to
-ℤ32, ℤ2⁴, ℤ2×ℤ12, ℤ2²×ℤ6, ℤ2×ℤ14 (n = 5), and every anchor j. It asserts |X| = 2^{n−1},
+ℤ6, ℤ7, ℤ8, ℤ9, ℤ10, ℤ2², ℤ2×ℤ6, ℤ3² (n = 3); ℤ12 to ℤ16 (ℤ13 carries none), ℤ2³, ℤ2×ℤ6, ℤ3×ℤ9, ℤ5² (n = 4); ℤ28 to
+ℤ32 (ℤ29 carries none), ℤ2⁴, ℤ2×ℤ12, ℤ2²×ℤ6, ℤ2×ℤ14 (n = 5), and every anchor j. It asserts |X| = 2^{n−1},
 X ∩ Y ⊆ {0}, |X ∪ Y| = 2^{n−1} + k − 1 and k·|G[2]| ≥ n. All pass. In the cyclic groups the least
 |X ∪ Y| over families and anchors equals the T2 bound (10 in ℤ12, ℤ14, ℤ16; 11 in ℤ15; 19 in ℤ28,
 ℤ30, ℤ32; 20 in ℤ31), so T2 is the most the set X ∪ Y gives there. [numerical, exact; Python, not Lean]
-*Comparison.* T2 is below the truth wherever the truth is known (n ≤ 8). L4 claims (not re-checked)
+*Comparison.* T2 is below the truth for 3 ≤ n ≤ 8 (equal at n = 2). L4 claims (not re-checked)
 N ≥ 2^{n−1} + t_n, t_n = 2^{n−1}/(72(n−1)√((n−1) ln n)). T2 is strictly larger for 4 ≤ n ≤ 17
 (t_17 ≈ 8.5 < 15), equal for even N at n = 3 and n = 18 (⌈t_18⌉ = 16), larger for odd N there,
 and smaller from n = 19 on (t_19 ≈ 27.8 > 18). Since n ≤ 8 is settled numerically (N4; [Fon26] §7
-for n ≤ 7), T2 adds information only for 9 ≤ n ≤ 18, and only O(n). [arithmetic]
+for n ≤ 7), T2 adds information beyond L4 for 9 ≤ n ≤ 18, and beyond the s66lem claim only for even N, and only O(n). [own argument, unreviewed]
 
 **T3 (odd-order groups: dyadic distinct values; a lead).** If |G| is odd, doubling is injective on
 G, so Σ c_i g_i ≠ 0 for every c ∈ 2^a D (a ≥ 0) and every valid family. Hence any F ⊆ L with
@@ -402,7 +403,7 @@ F − F ⊆ {0} ∪ ⋃_{a≥0} 2^a D gives |G| ≥ |F| for every odd-order G ca
 [own argument, unreviewed] Exhaustive max-clique search for such F containing 0, coordinates
 |c_i| ≤ B and scales 2^a ∈ S (`python -I search/min-modulus/torsion.py clique n B S`, which prints F):
 n = 3: 7 (B = 4, S = {1, 2, 4}; B = 6, S = {1, 2, 4, 8}); n = 4: 15 (B = 3, S = {1, 2, 4};
-B = 4, S = {1, 2, 4, 8}), but 14 with S = {1, 2}; n = 5: 24 (B = 3, S = {1, 2} and {1, 2, 4}),
+B = 4, S = {1, 2, 4, 8}), but 14 with S = {1, 2} (B = 3 and B = 4); n = 5: 24 (B = 3, S = {1, 2} and {1, 2, 4}),
 25 (B = 4, S = {1, 2, 4, 8}). [numerical, exact within each box] For n = 3, 4 the printed F
 therefore show |G| ≥ 7 and |G| ≥ 15 for odd |G| (the true odd minima, T4). For n = 5 the boxes
 searched give only 25 < 31. A guess that works for n = 2, 4, the subset family
@@ -425,10 +426,10 @@ since 2^n − 1 > 2^n − 2^⌊log₂ n⌋.
   (i, k ≠ j distinct), which is neither in D nor 2^a times a D-vector, so neither validity nor
   the 2-torsion count excludes it. [own argument, unreviewed]
 - *Doubling the anchor set (odd G).* 2x_S = x_T has vector (2|S| − |T|)e_j − 2·1_{S∖T} − 1_{S∩T}
-  + 1_{T∖S}. It is in D when S ⊆ T or 2|S| ≤ |T| + 1, not when S ⊄ T and 2|S| ≥ |T| + 2, so this
+  + 1_{T∖S}. It is in D when S ⊆ T and T ≠ ∅, or 2|S| ≤ |T| + 1, not when S ⊄ T and 2|S| ≥ |T| + 2, so this
   argument does not bound X ∩ 2X. [own argument, unreviewed]
 - *The dyadic step for even N.* With |G[2]| = 2, 2Σ d_i g_i = 0 allows Σ d_i g_i = N/2, so 2D is
-  not collision-free and T3 does not transfer. T1 is the only 2-torsion input that does.
+  not collision-free and T3 does not transfer. T1 is the only 2-torsion input found here that does.
   [own argument, unreviewed]
 
 **The gap (refined).** (i) Odd |G|: find F_n ⊆ L with F_n − F_n ⊆ {0} ∪ ⋃_{a≥0} 2^a D and
@@ -546,6 +547,18 @@ method; Inal's paper (not accessed).
   - Reviewer-loop comment on PR #116 (sha 12b5429), answered 2026-11-28; not rebutted.
   - Q1 (blocking; the PR body's A2′ bullet still says "no analogue" without "for n not a power
     of 2"): fixed in the PR body. The notes and LEDGER already carried the restriction.
+- **2026-11-28, /review of Attack on #23** (one fresh reviewer; no mathematical error, 10 wording
+  findings; T1 and T2 relabelled reviewed 2026-11-28).
+  - R1 (LEDGER MM4 range vs L4): fixed; now above L4's claimed bound for 4 ≤ n ≤ 17 (odd N also n = 3, 18), below from n = 19.
+  - R2 (odd-N case coincides with s66lem; Comparison sentence): fixed; added to the T2 row and LEDGER MM4, Comparison reworded.
+  - R3 ("below the truth wherever known"): fixed; now "for 3 ≤ n ≤ 8 (equal at n = 2)".
+  - R4 (torsion.py lemma mode did not check the stated bound): fixed; asserts worst >= bnd and k >= n − |G[2]| + 1.
+  - R5 (Checks group lists): fixed; ℤ13 and ℤ29 carry none.
+  - R6 (T3 "14 with S = {1, 2}"): fixed; boxes B = 3 and B = 4 added.
+  - R7 ("only 2-torsion input"): fixed; now "found here".
+  - R8 (S ⊆ T membership in D): fixed; now S ⊆ T and T ≠ ∅.
+  - R9 (label [arithmetic], MM4 cell label): fixed; [own argument, unreviewed]; MM4 cell split into reviewed label and numerical check.
+  - R10 (Outcome label placement): fixed; label now right after the Outcome statement.
 
 ## Log
 
@@ -579,3 +592,4 @@ method; Inal's paper (not accessed).
   N odd, N ≥ 2^{n−1} + n − 2 for N even. No constant-factor bound. Numerics T3 (dyadic safe set for
   odd groups) and T4 (least orders for |G[2]| ≤ 2: 6, 12, 28; odd 7, 15, 31), script
   `search/min-modulus/torsion.py`. New conjecture: odd |G| needs |G| ≥ 2^n − 1. Gap refined.
+- **2026-11-28.** /review of Attack on #23 (one fresh reviewer): no mathematical error, 10 wording findings, all fixed

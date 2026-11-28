@@ -132,6 +132,7 @@ for Lean, blue for papers and links, amber for open conjectures, grey for everyt
 ## Checks
 
 - CI (`check-pages.ps1`) checks that every cited Lean name exists, and that every page uses the shared
-  stylesheet and vendored KaTeX, with no inline `<style>` and no external scripts.
+  stylesheet and vendored KaTeX, with no inline `<style>`, no external scripts and no `<var>`,
+  `<sup>` or `<sub>`.
 - Before opening a PR, load the page in a browser at desktop width and at 390 px: no KaTeX errors (red
   text), no horizontal scrolling, both themes legible.

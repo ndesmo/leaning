@@ -48,12 +48,12 @@ foreach ($page in Get-ChildItem $docsFull -Recurse -Filter *.html) {
   $rel = 'docs/' + ($page.FullName.Substring($docsFull.Length + 1) -replace '\\', '/')
   if ($rel -like 'docs/assets/*') { continue }
   # Design rules (DESIGN.md): shared stylesheet and vendored KaTeX, no inline styles, no external
-  # scripts, and maths written in LaTeX rather than built from <var>.
+  # scripts, and maths written in LaTeX rather than built from <var>, <sup> or <sub>.
   if ($html -notmatch 'assets/proof\.css') { $design += "${rel}: does not link assets/proof.css" }
   if ($html -notmatch 'assets/katex/katex\.min\.js') { $design += "${rel}: does not load the vendored KaTeX" }
   if ($html -match '<style[\s>]') { $design += "${rel}: has an inline <style> block" }
   if ($html -match '<script[^>]*\bsrc\s*=\s*["'']?(https?:)?//') { $design += "${rel}: loads an external script" }
-  if ($html -match '<var[\s>]') { $design += "${rel}: builds maths from <var>; use \( \) or \[ \]" }
+  if ($html -match '<(var|sup|sub)[\s>]') { $design += "${rel}: builds maths from <$($Matches[1])>; use \( \) or \[ \]" }
   $names = [regex]::Matches($html, '<code>([A-Za-z][A-Za-z0-9_'']*_[A-Za-z0-9_'']*)</code>') |
     ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
   foreach ($n in $names) { $cited += [pscustomobject]@{ Page = $rel; Name = $n } }

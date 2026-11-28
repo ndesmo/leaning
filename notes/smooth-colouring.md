@@ -879,7 +879,7 @@ and a structural attack on the mixed m_π = 15 gap. There is no PR this pass.
    - [own argument, unreviewed] (c_{2,2}) is not implied by the excluded (b) levels, so this
      NONE is a new exclusion.
 3. **Mixed gap, structural** (`structure/pass14_struct/NOTE.md`) [own argument, unreviewed].
-   - Theorem 4 covers cyclic H = Z9×Z25 with B′ aperiodic. Exactly one of three outcomes holds:
+   - Theorem 4 covers cyclic H = Z9×Z25 with B′ aperiodic. At least one of three outcomes holds (pass 17 review: they overlap):
      (i) a periodic replacement B″ exists, which reduces to the closed prime cases;
      (ii) every fibre is a coset of P, which is (c_{2,2}) and is now excluded numerically;
      (iii) a residual case R, where S_{B′} = {3, 5} and the fibres are C_s/D_t shapes, the
@@ -1004,4 +1004,67 @@ Next ideas, ranked:
 2. Get a second program for R and (c_{2,2}): a boolean SAT encoding with one-hot fibre-position
    slots, or continue the rsearch `--nosym` run.
 3. /review Theorem 4 (pass14_struct/NOTE.md) together with the R SPEC.
+4. The non-cyclic H (Z3²×Z25, Z9×Z5², Z3²×Z5²) for mixed m_π = 15.
+
+### 2026-11-28: pass 17
+
+The gtile7 hd = 625 run finished. Two parallel subagents ran: an independent SAT second program
+for case R, and an independent adversarial review of Theorem 4 and the R SPEC. There is no PR
+this pass; the finite-level PR is now unblocked (see next ideas).
+
+1. **gtile7 hd = 625 (p = 5, level 3) at n = 195 is complete: 400/400 parts NONE.**
+   - 9.8e11 nodes, about 99.7k CPU-seconds. The parts at multiples of 25 are the heavy ones,
+     taking up to 4432 s each.
+   - Label: [numerical: second program, agreeing with the dfs3 NONE].
+   - **Both top levels now rest on two programs.** These are p = 3 level 4 (hd = 243, pass 16) and
+     p = 5 level 3 (hd = 625). This closes the tier-2 gap that the pass-12 audit flagged.
+2. **SAT second program for case R** (`structure/pass17_R_sat/`, README has the encoding, the
+   symmetry proof and commands).
+   - `rsat.py` is written from SPEC.md and solved with pysat. The author did not read
+     rsearch.rs, brute_r.py or symcheck.py.
+   - Symmetry breaking uses Aut(G)-orbit representatives for ψ(2), then for ψ(3) under the
+     stabiliser of ψ(2), giving 9435 tasks.
+   - Controls:
+     - Every n = 30 count matches pass 16. The count with no symmetry breaking is 329088, and
+       the orbit-weighted split reproduces it.
+     - n = 105 is SAT, including a genuine-C witness.
+     - All 12 witnesses pass check_r.py and the new check_own.py, and a perturbed witness is
+       rejected by both.
+   - **n = 195: 1622 of 9435 tasks done, all UNSAT.** This is partial agreement with the
+     rsearch NONE, not yet confirmation. Hard tasks take 30–1030 s, and glucose4 is about 4×
+     faster than cadical195 on them.
+   - **The run is still going, detached, with 14 processes** (started at the end of this pass,
+     log `logs/n195_R_run3.log`). To resume, first check `tasklist` for python processes running
+     rsat.py, then run from `pass17_R_sat/`:
+     `python rsat.py 195 3 5 13 --split 2 --procs 14 --solver glucose4 --outdir out/n195_R`.
+     Finished tasks are skipped. Summarise with `python summarize.py out/n195_R 195 3 5 13`.
+3. **Independent review of Theorem 4 and SPEC** (`structure/pass17_review/REVIEW.md`, plus an
+   independent Z4×Z9 check in `indep_z36.py` and `indep_z36.out`).
+   - Label: [own argument, one independent subagent review; not the full two-reviewer /review].
+   - It found **no fatal error and no loss of generality** in SPEC. The case split is
+     exhaustive, and CM B1/B2 are used within their hypotheses. The reviewer re-read CM from the
+     arXiv PDF and quotes it verbatim.
+   - Fixable gap: Sands is still cited only from secondary sources, and the symmetric case
+     S_{B′} = {9,5} also needs Z45 to be good. The reviewer sketches a replacement, CM Lemma 2.4
+     plus Lemma 3 recursing through Z75, Z45, Z25, Z15 and Z9, which removes Sands. It was checked
+     by hand only.
+   - Minor fixes:
+     - The partition {3,9,5,25} needs CM Lemma 2.1(2), not B1.
+     - "Exactly one outcome" should read "at least one". I fixed this in the pass-14 entry.
+     - The outcome labels clash with the case labels in NOTE §3.
+     - SPEC §5 should list the full dependency chain: pass-13 Prop 1, the m_π = 3 and 5
+       closures, the (b_1) NONEs and CCP/FP90.
+   - The R search already includes outcome (ii), so the c22 CP-SAT result is not needed for
+     this case.
+
+Dead ends: none new. On hard R tasks, cadical195 and kissat are slower than glucose4, and an
+extra fibre-size cardinality constraint did not help.
+
+Next ideas, ranked:
+1. **Open the finite-level PR** (`Part of #31`). Both tiers now have two programs at every level.
+   - First fix the stale labels listed in pass 12, item 2.
+   - Then run the full two-reviewer /review on the reduction notes and the finite-level summary.
+2. Let the rsat run finish, which needs roughly a day. Then the R NONE rests on two programs.
+3. Apply the review fixes to pass14 NOTE.md and SPEC §5, and write out the Sands-free proof
+   from finding 5. Then run a full /review of Theorem 4.
 4. The non-cyclic H (Z3²×Z25, Z9×Z5², Z3²×Z5²) for mixed m_π = 15.

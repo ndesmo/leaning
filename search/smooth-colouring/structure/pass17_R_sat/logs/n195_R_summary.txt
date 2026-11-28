@@ -1,0 +1,20 @@
+tasks done 1622 / 9435 ; results {'UNSAT': 1622}
+psi(2) rep (0, 0, 0) : 18 / 18 done  COMPLETE
+psi(2) rep (0, 0, 1) : 117 / 117 done  COMPLETE
+psi(2) rep (0, 1, 0) : 150 / 150 done  COMPLETE
+psi(2) rep (0, 1, 1) : 975 / 975 done  COMPLETE
+psi(2) rep (0, 5, 0) : 54 / 54 done  COMPLETE
+psi(2) rep (0, 5, 1) : 308 / 351 done
+psi(2) rep (1, 0, 0) : 0 / 54 done
+psi(2) rep (1, 0, 1) : 0 / 351 done
+psi(2) rep (1, 1, 0) : 0 / 450 done
+psi(2) rep (1, 1, 1) : 0 / 2925 done
+psi(2) rep (1, 5, 0) : 0 / 162 done
+psi(2) rep (1, 5, 1) : 0 / 1053 done
+psi(2) rep (3, 0, 0) : 0 / 30 done
+psi(2) rep (3, 0, 1) : 0 / 195 done
+psi(2) rep (3, 1, 0) : 0 / 250 done
+psi(2) rep (3, 1, 1) : 0 / 1625 done
+psi(2) rep (3, 5, 0) : 0 / 90 done
+psi(2) rep (3, 5, 1) : 0 / 585 done
+max task time 1029.7s, total task time 16335s

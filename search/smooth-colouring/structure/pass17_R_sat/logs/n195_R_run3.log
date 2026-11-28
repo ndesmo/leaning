@@ -1,0 +1,3 @@
+n=195 (p,q,r)=(3,5,13) alllarge=False onlyC=False onlyD=False split=2 tasks=9435 todo=7813
+[1/7813] task 1628 ((0, 5, 1), (3, 10, 2)) UNSAT  0.0s (elapsed 3s)
+[2/7813] task 1635 ((0, 5, 1), (3, 10, 9)) UNSAT  0.0s (elapsed 4s)

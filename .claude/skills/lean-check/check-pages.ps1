@@ -60,6 +60,10 @@ foreach ($page in Get-ChildItem $docsFull -Recurse -Filter *.html) {
   foreach ($n in $names) { $cited += [pscustomobject]@{ Page = $rel; Name = $n } }
 }
 
+# The index proof.js reads for the Lean popups (statement, file and lines) must match the sources.
+$indexOut = @(& (Join-Path $PSScriptRoot 'lean-index.ps1') -DocsDir $DocsDir)
+if ($LASTEXITCODE -ne 0) { $indexOut | ForEach-Object { $design += ($_ -replace '^LEANINDEX ', '') } }
+
 $notLocal = @($cited | Where-Object { -not $declared.ContainsKey($_.Name) })
 $mathlibDir = Join-Path $proj '.lake/packages/mathlib/Mathlib'
 $mathlib = @{}

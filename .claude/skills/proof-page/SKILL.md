@@ -78,7 +78,9 @@ The essentials, set like a mathematics textbook:
 3. **Check:**
    - Count open and close tags for `div`, `section`, `ol`, `ul`, `li`, `table`, `span` and `p`.
    - Run `node --check` on any extracted inline script.
-   - Run `.claude/skills/lean-check/check-pages.ps1`: it checks the Lean names and the design rules.
+   - Run `.claude/skills/lean-check/lean-index.ps1 -Write` (it regenerates the index behind the
+     Lean popups), then `.claude/skills/lean-check/check-pages.ps1`: it checks the Lean names, the
+     index and the design rules.
    - Serve `docs/` (`python -m http.server --directory docs`) and load the page in a browser, if you
      have one, at desktop width and at 390 px: no red KaTeX errors, no horizontal scrolling, both
      themes legible. Say in the PR whether you did this.

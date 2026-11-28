@@ -50,6 +50,11 @@ Two more scripts run in CI on every PR:
   `lake build` first, since it reads Mathlib's sources from `.lake`. It also fails on a page that
   breaks the design rules in `DESIGN.md`: no shared stylesheet or vendored KaTeX, an inline
   `<style>`, an external script, or maths built from `<var>`, `<sup>` or `<sub>`.
+- `check-pages.ps1` also runs `lean-index.ps1`, which fails if `docs/assets/lean-index.json` is out
+  of date, or if a page cites a short name that matches two declarations (qualify it). The index
+  holds each cited name's file, line range, docstring and statement, for the popups on the pages.
+  **Whenever you change a Lean file or a page's Lean citations, run
+  `.claude/skills/lean-check/lean-index.ps1 -Write` and commit the index with the change.**
 
 Before publishing, also run `lake build` in `halfline_lt/`. Run both in the background, because a
 build can take minutes (see `reference.md`).

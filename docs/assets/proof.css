@@ -356,3 +356,41 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
   details.more { display: block; }
   details.more > summary { display: none; }
 }
+
+/* Preview popups (proof.js): cited Lean names and reference keys. The link itself goes to the
+   source lines or the References entry; the popup previews it. */
+a.lean-ref, a.cite {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 0.2em;
+}
+a.lean-ref:hover, a.cite:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.pop {
+  position: absolute;
+  z-index: 50;
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  padding: 0.7rem 0.85rem 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-style: normal;
+  line-height: 1.5;
+  text-align: left;
+  hyphens: manual;
+}
+.pop[hidden] { display: none; }
+.pop-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.55rem; }
+.pop-name { font-size: 0.85em; overflow-wrap: anywhere; }
+.pop-key { font-family: var(--font-display); font-weight: 600; }
+.pop-loc { color: var(--muted); }
+.pop-doc, .pop-ref { margin: 0.4rem 0 0; }
+.pop pre.lean { margin: 0.5rem 0 0; padding: 0.55rem 0.7rem; max-height: 15rem; overflow: auto; font-size: 0.9rem; }
+.pop-foot { margin: 0.45rem 0 0; font-family: var(--font-display); font-size: 0.8rem; }
+:target { scroll-margin-top: 1rem; }
+ol.refs li:target { background: var(--tint); border-radius: 4px; }

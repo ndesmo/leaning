@@ -69,6 +69,14 @@ The essentials, set like a mathematics textbook:
   its own.
 - **Credit and privacy:** follow the shared rules in `/prove`.
 
+## Revising a page
+
+When a revision adds a result, removes one, or changes a label or scope, re-read everything that
+summarizes the page and make it match the page's full set of results: the `<title>`, the meta
+description, the `h1`, the abstract, the `.facts` list, the "What remains open" section, the site
+index entry in `docs/index.html` and the `README.md` row. A summary narrower or wider than the
+results is an overclaim or an underclaim.
+
 ## Add it to the site
 
 1. **Index:** in `docs/index.html`, copy the existing `<li class="entry">` to the top of
@@ -78,7 +86,9 @@ The essentials, set like a mathematics textbook:
 3. **Check:**
    - Count open and close tags for `div`, `section`, `ol`, `ul`, `li`, `table`, `span` and `p`.
    - Run `node --check` on any extracted inline script.
-   - Run `.claude/skills/lean-check/check-pages.ps1`: it checks the Lean names and the design rules.
+   - Run `.claude/skills/lean-check/lean-index.ps1 -Write` (it regenerates the index behind the
+     Lean popups), then `.claude/skills/lean-check/check-pages.ps1`: it checks the Lean names, the
+     index and the design rules.
    - Serve `docs/` (`python -m http.server --directory docs`) and load the page in a browser, if you
      have one, at desktop width and at 390 px: no red KaTeX errors, no horizontal scrolling, both
      themes legible. Say in the PR whether you did this.

@@ -24,9 +24,10 @@ Follow the shared rules in `/prove`, including "Claims", and the Lean rules in `
 List your PRs: `gh pr list --state open --author @me --json number,title,headRefName`, keeping
 branches that start with `agent/<me>/lean-`. Handle them exactly as `/author-loop` step 2 says:
 - conflicts with main;
+- failing CI;
 - every reviewer-loop finding, fixed or rebutted.
 
-If you did either, that is the pass. If 2 or more of your PRs are open, do nothing new.
+If you did any of these, that is the pass. If 2 or more of your PRs are open, do nothing new.
 
 ## 2. Pick, or resume, one Lean unit
 
@@ -76,7 +77,10 @@ Open it when a unit builds and passes the audit. The PR body states:
 - what is left.
 
 Then update the notes' claims ledger and `LEDGER.md` to label the proved parts `[Lean]`, and add a
-dated line to the notes' Log. Run `python tools/agents.py board-sync` if you changed anything on
+dated line to the notes' Log. If the result is on a published page (`grep` `docs/` for its id),
+update the page in the same PR, following `/proof-page`: its evidence lines, the verbatim Lean
+statement, the Lean table and the site index chip. Then run `lean-index.ps1 -Write` and
+`check-pages.ps1` (`/lean-check`). A label is the same everywhere ("Shared rules" in `/prove`). Run `python tools/agents.py board-sync` if you changed anything on
 GitHub.
 
 ## 6. Finish

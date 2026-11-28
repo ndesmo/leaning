@@ -61,12 +61,12 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | No WCS of length 4r with σ(1) ∈ {2, 4}, σ(4r) = r for r = 3, 5, 7 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_4r_check.py`) | Attack ideas, A7.4 |
 | Conjecture 5.2 holds for k = s²·r (r, s distinct primes, s ∣ r − 1) when r ∤ s² − s + 1, and for k = 63 and k = 2107 (generalizes A7.4: s = 2) | [Lean] `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r` (i), `conjecture_5_2_63`, `conjecture_5_2_2107` (ii), combined `conjecture_5_2_s_sq_mul_r'` (#96) | Attack ideas, A7.5 |
 | For primes s < 60, the pairs with s ∣ r − 1 and r ∣ s² − s + 1 are (2, 3), (3, 7), (7, 43), (13, 157); A7.5's k + 1 step closes 63 and 2107, not 12 or 26533 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_s2r_check.py`) | Attack ideas, A7.5 |
-| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)] | Attack ideas, A7.6 (i) |
-| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)] | Attack ideas, A7.6 (ii) |
+| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110) | Attack ideas, A7.6 (i) |
+| Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_24_40_56`, combined `conjecture_5_2_eight_mul` (#110) | Attack ideas, A7.6 (ii) |
 | On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form; completeness rests on A6.4 [own argument, unreviewed]) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
 | Parity lemma: if T_2 is the set of odd positions and m ∈ [k] is odd, the odd points of T_m number ⌊k/(2m)⌋; so T_m = {m, 2m, …} forces ⌊k/m⌋ even | [own argument, unreviewed] | Attack ideas, A7.7, step 2 |
 | Conjecture 5.2 holds for k = 2^b·r, r an odd prime with r ≡ 2 (mod 3), b ≥ 1 (new for b ≥ 4, r < 2^b: 80, 160, 176, 320, 352, …) | [own argument, unreviewed] | Attack ideas, A7.7 (i) |
-| Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [own argument, unreviewed] (+ A7.6 (i), reviewed 2026-11-28) | Attack ideas, A7.7 (ii), Corollary |
+| Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [own argument, unreviewed] (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.7 (ii), Corollary |
 | Class propagation from T_2 = odd positions, T_r = multiples of r, σ(k) = r alone leaves no WCS for every k = 2^b·r, r < 2^b, k ≤ 1100 (29 values, incl. 96, 224, 416); every case of A7.6 steps 1–5 for 16r (r < 16) and 32r (r < 32) dies the same way | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_16r_cert.py`, modes `weak`, `prop`) | Attack ideas, A7.7 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r and not 2^b·r with r ≡ 2 (mod 3) (96, 189, 224, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
@@ -528,7 +528,9 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       open (`search/weakly-consecutive/wc_s2r_check.py`).
     - *Not attempted.* b ≥ 3 (k = s^b·r, the failed extension of A7.4 applies verbatim) and A7.3 (a).
     - *Update 2026-11-28.* b ≥ 3 is now attempted in A7.6: closed when r > s^b, and for k = 8r.
-  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)]
+  - **A7.6. k = s^b·r with r > s^b, and k = 8r (2026-11-28, #68).** [Lean]
+    `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (i), `conjecture_5_2_24_40_56` (ii), and
+    `conjecture_5_2_eight_mul` (k = 8r) (#110).
     *Let r, s be distinct primes, b ≥ 1 and k = s^b·r. (i) If r > s^b, every WCS of length k has
     σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 24, 40 and 56. Hence, with (i) for r ≥ 11,
     Conjecture 5.2 holds for every k = 8r, r an odd prime.* No hypothesis s ∣ r − 1 is needed in
@@ -647,7 +649,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
     704, 1088, … (64r); by (ii), 48, 112, 208. For b ≤ 3, (i) only re-proves cases of A7.2
     (b = 1), A7.4 and A7.6. The new ingredient compared with A7.6: its steps 3–8 are not used.
     Only the two classes fixed by the end values are used, T_2 = the odd positions and T_r = the
-    multiples of r; their parity interaction (step 2) pins down T_3 and, for (ii), T_9. No GSK24
+    multiples of r; their parity interaction (step 2) pins down T_3 and, for (ii), T_9 (and T_27, T_5 where needed). No GSK24
     lemma is used beyond those re-proved in A6.0.
     *Proof.* Suppose 1 < pos(1) < k. Throughout, for every n ≥ 1, |T_n| = ⌊k/n⌋ (σ is a
     bijection of [k] and T_n is the set of positions of the multiples of n in [k]; T_n = ∅ if
@@ -694,7 +696,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
        Contradiction. ∎ (ii)
     - *Corollary.* Conjecture 5.2 holds for every k = 16r, r an odd prime: r ≥ 17 by A7.6 (i)
       (r > 16 = 2^4), r ∈ {5, 11} by (i), r ∈ {3, 7, 13} by (ii). [own argument, unreviewed]
-      (+ A7.6 (i), reviewed 2026-11-28.)
+      (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).)
     - *Edge cases audited.* Step 1: r odd, so 2 and r are distinct primes as A7.6 step 1 needs;
       α ≥ 1, so 1 ∈ T_2. Step 2: m odd gives gcd(2, m) = 1; when 2m > k, ⌊k/(2m)⌋ = 0 and the
       argument still applies (T_{2m} = ∅). Step 3 needs n ∈ [k] for A6.0 (a); every modulus whose
@@ -707,7 +709,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       The interior hypothesis enters only through step 1 (it makes T_2 the odd positions and T_r
       the multiples of r). Hypotheses used: Def. 1.1 (through A6.0 (a)), A6.0 (a), (b), A6.1
       (corollary, inside A6.2), A6.2, uniqueness of the value 1, primality of r. A Lean target:
-      (i) needs only A6.0 (a) and A6.2 plus arithmetic mod 3 and mod 2.
+      (i) needs only A6.0 (a), (b) and A6.2 plus arithmetic mod 3 and mod 2.
     - *Numerics.* [numerical, Python, not Lean] `search/weakly-consecutive/wc_16r_cert.py`
       (constraint propagation on the classes T_Q, Q ≤ k a prime power, using only consequences
       of A6.0 (a): class sizes, nesting, F(i) ≤ k for the product F(i) of the fixed prime powers
@@ -715,7 +717,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       (α, i_0, pos(k)) of A7.6 steps 1–5 for k = 48, 80, 112, 176, 208 and for 32r (r < 32)
       dies by propagation alone. Mode `weak` (only the input of step 1, no case split): every
       k = 2^b·r with r an odd prime, r < 2^b and k ≤ 1100 (29 values, e.g. 96, 224, 416, 448,
-      608, 832, 896, 992, 192, 384, 768) dies by propagation alone, in under a minute in total.
+      608, 832, 896, 992, 192, 384, 768) dies by propagation alone (about one to two minutes in total).
       Each elimination is a valid inference, so these runs are an exact check of those k, but a
       computer check in Python, not Lean, and not part of the proof of (i)–(ii).
     - *Failed first: a general form of A7.6 step 7.* Step 7 used that a WCS ω of length 8 ending
@@ -1059,6 +1061,20 @@ and ledger label A7.6 "[own argument, unreviewed]", which 504d415 had changed. F
 A7.6 is now labelled "[own argument, reviewed 2026-11-28]" in the notes and LEDGER WC1a, and #108
 covers only the stale labels of A6–A7.5 and WC2. No change to the page, notes' mathematics or labels.
 
+
+### Review of A7.7 (2026-11-28, #68, /review with two fresh reviewers)
+
+Mathematics reviewer: every step of A7.7 rechecked (steps 1-8, Corollary, remaining gap, b = 1
+edge case, residues mod 9 and 27); no mathematical error. Claims reviewer: labels, k-lists and
+script scope checked; `weak 1100` rerun (29 values, all contradiction). Findings and responses:
+1. Branch predated the A7.6 Lean merge (#119), so new text cited A7.6 (i) as "reviewed" rather
+   than [Lean]. Fixed: merged origin/main; A7.6 (i) now cited as [Lean]
+   `conjecture_5_2_s_pow_mul_r` (#110) in the WC1a row, the 16r Claims row and the Corollary.
+2. Numerics timing "under a minute" was wrong on the reviewer's machine (about 110 s). Fixed:
+   "about one to two minutes".
+3. Lean-target sentence omitted reversal A6.0 (b), used in step 1. Fixed.
+4. (Optional) intro line mentioned only T_3, T_9; (ii) also uses T_27 and T_5. Fixed.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1169,4 +1185,11 @@ covers only the stale labels of A6–A7.5 and WC2. No change to the page, notes'
 - 2026-11-28: proof page updated with A7.6 as Theorem 11 and the narrowed open set (#111); `/review`: no mathematical errors, two wording fixes, one rebuttal (Review section).
 - 2026-11-28: answered reviewer-loop review of PR #118 (four minor findings fixed; A7.6 relabelled reviewed; Review section).
 - 2026-11-28: answered reviewer-loop review of PR #118 at cca1d70 (one finding, PR body only; Review section).
+- 2026-11-28: Lean for A7.6 (#110): `halfline_lt/Proofs/WeaklyConsecutiveSBR.lean` proves (i)
+  `conjecture_5_2_s_pow_mul_r`, (ii) `conjecture_5_2_24_40_56` and `conjecture_5_2_eight_mul`
+  (every k = 8r, r an odd prime); standard axioms only. Route differs from the notes in two
+  places, same statements: step 3 uses the window lemma at the two ends of T_{s^b} (σ there is
+  s^b·u with u ∣ r) instead of building υ and citing A6.3; step 7 uses the class lemma for T_{4r}
+  and the window lemma for T_{3r} instead of building ω, and step 8 for k = 56 uses the window
+  lemma for T_12 instead of the count |T_12| = 4.
 - 2026-11-28: attack stage A7.7 (#68, 16r): Conjecture 5.2 for k = 2^b·r with r ≡ 2 (mod 3), and for k = 48, 112, 208, so for every k = 16r (own argument, unreviewed; parity of T_2 = odd positions against T_r = multiples of r and T_3, T_9). Exact class-propagation check (`wc_16r_cert.py`, Python, not Lean) closes every 2^b·r with r < 2^b, k ≤ 1100. Open: 2^b·r with r ≡ 1 (mod 3) or r = 3, b ≥ 5 (96, 224, …), uniformly.

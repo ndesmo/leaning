@@ -57,8 +57,8 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | Least valid modulus over all n-sets is 60, 124 for n = 6, 7 | [numerical, exact exhaustive search; Rust, not Lean] | N4 |
 | {0, e_1, …, e_{n−1}} is valid in (ℤ/2)^{n−1}; so arguments using only "finite abelian group", including every D-difference family, give at most 2^{n−1} | [own argument, reviewed 2026-11-28]; brute force n = 3..7 [numerical, exact] | A1 |
 | Lifting: valid (n−1)-family in G ⇒ valid n-family in ℤ/2 × G | [own argument, reviewed 2026-11-28] | A2 |
-| ℤ/2 × ℤ_M, M = 2^{n−1} − 2^{⌊log₂(n−1)⌋}, carries a valid n-family; its order is < 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so Conjecture 1's order bound has no analogue for these non-cyclic groups | [own argument, reviewed 2026-11-28], conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact] | A2′ |
-| Least order of an abelian group with a valid n-family: 4, 8, 16 (n = 3, 4, 5); next orders 6, 12, 24 | [numerical, exact exhaustive search over orders ≤ 31; Python], reviewed 2026-11-28; subfamily pruning [own argument, unreviewed] | A3 |
+| ℤ/2 × ℤ_M, M = 2^{n−1} − 2^{⌊log₂(n−1)⌋}, carries a valid n-family; its order is < 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound has no analogue for these non-cyclic groups | [own argument, reviewed 2026-11-28], conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact] | A2′ |
+| Least order of an abelian group with a valid n-family: 4, 8, 16 (n = 3, 4, 5); next orders 6, 12, 24 | [numerical, exact exhaustive search over orders ≤ 31; Python], reviewed 2026-11-28; subfamily pruning [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)] | A3 |
 | No bound beating L4 found (negative result); the gap as stated | [own argument, unreviewed] | Attack on #88 |
 
 ## Literature (2026-11-27)
@@ -248,7 +248,7 @@ checked by brute force for n = 3..7 (A2′).
 
 Setting. G is a finite abelian group. A family g_0, …, g_{n−1} ∈ G (distinct) is *valid* if no
 c ∈ ℤ^n, c ≠ 0, c_i ≥ −1, Σ c_i = 0 has Σ c_i g_i = 0. This is [Fon26] Lemma 1's form. For
-G = ℤ_N it matches the Statement. For general G it is the definition used in L3. Validity is
+G = ℤ_N it matches the Statement. For general G it is the definition as reported for L3. Validity is
 invariant under translation in any G (the one-line argument of Setting). Let
 L = {c ∈ ℤ^n : Σ c_i = 0} and D = {c ∈ L ∖ {0} : min c ≥ −1 or max c ≤ 1}. Since −D = D, the
 family is valid iff the kernel of c ↦ Σ c_i g_i on L misses D.
@@ -281,7 +281,7 @@ Put c'_0 = c_0 + c_* and c'_i = c_i for i ≥ 1. Then c' ≥ −1, Σ c' = 0 and
 Since c_0 ≥ −1 and c_* ≥ 0 is even, c_* = 0. ∎ The n elements are distinct because the h_i are.
 [own argument, reviewed 2026-11-28]; checked by brute force in the cases below [numerical, exact]
 
-*Corollary A2′ (no analogue of Conjecture 1's order bound for ℤ/2 × ℤ_M).* Let n ≥ 3, m′ := ⌊log₂(n−1)⌋ and
+*Corollary A2′ (no analogue of Conjecture 1's order bound for ℤ/2 × ℤ_M when n is not a power of 2).* Let n ≥ 3, m′ := ⌊log₂(n−1)⌋ and
 M := 2^{n−1} − 2^{m′}. By [Fon26] Thm A (preprint, with the author's Lean proof, not re-checked
 here), {2^k − 1 : 0 ≤ k ≤ n−2} is valid mod M. With A2, ℤ/2 × ℤ_M carries a valid n-family of
 order 2^n − 2^{m′+1}. Compare the conjectured cyclic minimum 2^n − 2^{⌊log₂ n⌋}. We have
@@ -298,7 +298,7 @@ properties: ℤ/2 × ℤ_M still has order about 2^n.
 
 **A3 (numerics: least group orders).** `search/min-modulus/groups.py` (DFS over families with
 g_0 = 0, pruning invalid prefixes; every subfamily of a valid family is valid, since an invalidating
-c on a subfamily extends by zeros [own argument, unreviewed]). It runs over every abelian group of
+c on a subfamily extends by zeros [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)]). It runs over every abelian group of
 order ≤ 31, given by invariant factors. Reproduce with `python -I search/min-modulus/groups.py 5 31`
 (n ≤ 5, orders ≤ 31; rerun 2026-11-28 with the output below). Least orders carrying a valid n-family:
 n = 3: 4 (ℤ2²), next 6 (ℤ6); n = 4: 8 (ℤ2³), next 12 (ℤ2×ℤ6 and ℤ12); n = 5: 16 (ℤ2⁴), next 24
@@ -328,10 +328,10 @@ in ℤ_N, the values Σ c_i a_i, c ∈ F, take at least c·2^{n−1} distinct va
 differences of F must then lie outside D, so validity alone does not separate those pairs. One
 natural route is to control the differences of one extra shape, the one arising in the first
 failed approach: d = d′ + e_j − e_k with d′ ∈ D and j ≠ k (equivalently d = d″ − 2e_k with
-Σ d″_i = 2); Σ d_i = 0, so d is a difference of two elements of L. The pair collides iff
+d″ = d′ + e_j + e_k, d′ ∈ D); Σ d_i = 0, so d is a difference of two elements of L. The pair collides iff
 Σ d_i a_i ≡ 0, i.e. Σ d′_i a_i ≡ a_k − a_j (mod N), a translation-invariant relation, and such
-collisions must occur for only a few pairs. A cyclic-only input is needed for this. The natural
-candidate is that 2x = 0 has at most two solutions in ℤ_N. It plausibly drives the additive
+collisions must occur for only a few pairs. An input that fails for (ℤ/2)^{n−1} is needed for this, for example one using cyclicity such
+as |G[2]| ≤ 2. The natural candidate is that 2x = 0 has at most two solutions in ℤ_N. It plausibly drives the additive
 +⌈n/gcd(2, N)⌉ − 1 claimed in L3 (s66lem), whose proof was not read. But
 Σ d′_i a_i ≡ a_k − a_j is a different relation, and no mechanism was found that bounds the number
 of such collisions by o(2^{n−1}). [own argument, unreviewed] Not attempted: L4's Fourier/MGF method (its paper was
@@ -396,7 +396,7 @@ not read); a 2-torsion-sensitive version of Inal's argument.
   finding was checked against the text before fixing; none was rebutted.
   - M1 (blocking; gap's extra shape d′ − 2e_k has Σ d = −2, so it is not a difference in L, and
     the relation Σ d′_i a_i ≡ 2a_k is not translation-invariant): fixed; the shape is now
-    d′ + e_j − e_k with d′ ∈ D (equivalently d″ − 2e_k, Σ d″ = 2), which is what failed approach
+    d′ + e_j − e_k with d′ ∈ D (equivalently d″ − 2e_k with d″ = d′ + e_j + e_k), which is what failed approach
     1 produces, and the collision relation is Σ d′_i a_i ≡ a_k − a_j.
   - M2 ("it suffices to control …" not argued): fixed; now "One natural route is to control …".
   - M3 (gap assumes the distinct-values method silently, "stay distinct" vs "few collisions"):
@@ -427,6 +427,18 @@ not read); a 2-torsion-sensitive version of Inal's argument.
   - Both reviewers checked A1, the A1 barrier, A2, A2′ and the A3 numerics and found them correct;
     those labels are now "reviewed 2026-11-28". The restated gap, the failed approaches and the
     subfamily remark stay unreviewed.
+  - Reviewer-loop comment on PR #116 (sha 8e40670), findings answered 2026-11-28; none rebutted.
+  - P1 (blocking; "equivalently d″ − 2e_k with Σ d″ = 2" is vacuous): fixed; now
+    "d″ = d′ + e_j + e_k, d′ ∈ D", here and in the M1 entry above.
+  - P2 (blocking; A2′ heading overclaims for n a power of 2): fixed; heading, Claims row A2′ and
+    LEDGER MM3 now restrict the "no analogue" clause to n not a power of 2.
+  - P3 (blocking; "a cyclic-only input is needed" not implied by A1, A2′): fixed; now "an input
+    that fails for (ℤ/2)^{n−1}, for example one using cyclicity such as |G[2]| ≤ 2", in the gap,
+    LEDGER MM3 and the LEDGER failed-approaches bullet.
+  - P4 (A3 labels inconsistent): fixed; the reviewer checked the subfamily lemma, so it is now
+    [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)].
+  - P5 (claim about unread L3): fixed; "the definition as reported for L3".
+  - P6 (LEDGER omits "for n ≥ 8"): fixed in LEDGER MM3 and the failed-approaches bullet.
 
 ## Log
 
@@ -454,3 +466,4 @@ not read); a 2-torsion-sensitive version of Inal's argument.
   (`search/min-modulus/groups.py`). Proofs [own argument, unreviewed].
 - **2026-11-28.** /review of Attack on #88 (M1–M8, C1–C5 in Review); gap restated; A1, A2, A2′
   relabelled reviewed 2026-11-28.
+- **2026-11-28.** Answered the reviewer-loop comment on PR #116 (P1–P6 in Review).

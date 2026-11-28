@@ -61,9 +61,9 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | No WCS of length 4r with σ(1) ∈ {2, 4}, σ(4r) = r for r = 3, 5, 7 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_4r_check.py`) | Attack ideas, A7.4 |
 | Conjecture 5.2 holds for k = s²·r (r, s distinct primes, s ∣ r − 1) when r ∤ s² − s + 1, and for k = 63 and k = 2107 (generalizes A7.4: s = 2) | [Lean] `WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r` (i), `conjecture_5_2_63`, `conjecture_5_2_2107` (ii), combined `conjecture_5_2_s_sq_mul_r'` (#96) | Attack ideas, A7.5 |
 | For primes s < 60, the pairs with s ∣ r − 1 and r ∣ s² − s + 1 are (2, 3), (3, 7), (7, 43), (13, 157); A7.5's k + 1 step closes 63 and 2107, not 12 or 26533 | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_s2r_check.py`) | Attack ideas, A7.5 |
-| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; new for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, unreviewed] | Attack ideas, A7.6 (i) |
+| Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [own argument, unreviewed] | Attack ideas, A7.6 (i) |
 | Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [own argument, unreviewed] | Attack ideas, A7.6 (ii) |
-| On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
+| On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form; completeness rests on A6.4 [own argument, unreviewed]) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b and k ≠ 8r (48, 80, 96, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
 
@@ -524,14 +524,14 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
     σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 24, 40 and 56. Hence, with (i) for r ≥ 11,
     Conjecture 5.2 holds for every k = 8r, r an odd prime.* No hypothesis s ∣ r − 1 is needed in
     (i). When s ∤ r − 1, (i) is already in A7.2, and for b ≤ 2 it is already in A7.2 or A7.5 (i)
-    (b = 1 is squarefree; for b = 2, r > s² gives r ∤ s² − s + 1). New are the k = s^b·r with
+    (b = 1 is squarefree: A7.2 with the roles of r, s swapped, as r > s gives r ∤ s − 1; for b = 2, r > s² gives r ∤ s² − s + 1). Not covered by A7.2 or A7.5 (first proof in these notes) are the k = s^b·r with
     b ≥ 3, s ∣ r − 1 and r > s^b, e.g. 8r for r ≥ 11 (88, 104, 136, 152, 184, 232, 248, …), 16r
     for r ≥ 17 (272, 304, 368, …), 27r for r ≥ 31 with 3 ∣ r − 1 (837, …), and, by (ii), 24, 40
     and 56. The new ingredient compared with A7.4: the slice of T_{s^b} has *prime* length r, so
     A6.3 applies to it and puts the values s^b and k at the two ends of T_{s^b}; A7.1 is not
     needed. No GSK24 lemma is used beyond those re-proved in A6.0 and A7.1 (ii).
     *Proof of (i), with the steps shared with (ii).* Suppose 1 < pos(1) < k.
-    1. (End values.) By A6.2, d = σ(1) and d′ = σ(k) are coprime divisors of k = s^b·r, both ≥ 2.
+    1. (End values.) By A6.2's corollary (1 < pos(1) < k), d = σ(1) and d′ = σ(k) are coprime divisors of k = s^b·r, both ≥ 2.
        They are not both divisible by s; one that is not is a divisor ≥ 2 of k prime to s, i.e. r
        (r² ∤ k). The other is prime to r, so it is s^α with 1 ≤ α ≤ b. By reversal (A6.0 (b)) we
        may assume σ(1) = s^α and σ(k) = r.
@@ -599,8 +599,8 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       i_0 = 1, which step 5 does not need). Step 5 uses r > s^b twice (r ∤ i_0, and
       s^b − i_0 < r); for r < s^b both alternatives can occur (step 6). r = 2 cannot satisfy
       r > s^b, so in (i) r is odd. Step 7: ω has length 8 and the moduli used (3, 4) are in
-      [2, 8]. Step 8: each T_m used has m ∈ [2, k], and m·m′ > k for the two classes forced to
-      meet (60 > 24, 56 > 40), resp. the count 5 ≠ 4 (k = 56). A7.1 is not used: step 1 alone
+      [2, 8]. Step 8: each T_m used has m ∈ [2, k], and the lcm of the moduli of the classes forced to
+      meet exceeds k (lcm(3, 4, 5) = 60 > 24, lcm(7, 8) = 56 > 40), resp. the count 5 ≠ 4 (k = 56). A7.1 is not used: step 1 alone
       fixes the end values, and step 3 replaces A7.4's use of A7.1 and of the slice of T_4.
       Hypotheses used: Def. 1.1 (the two slices), A6.0 (a), (b), A6.1 (window and corollary),
       A6.2, A6.3, uniqueness of the value 1, primality of r and s.
@@ -613,7 +613,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       these k. The WCS are listed by `search/weakly-consecutive/wc_yform_search.py` (prime-by-prime
       search over Y mod q^e in the single-residue form of A6.4, leaves re-checked against
       Def. 1.1); it reproduces N(k) for k ≤ 23 (the earlier enumeration) and k = 24, 25 (N = 2,
-      4, also found by plain backtracking), and finds no WCS with an interior 1 for any k ≤ 100.
+      4; a plain backtracking run, not committed, agreed), and finds no WCS with an interior 1 for any k ≤ 100.
       Its completeness rests on A6.4 [own argument, unreviewed]. These runs are consistent with
       A7.6 but not part of the proof.
     - *Remaining gap: k = s^b·r, s ∣ r − 1, b ≥ 3, r < s^b, k ≠ 8r.* [conjecture] Steps 1–5
@@ -902,6 +902,22 @@ No Lean changed. `check-pages.ps1`: CLEAN.
    k ≤ 16 check, as the next sentence and Corollary 10's proof say).
 3. MINOR, Lean counts named no files. Fixed: each count is now given with its file name.
 
+### 2026-11-28: attack stage A7.6 (#68), `/review` (two independent subagents)
+
+Mathematics reviewer (re-derived steps 1–8, ran `wc_sbr_check.py`): no blocking findings. Three
+wording findings, all fixed: (1) step 1 cited A6.2, but the ends being ≥ 2 divisors of k is A6.2's
+corollary: now says so. (2) step 8 audit said "m·m′ > k for the two classes"; for k = 24 three
+classes meet: now "lcm of the moduli … lcm(3, 4, 5) = 60 > 24, lcm(7, 8) = 56 > 40". (3) "b = 1 is
+squarefree" now says A7.2 applies with r, s swapped (r > s gives r ∤ s − 1).
+Claims reviewer (ran both scripts; checked the open list k ≤ 100 from the stated coverage): no
+blocking findings. Four wording findings, all fixed: (1) "new" in A7.6 and its ledger row read as
+literature novelty (GSK24 checked k ≤ 500 by computer): now "not covered by A7.2 or A7.5 (first
+proof in these notes)". (2) the "plain backtracking" cross-check of N(24), N(25) is not a
+committed script: now marked as an uncommitted run. (3) the ledger row's "no interior 1 for
+k ≤ 100" now says its completeness rests on A6.4 [own argument, unreviewed]. (4) LEDGER WC1a
+"Where" now includes A7.6. Labels unchanged: A7.6 stays [own argument, unreviewed] until the
+reviewer loop has passed it.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1008,3 +1024,4 @@ No Lean changed. `check-pages.ps1`: CLEAN.
   step 3), [numerical, Python, not Lean]. Reproduce: `python -I search/weakly-consecutive/wc_yform_search.py count 1 100`;
   `python -I search/weakly-consecutive/wc_sbr_check.py 2 3 3 5 7 11 13 17 19 23 29 31`, `… 2 4 3 5 7 11 13 17`,
   `… 2 5 3`, `… 3 3 7 13 19` (each under a minute).
+- 2026-11-28: `/review` of A7.6: no blocking findings, seven wording fixes (Review section).

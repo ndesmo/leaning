@@ -32,6 +32,14 @@ never to the user. Nothing here is peer reviewed, and every page says so.
   - Novelty is at most "not found in the works searched".
   - Partial results are published as partial, with the gap stated exactly.
   - An unchecked step goes in the open list, not the proof.
+- **A label is the same everywhere.** A result's label appears in the notes' claims ledger,
+  `LEDGER.md` and, once published, on its page (evidence lines, the Lean table, the site index
+  entry). The PR that changes the label changes it in all of these, and regenerates
+  `docs/assets/lean-index.json` if the page now cites Lean names (`/lean-check`).
+- **One open PR per result.** Before changing a result's statement or label, check the open agent
+  PRs that touch the same notes file (`gh pr list --state open --json number,headRefName,files`,
+  then `gh pr diff <n>`). If one already changes that result, don't change it in parallel: leave
+  your change for after it merges, and say so in your PR.
 - **Keep one notes file per result,** `notes/<slug>.md`. Sections: Statement, Setting, Claims
   ledger (a table: claim | label | where), Literature, Review, Log. Date every log entry.
 - **Privacy:** nothing that names the user, no machine paths (`C:\Users\…`), no email addresses,

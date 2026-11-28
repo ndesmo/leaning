@@ -6,7 +6,8 @@ only Lean units, in long passes.
 Each pass is one fresh, non-interactive `claude -p "/<role>-loop ..."` run inside that role's
 git worktree. The supervisor owns the schedule: it sleeps for the interval the pass asked for
 (a final `NEXT: <minutes>` line), waits out usage limits, retries after crashes, and starts a
-reviewer pass as soon as an author pass changes a pull request.
+reviewer pass as soon as an author pass changes a pull request. Every 5 minutes it also checks the
+open pull requests and wakes the owner of any agent PR that conflicts with main or fails CI.
 
   python tools/agents.py run                 # run all roles until stopped (Ctrl+C)
   python tools/agents.py --roles author,reviewer run   # without the explorer
@@ -47,6 +48,8 @@ PASS_TIMEOUT = {"author": 2 * 3600, "reviewer": 2 * 3600, "explorer": 4 * 3600,
                 "formalizer": 4 * 3600}  # seconds
 DEFAULT_NEXT = {"author": 30, "reviewer": 20, "explorer": 30, "formalizer": 30}  # minutes, if a pass doesn't say
 CHANGES_PRS = ("author", "explorer", "formalizer")   # roles whose pull-request changes wake the reviewer
+WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
+CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
 # track how much of the shared plan allowance a role uses. All roles share one account, so the caps
 # keep the explorer from starving the author and reviewer. Override with --budgets.
@@ -300,6 +303,38 @@ def find_project(projects: list[dict], repo: str) -> dict | None:
     return None
 
 
+def pr_owner(branch: str) -> str | None:
+    """The role that owns a PR branch, or None for a human's branch."""
+    if branch.startswith("explore/"):
+        return "explorer"
+    if branch.startswith("agent/"):
+        return "formalizer" if branch.rsplit("/", 1)[-1].startswith("lean-") else "author"
+    return None
+
+
+def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
+    """(role, PR number, reason) for each agent PR that conflicts with main or fails CI.
+
+    `prs` is `gh pr list --json number,headRefName,mergeable,statusCheckRollup`. A mergeable state
+    of UNKNOWN is not yet computed (the query starts the computation); it is not read as either.
+    """
+    out = []
+    for p in prs:
+        role = pr_owner(p.get("headRefName") or "")
+        if not role:
+            continue
+        reasons = []
+        if p.get("mergeable") == "CONFLICTING":
+            reasons.append("conflicts with main")
+        failed = [c.get("name") or c.get("context") or "?" for c in p.get("statusCheckRollup") or []
+                  if (c.get("conclusion") or c.get("state")) in CI_FAILED]
+        if failed:
+            reasons.append("CI fails (" + ", ".join(sorted(set(failed))) + ")")
+        if reasons:
+            out.append((role, p["number"], " and ".join(reasons)))
+    return out
+
+
 # ---------- one pass ----------
 
 class Supervisor:
@@ -454,7 +489,32 @@ class Supervisor:
                 break
         self.wake[role].clear()
 
+    def watch_prs(self) -> None:
+        """Every WATCH_EVERY seconds, wake the owner of any agent PR that conflicts with main or
+        fails CI, so it is fixed now rather than at the owner's next scheduled pass. Each problem
+        wakes its owner once: a state is (PR, head commit, main commit, reason)."""
+        seen: set = set()
+        while not self.stop.wait(WATCH_EVERY):
+            try:
+                r = run(["gh", "pr", "list", "--state", "open", "--json",
+                         "number,headRefName,headRefOid,mergeable,statusCheckRollup"], cwd=REPO)
+                prs = json.loads(r.stdout or "[]")
+                main = run(["git", "ls-remote", "origin", "refs/heads/main"], cwd=REPO).stdout.split()[:1]
+            except Exception as e:  # a failed check just waits for the next one
+                log(f"watch: could not list pull requests: {e!r}")
+                continue
+            heads = {p["number"]: p.get("headRefOid") for p in prs}
+            for role, number, reason in pr_troubles(prs):
+                key = (number, heads.get(number), tuple(main), reason)
+                if key in seen or role not in self.roles:
+                    continue
+                seen.add(key)
+                log(f"PR #{number} {reason}; waking the {role}")
+                self.wake[role].set()
+
     def run_forever(self) -> None:
+        if not self.dry_run:
+            threading.Thread(target=self.watch_prs, daemon=True).start()
         threads = [threading.Thread(target=self.worker, args=(r,), daemon=True) for r in self.roles]
         for t in threads:
             t.start()

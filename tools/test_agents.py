@@ -267,3 +267,31 @@ class Board(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrTroubles(unittest.TestCase):
+    def pr(self, n, branch, mergeable="MERGEABLE", checks=("SUCCESS",)):
+        return {"number": n, "headRefName": branch, "mergeable": mergeable,
+                "statusCheckRollup": [{"name": "lean", "conclusion": c} for c in checks]}
+
+    def test_owner_from_branch(self):
+        self.assertEqual(agents.pr_owner("agent/me/lean-wcs-a76"), "formalizer")
+        self.assertEqual(agents.pr_owner("agent/me/wcs-a76-page"), "author")
+        self.assertEqual(agents.pr_owner("explore/p2-colouring"), "explorer")
+        self.assertIsNone(agents.pr_owner("site/lean-popups"))
+
+    def test_conflict_and_failure_are_reported(self):
+        prs = [self.pr(119, "agent/me/lean-wcs-a76", mergeable="CONFLICTING"),
+               self.pr(118, "agent/me/wcs-a76-page", checks=("FAILURE",)),
+               self.pr(117, "agent/me/both", mergeable="CONFLICTING", checks=("FAILURE",))]
+        self.assertEqual(agents.pr_troubles(prs), [
+            ("formalizer", 119, "conflicts with main"),
+            ("author", 118, "CI fails (lean)"),
+            ("author", 117, "conflicts with main and CI fails (lean)")])
+
+    def test_healthy_pending_unknown_and_human_prs_are_ignored(self):
+        prs = [self.pr(1, "agent/me/a"),
+               self.pr(2, "agent/me/b", mergeable="UNKNOWN", checks=("",)),
+               self.pr(3, "agent/me/c", checks=()),
+               self.pr(4, "site/x", mergeable="CONFLICTING", checks=("FAILURE",))]
+        self.assertEqual(agents.pr_troubles(prs), [])

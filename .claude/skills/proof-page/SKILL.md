@@ -69,6 +69,14 @@ The essentials, set like a mathematics textbook:
   its own.
 - **Credit and privacy:** follow the shared rules in `/prove`.
 
+## Revising a page
+
+When a revision adds a result, removes one, or changes a label or scope, re-read everything that
+summarizes the page and make it match the page's full set of results: the `<title>`, the meta
+description, the `h1`, the abstract, the `.facts` list, the "What remains open" section, the site
+index entry in `docs/index.html` and the `README.md` row. A summary narrower or wider than the
+results is an overclaim or an underclaim.
+
 ## Add it to the site
 
 1. **Index:** in `docs/index.html`, copy the existing `<li class="entry">` to the top of

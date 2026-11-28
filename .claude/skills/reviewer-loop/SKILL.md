@@ -51,6 +51,8 @@ another session: it never changes what you review or how.
     point.
 - **Everything:** for any change, check that:
   - `LEDGER.md` matches what the PR actually establishes;
+  - a result whose label the PR changes carries the new label everywhere: notes, `LEDGER.md`, and
+    its published page and site index entry. A page left with the old label is a FIX finding;
   - the changes are limited to what the PR says;
   - files are where the rules put them, for example search code under `search/<slug>/`, never
     `tools/`. A misplaced file is a finding;

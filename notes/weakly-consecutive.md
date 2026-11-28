@@ -64,7 +64,11 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Conjecture 5.2 holds for k = s^b·r (r, s distinct primes, b ≥ 1) with r > s^b; not covered by A7.2 or A7.5 (first proof in these notes) for b ≥ 3, s ∣ r − 1 (e.g. 8r, r ≥ 11) | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110) | Attack ideas, A7.6 (i) |
 | Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_24_40_56`, combined `conjecture_5_2_eight_mul` (#110) | Attack ideas, A7.6 (ii) |
 | On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form; completeness rests on A6.4 [own argument, unreviewed]) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
-| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b and k ≠ 8r (48, 80, 96, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6 |
+| Parity lemma: if T_2 is the set of odd positions and m ∈ [k] is odd, the odd points of T_m number ⌊k/(2m)⌋; so T_m = {m, 2m, …} forces ⌊k/m⌋ even | [own argument, unreviewed] | Attack ideas, A7.7, step 2 |
+| Conjecture 5.2 holds for k = 2^b·r, r an odd prime with r ≡ 2 (mod 3), b ≥ 1 (new for b ≥ 4, r < 2^b: 80, 160, 176, 320, 352, …) | [own argument, unreviewed] | Attack ideas, A7.7 (i) |
+| Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [own argument, unreviewed] (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.7 (ii), Corollary |
+| Class propagation from T_2 = odd positions, T_r = multiples of r, σ(k) = r alone leaves no WCS for every k = 2^b·r, r < 2^b, k ≤ 1100 (29 values, incl. 96, 224, 416); every case of A7.6 steps 1–5 for 16r (r < 16) and 32r (r < 32) dies the same way | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_16r_cert.py`, modes `weak`, `prop`) | Attack ideas, A7.7 |
+| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r and not 2^b·r with r ≡ 2 (mod 3) (96, 189, 224, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
 
 ## Literature (2026-11-25)
@@ -420,6 +424,11 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       (any b ≥ 1), and k = 24, 40, 56; so every k = 8r is covered. Still open in (b): s ∣ r − 1,
       b ≥ 3, r < s^b, k ≠ 8r, and the b = 2 exceptions such as 26533. The uncovered k ≤ 100 are
       now (a) 36, 72, 100 and (b) 48, 80, 96.
+    - *Update 2026-11-28 (later).* A7.7 (own argument, unreviewed) closes k = 2^b·r for every
+      odd prime r ≡ 2 (mod 3), and k = 48, 112, 208; so every k = 16r is covered. Still open in
+      (b): s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r, and not 2^b·r with r ≡ 2 (mod 3) (e.g. 96,
+      224, 416; odd s, e.g. 189 = 27·7), and the b = 2 exceptions such as 26533. The uncovered
+      k ≤ 100 are now (a) 36, 72, 100 and (b) 96.
   - **A7.4. k = 4r (2026-11-27, #68).** [Lean] `conjecture_5_2_four_mul` (2026-11-27, #106; the
     own argument below is not the Lean route: Lean uses A7.5 (i) with s = 2) *Let r ≥ 5 be a prime and
     k = 4r. Then every WCS of length k has σ(1) = 1 or σ(k) = 1.* With k = 12 (r = 3) from the
@@ -628,6 +637,103 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       Neither was generalized. What would close the family: a general form of step 7 (where can
       s^b sit in a WCS ω of length s^b ending with 1, with pos(k) = r·t forcing ω(t) = s^b),
       together with a uniform replacement for step 8. Not found in this stage. A7.3 (a) and the
+      b = 2 exceptions (e.g. 26533) are not touched.
+    - *Update 2026-11-28 (later).* Closed for 16r by A7.7 by a different route (steps 6–8 are not
+      generalized; A7.7 uses only the classes T_2 and T_r fixed by the end values).
+  - **A7.7. k = 2^b·r with r ≡ 2 (mod 3), and every k = 16r (2026-11-28, #68).** [own argument, unreviewed]
+    *Let r be an odd prime, b ≥ 1 and k = 2^b·r. (i) If r ≡ 2 (mod 3), every WCS of length k has
+    σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 48, 112 and 208. Hence, with (i) for
+    r = 5, 11 and A7.6 (i) for r ≥ 17, Conjecture 5.2 holds for every k = 16r, r an odd prime.*
+    Newly covered by (i) (not in A7.2, A7.4–A7.6; first proof in these notes): the k = 2^b·r with
+    b ≥ 4, r < 2^b and r ≡ 2 (mod 3), e.g. 80, 176 (16r), 160, 352, 544, 736, 928 (32r), 320,
+    704, 1088, … (64r); by (ii), 48, 112, 208. For b ≤ 3, (i) only re-proves cases of A7.2
+    (b = 1), A7.4 and A7.6. The new ingredient compared with A7.6: its steps 3–8 are not used.
+    Only the two classes fixed by the end values are used, T_2 = the odd positions and T_r = the
+    multiples of r; their parity interaction (step 2) pins down T_3 and, for (ii), T_9 (and T_27, T_5 where needed). No GSK24
+    lemma is used beyond those re-proved in A6.0.
+    *Proof.* Suppose 1 < pos(1) < k. Throughout, for every n ≥ 1, |T_n| = ⌊k/n⌋ (σ is a
+    bijection of [k] and T_n is the set of positions of the multiples of n in [k]; T_n = ∅ if
+    n > k), and for coprime m, n, T_m ∩ T_n = T_{mn} (mn ∣ v ⇔ m ∣ v and n ∣ v).
+    1. (End classes.) By A7.6 step 1 with s = 2 (it uses only A6.2's corollary, the factorization
+       of k and reversal), we may assume σ(1) = 2^α (1 ≤ α ≤ b) and σ(k) = r. By A6.0 (a):
+       T_2 is the class of 1 mod 2 (2 ∣ σ(1)), i.e. **T_2 = the odd positions**; T_r is the class
+       of k ≡ 0 mod r, i.e. **T_r = {r, 2r, …, 2^b·r}**. As σ(1) = 2^α, position 1 lies in no T_q
+       with q odd.
+    2. (Parity lemma.) Let m ∈ [k] be odd. The odd points of T_m are T_2 ∩ T_m = T_{2m}, so there
+       are exactly ⌊k/(2m)⌋ of them. In particular, if T_m = {m, 2m, …}, then N = ⌊k/m⌋ is even:
+       the odd points are the mu with u ≤ N odd, ⌈N/2⌉ of them, while ⌊k/(2m)⌋ = ⌊N/2⌋.
+    3. (Window.) For n ∈ [k], T_n is a class mod n with ⌊k/n⌋ points (A6.0 (a)); a class mod n
+       whose least element c ∈ [1, n] has c ≤ k mod n has ⌊k/n⌋ + 1 points in [k] (namely c + jn,
+       0 ≤ j ≤ ⌊k/n⌋), so **the least element of T_n lies in (k mod n, n]** (also A6.1).
+    *Proof of (i).* r ≡ 2 (mod 3), so r ≥ 5, 3 ∤ k and 3 ∈ [k]. By step 1, 1 ∉ T_3, so T_3 is the
+    class of 0 or of 2 mod 3.
+    4. (b even.) 2^b ≡ 1, so k ≡ 2 (mod 3), and by step 3 the least element of T_3 is 3:
+       T_3 = {3, 6, …}. Then T_{3r} = T_3 ∩ T_r = {3r, 6r, …} with N = ⌊k/(3r)⌋ = (2^b − 1)/3
+       points; 3N = 2^b − 1 is odd, so N is odd, against step 2 (m = 3r).
+    5. (b odd.) 2^b ≡ 2, so k ≡ 1 (mod 3). If T_3 = {3, 6, …}, then N = ⌊k/3⌋ = (k − 1)/3 is odd
+       (k − 1 is odd), against step 2 (m = 3). If T_3 is the class of 2 mod 3, then
+       T_{3r} = T_3 ∩ T_r = {ru : 1 ≤ u ≤ 2^b, ru ≡ 2 (mod 3)} = {ru : u ≤ 2^b, u ≡ 1 (mod 3)}
+       (as r ≡ 2), which has (2^b + 1)/3 points (u = 1, 4, …, 2^b − 1), while
+       |T_{3r}| = ⌊2^b/3⌋ = (2^b − 2)/3: contradiction. ∎ (i)
+    *Proof of (ii).* Steps 1–3 hold.
+    6. (k = 48, r = 3.) T_3 = T_r = {3, 6, …, 48}. T_9 ⊆ T_3 is a class mod 9 with least element
+       in (48 mod 9, 9] = (3, 9] (step 3) divisible by 3: 6 or 9. If 9: T_9 = {9, 18, …, 45}, and
+       N = ⌊48/9⌋ = 5 is odd, against step 2. If 6: T_9 = {6, 15, 24, 33, 42}. T_27 ⊆ T_9 has
+       ⌊48/27⌋ = 1 point, in (48 mod 27, 27] = (21, 27] (step 3) and ≡ 6 (mod 9): T_27 = {24}.
+       T_5 has least element in (48 mod 5, 5] = (3, 5]. If 5: 15 ∈ T_5 ∩ T_9 ∩ T_2 (15 is odd), so
+       90 ∣ σ(15) ≤ 48. If 4: 24 ∈ T_5 ∩ T_27, so 135 ∣ σ(24) ≤ 48. Contradiction.
+    7. (k = 112, r = 7.) 112 ≡ 1 (mod 3) and 1 ∉ T_3 (step 1), so T_3 is the class of 0 or 2
+       mod 3. If 0: N = ⌊112/3⌋ = 37 is odd, against step 2. If 2: T_9 ⊆ T_3 has least element in
+       (112 mod 9, 9] = (4, 9] (step 3) and ≡ 2 (mod 3): 5 or 8. Class 5 mod 9 contains 77, class
+       8 mod 9 contains 35; both are odd multiples of 7, so they would lie in
+       T_2 ∩ T_7 ∩ T_9 = T_126 = ∅ (126 > 112). Contradiction.
+    8. (k = 208, r = 13.) As in step 7, 208 ≡ 1 (mod 3) and N = ⌊208/3⌋ = 69 is odd, so T_3 is
+       the class of 2 mod 3. T_9 has least element in (208 mod 9, 9] = (1, 9] and ≡ 2 (mod 3): 2,
+       5 or 8. Class 2 mod 9 contains 65 and class 8 mod 9 contains 143, odd multiples of 13, which
+       would lie in T_{2·9·13} = T_234 = ∅. Class 5 mod 9: T_27 ⊆ T_9 has least element in
+       (208 mod 27, 27] = (19, 27] and ≡ 5 (mod 9), so T_27 = {23, 50, 77, 104, 131, 158, 185};
+       its odd points 23, 77, 131, 185 form T_54 (step 2), but |T_54| = ⌊208/54⌋ = 3.
+       Contradiction. ∎ (ii)
+    - *Corollary.* Conjecture 5.2 holds for every k = 16r, r an odd prime: r ≥ 17 by A7.6 (i)
+      (r > 16 = 2^4), r ∈ {5, 11} by (i), r ∈ {3, 7, 13} by (ii). [own argument, unreviewed]
+      (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).)
+    - *Edge cases audited.* Step 1: r odd, so 2 and r are distinct primes as A7.6 step 1 needs;
+      α ≥ 1, so 1 ∈ T_2. Step 2: m odd gives gcd(2, m) = 1; when 2m > k, ⌊k/(2m)⌋ = 0 and the
+      argument still applies (T_{2m} = ∅). Step 3 needs n ∈ [k] for A6.0 (a); every modulus whose
+      least element is located (3, 9, 27, 5) is ≤ k; the moduli 3r, 54, 126, 234 are used only
+      through |T_n| = ⌊k/n⌋, valid for every n ≥ 1. (i) with b = 1: 3r > k, so |T_{3r}| = 0, and
+      the count (2 + 1)/3 = 1 (b odd) still contradicts it (b = 1 is anyway squarefree, A7.2). In
+      step 5, r ≡ 2 is what makes u ≡ 1 (mod 3); for r ≡ 1 with b even (the case k ≡ 1 mod 3)
+      the class of 2 mod 3 passes the count (u ≡ 2 (mod 3), (2^b − 1)/3 = ⌊2^b/3⌋ points), which
+      is why (ii) needs T_9 for k = 112, 208. Residues checked: 77 ≡ 5, 35 ≡ 8, 65 ≡ 2, 143 ≡ 8 (mod 9); 185 + 27 > 208.
+      The interior hypothesis enters only through step 1 (it makes T_2 the odd positions and T_r
+      the multiples of r). Hypotheses used: Def. 1.1 (through A6.0 (a)), A6.0 (a), (b), A6.1
+      (corollary, inside A6.2), A6.2, uniqueness of the value 1, primality of r. A Lean target:
+      (i) needs only A6.0 (a), (b) and A6.2 plus arithmetic mod 3 and mod 2.
+    - *Numerics.* [numerical, Python, not Lean] `search/weakly-consecutive/wc_16r_cert.py`
+      (constraint propagation on the classes T_Q, Q ≤ k a prime power, using only consequences
+      of A6.0 (a): class sizes, nesting, F(i) ≤ k for the product F(i) of the fixed prime powers
+      whose class contains i, intersection counts, and the known values). Mode `prop`: every case
+      (α, i_0, pos(k)) of A7.6 steps 1–5 for k = 48, 80, 112, 176, 208 and for 32r (r < 32)
+      dies by propagation alone. Mode `weak` (only the input of step 1, no case split): every
+      k = 2^b·r with r an odd prime, r < 2^b and k ≤ 1100 (29 values, e.g. 96, 224, 416, 448,
+      608, 832, 896, 992, 192, 384, 768) dies by propagation alone (about one to two minutes in total).
+      Each elimination is a valid inference, so these runs are an exact check of those k, but a
+      computer check in Python, not Lean, and not part of the proof of (i)–(ii).
+    - *Failed first: a general form of A7.6 step 7.* Step 7 used that a WCS ω of length 8 ending
+      with 1 cannot have ω(7) = 8. For length 16 the analogue is false: ω = (2, 3, …, 16, 1) is a
+      WCS (it is λ(1 + i) in the form of A6.4; directly, T_m^ω = {m − 1, 2m − 1, …} for every
+      m ∈ [2, 16], since 17 is prime) with ω(16) = 1 and ω(15) = 16. [own argument, unreviewed]
+      So the slice of T_r alone cannot exclude pos(k) = k − r for 16r; A7.7 avoids slices.
+    - *Remaining gap: k = 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 5* (smallest 96, 192,
+      224, 384, 416). [conjecture] The `weak` run closes those with k ≤ 1100 [numerical, Python,
+      not Lean], but no uniform argument was found: for b odd and r ≡ 1, steps 2–3 give
+      T_3 = {3, 6, …} and nothing more (both parity counts are even); for b even and r ≡ 1, T_3
+      is the class of 2 mod 3, and the T_9 step of (ii) depends on k mod 9 and on which classes
+      mod 9 contain odd multiples of r (for 832 = 64·13 propagation needs T_27); for r = 3 the
+      chain T_9 ⊇ T_27 ⊇ … and T_5 is needed (48, 96). The step that would close the family: a
+      uniform form of the parity step along the chain T_3 ⊇ T_9 ⊇ T_27 ⊇ … (where step 2's
+      counts first fail). Odd s (27r with 3 ∣ r − 1, r < 27: 189, 351, 513), A7.3 (a) and the
       b = 2 exceptions (e.g. 26533) are not touched.
 - **A8. Citation check (#80) (2026-11-27).** Finishing item 2 for A6.1–A6.3 and A7.1–A7.2. Each
   [GSK24] ingredient these steps used is now re-proved in the notes, so none is cited; the only
@@ -955,6 +1061,20 @@ and ledger label A7.6 "[own argument, unreviewed]", which 504d415 had changed. F
 A7.6 is now labelled "[own argument, reviewed 2026-11-28]" in the notes and LEDGER WC1a, and #108
 covers only the stale labels of A6–A7.5 and WC2. No change to the page, notes' mathematics or labels.
 
+
+### Review of A7.7 (2026-11-28, #68, /review with two fresh reviewers)
+
+Mathematics reviewer: every step of A7.7 rechecked (steps 1-8, Corollary, remaining gap, b = 1
+edge case, residues mod 9 and 27); no mathematical error. Claims reviewer: labels, k-lists and
+script scope checked; `weak 1100` rerun (29 values, all contradiction). Findings and responses:
+1. Branch predated the A7.6 Lean merge (#119), so new text cited A7.6 (i) as "reviewed" rather
+   than [Lean]. Fixed: merged origin/main; A7.6 (i) now cited as [Lean]
+   `conjecture_5_2_s_pow_mul_r` (#110) in the WC1a row, the 16r Claims row and the Corollary.
+2. Numerics timing "under a minute" was wrong on the reviewer's machine (about 110 s). Fixed:
+   "about one to two minutes".
+3. Lean-target sentence omitted reversal A6.0 (b), used in step 1. Fixed.
+4. (Optional) intro line mentioned only T_3, T_9; (ii) also uses T_27 and T_5. Fixed.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1072,3 +1192,4 @@ covers only the stale labels of A6–A7.5 and WC2. No change to the page, notes'
   s^b·u with u ∣ r) instead of building υ and citing A6.3; step 7 uses the class lemma for T_{4r}
   and the window lemma for T_{3r} instead of building ω, and step 8 for k = 56 uses the window
   lemma for T_12 instead of the count |T_12| = 4.
+- 2026-11-28: attack stage A7.7 (#68, 16r): Conjecture 5.2 for k = 2^b·r with r ≡ 2 (mod 3), and for k = 48, 112, 208, so for every k = 16r (own argument, unreviewed; parity of T_2 = odd positions against T_r = multiples of r and T_3, T_9). Exact class-propagation check (`wc_16r_cert.py`, Python, not Lean) closes every 2^b·r with r < 2^b, k ≤ 1100. Open: 2^b·r with r ≡ 1 (mod 3) or r = 3, b ≥ 5 (96, 224, …), uniformly.

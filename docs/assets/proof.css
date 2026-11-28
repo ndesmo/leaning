@@ -11,7 +11,6 @@
   --rule: #2c3038;
   --tint: #1b1e23;
   --accent: #93aeff;
-  --thm-bar: #93aeff;
   --envelope: #f0866f;
   --ev-lean-bg: #15301f; --ev-lean-fg: #8fd6b0;
   --ev-paper-bg: #1a2640; --ev-paper-fg: #a9c1f0;
@@ -29,7 +28,7 @@
 }
 :root[data-theme="light"] {
   --paper: #f7f6f2; --ink: #1a1d23; --muted: #5d6573; --rule: #d9d6cd; --tint: #eeece5;
-  --accent: #2443a3; --thm-bar: #2443a3; --envelope: #b13d2c;
+  --accent: #2443a3; --envelope: #b13d2c;
   --ev-lean-bg: #e1f0e8; --ev-lean-fg: #1d6646;
   --ev-paper-bg: #e5ebf7; --ev-paper-fg: #2e4d84;
   --ev-std-bg: #e8e6df; --ev-std-fg: #4a5462;
@@ -72,6 +71,11 @@ body {
 .wrap > *, section > *, .masthead > *, .proof > *, .step > *, .thm > *, .quote > *, .remark > *,
 section > div > * { min-width: 0; max-width: 100%; }
 p, ul, ol, figure, table, dl, pre, blockquote { margin: 0; }
+/* Justified, hyphenated text on wide screens, as in a book; ragged on phones, where justifying leaves gaps. */
+@media (min-width: 640px) {
+  section p, section li, .abstract { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  .evidence, .facts, .legend-ev, .links, .chips, .meta { text-align: left; hyphens: manual; }
+}
 a { color: var(--accent); text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 b, strong { font-weight: 650; }
@@ -84,6 +88,10 @@ code {
 
 /* Maths (KaTeX). Inline maths matches the text size; displays are centred, on their own lines. */
 .katex { font-size: 1.05em; }
+/* Punctuation after inline maths, moved by proof.js into the formula so a line never starts with it. */
+.katex .punct { font-family: var(--font-body); font-size: calc(1em / 1.05); font-style: normal;
+  -webkit-user-select: none; user-select: none; }  /* the .sr-only copy is the one that is copied */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .katex-display {
   margin: 0.9rem 0;
   overflow-x: auto;
@@ -105,12 +113,10 @@ code {
 .eyebrow a { color: inherit; }
 h1 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-h1);
-  font-weight: 650;
-  font-stretch: 88%;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.18;
   text-wrap: balance;
 }
 h1 .katex { font-size: 0.98em; }
@@ -176,42 +182,35 @@ h1 .katex { font-size: 0.98em; }
 
 /* Sections */
 section { display: grid; gap: 1rem; padding-block: 2.2rem; border-top: 1px solid var(--rule); }
+/* Headings are set in the text face, as in a book: the kind ("Lemma 5") in small capitals, then the name. */
 h2 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-h2);
   font-weight: 600;
-  font-stretch: 92%;
   line-height: 1.25;
   text-wrap: balance;
 }
 h2 .kind {
-  display: block;
-  margin-bottom: 0.3rem;
-  font-size: var(--fs-label);
+  margin-right: 0.6em;
   font-weight: 600;
-  font-stretch: 100%;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 h3 {
   margin: 0.4rem 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   font-weight: 600;
-  font-stretch: 95%;
+  font-style: italic;
 }
 
-/* Theorem-like blocks: a labelled statement with a rule on the left, as in a textbook. */
-.thm {
-  padding: 0.15rem 0 0.15rem 1.1rem;
-  border-left: 3px solid var(--thm-bar);
-}
+/* Theorem-like blocks, as in a textbook: bold run-in head, italic statement, set off by space. */
+.thm { padding: 0.2rem 0; }
 .thm > p { font-style: italic; }
 .thm .head { font-style: normal; font-weight: 650; }
 .thm .head .name { font-weight: 400; }
-.thm.def { border-left-color: var(--rule); }
 .thm.def > p { font-style: normal; }
 .quote {
   display: grid; gap: 0.35rem;
@@ -226,12 +225,11 @@ h3 {
 .proof { display: grid; gap: 1.35rem; }
 .proof .lead::before { content: "Proof. "; font-style: italic; }
 .step { display: grid; gap: 0.5rem; }
-.step > .step-head {
-  font-weight: 650;
-}
+.step > .step-head { font-style: italic; }
 .step > .step-head .n {
   margin-right: 0.45em;
-  color: var(--accent);
+  font-style: normal;
+  font-weight: 650;
 }
 .step > .step-head .n::after { content: "."; }
 .step > :not(.step-head) { margin-left: 0; }
@@ -337,6 +335,7 @@ figcaption { font-size: var(--fs-small); color: var(--muted); line-height: 1.55;
 .entry h2 a { color: var(--ink); text-decoration: none; }
 .entry h2 a:hover { color: var(--accent); text-decoration: underline; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chips .ev { white-space: normal; }
 .links { font-family: var(--font-display); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
 
 /* References */
@@ -349,7 +348,6 @@ footer { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(
   body { font-size: 1rem; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .facts dd { margin-bottom: 0.45rem; }
-  .thm { padding-left: 0.85rem; }
   ol.refs li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
 }
 

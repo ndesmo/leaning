@@ -54,6 +54,7 @@ foreach ($page in Get-ChildItem $docsFull -Recurse -Filter *.html) {
   if ($html -match '<style[\s>]') { $design += "${rel}: has an inline <style> block" }
   if ($html -match '<script[^>]*\bsrc\s*=\s*["'']?(https?:)?//') { $design += "${rel}: loads an external script" }
   if ($html -match '<(var|sup|sub)[\s>]') { $design += "${rel}: builds maths from <$($Matches[1])>; use \( \) or \[ \]" }
+  if ($html -match '\\\)\s+[.,;:]') { $design += "${rel}: space before punctuation after inline maths (write '\)' then the punctuation)" }
   $names = [regex]::Matches($html, '<code>([A-Za-z][A-Za-z0-9_'']*_[A-Za-z0-9_'']*)</code>') |
     ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
   foreach ($n in $names) { $cited += [pscustomobject]@{ Page = $rel; Name = $n } }

@@ -38,12 +38,14 @@ wrong theme), the Google Fonts link, `assets/katex/katex.min.css`, `assets/proof
 
 | Role | Font |
 |---|---|
-| Body text | STIX Two Text |
+| Body text and headings | STIX Two Text |
 | Mathematics | KaTeX (Computer Modern) |
-| Headings, labels, chips, captions | Archivo |
+| Labels, chips, captions, tables | Archivo |
 | Lean code and names | JetBrains Mono |
 
-Body text uses old-style figures; tables use lining tabular figures.
+Body text uses old-style figures; tables use lining tabular figures. On screens 640 px and wider,
+running text is justified and hyphenated, as in a book; on phones it is ragged-right. Section
+headings give the kind in small capitals, then the name (`<span class="kind">Lemma 5</span>Slice lemma`).
 
 ## Mathematics
 
@@ -53,6 +55,10 @@ Body text uses old-style figures; tables use lining tabular figures.
   each line of a chain of inequalities. Inline maths is for short symbols and expressions.
 - **Punctuation:** a display is part of its sentence. End it with a comma if the sentence goes on,
   and a full stop if the sentence ends there.
+- **Punctuation after inline maths** follows the closing `\)` with no space: `\(x\),` not `\(x\) ,`.
+  `proof.js` keeps it on the formula's line; CI rejects the space.
+- **Long lists inside maths** (`k = 2, 3, 5, \dots`) need `\allowbreak` after each comma, or they
+  cannot wrap on phones.
 - In HTML, write `<`, `>` and `&` inside maths as `&lt;`, `&gt;` and `&amp;`.
 - Notation: `\binom{n}{k}` for binomial coefficients, `\mathbb{Z}`, `\mathbb{N}`, `\mathrm{cl}` for
   upright subscripts, `\operatorname{sech}`, `\lfloor … \rfloor`.
@@ -76,7 +82,8 @@ Body text uses old-style figures; tables use lining tabular figures.
 
 ## Components
 
-**Theorem block.** The statement in italics with a rule on its left; its evidence line under it.
+**Theorem block.** A bold run-in head, then the statement in italics, set off by space (no box or
+rule); its evidence line under it.
 
 ```html
 <div class="thm">
@@ -87,7 +94,7 @@ Body text uses old-style figures; tables use lining tabular figures.
 ```
 
 **Proof.** A `.proof` block. The first paragraph has `class="lead"` (the stylesheet prints
-"Proof."). Each step is a `.step` with a run-in heading: a number and a short title that adds no
+"Proof."). Each step is a `.step` with a heading: a bold number and a short italic title that adds no
 claim. The step's text follows, with its key formulas displayed, then `∎` on the last step, then the
 evidence line.
 
@@ -132,7 +139,7 @@ for Lean, blue for papers and links, amber for open conjectures, grey for everyt
 ## Checks
 
 - CI (`check-pages.ps1`) checks that every cited Lean name exists, and that every page uses the shared
-  stylesheet and vendored KaTeX, with no inline `<style>`, no external scripts and no `<var>`,
-  `<sup>` or `<sub>`.
+  stylesheet and vendored KaTeX, with no inline `<style>`, no external scripts, no `<var>`,
+  `<sup>` or `<sub>`, and no space between inline maths and the punctuation after it.
 - Before opening a PR, load the page in a browser at desktop width and at 390 px: no KaTeX errors (red
   text), no horizontal scrolling, both themes legible.

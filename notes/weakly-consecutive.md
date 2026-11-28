@@ -416,7 +416,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       and also k = 63 and 2107 among those exceptions ([Lean], #96). Still open in
       (b): b ≥ 3, and b = 2 exceptions such as 26533 = 13²·157. The uncovered k ≤ 100 are now
       (a) 36, 72, 100 and (b) 24, 40, 48, 56, 80, 88, 96 (all 2^b·r with b ≥ 3).
-    - *Update 2026-11-28.* A7.6 (own argument, unreviewed) closes k = s^b·r whenever r > s^b
+    - *Update 2026-11-28.* A7.6 (own argument, reviewed 2026-11-28 (/review and reviewer-loop, PR #118)) closes k = s^b·r whenever r > s^b
       (any b ≥ 1), and k = 24, 40, 56; so every k = 8r is covered. Still open in (b): s ∣ r − 1,
       b ≥ 3, r < s^b, k ≠ 8r, and the b = 2 exceptions such as 26533. The uncovered k ≤ 100 are
       now (a) 36, 72, 100 and (b) 48, 80, 96.
@@ -920,6 +920,41 @@ k ≤ 100" now says its completeness rests on A6.4 [own argument, unreviewed]. (
 "Where" now includes A7.6. Labels unchanged: A7.6 stays [own argument, unreviewed] until the
 reviewer loop has passed it.
 
+### 2026-11-28: proof page, Theorem 11 (A7.6, #111), `/review` (two independent subagents)
+
+Mathematics: no errors in Theorem 11 or the revised open lists (Steps 1–8, the overlap with
+Theorems 6 and 9, the case lists re-run with `wc_sbr_check.py 2 3 3 5 7 11`, and the open k ≤ 100:
+36, 48, 72, 80, 96, 100). Claims and Lean: no Lean name in the changed text; Theorem 11 is never
+sold as Lean-checked; numbers agree with LEDGER WC1a. Findings: (1) both reviewers: the page's
+evidence labels said "reviewed" while the notes and ledger label A7.6 [own argument, unreviewed].
+Fixed: the page's labels now read "Own argument, not checked in Lean", and the abstract and index
+card drop "reviewed"; the Review section of the page keeps the fact of the 28 November review.
+Aligning the notes' stale labels is #108. (2) Index chip "One case own argument" undersold a
+family. Fixed: "Theorem 11 own argument, not yet in Lean", and the card now says A7.6 adds k =
+s^b r with b ≥ 3, s ∣ r − 1, r > s^b (the b ≤ 2 part is already in Lean). (3) "20 such k between
+24 and 513" not checkable from the repo. Rebutted: the runs are listed as commands in the Log entry
+of the A7.6 attack (2026-11-28).
+
+### 2026-11-28: reviewer-loop on PR #118 (sha 0d70703)
+
+No blocking findings; the reviewer re-derived Theorem 11 (A7.6) Steps 1–8, the overlap with
+Theorems 6 and 9 and the coverage lists. Four minor findings, all fixed: (1) LEDGER WC1a and the
+notes still said A7.6 "[own argument, unreviewed]" although the page records the review. Fixed:
+A7.6 has now passed both `/review` and the reviewer loop, the condition set in the A7.6 review entry
+above, so its labels (Claims rows, A7.6 header, the 2026-11-28 update, LEDGER WC1a) now read
+[own argument, reviewed 2026-11-28]. The other stale labels (A6–A7.5) stay with #108. (2) Title,
+h1, index heading and README row omitted the 8r case: "and k = 8r" added. (3) Index chip named
+"Theorem 11", which the card never names: now names the s^b r (r > s^b) and 8r cases. (4) The
+abstract now restates "r, s distinct primes" for k = s^b·r; Step 7 now says "a WCS by the
+argument of Lemma 5, step 2" instead of "as in step 3".
+
+### 2026-11-28: reviewer-loop on PR #118 (sha cca1d70)
+
+No blocking findings. One finding, fixed: the PR body's "Still open" paragraph still said the notes
+and ledger label A7.6 "[own argument, unreviewed]", which 504d415 had changed. Fixed in the PR body:
+A7.6 is now labelled "[own argument, reviewed 2026-11-28]" in the notes and LEDGER WC1a, and #108
+covers only the stale labels of A6–A7.5 and WC2. No change to the page, notes' mathematics or labels.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1027,6 +1062,9 @@ reviewer loop has passed it.
   `python -I search/weakly-consecutive/wc_sbr_check.py 2 3 3 5 7 11 13 17 19 23 29 31`, `… 2 4 3 5 7 11 13 17`,
   `… 2 5 3`, `… 3 3 7 13 19` (each under a minute).
 - 2026-11-28: `/review` of A7.6: no blocking findings, seven wording fixes (Review section).
+- 2026-11-28: proof page updated with A7.6 as Theorem 11 and the narrowed open set (#111); `/review`: no mathematical errors, two wording fixes, one rebuttal (Review section).
+- 2026-11-28: answered reviewer-loop review of PR #118 (four minor findings fixed; A7.6 relabelled reviewed; Review section).
+- 2026-11-28: answered reviewer-loop review of PR #118 at cca1d70 (one finding, PR body only; Review section).
 - 2026-11-28: Lean for A7.6 (#110): `halfline_lt/Proofs/WeaklyConsecutiveSBR.lean` proves (i)
   `conjecture_5_2_s_pow_mul_r`, (ii) `conjecture_5_2_24_40_56` and `conjecture_5_2_eight_mul`
   (every k = 8r, r an odd prime); standard axioms only. Route differs from the notes in two

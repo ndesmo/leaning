@@ -55,6 +55,11 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | {2^k − 1 : k < 8} is valid mod 248 | [numerical, exact] | N3 |
 | n = 8: no valid 8-set mod N for 8 ≤ N ≤ 247; valid sets exist mod 248 (least valid modulus 248) | [numerical, exact exhaustive search; Rust, not Lean]; symmetry reduction [own argument, reviewed 2026-11-28] | N4 |
 | Least valid modulus over all n-sets is 60, 124 for n = 6, 7 | [numerical, exact exhaustive search; Rust, not Lean] | N4 |
+| {0, e_1, …, e_{n−1}} is valid in (ℤ/2)^{n−1}; so arguments using only "finite abelian group", including every D-difference family, give at most 2^{n−1} | [own argument, reviewed 2026-11-28]; brute force n = 3..7 [numerical, exact] | A1 |
+| Lifting: valid (n−1)-family in G ⇒ valid n-family in ℤ/2 × G | [own argument, reviewed 2026-11-28] | A2 |
+| ℤ/2 × ℤ_M, M = 2^{n−1} − 2^{⌊log₂(n−1)⌋}, carries a valid n-family; its order is < 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound has no analogue for these non-cyclic groups | [own argument, reviewed 2026-11-28], conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact] | A2′ |
+| Least order of an abelian group with a valid n-family: 4, 8, 16 (n = 3, 4, 5); next orders 6, 12, 24 | [numerical, exact exhaustive search over orders ≤ 31; Python], reviewed 2026-11-28; subfamily pruning [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)] | A3 |
+| No bound beating L4 found (negative result); the gap as stated | [own argument, unreviewed] | Attack on #88 |
 
 ## Literature (2026-11-27)
 
@@ -232,6 +237,106 @@ sets containing 0 (translation, Setting) and all multiplicity vectors.
   and bound their overlap; use the doubles {2(g_j − g_i)}, which s66lem uses for +n/2; Fourier
   (L4's MGF method). Any result must beat L4 to be worth stating.
 
+## Attack on #88 (MM3, general lower bound), 2026-11-28
+
+**Outcome: negative result plus two structural lemmas.** No bound beating L4 was proved. What is
+proved shows that an argument using only "G is a finite abelian group carrying a valid n-family"
+cannot give any bound above 2^{n−1} (A1), and that the order bound of Conjecture 1 (a statement
+about ℤ_N) has no analogue for the non-cyclic groups ℤ/2 × ℤ_M when n is not a power of 2 (the
+orders are equal when n is). The latter is conditional on [preprint: Fon26, Thm A] for n ≥ 8 and
+checked by brute force for n = 3..7 (A2′).
+
+Setting. G is a finite abelian group. A family g_0, …, g_{n−1} ∈ G (distinct) is *valid* if no
+c ∈ ℤ^n, c ≠ 0, c_i ≥ −1, Σ c_i = 0 has Σ c_i g_i = 0. This is [Fon26] Lemma 1's form. For
+G = ℤ_N it matches the Statement. For general G it is the definition as reported for L3. Validity is
+invariant under translation in any G (the one-line argument of Setting). Let
+L = {c ∈ ℤ^n : Σ c_i = 0} and D = {c ∈ L ∖ {0} : min c ≥ −1 or max c ≤ 1}. Since −D = D, the
+family is valid iff the kernel of c ↦ Σ c_i g_i on L misses D.
+
+**A1 (barrier: (ℤ/2)^{n−1}).** For n ≥ 2 the family g_0 = 0, g_i = e_i (1 ≤ i ≤ n−1) in
+(ℤ/2)^{n−1} is valid. *Proof.* Σ c_i g_i = 0 forces c_i even for i ≥ 1, and then
+c_0 = −Σ_{i≥1} c_i is even too. If min c ≥ −1, every c_i is even and ≥ −1, so c_i ≥ 0, and Σ c_i = 0
+gives c = 0. If max c ≤ 1, every c_i ≤ 0, so again c = 0. ∎
+[own argument, reviewed 2026-11-28]; brute-force check for n = 3..7
+(`python -I search/min-modulus/groups.py lift`) [numerical, exact]
+(This is the equality case reported in L3, which is not re-checked here.)
+
+*Consequence (barrier).* Suppose a lower-bound argument uses only that the target group is a
+finite abelian group carrying a valid n-family. Then it cannot give more than 2^{n−1}. This
+covers every "distinct elements" argument of the following type: choose F ⊆ L whose pairwise
+differences all lie in D; then the values Σ c_i g_i, c ∈ F, are pairwise distinct, so |G| ≥ |F|.
+By A1 such an F always has |F| ≤ 2^{n−1}. The anchor argument of L3 is this with
+F = {Σ_{i∈S}(e_j − e_i) : S ⊆ [n]∖{j}}, so it is already optimal within the method.
+[own argument, reviewed 2026-11-28]
+So any bound N ≥ c·2^{n−1} with c > 1 must use a property of ℤ_N that fails for (ℤ/2)^{n−1}, for
+example |G[2]| ≤ 2 (G[2] = {x : 2x = 0}).
+
+**A2 (lifting lemma).** Let h_0 = 0, h_1, …, h_{n−2} be a valid (n−1)-family in G. Then
+(0, h_0), …, (0, h_{n−2}), (1, 0) is a valid n-family in ℤ/2 × G.
+*Proof.* Let c ∈ L with min c ≥ −1 (all n coordinates); by −D = D this suffices. Write c_i for
+the old indices and c_* for the new element, so c_* + Σ c_i = 0 and
+Σ c_i (0, h_i) + c_*(1, 0) = 0. The first coordinate gives c_* even and ≥ −1, so c_* ∈ {0, 2, 4, …}.
+Put c'_0 = c_0 + c_* and c'_i = c_i for i ≥ 1. Then c' ≥ −1, Σ c' = 0 and
+Σ c'_i h_i = Σ c_i h_i + c_* h_0 = 0. By validity c' = 0. So c_i = 0 for i ≥ 1 and c_0 = −c_*.
+Since c_0 ≥ −1 and c_* ≥ 0 is even, c_* = 0. ∎ The n elements are distinct because the h_i are.
+[own argument, reviewed 2026-11-28]; checked by brute force in the cases below [numerical, exact]
+
+*Corollary A2′ (no analogue of Conjecture 1's order bound for ℤ/2 × ℤ_M when n is not a power of 2).* Let n ≥ 3, m′ := ⌊log₂(n−1)⌋ and
+M := 2^{n−1} − 2^{m′}. By [Fon26] Thm A (preprint, with the author's Lean proof, not re-checked
+here), {2^k − 1 : 0 ≤ k ≤ n−2} is valid mod M. With A2, ℤ/2 × ℤ_M carries a valid n-family of
+order 2^n − 2^{m′+1}. Compare the conjectured cyclic minimum 2^n − 2^{⌊log₂ n⌋}. We have
+m′ + 1 ≥ ⌊log₂ n⌋, with equality iff n is a power of 2. So the rank-2 order is strictly smaller
+unless n is a power of 2, where the two are equal. Also M is even, since 1 ≤ m′ < n−1, so
+ℤ/2 × ℤ_M is not cyclic and has |G[2]| = 4. [own argument, reviewed 2026-11-28], conditional on
+[preprint: Fon26, Thm A] for n ≥ 8 (for n = 3..7 the brute force below suffices).
+Brute-force check of the construction, enumerating all k with Σ k_i = n
+(`python -I search/min-modulus/groups.py lift`, which also checks A1) [numerical, exact]: valid in ℤ2×ℤ2, ℤ2×ℤ6, ℤ2×ℤ12, ℤ2×ℤ28, ℤ2×ℤ60 for n = 3..7
+(orders 4, 12, 24, 56, 120 against the conjectured 6, 12, 28, 60, 124).
+*Consequence.* A proof of Conjecture 1 cannot rely only on "G has rank ≤ 2" or "|G[2]| ≤ 4". It
+must use cyclicity more sharply. This does not rule out a constant-factor bound from such
+properties: ℤ/2 × ℤ_M still has order about 2^n.
+
+**A3 (numerics: least group orders).** `search/min-modulus/groups.py` (DFS over families with
+g_0 = 0, pruning invalid prefixes; every subfamily of a valid family is valid, since an invalidating
+c on a subfamily extends by zeros [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)]). It runs over every abelian group of
+order ≤ 31, given by invariant factors. Reproduce with `python -I search/min-modulus/groups.py 5 31`
+(n ≤ 5, orders ≤ 31; rerun 2026-11-28 with the output below). Least orders carrying a valid n-family:
+n = 3: 4 (ℤ2²), next 6 (ℤ6); n = 4: 8 (ℤ2³), next 12 (ℤ2×ℤ6 and ℤ12); n = 5: 16 (ℤ2⁴), next 24
+(ℤ2²×ℤ6 and ℤ2×ℤ12), and the first cyclic order is 28. So for n = 5 nothing of order 17–23
+carries a valid family, while order 24 does, but only for non-cyclic groups.
+[numerical, exact exhaustive search; Python, not Lean], reviewed 2026-11-28
+
+**Failed approaches (MM3).**
+- *Second anchor, or doubled weights.* Take the anchor family
+  U = {u_S = Σ_{i∈S}(e_j − e_i)}. Add W_k = {u_S + (e_j − e_k) : k ∈ S}, which has a −2 at k.
+  The pairs in W_k ∪ {u_T : k ∈ T} all differ by elements of D, but that union has only 2^{n−1}
+  elements. For k ∈ S and k ∉ T the pair (w_S, u_T), w_S := u_S + e_j − e_k, differs by
+  w_S − u_T = (|S| + 1 − |T|)e_j − 1_S + 1_T − e_k, whose k-entry is −2. If |T| ≥ |S| its
+  j-entry is ≤ 1 and so max ≤ 1: the difference lies in D and validity excludes the collision.
+  Only the pairs with |T| ≤ |S| − 1 escape D; there the j-entry is ≥ 2 and the only entry below
+  −1 is the single −2 at k, and validity does not exclude such vectors. Any family whose
+  differences stay in D is capped at 2^{n−1} by A1, so these families cannot help.
+  [own argument, unreviewed]
+- *Two anchors j ≠ k.* A collision x^{(j)}_S = x^{(k)}_T corresponds to
+  c = |S|e_j − |T|e_k − 1_S + 1_T. Once |S|, |T| ≥ 2 this has an entry ≥ 2 (at j) and an entry
+  ≤ −2 (at k), so it is not in D and validity does not control the overlap.
+  [own argument, unreviewed]
+
+**The gap (precise).** Within the distinct-values method (the Consequence of A1), proving
+N ≥ c·2^{n−1} with c > 1 needs a family F ⊆ L such that, for every valid family a_0, …, a_{n−1}
+in ℤ_N, the values Σ c_i a_i, c ∈ F, take at least c·2^{n−1} distinct values. By A1 some pairwise
+differences of F must then lie outside D, so validity alone does not separate those pairs. One
+natural route is to control the differences of one extra shape, the one arising in the first
+failed approach: d = d′ + e_j − e_k with d′ ∈ D and j ≠ k (equivalently d = d″ − 2e_k with
+d″ = d′ + e_j + e_k, d′ ∈ D); Σ d_i = 0, so d is a difference of two elements of L. The pair collides iff
+Σ d_i a_i ≡ 0, i.e. Σ d′_i a_i ≡ a_k − a_j (mod N), a translation-invariant relation, and such
+collisions must occur for only a few pairs. An input that fails for (ℤ/2)^{n−1} is needed for this, for example one using cyclicity such
+as |G[2]| ≤ 2. The natural candidate is that 2x = 0 has at most two solutions in ℤ_N. It plausibly drives the additive
++⌈n/gcd(2, N)⌉ − 1 claimed in L3 (s66lem), whose proof was not read. But
+Σ d′_i a_i ≡ a_k − a_j is a different relation, and no mechanism was found that bounds the number
+of such collisions by o(2^{n−1}). [own argument, unreviewed] Not attempted: L4's Fourier/MGF method (its paper was
+not read); a 2-torsion-sensitive version of Inal's argument.
+
 ## Review
 
 - **2026-11-27.** Two independent reviewers (mathematics; claims and citations).
@@ -287,6 +392,56 @@ sets containing 0 (translation, Setting) and all multiplicity vectors.
     without a line for every N and a SUMMARY is invalid.
   - The reviewer checked the symmetry step independently and found it sound; its label is now
     `[own argument, reviewed 2026-11-28]` in the Claims table and LEDGER MM2.
+- **2026-11-28, /review of Attack on #88** (two fresh reviewers: mathematics M, claims C). Each
+  finding was checked against the text before fixing; none was rebutted.
+  - M1 (blocking; gap's extra shape d′ − 2e_k has Σ d = −2, so it is not a difference in L, and
+    the relation Σ d′_i a_i ≡ 2a_k is not translation-invariant): fixed; the shape is now
+    d′ + e_j − e_k with d′ ∈ D (equivalently d″ − 2e_k with d″ = d′ + e_j + e_k), which is what failed approach
+    1 produces, and the collision relation is Σ d′_i a_i ≡ a_k − a_j.
+  - M2 ("it suffices to control …" not argued): fixed; now "One natural route is to control …".
+  - M3 (gap assumes the distinct-values method silently, "stay distinct" vs "few collisions"):
+    fixed; the gap opens "Within the distinct-values method" and asks for at least c·2^{n−1}
+    distinct values.
+  - M4 (failed approach 1, difference and D-membership misstated): fixed; the difference is
+    (|S|+1−|T|)e_j − 1_S + 1_T − e_k (k ∈ S ∖ T); for |T| ≥ |S| it lies in D (max ≤ 1); only
+    |T| ≤ |S| − 1 escapes D, and there the single −2 at k is the only entry below −1.
+  - M5 (two anchors, "entries ≤ −2 in both signs"): fixed; now "an entry ≥ 2 (at j) and an entry
+    ≤ −2 (at k)" (checked: j-entry |S| + [j ∈ T], k-entry −|T| − [k ∈ S]).
+  - M6/C2 ("Conjecture 1 fails for non-cyclic rank-2 groups" overstates): fixed in the Outcome,
+    the A2′ heading, the Claims row and LEDGER; now "the order bound of Conjecture 1 has no
+    analogue for ℤ/2 × ℤ_M when n is not a power of 2 (equal when it is)", conditional on
+    [preprint: Fon26, Thm A] for n ≥ 8, brute force for n = 3..7.
+  - M7 (A2 uses c_* ≥ −1 unstated): fixed; the proof starts "Let c ∈ L with min c ≥ −1 (all n
+    coordinates); by −D = D this suffices."
+  - M8 ("cannot beat 2^{n−1} by a constant factor" weaker than A1): fixed; Outcome now says such
+    arguments cannot give any bound above 2^{n−1}.
+  - C1 (LEDGER MM3 and failed-approach entry drop the condition): fixed; both now state A2′ is
+    conditional on [preprint: Fon26, Thm A], brute force n = 3..7 [numerical, exact].
+  - C3 (label "negative result" not allowed): fixed; label [own argument, unreviewed], "negative
+    result" moved into the claim text.
+  - C4 (A3 reproduction command missing): fixed; `python -I search/min-modulus/groups.py 5 31`
+    added (rerun 2026-11-28, output matches A3), and the `lift` command added at A1 (it was
+    already at A2′).
+  - C5 (subfamily claim unlabelled): fixed; labelled [own argument, unreviewed] with the reason
+    (an invalidating c on a subfamily extends by zeros).
+  - Both reviewers checked A1, the A1 barrier, A2, A2′ and the A3 numerics and found them correct;
+    those labels are now "reviewed 2026-11-28". The restated gap, the failed approaches and the
+    subfamily remark stay unreviewed.
+  - Reviewer-loop comment on PR #116 (sha 8e40670), findings answered 2026-11-28; none rebutted.
+  - P1 (blocking; "equivalently d″ − 2e_k with Σ d″ = 2" is vacuous): fixed; now
+    "d″ = d′ + e_j + e_k, d′ ∈ D", here and in the M1 entry above.
+  - P2 (blocking; A2′ heading overclaims for n a power of 2): fixed; heading, Claims row A2′ and
+    LEDGER MM3 now restrict the "no analogue" clause to n not a power of 2.
+  - P3 (blocking; "a cyclic-only input is needed" not implied by A1, A2′): fixed; now "an input
+    that fails for (ℤ/2)^{n−1}, for example one using cyclicity such as |G[2]| ≤ 2", in the gap,
+    LEDGER MM3 and the LEDGER failed-approaches bullet.
+  - P4 (A3 labels inconsistent): fixed; the reviewer checked the subfamily lemma, so it is now
+    [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)].
+  - P5 (claim about unread L3): fixed; "the definition as reported for L3".
+  - P6 (LEDGER omits "for n ≥ 8"): fixed in LEDGER MM3 and the failed-approaches bullet.
+  - Reviewer-loop comment on PR #116 (sha 12b5429), answered 2026-11-28; not rebutted.
+  - Q1 (blocking; the PR body's A2′ bullet still says "no analogue" without "for n not a power
+    of 2"): fixed in the PR body. The notes and LEDGER already carried the restriction.
 
 ## Log
 
@@ -308,3 +463,10 @@ sets containing 0 (translation, Setting) and all multiplicity vectors.
   248 (N4). [numerical, exact exhaustive search; Rust, not Lean]
 - **2026-11-28.** Answered the reviewer-loop comment on PR #100 (F1–F4 in Review); search files
   moved to `search/min-modulus/`; symmetry step relabelled reviewed.
+- **2026-11-28.** /attack on #88 (MM3), branch `agent/ndesmo/min-modulus-lb-attack`. No improved
+  general bound; negative result with the barrier A1, the lifting lemma A2 and Corollary A2′
+  (rank-2 groups beat the conjectured cyclic minimum for n not a power of 2), and numerics A3
+  (`search/min-modulus/groups.py`). Proofs [own argument, unreviewed].
+- **2026-11-28.** /review of Attack on #88 (M1–M8, C1–C5 in Review); gap restated; A1, A2, A2′
+  relabelled reviewed 2026-11-28.
+- **2026-11-28.** Answered the reviewer-loop comment on PR #116 (P1–P6 in Review).

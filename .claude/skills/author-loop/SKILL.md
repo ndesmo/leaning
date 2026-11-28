@@ -40,12 +40,30 @@ work, leave all state in files and PRs, then schedule the next wakeup.
 copy.
 
 **Conflicts with main.** For each of your open PRs, check `gh pr view <n> --json mergeable`. If it
-is `CONFLICTING`, CI cannot run and the PR cannot merge:
+is `CONFLICTING`, CI cannot run and the PR cannot merge. GitHub computes this lazily, so the first
+answer is often `UNKNOWN`: wait about 10 seconds and ask again, up to 3 times, and never read
+`UNKNOWN` as no conflict. On a conflict:
 - check out its branch from origin (above);
 - `git merge origin/main`, then resolve each conflict by keeping both sides' intent (usually main's
   structure plus the PR's new content);
 - check the result with `git diff origin/main`: only the PR's intended changes may differ;
 - commit, push, and comment on the PR with what you resolved.
+
+That is the whole iteration. Go to step 5.
+
+**Failing CI.** For each of your open PRs, check
+`gh pr view <n> --json statusCheckRollup`. If any check's conclusion is `FAILURE`, the PR cannot
+merge:
+- read the failure: `gh run view <run id> --log-failed`, where the run id is in the check's
+  `detailsUrl`;
+- check out its branch from origin (above), and fix the cause in the PR's own files. Never weaken
+  or skip a check, and never edit CI;
+- rerun the failing check locally (for example `.claude/skills/lean-check/check-pages.ps1`, or
+  `/lean-check`), then commit and push;
+- comment on the PR with what failed and how you fixed it.
+
+If the failure is not caused by the PR (it also fails on main), don't change the PR: file one
+`follow-up` issue for it, unless one is already open, and go on.
 
 That is the whole iteration. Go to step 5.
 

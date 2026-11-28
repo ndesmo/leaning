@@ -98,6 +98,9 @@ Then:
   If it changes `docs/`, say that merging publishes it.
 - **Branch.** Open it from a branch cut from `explore/<slug>`, or from that branch itself.
 - **Follow-ups.** File them as issues labelled `follow-up`, never `approved`.
+- **Keep it mergeable.** At the start of every pass, before attacking, check your open PRs for
+  conflicts with main, failing CI and reviewer-loop findings, and handle them exactly as
+  `/author-loop` step 2 says.
 
 ## 7. End the pass
 

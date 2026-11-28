@@ -87,10 +87,15 @@ def log(msg: str) -> None:
             pass
 
 
+# The supervisor runs under pythonw (no console), where each console program it starts would open a
+# visible window. CREATE_NO_WINDOW gives it a hidden console, which its own children inherit.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def run(cmd: list[str], cwd: Path | None = None, timeout: float | None = None,
         env: dict | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
-                          errors="replace", timeout=timeout, env=env)
+                          errors="replace", timeout=timeout, env=env, creationflags=NO_WINDOW)
 
 
 def git(wt: Path, *args: str) -> subprocess.CompletedProcess:

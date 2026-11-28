@@ -918,6 +918,21 @@ k ≤ 100" now says its completeness rests on A6.4 [own argument, unreviewed]. (
 "Where" now includes A7.6. Labels unchanged: A7.6 stays [own argument, unreviewed] until the
 reviewer loop has passed it.
 
+### 2026-11-28: proof page, Theorem 11 (A7.6, #111), `/review` (two independent subagents)
+
+Mathematics: no errors in Theorem 11 or the revised open lists (Steps 1–8, the overlap with
+Theorems 6 and 9, the case lists re-run with `wc_sbr_check.py 2 3 3 5 7 11`, and the open k ≤ 100:
+36, 48, 72, 80, 96, 100). Claims and Lean: no Lean name in the changed text; Theorem 11 is never
+sold as Lean-checked; numbers agree with LEDGER WC1a. Findings: (1) both reviewers: the page's
+evidence labels said "reviewed" while the notes and ledger label A7.6 [own argument, unreviewed].
+Fixed: the page's labels now read "Own argument, not checked in Lean", and the abstract and index
+card drop "reviewed"; the Review section of the page keeps the fact of the 28 November review.
+Aligning the notes' stale labels is #108. (2) Index chip "One case own argument" undersold a
+family. Fixed: "Theorem 11 own argument, not yet in Lean", and the card now says A7.6 adds k =
+s^b r with b ≥ 3, s ∣ r − 1, r > s^b (the b ≤ 2 part is already in Lean). (3) "20 such k between
+24 and 513" not checkable from the repo. Rebutted: the runs are listed as commands in the Log entry
+of the A7.6 attack (2026-11-28).
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1025,3 +1040,4 @@ reviewer loop has passed it.
   `python -I search/weakly-consecutive/wc_sbr_check.py 2 3 3 5 7 11 13 17 19 23 29 31`, `… 2 4 3 5 7 11 13 17`,
   `… 2 5 3`, `… 3 3 7 13 19` (each under a minute).
 - 2026-11-28: `/review` of A7.6: no blocking findings, seven wording fixes (Review section).
+- 2026-11-28: proof page updated with A7.6 as Theorem 11 and the narrowed open set (#111); `/review`: no mathematical errors, two wording fixes, one rebuttal (Review section).

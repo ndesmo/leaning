@@ -149,4 +149,192 @@ theorem conjecture_5_2_two_pow_mul_r {r b : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) 
   exact reduce hr Nat.prime_two hk hk0
     (fun τ hτ hp1 hpk hd' => not_interior hr hr2 hb hr3 hk hτ hk0 hp1 hpk hd') σ h
 
+/-! ### A7.7 (ii): `k = 48, 112, 208` -/
+
+/-- The position `q` of the value `v`, with the window lemma at `q` and the class lemma for
+`T_v`. -/
+lemma val_pos (h : IsWeaklyConsecutive σ) {v : ℕ} (hv2 : 2 ≤ v) (hvk : v ≤ k) :
+    ∃ q : Fin k, (σ q : ℕ) + 1 = v ∧ k % v < (q : ℕ) % v + 1 ∧
+      ∀ j : Fin k, (j : ℕ) % v = (q : ℕ) % v → v ∣ (σ j : ℕ) + 1 := by
+  refine ⟨σ.symm ⟨v - 1, by omega⟩, val_symm σ (by omega) hvk, ?_, ?_⟩
+  · exact window_mod h _ hv2 hvk (by rw [val_symm σ (by omega) hvk])
+  · exact fun j hj => cls h (by omega) hvk (by rw [val_symm σ (by omega) hvk]) j hj
+
+/-- If `m` divides `σ(i)` and `σ(q)`, then `q ≡ i (mod m)` (class lemma A6.0 (a)). -/
+lemma mod_eq_of_val (h : IsWeaklyConsecutive σ) {m : ℕ} (hm1 : 1 ≤ m) (hmk : m ≤ k) {i q : Fin k}
+    (hi : m ∣ (σ i : ℕ) + 1) (hq : m ∣ (σ q : ℕ) + 1) : (q : ℕ) % m = (i : ℕ) % m :=
+  (class_of_mem h hm1 hmk hi q).mp hq
+
+/-- Step 6 of A7.7 (ii), `k = 48` (`r = 3`): an interior `1` with `σ(48) = 3` is impossible. -/
+lemma not_48 (hk : k = 48) (h : IsWeaklyConsecutive σ) (hk0 : 0 < k)
+    (hp1 : 1 < (σ.symm ⟨0, hk0⟩ : ℕ) + 1) (hpk : (σ.symm ⟨0, hk0⟩ : ℕ) + 1 < k)
+    (hd' : (σ ⟨k - 1, by omega⟩ : ℕ) + 1 = 3) : False := by
+  have h2d := two_dvd_first (r := 3) (b := 4) Nat.prime_three (by rw [hk]; norm_num) h hk0 hp1 hpk hd'
+  subst hk
+  have hT2 : ∀ j : Fin 48, (j : ℕ) % 2 = 0 → 2 ∣ (σ j : ℕ) + 1 := fun j hj =>
+    cls h (m := 2) (by norm_num) (by norm_num) (i := ⟨0, hk0⟩) h2d j (by simp only; omega)
+  have hl3 : 3 ∣ (σ ⟨48 - 1, by omega⟩ : ℕ) + 1 := by rw [hd']
+  -- `T_9 ⊆ T_3 = {3, 6, …}` has least element 6 or 9 (1-indexed).
+  obtain ⟨q9, hq9v, hq9w, hT9⟩ := val_pos h (v := 9) (by norm_num) (by norm_num)
+  have hq93 := mod_eq_of_val h (m := 3) (by norm_num) (by norm_num) hl3 (by rw [hq9v]; norm_num)
+  simp only at hq93
+  by_cases e9 : (q9 : ℕ) % 9 = 8
+  · -- `T_9 = {9, 18, …, 45}`: position 45 lies in `T_18`, but `48 mod 18 = 12 ≥ 48 + 1 − 45`.
+    have h2 := hT2 ⟨44, by norm_num⟩ (by simp only)
+    have h9 := hT9 ⟨44, by norm_num⟩ (by simp only; omega)
+    have := (win h ⟨44, by norm_num⟩ (m := 18) (by norm_num) (by omega)).2.2
+    simp only at this
+    omega
+  · -- `T_9 = {6, 15, …}`, so `T_27 = {24}`.
+    obtain ⟨q27, hq27v, hq27w, -⟩ := val_pos h (v := 27) (by norm_num) (by norm_num)
+    have hq279 := mod_eq_of_val h (m := 9) (by norm_num) (by norm_num) (i := q9) (by rw [hq9v])
+      (by rw [hq27v]; norm_num)
+    have hq27 : (q27 : ℕ) = 23 := by have := q27.isLt; omega
+    obtain ⟨q5, -, hq5w, hT5⟩ := val_pos h (v := 5) (by norm_num) (by norm_num)
+    by_cases e5 : (q5 : ℕ) % 5 = 4
+    · -- `5 ∈ T_5`: position 15 lies in `T_2 ∩ T_5 ∩ T_9`, so `90 ∣ σ(15) ≤ 48`.
+      have h2 := hT2 ⟨14, by norm_num⟩ (by simp only)
+      have h5 := hT5 ⟨14, by norm_num⟩ (by simp only; omega)
+      have h9 := hT9 ⟨14, by norm_num⟩ (by simp only; omega)
+      have := (σ ⟨14, by norm_num⟩).isLt
+      omega
+    · -- `4 ∈ T_5`: position 24 lies in `T_5 ∩ T_27`, but `σ(24) = 27`.
+      have h5 := hT5 q27 (by omega)
+      omega
+
+/-- The case `T_3 = {3, 6, …}` of steps 7–8 of A7.7 (ii): for `k ≡ 4 (mod 6)`, with `T_2` the
+odd positions, position `k − 1` lies in `T_6`, against the window lemma. -/
+lemma not_T3_zero (h : IsWeaklyConsecutive σ) (hk0 : 0 < k) (hk6 : k % 6 = 4)
+    (h2d : 2 ∣ (σ ⟨0, hk0⟩ : ℕ) + 1) {q : Fin k} (hq : 3 ∣ (σ q : ℕ) + 1)
+    (hq2 : (q : ℕ) % 3 = 2) : False := by
+  have h2 := cls h (m := 2) (by norm_num) (by omega) (i := ⟨0, hk0⟩) h2d ⟨k - 2, by omega⟩
+    (by simp only; omega)
+  have h3 := cls h (m := 3) (by norm_num) (by omega) hq ⟨k - 2, by omega⟩ (by simp only; omega)
+  have := (win h ⟨k - 2, by omega⟩ (m := 6) (by norm_num) (by omega)).2.2
+  simp only at this
+  omega
+
+/-- Step 7 of A7.7 (ii), `k = 112` (`r = 7`): an interior `1` with `σ(112) = 7` is impossible. -/
+lemma not_112 (hk : k = 112) (h : IsWeaklyConsecutive σ) (hk0 : 0 < k)
+    (hp1 : 1 < (σ.symm ⟨0, hk0⟩ : ℕ) + 1) (hpk : (σ.symm ⟨0, hk0⟩ : ℕ) + 1 < k)
+    (hd' : (σ ⟨k - 1, by omega⟩ : ℕ) + 1 = 7) : False := by
+  have h2d := two_dvd_first (r := 7) (b := 4) (by norm_num) (by rw [hk]; norm_num) h hk0 hp1 hpk hd'
+  have hdk := first_dvd h hk0
+  subst hk
+  have hT2 : ∀ j : Fin 112, (j : ℕ) % 2 = 0 → 2 ∣ (σ j : ℕ) + 1 := fun j hj =>
+    cls h (m := 2) (by norm_num) (by norm_num) (i := ⟨0, hk0⟩) h2d j (by simp only; omega)
+  have hT7 : ∀ j : Fin 112, (j : ℕ) % 7 = 6 → 7 ∣ (σ j : ℕ) + 1 := fun j hj =>
+    cls h (m := 7) (by norm_num) (by norm_num) (i := ⟨112 - 1, by omega⟩) (by rw [hd']) j
+      (by simp only; omega)
+  obtain ⟨q3, hq3v, hq3w, hT3⟩ := val_pos h (v := 3) (by norm_num) (by norm_num)
+  have hq30 : (q3 : ℕ) % 3 ≠ 0 := by
+    intro e
+    have := dvd_trans (hT3 ⟨0, hk0⟩ (by simp only; omega)) hdk
+    omega
+  by_cases hq32 : (q3 : ℕ) % 3 = 2
+  · exact not_T3_zero h hk0 (by norm_num) h2d (by rw [hq3v]) hq32
+  -- `T_3` is the class of 2 mod 3; `T_9 ⊆ T_3` has least element 5 or 8 (1-indexed).
+  obtain ⟨q9, hq9v, hq9w, hT9⟩ := val_pos h (v := 9) (by norm_num) (by norm_num)
+  have hq93 := mod_eq_of_val h (m := 3) (by norm_num) (by norm_num) (i := q3) (by rw [hq3v])
+    (by rw [hq9v]; norm_num)
+  -- Positions 77 (class 5 mod 9) and 35 (class 8 mod 9) are odd multiples of 7.
+  rcases (show (q9 : ℕ) % 9 = 4 ∨ (q9 : ℕ) % 9 = 7 by omega) with e | e
+  · have h2 := hT2 ⟨76, by norm_num⟩ (by simp only)
+    have h7 := hT7 ⟨76, by norm_num⟩ (by simp only)
+    have h9 := hT9 ⟨76, by norm_num⟩ (by simp only; omega)
+    have := (σ ⟨76, by norm_num⟩).isLt
+    omega
+  · have h2 := hT2 ⟨34, by norm_num⟩ (by simp only)
+    have h7 := hT7 ⟨34, by norm_num⟩ (by simp only)
+    have h9 := hT9 ⟨34, by norm_num⟩ (by simp only; omega)
+    have := (σ ⟨34, by norm_num⟩).isLt
+    omega
+
+/-- Step 8 of A7.7 (ii), `k = 208` (`r = 13`): an interior `1` with `σ(208) = 13` is
+impossible. -/
+lemma not_208 (hk : k = 208) (h : IsWeaklyConsecutive σ) (hk0 : 0 < k)
+    (hp1 : 1 < (σ.symm ⟨0, hk0⟩ : ℕ) + 1) (hpk : (σ.symm ⟨0, hk0⟩ : ℕ) + 1 < k)
+    (hd' : (σ ⟨k - 1, by omega⟩ : ℕ) + 1 = 13) : False := by
+  have h2d := two_dvd_first (r := 13) (b := 4) (by norm_num) (by rw [hk]; norm_num) h hk0 hp1 hpk hd'
+  have hdk := first_dvd h hk0
+  subst hk
+  have hT2 : ∀ j : Fin 208, (j : ℕ) % 2 = 0 → 2 ∣ (σ j : ℕ) + 1 := fun j hj =>
+    cls h (m := 2) (by norm_num) (by norm_num) (i := ⟨0, hk0⟩) h2d j (by simp only; omega)
+  have hT13 : ∀ j : Fin 208, (j : ℕ) % 13 = 12 → 13 ∣ (σ j : ℕ) + 1 := fun j hj =>
+    cls h (m := 13) (by norm_num) (by norm_num) (i := ⟨208 - 1, by omega⟩) (by rw [hd']) j
+      (by simp only; omega)
+  obtain ⟨q3, hq3v, hq3w, hT3⟩ := val_pos h (v := 3) (by norm_num) (by norm_num)
+  have hq30 : (q3 : ℕ) % 3 ≠ 0 := by
+    intro e
+    have := dvd_trans (hT3 ⟨0, hk0⟩ (by simp only; omega)) hdk
+    omega
+  by_cases hq32 : (q3 : ℕ) % 3 = 2
+  · exact not_T3_zero h hk0 (by norm_num) h2d (by rw [hq3v]) hq32
+  -- `T_3` is the class of 2 mod 3; `T_9 ⊆ T_3` has least element 2, 5 or 8 (1-indexed).
+  obtain ⟨q9, hq9v, hq9w, hT9⟩ := val_pos h (v := 9) (by norm_num) (by norm_num)
+  have hq93 := mod_eq_of_val h (m := 3) (by norm_num) (by norm_num) (i := q3) (by rw [hq3v])
+    (by rw [hq9v]; norm_num)
+  rcases (show (q9 : ℕ) % 9 = 1 ∨ (q9 : ℕ) % 9 = 4 ∨ (q9 : ℕ) % 9 = 7 by omega) with e | e | e
+  · -- Position 65 (class 2 mod 9) is an odd multiple of 13: `234 ∣ σ(65) ≤ 208`.
+    have h2 := hT2 ⟨64, by norm_num⟩ (by simp only)
+    have h13 := hT13 ⟨64, by norm_num⟩ (by simp only)
+    have h9 := hT9 ⟨64, by norm_num⟩ (by simp only; omega)
+    have := (σ ⟨64, by norm_num⟩).isLt
+    omega
+  · -- Class 5 mod 9: `T_27` has least element 23; position 23 lies in `T_54`, but
+    -- `208 mod 54 = 46 ≥ 23`.
+    obtain ⟨q27, hq27v, hq27w, hT27⟩ := val_pos h (v := 27) (by norm_num) (by norm_num)
+    have hq279 := mod_eq_of_val h (m := 9) (by norm_num) (by norm_num) (i := q9) (by rw [hq9v])
+      (by rw [hq27v]; norm_num)
+    have h2 := hT2 ⟨22, by norm_num⟩ (by simp only)
+    have h27 := hT27 ⟨22, by norm_num⟩ (by simp only; omega)
+    have := (win h ⟨22, by norm_num⟩ (m := 54) (by norm_num) (by omega)).2.1
+    simp only at this
+    omega
+  · -- Position 143 (class 8 mod 9) is an odd multiple of 13.
+    have h2 := hT2 ⟨142, by norm_num⟩ (by simp only)
+    have h13 := hT13 ⟨142, by norm_num⟩ (by simp only)
+    have h9 := hT9 ⟨142, by norm_num⟩ (by simp only; omega)
+    have := (σ ⟨142, by norm_num⟩).isLt
+    omega
+
+/-- **A7.7 (ii)** (`notes/weakly-consecutive.md`, Attack ideas A7.7). "(ii) The same holds for
+k = 48, 112 and 208": every WCS of length `k ∈ {48, 112, 208}` has σ(1) = 1 or σ(k) = 1. -/
+theorem conjecture_5_2_48_112_208 (hk : k = 48 ∨ k = 112 ∨ k = 208)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, by omega⟩ = ⟨0, by omega⟩ ∨ σ ⟨k - 1, by omega⟩ = ⟨0, by omega⟩ := by
+  have hk0 : 0 < k := by omega
+  rcases hk with hk | hk | hk
+  · exact reduce (r := 3) (s := 2) (b := 4) Nat.prime_three Nat.prime_two
+      (by rw [hk]; norm_num) hk0 (fun τ hτ hp1 hpk hd' => not_48 hk hτ hk0 hp1 hpk hd') σ h
+  · exact reduce (r := 7) (s := 2) (b := 4) (by norm_num) Nat.prime_two
+      (by rw [hk]; norm_num) hk0 (fun τ hτ hp1 hpk hd' => not_112 hk hτ hk0 hp1 hpk hd') σ h
+  · exact reduce (r := 13) (s := 2) (b := 4) (by norm_num) Nat.prime_two
+      (by rw [hk]; norm_num) hk0 (fun τ hτ hp1 hpk hd' => not_208 hk hτ hk0 hp1 hpk hd') σ h
+
+/-- **A7.7, Corollary** (`notes/weakly-consecutive.md`, Attack ideas A7.7). "Conjecture 5.2 holds
+for every k = 16r, r an odd prime: r ≥ 17 by A7.6 (i) (r > 16 = 2^4), r ∈ {5, 11} by (i),
+r ∈ {3, 7, 13} by (ii)." -/
+theorem conjecture_5_2_sixteen_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : k = 16 * r)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, by have := hr.pos; omega⟩ = ⟨0, by have := hr.pos; omega⟩ ∨
+      σ ⟨k - 1, by have := hr.pos; omega⟩ = ⟨0, by have := hr.pos; omega⟩ := by
+  by_cases hr16 : r < 16
+  · have hsmall : r = 3 ∨ r = 5 ∨ r = 7 ∨ r = 11 ∨ r = 13 := by
+      have := hr.two_le
+      interval_cases r <;> first | omega | (exfalso; norm_num at hr)
+    rcases hsmall with rfl | rfl | rfl | rfl | rfl
+    · exact conjecture_5_2_48_112_208 (by omega) σ h
+    · exact conjecture_5_2_two_pow_mul_r (b := 4) hr hr2 (by norm_num) (by norm_num)
+        (by rw [hk]; norm_num) σ h
+    · exact conjecture_5_2_48_112_208 (by omega) σ h
+    · exact conjecture_5_2_two_pow_mul_r (b := 4) hr hr2 (by norm_num) (by norm_num)
+        (by rw [hk]; norm_num) σ h
+    · exact conjecture_5_2_48_112_208 (by omega) σ h
+  · have hr16' : 2 ^ 4 < r := by
+      have : r ≠ 16 := by rintro rfl; norm_num at hr
+      norm_num; omega
+    exact conjecture_5_2_s_pow_mul_r hr Nat.prime_two hr2 (by norm_num) hr16'
+      (by rw [hk]; norm_num) σ h
+
 end WeaklyConsecutive2BR

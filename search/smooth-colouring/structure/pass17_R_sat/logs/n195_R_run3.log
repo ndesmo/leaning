@@ -7321,3 +7321,4 @@ n=195 (p,q,r)=(3,5,13) alllarge=False onlyC=False onlyD=False split=2 tasks=9435
 [7320/7813] task 8937 ((3, 5, 1), (0, 10, 9)) UNSAT  1647.6s (elapsed 11802s)
 [7321/7813] task 8947 ((3, 5, 1), (0, 15, 6)) UNSAT  1044.9s (elapsed 11814s)
 [7322/7813] task 8945 ((3, 5, 1), (0, 15, 4)) UNSAT  1249.2s (elapsed 11837s)
+[7323/7813] task 8943 ((3, 5, 1), (0, 15, 2)) UNSAT  1704.6s (elapsed 12210s)

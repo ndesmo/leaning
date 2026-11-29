@@ -55,7 +55,9 @@ def m10n47 : List (List Bool) := ([0, 140737488355327, 105570296070144, 87789131
 
 theorem good_m10n47 : Good 10 47 m10n47 := by decide
 
-/-- The m = 9 certificate is perfect: 36 distinct distances, all in 1..36. -/
-theorem perfect_m9n36 : (dists m9n36).length = 36 := by decide
+/-- The m = 9 certificate is perfect: `dists m9n36` has length 36 and contains every value in
+1..36 (so, by counting, each exactly once). -/
+theorem perfect_m9n36 :
+    (dists m9n36).length = 36 ∧ ∀ k ∈ List.range' 1 36, k ∈ dists m9n36 := by decide
 
 end DistinctDistanceCube

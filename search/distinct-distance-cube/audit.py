@@ -1,7 +1,8 @@
 """Independent audit of every certificate (written from the definition, shares no code with the searches).
 A set of m bit strings of length n is good if all C(m,2) Hamming distances are distinct.
-usage: python audit.py   (prints one line per set; exits nonzero on any failure)"""
-import re, sys, itertools
+usage: python audit.py   (from any directory; prints one line per set; exits nonzero on any failure)"""
+import re, sys, itertools, os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 def ham(x, y): return sum(a != b for a, b in zip(x, y))
 def check(pts):
     n = len(pts[0]); assert all(len(p) == n and set(p) <= set('01') for p in pts)

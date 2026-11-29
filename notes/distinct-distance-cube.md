@@ -68,7 +68,7 @@ Strategies run:
   `9 36`), `python model10.py 10 47 900 20`; check with `python check.py found_9_36.txt`.
 - **B. Lateral: Sidon sets mod an even modulus** (`singer/`, argument `singer/ARGUMENT.txt`).
   The cycle C_M (M even) embeds isometrically in Q_{M/2}; a Sidon set mod M has distinct circular
-  distances. So N(m) ≤ M/2 for any m-element Sidon set mod an even M. Bose–Chowla (q odd prime
+  distances. So N(m) ≤ M/2 for any m-element Sidon set mod an even M. Bose 1942 (q odd prime
   power, M = q² − 1) gives N(q) ≤ (q² − 1)/2 = C(q,2) + (q − 1)/2, and with prime gaps
   (Baker–Harman–Pintz) **N(m) = m²/2 + O(m^1.525)**, so N(m) = (1/2 + o(1)) m² (sub-target (c)).
   Equivalently rainbow sets of size (√2 − o(1))√n exist in F_2^n, matching the counting bound and
@@ -122,3 +122,20 @@ Next ideas, ranked:
 4. m = 11..13 at n = L(m) by strategy A, to push the N = L evidence.
 
 Yield: yes
+
+## Review
+
+### 2026-11-29: /review of `search/distinct-distance-cube/FINDINGS.md` (pass 1)
+
+Two fresh reviewers (mathematics; claims and Lean), then one re-review of the changed sections.
+No blocking finding. Every step of Claims 1–4 was re-derived; the certificates were re-decoded and
+re-checked; Bose's set was rebuilt for q = 3..37.
+Fixed (all wording or labels): "Bose–Chowla" → Bose 1942 with its exact statement; evidence labels
+added on Claim 2 (Lean only for m = 6..10; lower bound own argument; L values numerical), the
+Golomb lengths (OEIS A003022), the m = 2..5 rulers, the L(m) values and the BBR25 quote (HTML
+transcription); certificate-to-file mapping made explicit; `audit.py` now runs from any directory
+and "115 sets" is limited to the files it lists; "standard" on C_M ⊂ Q_{M/2} replaced by "well
+known, proved here"; prime number theorem noted as enough for the o(1) statement; Open now lists
+the incomplete novelty search and the error term. Lean: `perfect_m9n36` strengthened to "length 36
+and every value 1..36 occurs" (was length only; re-checked CLEAN) and its docstring matched;
+Claim 3 labelled "[Lean + one-line counting step]". Rebutted: none.

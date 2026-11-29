@@ -47,8 +47,8 @@
         Theorem 11 is a written argument only; it is not in Lean.</dd>
       <dt>Lean</dt>
       <dd>Five source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
-        <code>WeaklyConsecutiveSlice.lean</code> (7) and <code>WeaklyConsecutiveS2R.lean</code> (8), none using <code>sorry</code>. The axiom check
-        (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms; no native_decide.
+        <code>WeaklyConsecutiveSlice.lean</code> (7) and <code>WeaklyConsecutiveS2R.lean</code> (8), none using <code>sorry</code>. <code>#print axioms</code> shows only the standard axioms
+        (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; a few lemmas use only some of them); no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code>,
@@ -759,8 +759,8 @@ theorem wcs_count_le_16 (k : ℕ) (hk : 1 ≤ k) (hk16 : k ≤ 16) :
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSlice.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSlice.lean</code></a>
       (Lemma 5, Theorem 6, Corollary 7) and
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveS2R.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveS2R.lean</code></a>
-      (Theorem 9, Corollary 10). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
-      shows only the standard axioms. Positions and values are 0-indexed in Lean: \(\sigma(1) = 1\) is <code>σ ⟨0, _⟩ = ⟨0, _⟩</code>.
+      (Theorem 9, Corollary 10). All lemmas and theorems are proved without <code>sorry</code>, and <code>#print axioms</code>
+      shows only the standard axioms (some lemmas use a subset of them). Positions and values are 0-indexed in Lean: \(\sigma(1) = 1\) is <code>σ ⟨0, _⟩ = ⟨0, _⟩</code>.
       Theorems 4, 6 and 9 and Corollary 10 are proved for all \(k\) of the stated form, not by computation
       (Corollary 10 uses Theorem 8 for \(k = 12\)). Theorem 11 is not in Lean. Nothing enters as a
       hypothesis: the only thing taken from [GSK24] is Definition 1.1, stated above.

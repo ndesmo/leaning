@@ -23,6 +23,10 @@ everything else.
 - **A credible mathematics factory comes first.** Broad expansion waits until the factory produces
   and maintains results with little owner time, and at least one result has been confirmed from
   outside the project (vision section 1).
+- **Outside confirmation leads.** It is the only test of a discovery, so 0.6 comes first in
+  Phase 0, and its answer steers which problems get the most work.
+- **Significance before volume, few rules, measured owner time** (vision principles 5, 12, 14):
+  items 0.10 to 0.12.
 - **Fix the owner bottleneck first, safely.** The owner approves and merges everything today, so
   the first phase after hardening is merging without the owner, with its safety net (reviewer
   rules, auditor, corrections) built before the merging itself.
@@ -36,18 +40,23 @@ everything else.
 
 Small changes that remove today's sources of manual fixes, and two checks the rest depends on.
 "Owner" marks items only the owner can do (CI files, repository settings, outside enquiries).
+**Order:** 0.6 first; then 0.1 and the memory split (2.2, brought forward because shared files
+cause most merge conflicts); then the rest.
 
 | Item | What | Depends on | Done when |
 |---|---|---|---|
 | 0.1 Merge queue (owner) | Enable GitHub's merge queue on `main`, with the `lean` check required; add the `merge_group` trigger to the CI workflow | — | Two green PRs can no longer break `main` together |
-| 0.2 Popup index without churn (owner) | Build `lean-index.json` during deployment instead of committing it, by deploying Pages from an Actions workflow | — | Lean PRs no longer need to regenerate the index |
+| 0.2 Popup index without churn (owner) | Build `lean-index.json` during deployment instead of committing it, by deploying Pages from an Actions workflow | — | **Done** (#156, #157): the Pages workflow builds the index |
 | 0.3 Supervisor without console windows | PR #131 | — | Merged; supervisor restarted |
 | 0.4 Usage pacing | Record per-role spending against the weekly allowance for a week; set default caps from the data | — | Defaults in `tools/agents.py` come from a measured week |
 | 0.5 Plan terms (owner) | Check whether personal AI plans may run unattended agents continuously and contribute to a shared project; record the answer and its date in the vision | — | The participation model in vision 6.2 is confirmed or changed |
-| 0.6 Baseline and outside confirmation | Add the honest baseline to the site's front page; choose one existing result and seek outside confirmation (for example the problem's authors, or a Mathlib PR for a reusable lemma) | — | One result has an outside verdict, whichever way it goes |
+| 0.6 Baseline and outside confirmation (outreach: owner) | Add the honest baseline to the site's front page; choose one existing result and seek outside confirmation; the agents prepare the material, and the owner makes the contact (for example the problem's authors, or a Mathlib PR for a reusable lemma) | — | One result has an outside verdict, whichever way it goes |
 | 0.7 Point `/scout` at the vision | One line in the skill | Vision merged | `/scout` reads the vision's principles and section 7 |
 | 0.8 Test the supervisor on every system (owner) | Run `tools/test_agents.py` in CI on Windows, macOS and Linux (a matrix job; owner-only workflow file), and have one `doctor` + `setup` + `once` run done by hand on macOS or Linux | — | The tests pass on all three, and the setup run is recorded |
 | 0.9 Probe check in CI (owner) | Run `python tools/research_graph.py check` and the `tools/` tests in CI (owner-only workflow file). Until then the reviewer runs the check on every probe log | — | A probe file with a bad header fails CI |
+| 0.10 Significance in target selection | A light form of 4.1, before results exist: every problem's notes and issue state why its answer would matter, what would count as a significant result, and when to stop. `/scout`, the author, the explorer and the prospector's proposals use it when choosing; a problem without it is not started | — | Every approved problem has the fields, and the skills read them |
+| 0.11 Rule audit | Prune `.claude/skills/`: remove contradictions, merge duplicates, shorten. Set a size budget (words per skill and in total, from the audited size) and a test that fails when a skill exceeds it | — | The skills are within budget, and the test runs in `tools/` tests |
+| 0.12 Factory metrics | `agents.py usage` also reports merged results per estimated dollar, owner actions (merges, reviews, approvals, manual fixes) per merged result, and, once 1.2 runs, how often reviews are overturned | — | The numbers are reported weekly and used to set caps |
 
 ## Phase 1: Safe merging without the owner
 

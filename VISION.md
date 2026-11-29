@@ -141,6 +141,15 @@ wins.
      become Lean-easiest);
    - more special cases of one statement count as progress only when they change what is known,
      and simulated boredom moves agents on before they become a habit.
+   - **A moonshot is large.** The label `moonshot` is for a problem whose solution, or
+     substantial partial progress on it, the field would recognise as significant. It needs
+     outside evidence of importance: a named conjecture, an entry in a recognised problem list
+     (for example the Erdős problems), a survey's open question with a history of attempts, or
+     a prize. Each moonshot states what partial progress would still count (a better bound, a
+     certified search ruling out a range, a new reduction, a verified computation beyond the
+     record), and is chosen where this factory has an edge: computer search whose results can
+     be certified, and Lean. Most moonshot passes end in partial results or nothing; that is
+     expected. A hard but niche question is an ordinary `problem`, however long it takes.
 6. **Low bar to propose, high bar to accept.** Unconventional ideas are cheap to file and explore;
    acceptance needs independent verification.
 7. **Contributors keep control.** Their machine, plan, budget, hours and data stay theirs; limits

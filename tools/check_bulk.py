@@ -23,10 +23,17 @@ import subprocess
 import sys
 from pathlib import Path
 
-try:
-    REPO = Path(__file__).resolve().parent.parent
-except NameError:                     # run from main's copy by the hook: the worktree is the cwd
-    REPO = Path.cwd()
+
+
+def _repo() -> Path:
+    """The repository being checked: the one containing the current folder. The hook and CI run a
+    copy of this file taken from main (from stdin or a temporary path), so the file's own location
+    says nothing."""
+    r = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    return Path(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else Path.cwd()
+
+
+REPO = _repo()
 MAX_FILES = 300                       # files added by one pull request
 MAX_TOTAL = 5 * 1024 * 1024           # bytes added or grown by one pull request
 MAX_FILE = 1024 * 1024                # bytes in any one added or changed file

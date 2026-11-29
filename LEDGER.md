@@ -117,11 +117,20 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   and k ≤ 1100 has no WCS with an interior 1. Remaining gap: A7.3 (a) (36, 72, 100); 2^b·r with
   r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 5 (96, 192, 224, 384, 416, …) by a uniform argument; odd
   s with b ≥ 3, s ∣ r − 1, r < s^b (189, 351, 513); b = 2 exceptions such as 26533.
+- Attack stage 2026-11-29 (#68, 32r): Conjecture 5.2 for k = 32r with r ∈ {3, 7, 13, 19, 31}
+  (96, 224, 416, 608, 992); with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37, for every
+  k = 32r, r an odd prime (own argument, unreviewed; notes A7.8: per-k hand certificates on top of
+  A7.7 steps 1–3, fixing T_3, T_9, T_27, T_81, T_5, T_25, T_7 by window, nesting and collisions until
+  some class has no candidate). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py`
+  (Python, not Lean). Remaining gap: A7.3 (a) (36, 72, 100); 2^b·r with r ≡ 1 (mod 3) or r = 3,
+  r < 2^b, b ≥ 6 (192, 384, 448, 768, 832, …) by a uniform argument; odd s with b ≥ 3, s ∣ r − 1, r < s^b
+  (e.g. 189, 351, 513, 567, …); b = 2
+  exceptions such as 26533.
 
 | Id | Item | Status | Where |
 |---|---|---|---|
 | WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, own argument, unreviewed; otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r or 16r and not 2^b·r with r ≡ 2 (mod 3) (96, 189, 224, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, own argument, unreviewed; k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, own argument, unreviewed; otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |

@@ -1,6 +1,6 @@
 ---
 name: explorer-loop
-description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Runs several attack strategies in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Use only as the pass prompt of the explorer role in tools/agents.py.
+description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Rotates between two moonshots, parks a stalled one, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
 ---
 
 # /explorer-loop: one explorer pass
@@ -21,11 +21,17 @@ PRs, and that is expected.
 
 ## 1. Pick the moonshot
 
-- Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`
-  and take the highest priority, oldest first.
-- **One explorer per moonshot.** If you already hold a claim on a moonshot, keep working it. Never
-  take one claimed by someone else; stale claims and claiming are as "Claims" in `/prove` says,
-  with the 7-day limit. Claim before the first pass on a problem, and re-read to confirm you won.
+- Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`.
+- **Two in rotation.** Hold claims on at most two moonshots and alternate passes between them:
+  work the one you did not work last pass. Exceptions:
+  - if only one approved moonshot is open, work it;
+  - a moonshot whose finding PR waits on review gets only the PR's fixes (step 6) this pass; spend
+    the rest of the pass on the other one.
+- **Fill a free slot** with the highest priority, oldest unclaimed moonshot. Skip one parked less
+  than 7 days ago (step 5a) unless nothing else is open.
+- **One explorer per moonshot.** Never take one claimed by someone else; stale claims and claiming
+  are as "Claims" in `/prove` says, with the 7-day limit. Claim before the first pass on a problem,
+  and re-read to confirm you won.
 - Never add or remove `approved`, and never work on an unapproved issue.
 - If there is no approved moonshot, end the pass with `NEXT: 240`.
 
@@ -42,14 +48,26 @@ PRs, and that is expected.
   - If the problem has been solved, record it and open a PR that marks it rejected
     (`Closes #<n>`).
 
-## 3. Attack, in parallel
+## 3. Imagine, then attack in parallel
 
-Choose two to four **genuinely different** strategies. For example:
-- a computer search for a construction or certificate;
-- a structural or derivational argument;
-- a reduction to a known theorem;
-- a counterexample hunt;
-- a weaker or special case that is a result in its own right.
+**Exploration should be imaginative; verification should be ruthless** (VISION.md 6.5). Searching
+harder along one line is not exploring.
+
+**First, imagine.** Start every pass with one `general-purpose` subagent that sees the problem and
+the journal and proposes ten angles nobody here has tried, each with one sentence on why it might
+work. Push it to be unconventional:
+- import a method from another field (algebra, topology, probability, coding theory, physics,
+  optimization);
+- change the representation (polynomials, graphs, matrices, generating functions, geometry);
+- reformulate the question, generalize it until it becomes easier, or find a solved analogue;
+- question an assumption everyone makes, or ask what a counterexample would have to look like;
+- revisit a recorded dead end with something learned since, and name the new ingredient.
+
+**Then choose two to four genuinely different strategies,** each named with one of the vision's
+kinds: conventional, lateral, radical, computational or retrospective.
+- At least one is **lateral or radical**, taken from the imagined angles or your own.
+- At least one is **new on this problem**: not in the journal before.
+- At most half are computational searches, unless a search is one pass from finishing.
 
 Run each in its own `general-purpose` subagent, in one message.
 
@@ -68,6 +86,10 @@ Write search code under `search/<slug>/`. A search that runs longer than one pas
 checkpoints there, so the next pass can resume. Keep files under 50 MB; record larger output in the
 journal instead of committing it.
 
+**Don't spend a pass waiting on a search.** Start a long search so that it outlives the pass where
+the environment allows, and read its checkpoint at the next pass. Where it can't, give it a fixed
+share of the pass and move on. Watching progress is not a strategy.
+
 ## 4. Verify before believing
 
 - **Check every certificate twice.** A claimed construction or certificate gets a second,
@@ -80,11 +102,29 @@ journal instead of committing it.
 
 ## 5. Record
 
-- Add a dated journal entry to the notes:
-  - the strategies tried and their results;
+- Add a dated, numbered journal entry to the notes:
+  - the strategies tried, each with its kind (conventional, lateral, radical, computational,
+    retrospective), and their results;
+  - the imagined angles not taken, so a later pass can pick them up;
   - dead ends, with the reason each one died;
   - the next ideas, ranked.
+- **New questions.** A promising new problem or conjecture that turns up is filed as an issue
+  labelled `follow-up` (add `moonshot` if it is one), with its evidence, for the owner to approve.
+  Low bar to propose, high bar to accept; at most two per pass.
 - Commit, and push `explore/<slug>`. Do this every pass, even when nothing worked.
+
+## 5a. Take stock every five passes
+
+On every fifth pass on a problem, add a **stocktake** to the journal: what has been learned, whether
+the work is converging, and what remains. Then **park** the problem if, in the last five passes,
+nothing qualified as a finding (step 6), or if what remains is mostly letting searches finish:
+- comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
+  searches: <where their output will land>.`;
+- release your claim (as "Claims" in `/prove` says), leaving the branch and journal for whoever
+  resumes it;
+- take a new moonshot next pass (step 1).
+
+A problem with a finding PR in review is not parked; wait for the review.
 
 ## 6. Open a PR only for a finding
 
@@ -101,6 +141,13 @@ Then:
 - **Keep it mergeable.** At the start of every pass, before attacking, check your open PRs for
   conflicts with main, failing CI and reviewer-loop findings, and handle them exactly as
   `/author-loop` step 2 says.
+- **Hand off what is found.** At the start of every pass, check your merged finding PRs. For each
+  one whose moonshot issue has no finishing sub-issues yet, file them as `/prove` "Finishing a
+  result" lists (citations, Lean, page), as sub-issues of the moonshot issue
+  (`gh api repos/<owner>/<repo>/issues/<parent>/sub_issues -X POST -F sub_issue_id=<id>`, where
+  `<id>` is the child's `.id` from `gh api repos/<owner>/<repo>/issues/<n>`, not its number). Label
+  the Lean unit `lean`; never label them `moonshot`. The author and formalizer finish them, and you
+  stay on research.
 
 ## 7. End the pass
 

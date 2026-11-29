@@ -60,7 +60,8 @@ foreach ($page in Get-ChildItem $docsFull -Recurse -Filter *.html) {
   foreach ($n in $names) { $cited += [pscustomobject]@{ Page = $rel; Name = $n } }
 }
 
-# The index proof.js reads for the Lean popups (statement, file and lines) must match the sources.
+# The index proof.js reads for the Lean popups (statement, file and lines) must be buildable: no
+# cited short name may match two declarations. It is built at deployment, never committed.
 $indexOut = @(& (Join-Path $PSScriptRoot 'lean-index.ps1') -DocsDir $DocsDir)
 if ($LASTEXITCODE -ne 0) { $indexOut | ForEach-Object { $design += ($_ -replace '^LEANINDEX ', '') } }
 

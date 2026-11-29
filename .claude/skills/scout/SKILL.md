@@ -22,6 +22,11 @@ candidates.
 - Recent papers (the last 2–3 years) that state explicit open questions: "we leave open",
   "it would be interesting", "Problem n", "Conjecture n".
 - MathOverflow questions with no accepted answer and real expert interest, and OEIS conjectures.
+- **The mathematics of any science:** open-problem lists and surveys in quantum information and
+  quantum computing, mathematical physics, theoretical computer science, and the mathematical
+  parts of chemistry, biology, economics and other fields. A candidate from a science must be a
+  precise mathematical statement settled by proof or by a certified computation; claims about
+  experiments or the physical world stay out until VISION.md section 7 opens that field.
 
 **Each candidate must come back with:**
 - the statement, verbatim, with its source link and date;

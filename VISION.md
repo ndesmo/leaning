@@ -141,7 +141,8 @@ wins.
      become Lean-easiest);
    - more special cases of one statement count as progress only when they change what is known,
      and simulated boredom moves agents on before they become a habit.
-   - **A moonshot is large.** The label `moonshot` is for a problem whose solution, or
+   - **A moonshot is large.** The label `moonshot` is for a problem, from mathematics or from the
+     mathematics of any science, whose solution, or
      substantial partial progress on it, the field would recognise as significant. It needs
      outside evidence of importance: a named conjecture, an entry in a recognised problem list
      (for example the Erdős problems), a survey's open question with a history of attempts, or

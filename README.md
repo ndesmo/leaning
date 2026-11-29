@@ -133,9 +133,12 @@ python tools/agents.py teardown        # remove the worktrees; refuses if work w
   subscription; run `/usage` in an interactive session for the plan's real limits.
 - **Worktrees:** `C:\w\` on Windows, `~/proofs-worktrees/` elsewhere. Change with `--worktrees`.
 - **Logs:** every pass is logged in `.agent-logs/`, with a summary in `.agent-logs/supervisor.log`.
-- **Permissions:** the agents' allow and deny rules always come from `main`'s
+- **Permissions:** the agents' allow and deny rules, and its hooks, always come from `main`'s
   `.claude/settings.json`, and anything unlisted is denied, never left waiting on a prompt. The
-  agents cannot push to `main`, merge, approve issues, or change CI or permissions.
+  agents cannot push to `main`, merge, approve issues, or change CI or permissions. A hook runs
+  `main`'s copy of `tools/check_bulk.py` before every `git push`, so a branch that would bloat the
+  repository (too many files or megabytes, logs, temporary files) is stopped before it leaves the
+  machine.
 - **Sleep.** Nothing runs while the machine sleeps; passes that are due start within a minute of
   waking.
 

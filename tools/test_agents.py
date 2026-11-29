@@ -61,6 +61,13 @@ class Settings(unittest.TestCase):
         self.assertIn("Bash(gh issue edit *approved*)", s["deny"])
         self.assertTrue(s["denyInsteadOfPrompting"])
         self.assertNotIn("defaultMode", s)   # nothing else is carried over
+        self.assertNotIn("hooks", agents.agent_settings(main))
+
+    def test_carries_main_hooks(self):
+        hooks = {"PreToolUse": [{"matcher": "Bash|PowerShell",
+                                 "hooks": [{"type": "command", "command": "python x"}]}]}
+        main = json.dumps({"permissions": {}, "hooks": hooks})
+        self.assertEqual(agents.agent_settings(main)["hooks"], hooks)
 
 
 class ChildEnv(unittest.TestCase):

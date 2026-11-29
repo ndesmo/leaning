@@ -1219,6 +1219,10 @@ Reviewer loop on 61527f9 (2026-11-29, PR #143): no blocking findings, two FIX.
    `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124). Fixed in both.
 2. No page issue for A7.8. Fixed: filed #147 (proof page update for A7.8, under #21).
 
+Reviewer loop on bada365 (2026-11-29, PR #143): no blocking findings, one FIX.
+1. The PR body's "Claimed" bullet gave A7.7 (i) no [Lean] label. Fixed: the PR body now labels it
+   [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124), as the notes do.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1346,3 +1350,4 @@ Reviewer loop on 61527f9 (2026-11-29, PR #143): no blocking findings, two FIX.
   for 208 (23 ∈ T_54 against 208 mod 54 = 46, instead of |T_54| = 3).
 - 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
 - 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).
+- 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.

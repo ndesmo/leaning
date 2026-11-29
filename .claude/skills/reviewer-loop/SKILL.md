@@ -64,6 +64,8 @@ another session: it never changes what you review or how.
   - a result whose label the PR changes carries the new label everywhere: notes, `LEDGER.md`, and
     its published page and site index entry. A page left with the old label is a FIX finding;
   - the changes are limited to what the PR says;
+  - `python tools/check_bulk.py --base origin/main` passes on the PR head (run it after the
+    checkout). A failure is a blocking finding;
   - files are where the rules put them, for example search code under `search/<slug>/`, never
     `tools/`. A misplaced file is a finding;
   - if the PR proves a result, its body lists the sub-issues that finish it ("Finishing a result"

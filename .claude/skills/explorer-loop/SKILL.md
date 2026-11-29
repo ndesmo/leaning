@@ -83,9 +83,13 @@ Run each in its own `general-purpose` subagent, in one message.
   - an honest verdict.
 
 **Tools.** Searches may use any tool available: Python, Lean, or a solver if one is installed.
-Write search code under `search/<slug>/`. A search that runs longer than one pass must save
-checkpoints there, so the next pass can resume. Keep files under 50 MB; record larger output in the
-journal instead of committing it.
+Write search code under `search/<slug>/`. A search that runs longer than one pass saves
+checkpoints there, so the next pass can resume, but **checkpoints and bulk output stay out of git**:
+add them to `search/<slug>/.gitignore`. Commit code, reproduction commands, the certificates a
+claim cites, and a short summary of each run (what was searched, the result, how to rerun it).
+`python tools/check_bulk.py` must pass before you push; a hook blocks the push if it does not.
+A certificate too large to commit is described in the summary with its hash and how to regenerate
+it.
 
 **Don't spend a pass waiting on a search.** Start a long search so that it outlives the pass where
 the environment allows, and read its checkpoint at the next pass. Where it can't, give it a fixed

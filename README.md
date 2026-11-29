@@ -23,6 +23,9 @@ them. Nothing here has been peer reviewed.
 - `docs/` is the GitHub Pages site. `docs/index.html` lists the proofs, and each proof has its own
   folder, `docs/<slug>/index.html`.
 - `halfline_lt/` is the Lean project (Lean 4.37.0-rc1, Mathlib v4.37.0-rc1).
+- `prospects/` holds one file per probe: a question the prospector invented and what one pass
+  found. With `prospects/areas.json` they form the research graph
+  ([`prospects/README.md`](prospects/README.md)).
 - `RESULTS.md` holds the half-line statements and proofs; `notes/<slug>.md` is each result's working log; `results/` holds
   numerics output.
 
@@ -51,6 +54,8 @@ files.
 | `in-progress`, `blocked` | Its current state. |
 | `moonshot`, `lean` | Which agent takes it: the explorer, or the formalizer. |
 
+The prospector works under one standing approved issue whose title starts with `Prospecting:`.
+
 - **Approving.** To approve something, add the `approved` label on GitHub; no pull request is
   needed.
 - **Board.** The [project board](https://github.com/users/ndesmo/projects/1) shows the same
@@ -73,16 +78,22 @@ files.
 
 ## Running the agents
 
-Four agents work in separate git worktrees, and only the owner merges. To run them yourself, see
+Five agents work in separate git worktrees, and only the owner merges. To run them yourself, see
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Roles
 
 - **Author:** works approved issues in small, reviewed units, one pull request each.
 - **Reviewer:** independently reviews every pull request.
-- **Explorer:** works approved `moonshot` issues in long passes. It runs several strategies in
-  parallel, including computer searches for certificates, keeps a research journal on a branch
-  `explore/<slug>`, and opens a pull request only for a verified finding or a clean negative result.
+- **Prospector:** invents new questions and probes each one once. A script draws an area of
+  mathematics the project has not explored, or two areas to bridge; the prospector dreams up
+  questions there, checks the best for novelty, probes one, and records a report in `prospects/`.
+  Only a promising question becomes a proposal, for the owner to approve as a moonshot.
+- **Explorer:** builds up approved `moonshot` issues in long passes. Each pass starts by imagining
+  untried angles, then runs several different strategies in parallel, including computer searches
+  for certificates. It keeps a research journal on a branch `explore/<slug>`, stays on a problem
+  only while it yields, opens a pull request only for a verified finding or a clean negative
+  result, and files the units that finish a merged finding for the author and formalizer.
 - **Formalizer:** proves reviewed results in Lean. It takes only issues labelled `lean`,
   formalizes exactly the statement in the notes, keeps unfinished work on its branch across long
   passes, and opens small pull requests of lemmas that build cleanly.
@@ -107,8 +118,9 @@ python tools/agents.py board-sync      # bring the project board in step with Gi
 python tools/agents.py teardown        # remove the worktrees; refuses if work would be lost
 ```
 
-- **Models.** The author, reviewer and formalizer use `claude-opus-5-5`. The explorer defaults to
-  `claude-fable-5-2`; `--explorer-model` changes it.
+- **Models.** The author, reviewer and formalizer use `claude-opus-5-5`. The explorer and the
+  prospector default to `claude-fable-5-2`. `--models prospector=claude-opus-5-5,explorer=…` sets
+  any role's model, for example on a plan without the default.
 - **Budgets.** All agents share one plan allowance. Each pass is capped (`--pass-budgets`), and
   each role has a daily cap (`--daily-budgets`, for example `explorer=25`). A role that reaches its
   cap pauses until midnight. The amounts are Claude Code's estimated USD, which is only a proxy on a

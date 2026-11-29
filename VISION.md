@@ -101,7 +101,7 @@ A short inventory, so the rest of the document can say "extend" rather than "bui
 
 | Capability | Today | Where |
 |---|---|---|
-| Agent roles | Author (small reviewed units), reviewer (independent adversarial review), explorer (moonshots, parallel strategies, computer search), formalizer (Lean for reviewed results) | `.claude/skills/*-loop/` |
+| Agent roles | Author (small reviewed units), reviewer (independent adversarial review), prospector (invents questions in areas drawn at random, probes each once), explorer (builds up moonshots: imagined angles, parallel strategies, computer search), formalizer (Lean for reviewed results) | `.claude/skills/*-loop/` |
 | Research stages | Scout, literature, conjecture, attack, review, Lean check, proof page, publish | `.claude/skills/` |
 | Supervisor | Runs each pass as a fresh `claude -p` session; per-pass and daily budgets; waits out usage limits; retries; wakes the reviewer when a PR changes; wakes a PR's owner when it conflicts or fails CI; standard library only, Windows/macOS/Linux | `tools/agents.py` |
 | Permissions | Allow/deny rules read from `main`, never from a PR branch; agents cannot merge, push to `main`, change CI or permissions, or add `approved` | `.claude/settings.json` |
@@ -231,7 +231,10 @@ formats. Nothing in the formats should mention a particular product.
 it.** An explorer that needs a GPU sweep, a Julia package, a quantum simulator or a specialist
 literature search should write the idea down as a task for someone else and stop.
 
-**Exists in part.** Sub-issues, `follow-up` issues, explorer journals, and `blocked`.
+**Exists in part.** Sub-issues, `follow-up` issues, explorer journals, and `blocked`. The
+prospector's probes are the first part of the graph kept as data: one file per probe in
+`prospects/`, with typed links (areas, inspired by, led to), a validator, and a graph generated
+by `tools/research_graph.py` from merged files only.
 
 **Extend: a research task record** with:
 - parent question and dependencies (other tasks);
@@ -271,7 +274,10 @@ capabilities. A worker only claims tasks it can do.
 ### 6.5 Left-field exploration
 
 **Exists.** The explorer runs several strategies in parallel, including computer search for
-checkable certificates, and keeps a research journal.
+checkable certificates, and keeps a research journal. Each pass starts by imagining untried
+angles and names each strategy's kind. The prospector goes somewhere new every pass: a script
+draws an area the project has not explored, weighted by how well claims there can be checked,
+and one draw in three asks for a bridge between two areas.
 
 **Preserve this as a defining feature, and extend it.**
 - Encourage the explorer to look for unexpected connections, import methods from other fields,

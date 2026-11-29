@@ -103,6 +103,18 @@ class Budgets(unittest.TestCase):
         self.assertEqual(s["tokens"]["claude-fable-5-2"], 10500)   # costUSD excluded
         self.assertEqual(s["tokens"]["claude-haiku-5-5"], 15)
 
+    def test_parse_models(self):
+        self.assertEqual(agents.parse_models("prospector=claude-opus-5-5, explorer=x"),
+                         {"prospector": "claude-opus-5-5", "explorer": "x"})
+        self.assertEqual(agents.parse_models(""), {})
+        with self.assertRaises(ValueError):
+            agents.parse_models("bogus=x")
+
+    def test_every_role_has_settings(self):
+        for table in (agents.PASS_TIMEOUT, agents.DEFAULT_NEXT, agents.PASS_BUDGET_USD,
+                      agents.DAILY_BUDGET_USD):
+            self.assertEqual(set(table), set(agents.ROLES))
+
     def test_parse_budgets(self):
         b = agents.parse_budgets("explorer=25, author=10", agents.DAILY_BUDGET_USD)
         self.assertEqual(b["explorer"], 25.0)
@@ -278,6 +290,7 @@ class PrTroubles(unittest.TestCase):
         self.assertEqual(agents.pr_owner("agent/me/lean-wcs-a76"), "formalizer")
         self.assertEqual(agents.pr_owner("agent/me/wcs-a76-page"), "author")
         self.assertEqual(agents.pr_owner("explore/p2-colouring"), "explorer")
+        self.assertEqual(agents.pr_owner("prospect/me/2026-11-29"), "prospector")
         self.assertIsNone(agents.pr_owner("site/lean-popups"))
 
     def test_conflict_and_failure_are_reported(self):

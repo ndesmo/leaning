@@ -47,6 +47,7 @@ Small changes that remove today's sources of manual fixes, and two checks the re
 | 0.6 Baseline and outside confirmation | Add the honest baseline to the site's front page; choose one existing result and seek outside confirmation (for example the problem's authors, or a Mathlib PR for a reusable lemma) | — | One result has an outside verdict, whichever way it goes |
 | 0.7 Point `/scout` at the vision | One line in the skill | Vision merged | `/scout` reads the vision's principles and section 7 |
 | 0.8 Test the supervisor on every system (owner) | Run `tools/test_agents.py` in CI on Windows, macOS and Linux (a matrix job; owner-only workflow file), and have one `doctor` + `setup` + `once` run done by hand on macOS or Linux | — | The tests pass on all three, and the setup run is recorded |
+| 0.9 Probe check in CI (owner) | Run `python tools/research_graph.py check` and the `tools/` tests in CI (owner-only workflow file). Until then the reviewer runs the check on every probe log | — | A probe file with a bad header fails CI |
 
 ## Phase 1: Safe merging without the owner
 
@@ -85,6 +86,7 @@ The safety net comes before the merging.
 | 3.2 Fork workflow, pilot | Agents work from forks; claims without write access; fork PRs checked without secrets | 1.5, 3.1; owner decision 4 | One invited contributor runs agents from a fork for a week |
 | 3.3 Checks without PowerShell | Rewrite the Lean audit and page checks (`.claude/skills/lean-check/*.ps1`) in standard-library Python, with the same rules and tests that both versions agree on the current repository; then switch CI to them (owner-only workflow change) and drop `pwsh` from the prerequisites | 0.8 | `CONTRIBUTING.md` no longer lists PowerShell |
 | 3.4 One-command onboarding | `python tools/agents.py join`: roles, budgets, hours, capabilities, telemetry consent; writes the local config; runs `doctor` and `setup` | 2.3, 3.2 | Clone to first PR with one command after prerequisites |
+| 3.6 Prospecting from a fork | Prospectors work from forks: the trusted branch is the upstream `main` (`--main-ref` exists), probe-log PRs come from the fork, and proposals go through the coordinator's limits | 3.2 | A fork contributor's probes reach the graph only after review |
 | 3.5 Public opening | Document requirements and responsibilities; announce | 0.5, 0.8, 3.1–3.4 | `CONTRIBUTING.md` no longer requires write access |
 
 ## Phase 4: A public research institution
@@ -102,8 +104,9 @@ The safety net comes before the merging.
 | Item | What | Depends on | Done when |
 |---|---|---|---|
 | 5.1 Research director pass | Reads the vision, the ledger and statistics; proposes directions and allocation | Phase 2, 4.1 | Directions come from the factory, approved by the owner |
-| 5.2 Strategy diversity | Named exploration strategies recorded on each attempt; workers assigned different ones | 2.1 | Each attempt records its strategy |
+| 5.2 Strategy diversity | Named exploration strategies recorded on each attempt (the explorer's journal does this already); workers assigned different ones | 2.1 | Each attempt records its strategy |
 | 5.3 Strategy evaluation | Compare strategies' results against their cost | 5.2, 4.4 | A published analysis |
+| 5.5 Atlas of prospecting | Build the research graph (`tools/research_graph.py graph`) at deployment and show the territory covered, dead ends included, on the site. Results, gaps and failed approaches join the graph when 2.2 gives them the same header form | 0.2, 2.2 | The site shows the map, generated on every merge |
 | 5.4 Programme graph view | A blueprint-style dependency graph per programme on the site | 2.8 | Each programme page shows its graph |
 
 ## Phase 6: Computational research

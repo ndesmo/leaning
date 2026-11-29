@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Supervisor for the author, reviewer, explorer and formalizer agents. Standard library only; Windows, macOS,
-Linux. The explorer works moonshot issues in long passes on a stronger model; the formalizer works
-only Lean units, in long passes.
+"""Supervisor for the author, reviewer, explorer, formalizer and prospector agents. Standard library
+only; Windows, macOS, Linux. The explorer builds up moonshot issues in long passes; the formalizer
+works only Lean units, in long passes; the prospector invents and probes new questions.
 
 Each pass is one fresh, non-interactive `claude -p "/<role>-loop ..."` run inside that role's
 git worktree. The supervisor owns the schedule: it sleeps for the interval the pass asked for
@@ -39,22 +39,27 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 LOGS = REPO / ".agent-logs"
-ROLES = ("author", "reviewer", "explorer", "formalizer")
+ROLES = ("author", "reviewer", "explorer", "formalizer", "prospector")
 DEFAULT_WORKTREES = Path("C:/w") if os.name == "nt" else Path.home() / "proofs-worktrees"
 DEFAULT_MODEL = "claude-opus-5-5"
-# The explorer works moonshots in long passes on the strongest model (it uses the allowance faster).
-ROLE_MODEL = {"explorer": "claude-fable-5-2"}
+# The explorer and the prospector default to the strongest model (it uses the allowance faster).
+# Any role's model can be changed with --models.
+ROLE_MODEL = {"explorer": "claude-fable-5-2", "prospector": "claude-fable-5-2"}
+NO_LEAN = ("prospector",)           # roles whose worktree needs no Lean build
 PASS_TIMEOUT = {"author": 2 * 3600, "reviewer": 2 * 3600, "explorer": 4 * 3600,
-                "formalizer": 4 * 3600}  # seconds
-DEFAULT_NEXT = {"author": 30, "reviewer": 20, "explorer": 30, "formalizer": 30}  # minutes, if a pass doesn't say
-CHANGES_PRS = ("author", "explorer", "formalizer")   # roles whose pull-request changes wake the reviewer
+                "formalizer": 4 * 3600, "prospector": 2 * 3600}  # seconds
+DEFAULT_NEXT = {"author": 30, "reviewer": 20, "explorer": 30, "formalizer": 30,
+                "prospector": 180}  # minutes, if a pass doesn't say
+CHANGES_PRS = ("author", "explorer", "formalizer", "prospector")   # roles whose pull-request changes wake the reviewer
 WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
 CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
 # track how much of the shared plan allowance a role uses. All roles share one account, so the caps
 # keep the explorer from starving the author and reviewer. Override with --budgets.
-PASS_BUDGET_USD = {"author": 6.0, "reviewer": 3.0, "explorer": 20.0, "formalizer": 10.0}    # one pass is stopped here
-DAILY_BUDGET_USD = {"author": 30.0, "reviewer": 12.0, "explorer": 40.0, "formalizer": 10.0}  # role pauses until midnight
+PASS_BUDGET_USD = {"author": 6.0, "reviewer": 3.0, "explorer": 20.0, "formalizer": 10.0,
+                   "prospector": 5.0}    # one pass is stopped here
+DAILY_BUDGET_USD = {"author": 30.0, "reviewer": 12.0, "explorer": 40.0, "formalizer": 10.0,
+                    "prospector": 10.0}  # role pauses until midnight
 IDLE_NEXT = 60
 RETRY_BACKOFF = [5, 15, 30, 60]     # minutes after consecutive failures
 WAIT_STEP = 60                      # seconds; waits recheck the wall clock this often (see wait_until)
@@ -212,6 +217,17 @@ def summarize(records: list[dict], since: dt.datetime) -> dict:
     return out
 
 
+def parse_models(spec: str) -> dict:
+    """'prospector=claude-opus-5-5,explorer=claude-fable-5-2' -> {role: model}."""
+    out = {}
+    for part in filter(None, (p.strip() for p in (spec or "").split(","))):
+        role, _, value = part.partition("=")
+        if role not in ROLES or not value:
+            raise ValueError(f"bad model '{part}'; use role=model with role in {', '.join(ROLES)}")
+        out[role] = value
+    return out
+
+
 def parse_budgets(spec: str, base: dict) -> dict:
     """'explorer=25,author=10' -> base with those roles overridden."""
     out = dict(base)
@@ -321,6 +337,8 @@ def pr_owner(branch: str) -> str | None:
     """The role that owns a PR branch, or None for a human's branch."""
     if branch.startswith("explore/"):
         return "explorer"
+    if branch.startswith("prospect/"):
+        return "prospector"
     if branch.startswith("agent/"):
         return "formalizer" if branch.rsplit("/", 1)[-1].startswith("lean-") else "author"
     return None
@@ -354,11 +372,13 @@ def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
 class Supervisor:
     def __init__(self, worktrees: Path, model: str, dry_run: bool = False,
                  roles: tuple = ROLES, explorer_model: str | None = None,
-                 pass_budget: dict | None = None, daily_budget: dict | None = None):
+                 pass_budget: dict | None = None, daily_budget: dict | None = None,
+                 models: dict | None = None):
         self.worktrees, self.model, self.dry_run, self.roles = worktrees, model, dry_run, roles
         self.models = {r: ROLE_MODEL.get(r, model) for r in ROLES}
         if explorer_model:
             self.models["explorer"] = explorer_model
+        self.models.update(models or {})
         self.pass_budget = pass_budget or dict(PASS_BUDGET_USD)
         self.daily_budget = daily_budget or dict(DAILY_BUDGET_USD)
         self.claude = find_claude()
@@ -615,7 +635,7 @@ def cmd_usage(args) -> None:
             if not s:
                 continue
             cap = f" of ${args.daily[role]:.0f} daily cap" if label == "today" else ""
-            print(f"  {role:9} {s['passes']:3} passes {s['minutes']:6.0f} min  ${s['usd']:7.2f}{cap}")
+            print(f"  {role:10} {s['passes']:3} passes {s['minutes']:6.0f} min  ${s['usd']:7.2f}{cap}")
             for model, n in sorted(s["tokens"].items(), key=lambda kv: -kv[1]):
                 print(f"            {model:24} {n:>12,} tokens")
 
@@ -651,6 +671,8 @@ def cmd_setup(args) -> None:
             r = run(["git", "-C", str(REPO), "worktree", "add", "--detach", str(wt), "origin/main"])
             if r.returncode:
                 sys.exit(r.stderr)
+        if role in NO_LEAN:
+            continue
         log(f"{role}: fetching the Mathlib cache and building (first time: several minutes)")
         for step in (["lake", "exe", "cache", "get"], ["lake", "build"]):
             r = run(step, cwd=wt / "halfline_lt")
@@ -787,6 +809,8 @@ def main() -> None:
     ap.add_argument("--model", default=DEFAULT_MODEL, help="model for author and reviewer")
     ap.add_argument("--explorer-model", default=None,
                     help=f"model for the explorer (default {ROLE_MODEL['explorer']})")
+    ap.add_argument("--models", default="",
+                    help="models per role, e.g. prospector=claude-opus-5-5 (overrides the two above)")
     ap.add_argument("--roles", default=",".join(ROLES),
                     help="comma-separated roles to run (default: all)")
     ap.add_argument("--daily-budgets", default="",
@@ -816,6 +840,7 @@ def main() -> None:
     try:
         args.daily = parse_budgets(args.daily_budgets, DAILY_BUDGET_USD)
         args.per_pass = parse_budgets(args.pass_budgets, PASS_BUDGET_USD)
+        args.model_map = parse_models(args.models)
     except ValueError as e:
         sys.exit(str(e))
 
@@ -833,14 +858,15 @@ def main() -> None:
         return cmd_board_sync(args)
     if args.cmd == "once":
         sup = Supervisor(args.worktrees, args.model, dry_run=args.dry_run,
-                         explorer_model=args.explorer_model, pass_budget=args.per_pass)
+                         explorer_model=args.explorer_model, pass_budget=args.per_pass,
+                         models=args.model_map)
         outcome, nxt = sup.run_pass(args.role)
         print(f"{args.role}: {outcome}; would run next in {nxt} min")
         return
     lock = acquire_lock()
     try:
         sup = Supervisor(args.worktrees, args.model, roles=roles, explorer_model=args.explorer_model,
-                         pass_budget=args.per_pass, daily_budget=args.daily)
+                         pass_budget=args.per_pass, daily_budget=args.daily, models=args.model_map)
         log(f"supervisor started: roles {', '.join(roles)}; models {sup.models}; "
             f"daily caps {sup.daily_budget}; worktrees {args.worktrees}")
         sup.run_forever()

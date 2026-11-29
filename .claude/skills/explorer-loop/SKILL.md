@@ -1,6 +1,6 @@
 ---
 name: explorer-loop
-description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Rotates between two moonshots, parks a stalled one, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
+description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Stays on a problem only while it yields, parks it otherwise, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
 ---
 
 # /explorer-loop: one explorer pass
@@ -22,13 +22,10 @@ PRs, and that is expected.
 ## 1. Pick the moonshot
 
 - Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`.
-- **Two in rotation.** Hold claims on at most two moonshots and alternate passes between them:
-  work the one you did not work last pass. Exceptions:
-  - if only one approved moonshot is open, work it;
-  - a moonshot whose finding PR waits on review gets only the PR's fixes (step 6) this pass; spend
-    the rest of the pass on the other one.
-- **Fill a free slot** with the highest priority, oldest unclaimed moonshot. Skip one parked less
-  than 7 days ago (step 5a) unless nothing else is open.
+- **One at a time, while it yields.** If you hold a claim on a moonshot, keep working it. Depth is
+  earned pass by pass (step 5a), not owed.
+- **Otherwise take** the highest priority, oldest unclaimed moonshot. Skip one parked less than
+  7 days ago (step 5a) unless nothing else is open.
 - **One explorer per moonshot.** Never take one claimed by someone else; stale claims and claiming
   are as "Claims" in `/prove` says, with the 7-day limit. Claim before the first pass on a problem,
   and re-read to confirm you won.
@@ -45,6 +42,9 @@ PRs, and that is expected.
   - re-check that the problem is still open (search for solutions after the scout's date);
   - create `notes/<slug>.md`, a `LEDGER.md` entry and `search/<slug>/`;
   - mark the problem `taken` in `PROBLEMS.md` (the claim itself is already on the issue).
+  - **A prospector's proposal** (title `Prospect: …`) had only a quick novelty search. Run
+    `/literature` on it before anything else. If it is known, record the source, set the probe's
+    verdict to `known` in `prospects/<id>.md`, and open a PR that closes the issue.
   - If the problem has been solved, record it and open a PR that marks it rejected
     (`Closes #<n>`).
 
@@ -110,21 +110,25 @@ share of the pass and move on. Watching progress is not a strategy.
   - the next ideas, ranked.
 - **New questions.** A promising new problem or conjecture that turns up is filed as an issue
   labelled `follow-up` (add `moonshot` if it is one), with its evidence, for the owner to approve.
-  Low bar to propose, high bar to accept; at most two per pass.
+  At most one per pass. Inventing questions across all of mathematics is the prospector's job
+  (`/prospector-loop`); yours is the questions this problem raises.
+- **Did this pass yield?** End the entry with `Yield: yes` or `Yield: no`. Yes means a finding
+  (step 6), or a new lead: an idea not in the journal before that survived a first test this pass.
+  A search that advanced, with nothing learned, is no.
 - Commit, and push `explore/<slug>`. Do this every pass, even when nothing worked.
 
-## 5a. Take stock every five passes
+## 5a. Park a problem that has stopped yielding
 
-On every fifth pass on a problem, add a **stocktake** to the journal: what has been learned, whether
-the work is converging, and what remains. Then **park** the problem if, in the last five passes,
-nothing qualified as a finding (step 6), or if what remains is mostly letting searches finish:
+If the last **three** journal entries on this problem all end `Yield: no`, park it:
+- add a short stocktake to the journal: what was learned, and what remains;
 - comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
   searches: <where their output will land>.`;
 - release your claim (as "Claims" in `/prove` says), leaving the branch and journal for whoever
   resumes it;
-- take a new moonshot next pass (step 1).
+- take the next moonshot next pass (step 1).
 
-A problem with a finding PR in review is not parked; wait for the review.
+Parking is not failure: the problem keeps its journal, and anyone may resume it with a new idea.
+A parked problem's open finding PR is still yours to keep mergeable (step 6).
 
 ## 6. Open a PR only for a finding
 

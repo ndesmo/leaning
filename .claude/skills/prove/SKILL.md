@@ -71,7 +71,7 @@ claim before you work and touch only your own claims.
 
 - **Who you are:** `<me>` is `gh api user --jq .login`. "Your PRs" means
   `gh pr list --state open --author @me`, filtered to your role's branch prefix (`agent/` for the
-  author, `explore/` for the explorer).
+  author, `explore/` for the explorer, `prospect/` for the prospector).
 - **Claimed:** an issue is claimed while it has an assignee, or has `in-progress` with no assignee
   (an older claim). Never start work on an issue claimed by someone else.
 - **To claim:**

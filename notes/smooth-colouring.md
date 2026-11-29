@@ -1284,3 +1284,49 @@ Next ideas, ranked:
    (1,2,2), with controls at n = 30 and n = 105. This would extend the exclusions to m_π = 45, 75,
    39 and 65 in cyclic G.
 4. Get a numerical check of Lemma D at d = 75, by splitting into cubes over residue vectors.
+
+### 2026-11-29: pass 21
+
+Preflight found the worktree polluted with a stale copy of main's files (tooling, other problems'
+notes, LEDGER.md), not explorer work. Cleaning it was denied by the permission classifier. Only
+LEDGER.md was restored to the branch version (the stray copy is in `C:/w/explorer-stray-backup-20261129/`);
+the other stray files are left untouched and are **not** committed. The rsat run 3 had died with a
+FileNotFoundError writing a checkpoint (probably the same event); it was restarted as run 4.
+
+1. **PR #141 reviewer-loop findings answered** (d4dc3ff): all nine fixed, repo size kept with a
+   reason. Details in the Review section above.
+2. **Referee of pass20_descent** (`structure/pass21_review/REFEREE_DESCENT.md`): **no blocking
+   findings.** Theorem D holds, Łaba–Londner statements checked against arXiv HTML and their
+   hypotheses met, (J_{2,2,1}) = Σ_R both ways, rsat.py read in full and judged a correct encoding.
+   FIX items (not yet applied): the m_π = 195 bullet claims only descent, not closure; the
+   dependency list for closing m_π = 15 must also name FINITE_LEVEL's level-1 rows, "Pure (J) = (b)",
+   qcomp and (T1); `lift_9_25` is cyclic, so 6 of 7 witnesses are non-cyclic.
+3. **Referee of pass20_noncyclic** (`structure/pass21_review/REFEREE_NONCYCLIC.md`): **no blocking
+   findings.** Lemma D (all three d), Lemma P and the §3.2 projection checked. FIX items (not yet
+   applied): add the referee's own d = 75 cube check, give the Galois/CRT reasons in §3.2 step 1,
+   reconcile with pass13_mixed.md §3 (no contradiction: its counterexamples live in the excluded
+   cyclic (p², q²) case), state the exact theorem (period lattice with m_π = 15 and non-cyclic
+   {3,5}-Sylow); the dilation into H × 0 should cite Tijdeman/Sands, and is the one inherited step
+   no referee has reviewed.
+4. **Lemma D at d = 75 checked numerically** (`structure/pass21_lemmad75/`) [numerical: two
+   independent programs, CP-SAT with 4011 cubes and a solver-free enumeration, identical solution
+   lists]: 119 430 solutions at d = 75, none vanishing at both the order-a and order-b characters.
+   d = 15 and 45 re-checked; negative controls (s = 8, s = 30, one alternative dropped) all fail as
+   they should. A third, cruder CP-SAT check by the referee also agrees.
+5. **(J_α) solver** (`structure/pass21_jalpha/`): `jsat.py` (rsat widened), `check_j.py`,
+   `brute_j.py`. Counts match brute force on 19 small instances; 8 positive controls SAT and
+   checked. At n = 195 **nothing decided**: (3,2,1), (2,3,1), (2,1,2), (1,2,2) reached 0.2–15% of
+   tasks, all finished ones UNSAT. Too slow; resume commands in its README.
+6. **rsat: 9219 of 9435 tasks, all UNSAT**; ψ(2) = (3,5,1) at 369/585. Run 4 is still going
+   (`logs/n195_R_run4.log`).
+
+Dead ends:
+- SAT (glucose) on (J_α) at n = 195 for α beyond (2,2,1): minutes per task, days to weeks total.
+
+Next ideas, ranked:
+1. Let rsat finish; then apply the two referees' FIX items and open the "mixed m_π = 15" PR
+   (`Part of #31`): cyclic via Theorem D + rsat (and Theorem 4), non-cyclic via Lemmas D, P.
+   Get the Tijdeman/Sands dilation step into H × 0 reviewed first.
+2. A dfs3-style DFS for (J_α) using the C/D fibre rule (pass21_jalpha README §2), validated
+   against brute_j.py and jsat.py on small cases, then run on the four α.
+3. Answer any new review on PR #141.

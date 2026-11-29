@@ -1,0 +1,18 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\w\explorer\search\smooth-colouring\structure\pass17_R_sat\rsat.py", line 289, in run_task
+FileNotFoundError: [Errno 2] No such file or directory: 'out/n195_R\\task_9036.txt'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\w\explorer\search\smooth-colouring\structure\pass17_R_sat\rsat.py", line 355, in <module>
+  File "C:\w\explorer\search\smooth-colouring\structure\pass17_R_sat\rsat.py", line 337, in main
+  File "C:\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+FileNotFoundError: [Errno 2] No such file or directory: 'out/n195_R\\task_9036.txt'

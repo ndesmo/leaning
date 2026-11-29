@@ -23,7 +23,7 @@ Theorem 19).
 the preperiod length is d + 3 and the period length is d modulo 8d − 1." [conjecture]
 [preprint: vBB26 v2, Conj. 4]
 
-**Finding (N2, N3): the statement as written is false; the modulus is 8d − 3.** For every
+**Finding (N2, N3): the statement as written fails numerically (Lemma 7 certificate) for d = 4 and 6 ≤ d ≤ 400, and by the Corollary in "Proof of Conjecture 4′" it is false for every d ≥ 6 [own argument, reviewed 2026-11-29]; the modulus is 8d − 3.** For every
 6 ≤ d ≤ 400 the sequence is ultimately periodic with preperiod length d + 3 and period length d,
 but the minimal modulus (period of the characteristic sequence) is **8d − 3**, not 8d − 1. Every
 period of C is a multiple of the minimal one, and 8d − 3 ∤ 8d − 1, so S is not periodic modulo
@@ -38,8 +38,11 @@ they "have not written down a full proof"); not yet reported to the authors.
                           z mod (8d − 3) ∈ {2d − 2, 2d − 1, …, 3d − 3}.
 
 In particular S is ultimately periodic modulo 8d − 3 with preperiod length d + 3 and period
-length d; and for d = 3, 4, 5, (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104).
-[conjecture]; holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] (N3)
+length d. [conjecture] when stated; now proved for all d ≥ 6 [own argument, reviewed 2026-11-29] ("Proof of
+Conjecture 4′"); also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] (N3)
+
+For d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104). [numerical, exact; Lemma 7
+certificate [preprint: vBB26, Lemma 7]] (N2)
 
 This mirrors the form of [vBB26] Theorem 19 (L4).
 
@@ -71,12 +74,12 @@ This mirrors the form of [vBB26] Theorem 19 (L4).
 
 | Claim | Label | Where |
 |---|---|---|
-| Conjecture 4 as stated (modulus 8d − 1) | [preprint: vBB26 v2, Conj. 4]; **false for 6 ≤ d ≤ 400 and d = 4** [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | Statement, N2 |
+| Conjecture 4 as stated (modulus 8d − 1) | [preprint: vBB26 v2, Conj. 4]; **false for 6 ≤ d ≤ 400 and d = 4** [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (Corollary) | Statement, N2, Proof of Conjecture 4′ |
 | Lemma 7 (finite certificate of ultimate periodicity) | [preprint: vBB26, Lemma 7] (proof read, not re-checked line by line) | L3 |
 | Implementation reproduces all 84 rows of Table 1 and Examples 18, 21, 22, 25 | [numerical, exact] | N1 |
 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N2 |
 | 6 ≤ d ≤ 400: (k, p, m) = (d + 3, d, 8d − 3), minimal preperiod of C is K = 4d − 1, and the explicit description of Conjecture 4′ | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N3 |
-| Conjecture 4′ for all d ≥ 6 | [conjecture] | Statement |
+| Conjecture 4′ for all d ≥ 6 (S = Σ), and (k, p, m) = (d + 3, d, 8d − 3) for all d ≥ 6 | [own argument, reviewed 2026-11-29] | Proof of Conjecture 4′ |
 | No proof or disproof of Conjecture 4 found in the works searched | literature search, scope as recorded | Search scope |
 | No neighbouring family ((1,d,2d+1), (1,d−1,2d), (1,d,2d), (1,d−2,2d−2), (2,d−1,2d−1), (1,d,2d−1)) has modulus 8d − 1 for 6 ≤ d ≤ 9 | [numerical, exact] | N4 |
 
@@ -192,6 +195,9 @@ D = (d − 2, d, 1^{d−1}, d + 1, 6d − 4, then period (1^{d−1}, 7d − 2));
 
 ## Next target (attack unit)
 
+*Done 2026-11-29: see "Proof of Conjecture 4′" (a simpler route than planned: a residue bound
+for survival, one summand in I_j for exclusion). Next: /review of that section, then Lean.*
+
 **Block-induction claim (Conjecture 4′), modelled on Theorem 19.** Let d ≥ 6, S = S_{1,d−1,2d−1},
 m = 8d − 3, B_j = [1 + (j − 1)m, jm]. Prove
 - (B1) S ∩ B1 = {1, d − 1} ∪ [2d − 1, 3d − 2] ∪ {4d − 1};
@@ -207,6 +213,106 @@ summands 10d − 5, and 4d − 1 / 3d − 2 / 1 / d − 1 from B1 are the specia
 uniform proof for d ≥ d₀ with a finite Lemma 7 check below d₀ also suffices. A Lean route: state
 the description as a decidable predicate and prove the block step for general d.
 Also: report the misprint (8d − 1 → 8d − 3, d = 4 exceptional) to the owner.
+
+## Proof of Conjecture 4′ (attack, 2026-11-29, issue #174)
+
+All steps [own argument, reviewed 2026-11-29] unless labelled otherwise. Fix d ≥ 6, m = 8d − 3, and put
+J = [2d − 2, 3d − 3] (d integers), I0 = [2d − 1, 3d − 2], I_j = jm + J (j ≥ 1),
+A = {1, d − 1} ∪ I0 ∪ {4d − 1}, T = ⋃_{j≥1} I_j, Σ = A ∪ T. Σ is exactly the set described in
+Conjecture 4′: in [1, m] the residue condition with z ≥ 2d − 1 gives [2d − 1, 3d − 3], to which
+1, d − 1, 3d − 2, 4d − 1 are added; above m it gives T. "3-sum" means a sum of three *distinct*
+elements (the quoted definition, Setting); write 3^∧X for the set of 3-sums of X. The plan in
+"Next target" (block induction with Theorem 19's shift reduction) turned out to be unnecessary:
+survival follows from a residue bound, and exclusion from one summand in I_j, uniformly in j.
+
+**P0 (reduction to a static property).** S = S_{1,d−1,2d−1} is the unique set with
+S ∩ [1, 2d − 1] = {1, d − 1, 2d − 1} and, for every z ≥ 2d, z ∈ S ⟺ z ∉ 3^∧(S ∩ [1, z − 1]).
+Proof: S is infinite (3^∧ of a finite set is finite). For z ≥ 2d let s_{n−1} be the largest
+element below z (it exists: s3 = 2d − 1 < z); then s1, …, s_{n−1} is S ∩ [1, z − 1] and s_n ≥ z,
+and by the definition s_n = z iff z is not a 3-sum of s1, …, s_{n−1}. Uniqueness: strong
+induction on z. Since all elements are positive, a 3-sum equal to z uses only elements < z, so it
+suffices to show
+  (Σ0) Σ ∩ [1, 2d − 1] = {1, d − 1, 2d − 1}, and for z ≥ 2d: z ∈ Σ ⟺ z ∉ 3^∧Σ;
+then Σ satisfies the characterization in P0, so S = Σ. First part of (Σ0): the only elements of
+Σ below 2d are 1, d − 1 and 2d − 1 = min I0 (T starts at m + 2d − 2 > 2d).
+
+**P1 (residues).** Write each x ∈ Σ as x = qm + ρ(x) with ρ(x) = x for x ∈ A (q = 0; A ⊂
+[1, 4d − 1] ⊂ [1, m]) and ρ(x) ∈ J for x ∈ T. So ρ(x) ∈ {1, d − 1, 4d − 1} ∪ [2d − 2, 3d − 2],
+and each of the values 1, d − 1, 3d − 2, 4d − 1 is ρ of exactly one element of Σ (itself), because
+none of them lies in J (d − 1 < 2d − 2 for d ≥ 2; 3d − 2, 4d − 1 > 3d − 3).
+
+**P2 (survival: no 3-sum lies in T or in [2d, 3d − 3]).** Let z = a + b + c with a, b, c ∈ Σ
+distinct, and s = ρ(a) + ρ(b) + ρ(c), so z ≡ s (mod m). Then 3d − 2 ≤ s ≤ 10d − 6:
+- lower: at most two of the ρ's are in {1, d − 1} (each value is used at most once, P1), and
+  every other ρ is ≥ 2d − 2, so s ≥ 1 + (d − 1) + (2d − 2) = 3d − 2;
+- upper: at most one ρ equals 4d − 1 and at most one equals 3d − 2 (P1); all others are
+  ≤ 3d − 3. So s ≤ (4d − 1) + (3d − 2) + (3d − 3) = 10d − 6.
+The integers ≡ J (mod m) in [3, 12d − 3] are J ∪ (J + m) = [2d − 2, 3d − 3] ∪ [10d − 5, 11d − 6]
+(J + 2m starts at 18d − 8), and [3d − 2, 10d − 6] meets neither. Hence no 3-sum of Σ is ≡ J
+(mod m). Every element of T, and every z ∈ [2d, 3d − 3] ⊂ J, is ≡ J (mod m), so none is in 3^∧Σ.
+
+**P3 (survival of 3d − 2 and 4d − 1).** The least 3-sum is 1 + (d − 1) + (2d − 1) = 3d − 1 > 3d − 2.
+A 3-sum ≤ 4d − 1 cannot use 4d − 1, nor two elements of I0 (1 + (2d − 1) + 2d = 4d), so it is
+1 + (d − 1) + x with x ∈ I0, which lies in [3d − 1, 4d − 2]. So 3d − 2, 4d − 1 ∉ 3^∧Σ.
+P2 and P3 give: z ∈ Σ, z ≥ 2d ⟹ z ∉ 3^∧Σ (as Σ ∩ [2d, ∞) = [2d, 3d − 2] ∪ {4d − 1} ∪ T).
+
+**P4 (the gaps).** [2d, ∞) \ Σ = [3d − 1, 4d − 2] ∪ [4d, 10d − 6] ∪ ⋃_{j≥1} [jm + 3d − 2, jm + 10d − 6]
+(the gap after I_j ends at min I_{j+1} − 1 = (j + 1)m + 2d − 3 = jm + 10d − 6; the gap after
+4d − 1 ends at min I_1 − 1 = 10d − 6).
+
+**P5 (exclusion in the first block; uses d ≥ 6).** With x, y, w distinct elements of I0
+(|I0| = d ≥ 3; the sums of k distinct elements of an interval form an interval):
+- 1 + (d − 1) + x covers [3d − 1, 4d − 2];
+- 1 + x + y covers [4d, 6d − 4]; (d − 1) + x + y covers [5d − 2, 7d − 6];
+- x + y + w covers [6d, 9d − 9]; x + y + (4d − 1) covers [8d − 2, 10d − 6].
+These overlap or abut: 5d − 2 ≤ 6d − 3; 6d ≤ 7d − 5 (d ≥ 5); 8d − 2 ≤ 9d − 8 (d ≥ 6). So
+[3d − 1, 4d − 2] ∪ [4d, 10d − 6] ⊂ 3^∧Σ. This is the only place d ≥ 6 is used. (For d = 5 these
+families miss 37 = 9d − 8, consistent with d = 5 being exceptional, N2.)
+
+**P6 (pair sums of A).** The sums of two distinct elements of A are d (1 + (d − 1)),
+[2d, 3d − 1] (1 + x), [3d − 2, 4d − 3] ((d − 1) + x), [4d − 1, 6d − 5] (x + y, x ≠ y in I0), 4d,
+5d − 2, and [6d − 2, 7d − 3] (x + (4d − 1)), with x, y ∈ I0. So the pair-sum set P satisfies
+P ∩ [2d, 7d − 3] = [2d, 7d − 3] \ {4d − 2, 6d − 4, 6d − 3}, and d ∈ P.
+
+**P7 (exclusion in every later block, j ≥ 1).** Let z = jm + r with r ∈ [3d − 2, 10d − 6]. If
+a + b ∈ W_r := r − J = [r − 3d + 3, r − 2d + 2] for distinct a, b ∈ A, then c := z − a − b ∈
+jm + J = I_j ⊂ Σ and c > m > a, b, so z = a + b + c ∈ 3^∧Σ. W_r has d ≥ 6 consecutive integers.
+- r ∈ [3d − 2, 4d − 3]: d ∈ W_r (⟺ 3d − 2 ≤ r ≤ 4d − 3), so z = 1 + (d − 1) + (jm + r − d).
+- r ∈ [4d − 2, 10d − 6]: max W_r = r − 2d + 2 ≥ 2d and min W_r = r − 3d + 3 ≤ 7d − 3, so
+  W_r ∩ [2d, 7d − 3] is a non-empty interval. If it avoided P it would lie in
+  {4d − 2, 6d − 4, 6d − 3} (P6) and so have at most 2 < d elements; then W_r sticks out of
+  [2d, 7d − 3] on one side (it cannot on both: 5d − 2 > d), so the intersection contains the
+  endpoint 2d or 7d − 3, both of which are in P. Contradiction; so W_r ∩ P ≠ ∅.
+With P4 and P5: z ∉ Σ, z ≥ 2d ⟹ z ∈ 3^∧Σ.
+
+**Theorem (Conjecture 4′).** For every d ≥ 6, S_{1,d−1,2d−1} = Σ. Equivalently, with
+B_j = [1 + (j − 1)m, jm]: S ∩ B1 = {1, d − 1} ∪ [2d − 1, 3d − 2] ∪ {4d − 1}, S ∩ B2 =
+[10d − 5, 11d − 6], and S ∩ B_{j+1} = [2d − 2 + jm, 3d − 3 + jm] for all j ≥ 1 (j = 1 is B2).
+Proof: P2, P3, P5, P7 give (Σ0); apply P0. [own argument, reviewed 2026-11-29]
+
+**Corollary ((k, p, m)).** For d ≥ 6, C is ultimately periodic with minimal preperiod K = 4d − 1
+and minimal period length 8d − 3, so (k, p, m) = (d + 3, d, 8d − 3); hence Conjecture 4 as stated
+(modulus 8d − 1) is false for every d ≥ 6. Proof: for z ≥ 4d, z ∈ S ⟺ z mod m ∈ J (z ∈ [4d, m − 1]
+has residue z ∉ J, m has residue 0 ∉ J, and T is exactly the set of z > m with residue in J), so C_z = C_{z+m} for
+z ≥ 4d, while C_{4d−1} = 1 ≠ 0 = C_{4d−1+m} (residue 4d − 1 ∉ J); so K = 4d − 1 is minimal. In the
+tail, the positions z with C_z = 1 and C_{z−1} = 0 are exactly jm + 2d − 2 (j ≥ 1), spaced m
+apart; a period must map this set into itself, so every period is a multiple of m, and 8d − 3
+does not divide 8d − 1. The period contains |J| = d ones; the preperiod [1, 4d − 1] contains the
+d + 3 ones 1, d − 1, I0, 4d − 1. [own argument, reviewed 2026-11-29]
+
+**Audit.** d ≥ 6 is used only in P5 (8d − 2 ≤ 9d − 8; it also gives 6d ≤ 7d − 5 and |I0| ≥ 3);
+P7 needs d ≥ 3 (window of length > 2), P1 needs d ≥ 2, and P0 needs d ≥ 3 (so that
+1 < d − 1 < 2d − 1). Distinctness of summands: P5 uses
+distinct elements of I0 together with 1, d − 1, 4d − 1, which are not in I0 for d ≥ 3; in P7,
+c > m > a, b. P2 does not assume the summands lie in different blocks (ρ's may repeat inside J,
+and the bounds allow this). B2 is the case j = 1 of P7, so the only base case is B1 (P3, P5). The
+definition is used exactly as quoted (strict: three different previous elements, no repeats).
+
+**Numerical sanity check** (2026-11-29, Python; `python -I search/sumfree-periodic/conj4prime_check.py`, prints `bad 0`): for 6 ≤ d ≤ 60 the
+greedy sequence equals Σ on [1, 12m]; every gap z = jm + r (1 ≤ j ≤ 10) has a P7 cover, checked as
+an identity with distinct members of Σ; P ∩ [2d, 7d − 3] misses exactly {4d − 2, 6d − 4, 6d − 3};
+brute force finds no 3-sum of Σ equal to an element of Σ in [2d, 4m]. [numerical, exact]
+(evidence only; the proof does not depend on it.)
 
 ## Review
 
@@ -224,6 +330,26 @@ not (8d − 1)-periodic. Findings and responses:
 6. "[numerical, exact]" is not in the skill's label list. Rebutted: the project already uses this
    variant for exhaustive exact computations (LEDGER, min-modulus MM2, MM4), meaning error 0.
 
+The review above covered the setup and numerics only, not the proof below.
+
+/review 2026-11-29 of "Proof of Conjecture 4′" (two fresh reviewers, mathematics and claims; they
+saw the proof section, the Setting and Statement, and LEDGER, not the derivation). Mathematics:
+P0–P7, the Theorem and the Corollary checked step by step, no blocking error. Findings and
+responses:
+1. Corollary: "z ∈ [4d, m] has residue z" is wrong at z = m (residue 0). Fixed: [4d, m − 1], and
+   m has residue 0 ∉ J.
+2. Audit omitted that P0 needs d ≥ 3. Fixed.
+3. Claims-ledger row for Conjecture 4 lacked the "false for every d ≥ 6" claim that LEDGER SP1
+   carries. Fixed.
+4. "Proved" was used while the argument was unreviewed. Fixed by this review: labels are now
+   [own argument, reviewed 2026-11-29].
+5. Statement heading said "false" on numerics alone. Fixed: "fails numerically …, and by the
+   Corollary false for every d ≥ 6".
+6. The d = 3, 4, 5 values sat under the Conjecture 4′ label. Fixed: own paragraph and label (N2).
+7. LEDGER SP4 described block induction, not the proof written. Fixed (LEDGER).
+8. The previous Review entry could read as covering the proof. Fixed: note added above.
+9. Sanity-check script was outside the repo. Fixed: `search/sumfree-periodic/conj4prime_check.py`.
+
 ## Log
 
 - **2026-11-29.** Literature + setup stage (issue #24, branch
@@ -233,3 +359,8 @@ not (8d − 1)-periodic. Findings and responses:
   modulus should be 8d − 3 (true for 6 ≤ d ≤ 400) and that d = 4 is also exceptional; read off the
   explicit residue pattern (Conjecture 4′) and set the block-induction target.
 - 2026-11-29: /review (one reviewer), 5 findings fixed and 1 rebutted (Review).
+- 2026-11-29: /attack (issue #174): proved Conjecture 4′ for all d ≥ 6, hence (k, p, m) =
+  (d + 3, d, 8d − 3) and Conjecture 4 as stated is false for every d ≥ 6 [own argument,
+  unreviewed]; numerical sanity check for 6 ≤ d ≤ 60 (Proof of Conjecture 4′).
+- 2026-11-29: /review of the proof (two reviewers), 9 wording findings fixed, none blocking;
+  labels now [own argument, reviewed 2026-11-29] (Review).

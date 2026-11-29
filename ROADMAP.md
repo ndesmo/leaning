@@ -26,7 +26,7 @@ everything else.
 - **Outside confirmation leads.** It is the only test of a discovery, so 0.6 comes first in
   Phase 0, and its answer steers which problems get the most work.
 - **Significance before volume, few rules, measured owner time** (vision principles 5, 12, 14):
-  items 0.10 to 0.12.
+  items 0.10 to 0.12; learning into the repository (principle 15): 0.13.
 - **Fix the owner bottleneck first, safely.** The owner approves and merges everything today, so
   the first phase after hardening is merging without the owner, with its safety net (reviewer
   rules, auditor, corrections) built before the merging itself.
@@ -55,8 +55,9 @@ cause most merge conflicts); then the rest.
 | 0.8 Test the supervisor on every system (owner) | Run `tools/test_agents.py` in CI on Windows, macOS and Linux (a matrix job; owner-only workflow file), and have one `doctor` + `setup` + `once` run done by hand on macOS or Linux | — | The tests pass on all three, and the setup run is recorded |
 | 0.9 Probe check in CI (owner) | Run `python tools/research_graph.py check` and the `tools/` tests in CI (owner-only workflow file). Until then the reviewer runs the check on every probe log | — | A probe file with a bad header fails CI |
 | 0.10 Significance in target selection | A light form of 4.1, before results exist: every problem's notes and issue state why its answer would matter, what would count as a significant result, and when to stop. `/scout`, the author, the explorer and the prospector's proposals use it when choosing; a problem without it is not started | — | Every approved problem has the fields, and the skills read them |
-| 0.11 Rule audit | Prune `.claude/skills/`: remove contradictions, merge duplicates, shorten. Set a size budget (words per skill and in total, from the audited size) and a test that fails when a skill exceeds it | — | The skills are within budget, and the test runs in `tools/` tests |
+| 0.11 Rule audit | Prune `.claude/skills/`: remove contradictions, merge duplicates, shorten. Set a size budget (words per skill and in total, from the audited size) and a test that fails when a skill exceeds it. Prune only with 0.13's cases passing before and after | 0.13 | The skills are within budget, and the test runs in `tools/` tests |
 | 0.12 Factory metrics | `agents.py usage` also reports merged results per estimated dollar, owner actions (merges, reviews, approvals, manual fixes) per merged result, and, once 1.2 runs, how often reviews are overturned | — | The numbers are reported weekly and used to set caps |
+| 0.13 Review regression cases | Turn past reviewer findings into test cases (vision principle 15). One small file per case under `evals/review/`: the passage as it was flagged (from public PR text only), the kind of finding (overclaim, wrong label, statement mismatch, contradiction) and the expected verdict, plus some passages that were correct, so a reviewer that flags everything fails. A runner (`tools/review_evals.py`) asks a fresh reviewer, briefed with the current skills, to judge each case and reports what it caught and what it wrongly flagged. It runs on demand, since it costs inference, and before any skill change lands. A finding that a deterministic check can catch becomes that check instead | — | Every BLOCKER from the last month is a case; changing a skill reports the before-and-after catch rate |
 
 ## Phase 1: Safe merging without the owner
 

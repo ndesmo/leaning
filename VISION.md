@@ -169,6 +169,17 @@ wins.
     another. Instructions have a size budget: a new rule retires, merges or shortens an old one,
     and a periodic audit prunes contradictions and length. A problem solved by a deterministic
     tool (like the draw or the boredom score) needs no rule beyond "run it".
+15. **Learn into the repository, not into weights.** What the factory learns about doing research
+    is kept where every contributor gets it with a `git pull`, whatever model they run:
+    - a judgement that recurs becomes a deterministic tool or check;
+    - a mistake a reviewer caught becomes a test case that future instructions must still catch;
+    - a dead end or a lesson goes into the shared memory (`LEDGER.md`, notes, `lessons.md`).
+
+    No contributor depends on a fine-tuned or hosted model. Training on the factory's own traces
+    would teach the process rather than mathematics, would make review less independent (a model
+    tuned on our reviewer shares its blind spots), would need a central service (against
+    principles 7 and 9), and would put private traces at risk. Others may train on published,
+    consented data (section 8); the factory does not rely on it.
 
 ## 5. The research lifecycle
 
@@ -578,6 +589,12 @@ consent and privacy respected:
 
 **Keep the data needed to answer them:** pass logs, costs, review outcomes, task histories. Publish
 aggregates; keep personal data out.
+
+**Training data, as an outward contribution.** Anonymized records from contributors who opt in
+(review findings, task outcomes, strategies and their yield) could be published for others to
+study or train on. That is a contribution to research on autonomous science, decided with
+telemetry (open decision 11); the factory itself learns into the repository (principle 14 and
+15), and never depends on a model trained this way.
 
 ## 9. Open design decisions
 

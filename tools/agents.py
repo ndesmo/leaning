@@ -179,10 +179,15 @@ def parse_result(stdout: str) -> dict:
 
 
 def agent_settings(main_settings_json: str) -> dict:
-    """The --settings payload: main's allow and deny rules, never waiting on a prompt."""
-    perms = json.loads(main_settings_json).get("permissions", {})
-    return {"permissions": {"allow": perms.get("allow", []), "deny": perms.get("deny", []),
-                            "denyInsteadOfPrompting": True}}
+    """The --settings payload: main's allow and deny rules, never waiting on a prompt, and main's
+    hooks (such as the bulk check on `git push`), so a branch cannot drop its own gates."""
+    settings = json.loads(main_settings_json)
+    perms = settings.get("permissions", {})
+    out = {"permissions": {"allow": perms.get("allow", []), "deny": perms.get("deny", []),
+                           "denyInsteadOfPrompting": True}}
+    if settings.get("hooks"):
+        out["hooks"] = settings["hooks"]
+    return out
 
 
 def load_records(logs: Path) -> list[dict]:

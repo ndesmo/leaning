@@ -7,3 +7,26 @@ search/**/*.exe
 search/**/*.pdb
 # Built by the Pages workflow at deployment (lean-index.ps1 -Write to preview locally)
 docs/assets/lean-index.json
+
+# smooth-colouring: bulky search outputs (issue #180). They were packed into .tar.gz files next to
+# them and removed; each pass's SUMMARY.md has the result, the rerun command and a SHA-256.
+search/smooth-colouring/tmp_review_claims/
+search/smooth-colouring/local/out/
+search/smooth-colouring/general/out/hd81_controls/
+search/smooth-colouring/general/out/g7_n195_hd243/ctl_splits/
+search/smooth-colouring/general/out/g7_n195_hd625/ctl_splits/
+search/smooth-colouring/independent/out/dfs2_w/
+search/smooth-colouring/independent/out/dfs3_w/
+search/smooth-colouring/independent/out/p13/w/
+search/smooth-colouring/independent/out/p8/w/
+search/smooth-colouring/structure/pass12_pern/w/
+search/smooth-colouring/structure/pass17_R_sat/out/t30/
+search/smooth-colouring/structure/pass18_noncyclic/out/n195_3x3_5x5/
+search/smooth-colouring/structure/pass21_jalpha/out/c105_*s2/task_*.txt
+search/smooth-colouring/structure/pass22_jdfs/out/f105_*/
+search/smooth-colouring/structure/pass22_jdfs/out/v30_*/
+search/smooth-colouring/structure/pass23_jcheck/out/v30w/
+search/smooth-colouring/structure/pass24_j222/wit_task_*.txt
+search/smooth-colouring/structure/pass24_jdfs2/out/f105_*/
+search/smooth-colouring/structure/pass24_jdfs2/out/v30_*/
+search/smooth-colouring/structure/pass24_jdfs2/out/o30_*/

@@ -69,7 +69,7 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_48_112_208`, combined `conjecture_5_2_sixteen_mul` (#124) | Attack ideas, A7.7 (ii), Corollary |
 | Class propagation from T_2 = odd positions, T_r = multiples of r, σ(k) = r alone leaves no WCS for every k = 2^b·r, r < 2^b, k ≤ 1100 (29 values, incl. 96, 224, 416); every case of A7.6 steps 1–5 for 16r (r < 16) and 32r (r < 32) dies the same way | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_16r_cert.py`, modes `weak`, `prop`) | Attack ideas, A7.7 |
 | Conjecture 5.2 holds for k = 32r, r ∈ {3, 7, 13, 19, 31} (k = 96, 224, 416, 608, 992) | [own argument, unreviewed] | Attack ideas, A7.8 |
-| Conjecture 5.2 holds for every k = 32r, r an odd prime (A7.8 with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37) | [own argument, unreviewed] (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.8, Corollary |
+| Conjecture 5.2 holds for every k = 32r, r an odd prime (A7.8 with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37) | [own argument, unreviewed] (+ A7.7 (i), [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124); A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.8, Corollary |
 | The hand certificates of A7.8 (candidate lists, hit and count witnesses) are arithmetically correct | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_32r_cert.py`) | Attack ideas, A7.8 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
@@ -827,7 +827,8 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
          No candidate: contradiction. ∎
     - *Corollary.* Conjecture 5.2 holds for every k = 32r, r an odd prime: r ≥ 37 by A7.6 (i)
       (r > 32 = 2^5), r ∈ {5, 11, 17, 23, 29} by A7.7 (i) (b = 5), r ∈ {3, 7, 13, 19, 31} by
-      A7.8. [own argument, unreviewed] (+ A7.7 (i) [own argument, unreviewed], A7.6 (i) [Lean]
+      A7.8. [own argument, unreviewed] (+ A7.7 (i) [Lean]
+      `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124), A7.6 (i) [Lean]
       `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).)
     - *Edge cases audited.* Every modulus Q whose least element is located (3, 9, 27, 81, 5, 25,
       7) is ≤ k, so A6.0 (a) and the window apply and T_Q ≠ ∅. The moduli of count witnesses
@@ -1213,6 +1214,11 @@ Labels: A7.8 has passed /review only (not yet the reviewer loop); following A7.6
 changed only after both, it stays [own argument, unreviewed] in the claims rows, header and LEDGER
 until the reviewer loop also passes.
 
+Reviewer loop on 61527f9 (2026-11-29, PR #143): no blocking findings, two FIX.
+1. The Corollary and its claims row labelled A7.7 (i) as [own argument, unreviewed]; it is [Lean]
+   `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124). Fixed in both.
+2. No page issue for A7.8. Fixed: filed #147 (proof page update for A7.8, under #21).
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1339,3 +1345,4 @@ until the reviewer loop also passes.
   positions k − r and k − 1 in (i); 45, 15, pos(27) for 48; 111, 77, 35 for 112; 207, 65, 143, 23
   for 208 (23 ∈ T_54 against 208 mod 54 = 46, instead of |T_54| = 3).
 - 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
+- 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).

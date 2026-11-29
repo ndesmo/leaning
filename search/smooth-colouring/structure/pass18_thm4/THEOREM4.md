@@ -253,7 +253,7 @@ periodic. The instance used is Z225.
 6. If r = q instead, then L ≅ Z_{qp²}. Apply G1 with the roles of p and q exchanged, using
    |C_x| = p. ∎
 
-Caveat: G2 at Z225 has **no direct numerical check** (see §6.3 and §8). Its only support is this proof
+Caveat (pass 18; superseded in pass 20, see the revision section at the end): G2 at Z225 has **no direct numerical check** (see §6.3 and §8). Its only support is this proof
 from CM Lemma 2.4, and the brute-force check of G1, which is the step the proof reduces to.
 
 ## 5. Theorem 4 and its proof
@@ -297,11 +297,12 @@ Every remaining step is about Z-sets, and so about H itself.
 
 ### 5.1 Case S_{B'} = {9, 25}: impossible
 
-1. By (T2), 225 ∈ Z(B').
-2. B' is not g3-periodic, so by E1, 45 ∉ Z(B'). It is not g5-periodic, so 75 ∉ Z(B').
-3. Take any complement A. Then S_A = {3, 5}, so 9 ∉ Z(A) and 25 ∉ Z(A). By E1, A is neither
+Remark (not used): (T2) would give 225 ∈ Z(B'), and then 45, 75 ∉ Z(B') by E1. The proof below
+uses only Lemma 2.1, E1 and G2, so §5.1 does not depend on Theorem B2.
+
+1. Take any complement A. Then S_A = {3, 5}, so 9 ∉ Z(A) and 25 ∉ Z(A). By E1, A is neither
    g3-periodic nor g5-periodic, so A is aperiodic.
-4. A ⊕ B' = H ≅ Z225 then has both factors aperiodic. This contradicts Prop G2. ∎
+2. A ⊕ B' = H ≅ Z225 then has both factors aperiodic. This contradicts Prop G2. ∎
 
 ### 5.2 Cases S_{B'} = {p, q²} for {p, q} = {3, 5}: O1 or O2
 
@@ -476,7 +477,8 @@ On the Z36 control,
 gives `UNSAT (107.8s)` with glucose4 (recorded in `sat_check_z36.out`). Note that
 `sat_check.py`'s `thm4`/`l24` modes and its Z72 positive control were **not run**, for lack of time,
 so those modes are untested code. This agrees with the enumeration of 6.2. Z225 has about 50k
-times as many p-variables and is a pigeonhole-like UNSAT instance, so it was not attempted.
+p-variables (225² = 50625, about 39× the 36² = 1296 of Z36) and is a pigeonhole-like UNSAT
+instance, so it was not attempted. (Superseded: see the pass-20 revision below.)
 
 **G2 at Z225 therefore has no direct numerical support.** Its support is the proof in §4 together with
 6.1 for the G1 instances it reduces to.
@@ -497,10 +499,18 @@ status:
    `../composite_B.md` Theorem 2 covers prime-power m_π. Status: own argument, unreviewed in this
    chain (REVIEW finding 9).
 3. **B' aperiodic.** This is Theorem 4 (this file). O1 gives a periodic B'' and returns to step 2.
-   O2 and O3 give a solution of Σ_R (SPEC §§2–3).
+   O2 and O3 give a solution of Σ_R (SPEC §§2–3). Theorem 4 uses, as cited results:
+   - **CM Theorem B2 (black box; its proof uses CM Lemmas 2.3–2.5, and Lemma 2.3 uses
+     Tijdeman).** It is load-bearing in §5.2 step 1 (pq² ∈ Z(B'), p²q ∈ Z(A_k)) and in §5.3
+     (15 ∈ Z(B'), 225 ∈ Z(A_k)). It is not needed in §5.1.
+   - **CM Lemma 2.4 (Sands)**, through Corollary L, inside G1 and G2. For G2 at Z225 there is also
+     a direct two-program check (pass 20).
 4. **Σ_R.** It is NONE at n = 195 by `rsearch.rs` [numerical: single program; 6831/6831 tasks].
-   - The independent `rsat.py` run is partial (about 1931/9435 tasks UNSAT at the last checkpoint),
-     with no SAT result.
+   - The independent `rsat.py` run is partial: 8944/9435 tasks UNSAT at the pass-19 commit
+     6c83eea, with no SAT result; see the latest checkpoint in `../pass17_R_sat/` for the current
+     count. The task counts differ because the programs split the search differently:
+     `rsearch.rs` uses its own Aut(G) symmetry breaking (6831 tasks), while `rsat.py` takes
+     Aut(G)-orbit representatives for ψ(2), then for ψ(3) under the stabiliser of ψ(2) (9435 tasks).
    - The c22 / CP-SAT results are not needed, because Σ_R includes O2.
 
 Out of scope: non-cyclic H (Z3² × Z25, Z9 × Z5², Z3² × Z5²), other mixed m_π, and non-periodic
@@ -508,13 +518,16 @@ tilings.
 
 ## 8. Remaining gaps and caveats (adversarial)
 
-1. **CM Lemma 2.4 is cited, not re-proved.** Its CM proof (§3, via Lemma 3.2 and their proof of
-   Tijdeman's Lemma 2.2) was located and its first lines were read, but it was not checked step by step.
+1. **CM Lemma 2.4 is cited, not re-proved here.** Its CM proof (§3: Lemma 3.1, CM's proof of
+   Tijdeman's theorem, ⇒ Lemma 3.2 ⇒ Lemma 2.4) was checked step by step by the pass-19 referee
+   (`../pass19_review/REFEREE_THM4.md`, Verdict (ii) and finding W5), who found it correct.
    - Hypothesis matching: CM's "period n" means the *smallest* period. Corollary L handles this by
      taking the minimal period n | N.
    - "One or two prime factors" means distinct primes, as the §3 proof makes explicit.
-2. **G2 at Z225 has no direct numerical check** (§6.3). Every other finite fact used about a specific
-   group is brute-force verified (§6.1).
+2. ~~G2 at Z225 has no direct numerical check~~ (§6.3). **Closed in pass 20**: the statement used
+   (no A ⊕ C = Z225 with |A| = |C| = 15 and both aperiodic) is UNSAT in two independent programs
+   (`../pass20_z225/README.md`). Every other finite fact used about a specific group is brute-force
+   verified (§6.1).
 3. **CM Theorem B2 is used as a black box.** It is used inside its hypotheses: a finite set of
    nonnegative integers, size 15 with two prime factors, tiling Z. Its proof uses Lemma 2.4 and CM's
    Lemma 2.5, which I did not re-check.
@@ -524,3 +537,24 @@ tilings.
    shows S_A = S_A ∩ R, so no Φ_27 and the like can occur. This is why Lemma 2.1(2) replaces B1.
 6. **The dependency chain (§7, step 2) was not reviewed here.** Theorem 4 alone does not close the
    cyclic case; §7 lists exactly what else is needed.
+
+## Revision (pass 20)
+
+Changes made in pass 20 in response to the pass-19 referee (`../pass19_review/REFEREE_THM4.md`, §2):
+
+- **W1 (§6.3).** "about 50k times as many p-variables" corrected to "about 50k p-variables
+  (225² = 50625, about 39× Z36's 1296)".
+- **W2 (§7 item 4).** The stale rsat count 1931/9435 replaced by 8944/9435 (pass-19 commit 6c83eea),
+  with a pointer to the latest checkpoint, and the 6831 vs 9435 task decompositions explained.
+- **W3 (§7 step 3).** CM Theorem B2 (black box; uses CM Lemmas 2.3–2.5) is now listed explicitly as a
+  dependency of Theorem 4, with where it is load-bearing (§5.2 step 1, §5.3) and that §5.1 does not
+  use it.
+- **W4 (§5.1).** The unused steps 1–2 ((T2) ⇒ 225 ∈ Z(B') ⇒ 45, 75 ∉ Z(B')) were turned into a
+  remark marked "not used"; the steps were renumbered. §5.1 now visibly depends only on Lemma 2.1, E1
+  and G2.
+- **W5 (§8 item 1).** CM Lemma 2.4's proof is now recorded as checked step by step by the pass-19
+  referee.
+- **Gap 1 (§8 item 2, and the G2 caveat in §4).** The Z225 instance of G2 that Theorem 4 uses now
+  has a direct check by two independent programs; see `../pass20_z225/README.md`. That check uses
+  neither CM Lemma 2.4 nor Theorem B2. It uses an elementary multiplier lemma (Lemma M there), which
+  is proved in that README. The §4 caveat and §6.3 are kept as a historical record.

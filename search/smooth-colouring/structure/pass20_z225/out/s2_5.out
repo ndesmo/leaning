@@ -1,0 +1,3 @@
+N=225 case=s2 cube=((4, 1, 0), (1, 1, 1, 0, 0)) sizes=None drop='' solver=cadical153 vars=68647 clauses=237756
+UNSAT (0.3s)
+exit 0

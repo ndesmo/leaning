@@ -1190,3 +1190,71 @@ Next ideas, ranked:
 3. Let rsat finish its last group, then record that the R NONE rests on two programs.
 4. Z225 gap: cube-and-conquer by residue-count vectors, or enumerate C up to units and then solve
    the exact cover. Apply THEOREM4 W1–W5.
+
+### 2026-11-28: pass 20
+
+Three parallel subagents worked on the non-cyclic m_π = 15 case, the Z225 gap in Theorem 4, and a
+general descent for mixed m_π. There is no new PR this pass. PR #141 (finite level) is still
+waiting for review and has no comments yet.
+
+1. **Non-cyclic m_π = 15 is closed, conditionally** (`structure/pass20_noncyclic/README.md`)
+   [own argument, unreviewed].
+   - **Lemma D (arithmetic).** Take d ∈ {15, 45, 75} and c ≥ 0 on Z_d with Σc = 15. If c vanishes
+     at the order-d character, it vanishes at the order-a or the order-b character.
+   - **Lemma P.** Every 15-subset B′ of a non-cyclic H has a non-vanishing triple {λ, μ, λμ}. So
+     the maximal zero patterns are exactly the complements of these triples: 8, 12 and 24. This
+     matches the pass-19 classes and orbit sums, so **the pass-19 class lists are complete** and
+     the stuck `--tilecut` queries are redundant.
+   - The projection onto Z_{ord λ}×Z_{ord μ} lands exactly on three excluded cases: (a), (b_1^3) in
+     Z9×Z65, and (b_1^5) in Z25×Z39. No mismatch with FINITE_LEVEL §2–3 was found.
+   - Checks:
+     - `reduce20.py` passes on all pass-18 witnesses and rejects `bad_w30`;
+     - `class_check.py` agrees with the pass-19 classes;
+     - CP-SAT confirms Lemma D at d = 15 and d = 45. **d = 75 has no numerical check** (UNKNOWN).
+   - Pass-19 Lemma 2 and the quotient lemma were re-checked and judged correct.
+   - The argument rests on the pass-13 setting, B′ ⊆ H × 0, and on the FINITE_LEVEL NONEs.
+2. **Z225 gap (Theorem 4 gap 1) is closed computationally** (`structure/pass20_z225/README.md`)
+   [numerical: two independent programs; Lemma M is own argument, unreviewed].
+   - The statement needed is (G2-225): Z225 has no factorization A ⊕ C with |A| = |C| = 15 and both
+     factors aperiodic.
+   - **Lemma M:** A ⊕ C = Z_N implies uA ⊕ C = Z_N for every unit u. This gives the Sands-type
+     divisor test (T) and made the search fast.
+   - Program 1, pysat with 30 cubes up to AGL symmetry, is UNSAT. Program 2, CP-SAT with no cubes,
+     is INFEASIBLE: s1 in 583 s and s2 in 290 s.
+   - Controls: Z72 SAT, Z36 UNSAT, and Z225 SAT once either aperiodicity is dropped.
+   - There are no DRAT proofs, because drat-trim is not installed.
+   - THEOREM4.md now has the referee's W1–W5 applied, in "Revision (pass 20)".
+3. **General descent** (`structure/pass20_descent/README.md`). Everything here is [own argument,
+   unreviewed], except the Łaba–Londner statements, which are [paper: Łaba–Londner, Forum Math Pi
+   (arXiv:2106.14042) Cor 6.2; Invent. Math. (arXiv:2106.14044) Thm 1.2, quoted verbatim].
+   - For **cyclic** G with at most two of 3, 5, 13 dividing m, T2 holds, and every tiling descends
+     to a finite problem (J_α): Φ_s | A for the seven s built from the α_p.
+   - **(J_{2,2,1}) is exactly the Σ_R of rsat.** `qcomp.py` finds 1575 complements of Q, which equal
+     the C_s/D_t translates. So a complete rsat UNSAT closes cyclic m_π = 15 **without Theorem 4
+     or Sands**. This is a second, independent route.
+   - **Refuted:** "every tiling descends to a smaller m". Genuine level-4 controls (m = 81, cyclic)
+     admit no descent. The level problem remains the real obstacle.
+   - Not covered: cyclic G with 3·5·13 | m and some exponent ≥ 2, all non-cyclic G with other m,
+     and the higher (J_α).
+4. **rsat second program for R: 9031 of 9435 tasks done, all UNSAT.** Only ψ(2) = (3,5,1) is left,
+   at 180 of 585. The run is still going; the resume command is in the pass-17 entry.
+
+Housekeeping:
+- The pass-18 ncsat run (PID 39760) and the three zpat2 `--tilecut` runs are still alive. Stopping
+  them was denied by the permission classifier, so they need a manual `taskkill`. Both are now
+  redundant (item 1).
+- The descent subagent left a scratch copy of a Forum Pi PDF in `C:/w/tmp_ll`, outside the repo. It
+  can be deleted.
+
+Dead ends: none new. Literature does not give an independent "Z_{p²q²} good" statement in
+periodic form; CM and Łaba–Londner state Sands only in containment form.
+
+Next ideas, ranked:
+1. Answer review comments on PR #141 when they arrive.
+2. Let rsat finish. Then cyclic m_π = 15 closes by two routes (Theorem 4 and the T2/(J_{2,2,1})
+   route). After that, run /review on pass20_noncyclic (Lemmas D and P) and on pass20_descent's
+   Theorem D, and open a "mixed m_π = 15" PR (`Part of #31`).
+3. Write a (J_α) solver (seven Φ_s linear conditions) and run it on (3,2,1), (2,3,1), (2,1,2) and
+   (1,2,2), with controls at n = 30 and n = 105. This would extend the exclusions to m_π = 45, 75,
+   39 and 65 in cyclic G.
+4. Get a numerical check of Lemma D at d = 75, by splitting into cubes over residue vectors.

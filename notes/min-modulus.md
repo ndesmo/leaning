@@ -569,6 +569,10 @@ method; Inal's paper (not accessed).
     label, and the PR body headline marks the odd-N bound "(odd N: as claimed in L3)".
   - F3 (Comparison: "9 ≤ n ≤ 18" but at n = 18 T2 only equals L4 for even N): fixed; now
     "9 ≤ n ≤ 17, and n = 18 for odd N".
+- **2026-11-29, reviewer-loop on PR #130** (sha 11b6237; 1 blocking finding, on the PR body).
+  - F1 (PR body still said "9 ≤ n ≤ 18"): fixed; PR body now reads "9 ≤ n ≤ 17, and n = 18 for odd N".
+  - F2 (LEDGER MM4 lacked the F1/F2 qualifiers of the T2 row): fixed; MM4 now carries the same
+    label and the "odd-N case also claimed in L3" note.
 
 ## Log
 
@@ -604,3 +608,4 @@ method; Inal's paper (not accessed).
   `search/min-modulus/torsion.py`. New conjecture: odd |G| needs |G| ≥ 2^n − 1. Gap refined.
 - **2026-11-28.** /review of Attack on #23 (one fresh reviewer): no mathematical error, 10 wording findings, all fixed
 - **2026-11-29.** Answered reviewer-loop findings F1–F3 on PR #130 (labels and one range; no mathematical change).
+- **2026-11-29.** Answered reviewer-loop findings on 11b6237 (PR body range; LEDGER MM4 label synced with the notes).

@@ -1,3 +1,6 @@
 # Supervisor logs, state and generated settings (tools/agents.py)
 .agent-logs/
 __pycache__/
+
+# Built by the Pages workflow at deployment (lean-index.ps1 -Write to preview locally)
+docs/assets/lean-index.json

@@ -79,8 +79,8 @@ Open it when a unit builds and passes the audit. The PR body states:
 Then update the notes' claims ledger and `LEDGER.md` to label the proved parts `[Lean]`, and add a
 dated line to the notes' Log. If the result is on a published page (`grep` `docs/` for its id),
 update the page in the same PR, following `/proof-page`: its evidence lines, the verbatim Lean
-statement, the Lean table and the site index chip. Then run `lean-index.ps1 -Write` and
-`check-pages.ps1` (`/lean-check`). A label is the same everywhere ("Shared rules" in `/prove`). Run `python tools/agents.py board-sync` if you changed anything on
+statement, the Lean table and the site index chip. Then run `check-pages.ps1` (`/lean-check`);
+the Lean popup index is built at deployment, so there is nothing to regenerate. A label is the same everywhere ("Shared rules" in `/prove`). Run `python tools/agents.py board-sync` if you changed anything on
 GitHub.
 
 ## 6. Finish

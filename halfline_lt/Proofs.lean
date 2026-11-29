@@ -6,3 +6,4 @@ import Proofs.WeaklyConsecutiveS2R
 import Proofs.WeaklyConsecutiveSBR
 import Proofs.WeaklyConsecutive2BR
 import Proofs.WeaklyConsecutive32R
+import Proofs.WeaklyConsecutiveCount

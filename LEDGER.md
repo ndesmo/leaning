@@ -74,6 +74,8 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   via σ(1), σ(k) being coprime divisors of k. Gap: k with two or more distinct prime factors; class-size
   counting alone (A3's plan) cannot work: the size-only relaxation admits an interior 1 (Python search, notes A6.5).
 - Lean 2026-11-25 (#47): Conjecture 5.2 for k ≤ 16 by `decide +kernel` (`conjecture_5_2_le_16`).
+- Lean 2026-11-28 (#58): the counts N(k), k ≤ 16, by proving the enumerator sound and
+  duplicate-free (`WeaklyConsecutiveCount.wcs_count_le_16`, `card_eq_length`).
 - Lean 2026-11-27 (#81): A6.0–A6.3 for all k (class lemma, reversal, window lemma, coprime ends,
   Conjecture 5.2 for prime-power k: `conjecture_5_2_prime_pow`), `Proofs/WeaklyConsecutiveEnds.lean`.
 - Lean 2026-11-27 (#82): A7.1 slice lemma and mirror, A7.2 for all k = r·s^b with s ∤ r − 1
@@ -134,7 +136,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
-| WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
+| WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
 
 ### central-2adic: proved in Lean (P2, #22)
 

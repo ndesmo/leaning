@@ -7,6 +7,17 @@ rarely.
 Each item becomes a `tooling` issue when the owner approves it, and goes through a PR like
 everything else.
 
+## How this file and the project board work together
+
+- **This file is the plan.** It holds the order, the dependencies, the reasons and each item's
+  "done when". It carries no status, and it changes only through reviewed PRs.
+- **The [project board](https://github.com/users/ndesmo/projects/1) is the status.** It is the
+  same board the research issues use; there is no second board.
+- **An approved item becomes an issue** labelled `tooling`, titled with its number here, for
+  example "Roadmap 1.2: Auditor". The board's "Phase" field groups them, and
+  `python tools/agents.py board-sync` keeps the board in step.
+- **A finished item** is marked done here, or removed, by a PR.
+
 ## Sequencing principles
 
 - **A credible mathematics factory comes first.** Broad expansion waits until the factory produces

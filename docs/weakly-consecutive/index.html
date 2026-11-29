@@ -46,7 +46,7 @@
         and 2107 of Theorem 9 (two residue facts and the divisibilities \(8 \mid 16\) and \(68 \mid 680\)). The check for \(k \le 16\) is a kernel computation.
         Theorem 11 is a written argument only; it is not in Lean.</dd>
       <dt>Lean</dt>
-      <dd>Four source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveEnds.lean</code> (14),
+      <dd>Five source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
         <code>WeaklyConsecutiveSlice.lean</code> (7) and <code>WeaklyConsecutiveS2R.lean</code> (8), none using <code>sorry</code>. The axiom check
         (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms; no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
@@ -124,9 +124,16 @@
       <p>
         The number of WCS of length \(k = 1, \dots, 23\) is 1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8, 8, 8, 8, 4,
         12, 16, 16, and none of them violates Conjecture 5.2. These counts agree with [GSK24, Table 2] and [A395372].
+        The counts for \(k \le 16\) are proved in Lean (with Theorem 8's enumerator, see below); those for
+        \(17 \le k \le 23\) are a Python enumeration only.
       </p>
-      <p class="evidence"><span class="ev std">Numerical</span> exact enumeration, Python, not Lean</p>
+      <p class="evidence"><span class="ev lean">Lean</span> \(k \le 16\): <code>WeaklyConsecutiveCount.wcs_count_le_16</code></p>
+      <p class="evidence"><span class="ev std">Numerical</span> \(17 \le k \le 23\): exact enumeration, Python, not Lean</p>
     </div>
+    <pre class="lean"><code>def countTable : List ℕ := [1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8]
+
+theorem wcs_count_le_16 (k : ℕ) (hk : 1 ≤ k) (hk16 : k ≤ 16) :
+    Nat.card {σ : Equiv.Perm (Fin k) // IsWeaklyConsecutive σ} = countTable.getD (k - 1) 0</code></pre>
   </section>
 
   <section id="lemma-1">
@@ -442,8 +449,12 @@
       </div>
     </div>
     <p>
-      Lean proves only that every WCS survives the pruning, not that every survivor is a WCS, so the counts
-      \(N(k)\) are not proved in Lean. Beyond Theorems 4 and 6, this check adds \(k = 12\).
+      Lean also proves the converse, that every survivor of length \(k\) is the value list of a WCS
+      (<code>sound_of_mem_level</code>, <code>toPerm_wc</code>), and that no list is enumerated twice
+      (<code>nodup_level</code>), so the number of WCS of length \(k\) is the number of survivors
+      (<code>card_eq_length</code>); a second kernel computation of these numbers
+      (<code>countsUpTo_16</code>) gives the counts \(N(k)\), \(k \le 16\), stated above.
+      Beyond Theorems 4 and 6, this check adds \(k = 12\).
     </p>
   </section>
 
@@ -741,6 +752,8 @@
       Lean 4.37.0-rc1 with Mathlib v4.37.0-rc1. Sources:
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutive.lean"><code>halfline_lt/Proofs/WeaklyConsecutive.lean</code></a>
       (the definition and Theorem 8),
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveCount.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveCount.lean</code></a>
+      (the counts \(N(k)\), \(k \le 16\)),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveEnds.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveEnds.lean</code></a>
       (Lemmas 1–3, Theorem 4),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSlice.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSlice.lean</code></a>
@@ -765,6 +778,7 @@
           <tr><td>Theorem 6</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code></td></tr>
           <tr><td>Corollary 7</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> (\(pq\)); \(2 \cdot s^b\) is <code>conjecture_5_2_r_mul_s_pow</code> with \(r = 2\)</td></tr>
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
+          <tr><td>Counts \(N(k)\), \(k \le 16\)</td><td><code>WeaklyConsecutiveCount.wcs_count_le_16</code>, via <code>card_eq_length</code> and <code>countsUpTo_16</code></td></tr>
           <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>WeaklyConsecutiveS2R.reduce</code> and <code>WeaklyConsecutiveS2R.core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
           <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>
         </tbody>

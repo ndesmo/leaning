@@ -1,2 +1,0 @@
-gtile7 split=12/20 n=25 p=5 H=[625] B=coset-of-125Z625 mode=coset complements=5 result=EXISTS nodes=5721 secs=0.00 depth=[1, 1, 1, 1, 1, 1]
-solution 2:125/0 3:7/1 5:264/2 7:21/3 11:396/3 13:507/1 17:153/4 19:278/4 23:403/4

@@ -46,6 +46,7 @@ Small changes that remove today's sources of manual fixes, and two checks the re
 | 0.5 Plan terms (owner) | Check whether personal AI plans may run unattended agents continuously and contribute to a shared project; record the answer and its date in the vision | — | The participation model in vision 6.2 is confirmed or changed |
 | 0.6 Baseline and outside confirmation | Add the honest baseline to the site's front page; choose one existing result and seek outside confirmation (for example the problem's authors, or a Mathlib PR for a reusable lemma) | — | One result has an outside verdict, whichever way it goes |
 | 0.7 Point `/scout` at the vision | One line in the skill | Vision merged | `/scout` reads the vision's principles and section 7 |
+| 0.8 Test the supervisor on every system (owner) | Run `tools/test_agents.py` in CI on Windows, macOS and Linux (a matrix job; owner-only workflow file), and have one `doctor` + `setup` + `once` run done by hand on macOS or Linux | — | The tests pass on all three, and the setup run is recorded |
 
 ## Phase 1: Safe merging without the owner
 
@@ -80,8 +81,9 @@ The safety net comes before the merging.
 |---|---|---|---|
 | 3.1 Worker safety profile | Workers act only on validated, approved task records, never on free-form threads; a fixed narrow permission profile from `main`; a listed set of network sources (vision 6.9) | 2.1, 2.6 | A planted instruction in an issue comment has no effect in a test |
 | 3.2 Fork workflow, pilot | Agents work from forks; claims without write access; fork PRs checked without secrets | 1.5, 3.1; owner decision 4 | One invited contributor runs agents from a fork for a week |
-| 3.3 One-command onboarding | `python tools/agents.py join`: roles, budgets, hours, capabilities, telemetry consent; writes the local config; runs `doctor` and `setup` | 2.3, 3.2 | Clone to first PR with one command after prerequisites |
-| 3.4 Public opening | Document requirements and responsibilities; announce | 0.5, 3.1–3.3 | `CONTRIBUTING.md` no longer requires write access |
+| 3.3 Checks without PowerShell | Rewrite the Lean audit and page checks (`.claude/skills/lean-check/*.ps1`) in standard-library Python, with the same rules and tests that both versions agree on the current repository; then switch CI to them (owner-only workflow change) and drop `pwsh` from the prerequisites | 0.8 | `CONTRIBUTING.md` no longer lists PowerShell |
+| 3.4 One-command onboarding | `python tools/agents.py join`: roles, budgets, hours, capabilities, telemetry consent; writes the local config; runs `doctor` and `setup` | 2.3, 3.2 | Clone to first PR with one command after prerequisites |
+| 3.5 Public opening | Document requirements and responsibilities; announce | 0.5, 0.8, 3.1–3.4 | `CONTRIBUTING.md` no longer requires write access |
 
 ## Phase 4: A public research institution
 

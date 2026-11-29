@@ -140,16 +140,18 @@ wins.
    acceptance needs independent verification.
 7. **Contributors keep control.** Their machine, plan, budget, hours and data stay theirs; limits
    are enforced locally.
-8. **GitHub is the shared state; no servers.** Issues, labels, PRs, Actions and Pages are the
+8. **Any operating system.** Contributors run Windows, macOS or Linux. Everything a contributor
+   runs works on all three and is tested on all three; nothing requires a tool only one of them has.
+9. **GitHub is the shared state; no servers.** Issues, labels, PRs, Actions and Pages are the
    managed services. A database, backend or cloud service is added only for a demonstrated need
    they cannot meet.
-9. **Persistent memory.** Everything learned is written down where the next agent will find it,
+10. **Persistent memory.** Everything learned is written down where the next agent will find it,
    so the institution gets better, not just bigger.
-10. **Honest attribution.** Original authors of problems and prior results, the AI systems and
+11. **Honest attribution.** Original authors of problems and prior results, the AI systems and
     model versions that did the work, and the people who supplied resources are each credited for
     what they did (section 6.12).
-11. **Minimal human overhead.** People make exceptional decisions, not routine ones.
-12. **Provider-neutral at the edges.** Claude Code first, but the task, claim and evidence formats
+12. **Minimal human overhead.** People make exceptional decisions, not routine ones.
+13. **Provider-neutral at the edges.** Claude Code first, but the task, claim and evidence formats
     should not assume a particular agent.
 
 ## 5. The research lifecycle
@@ -591,6 +593,7 @@ everything else.
 | GitHub limits | API rate limits, Actions minutes, repo size | Caching, backoff, generated summaries, no large data in Git |
 | Provider terms | The whole participation model rests on personal plans; not yet checked | Check before any other participation work (the first open decision; roadmap 0.5) |
 | Dual-use research | Some fields can cause harm | Explicit per-field safety rules and human review |
+| Platform gaps | The supervisor has only run on Windows; the checks need PowerShell | Principle 8; tests on all three systems; checks in Python (roadmap 0.8, 3.3) |
 | Volunteer churn | Workers vanish mid-task | Claim expiry and recovery; progress committed every pass |
 | Vanity metrics | Rewards trivial output | Significance-led site and statistics |
 

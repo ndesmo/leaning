@@ -601,8 +601,8 @@ everything else.
       dated before the first submission to that venue.
 
     A venue that accepts submissions without review is a copy of the record, not an outside
-    confirmation (section 1: a peer-reviewed venue, Mathlib, the problem's author or an independent group). Until decided,
-    nothing is submitted anywhere.
+    confirmation (section 1: a peer-reviewed venue, Mathlib, the problem's author or an
+    independent group). Until decided, nothing is submitted anywhere.
 
 ## 10. Risks
 

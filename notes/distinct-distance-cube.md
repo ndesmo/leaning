@@ -44,7 +44,7 @@ values. A set is **perfect** if its distances are exactly 1, …, C(m,2) (then n
 
 ## Exploration journal
 
-### 1. 2026-11-29: pass 1 (claim, literature, four strategies)
+### 2026-11-29: pass 1 (claim, literature, four strategies)
 
 Literature first (prospect proposal): see above. Not solved; proceed.
 
@@ -125,7 +125,7 @@ Yield: yes
 
 ## Review
 
-### 2026-11-29: /review of `search/distinct-distance-cube/FINDINGS.md` (pass 1)
+### Review (2026-11-29): /review of `search/distinct-distance-cube/FINDINGS.md` (pass 1)
 
 Two fresh reviewers (mathematics; claims and Lean), then one re-review of the changed sections.
 No blocking finding. Every step of Claims 1–4 was re-derived; the certificates were re-decoded and

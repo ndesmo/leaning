@@ -18,7 +18,7 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
 
 - A *multiplicative* colouring is a homomorphism (ℤ⁺, ·) → G, |G| = n, that is injective on
   {1..n}. One gives a satisfactory colouring. CCP find one for every n < 195, and none exists at
-  n = 195 [paper: CCP]. Our exhaustive search agrees [numerical: search/…/multiplicative].
+  n = 195 [paper: CCP Thm 5.1, reporting FP90 (not read)]. Our exhaustive search agrees [numerical: search/…/multiplicative].
 - Forcade–Pollington conjectured that a group G admitting a "group map" injective on {1..k} must be
   abelian. Campbell, arXiv:2610.12087 (8 Oct 2026), claims a proof [preprint, unread beyond the
   abstract].
@@ -30,6 +30,32 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
   - Method: reduce an arbitrary tiling to a periodic one, then to a finite computation (Section 4).
 - Open check 2026-11-25: one extended web search. It found only CCP, Wang–Wang, Campbell and this
   project's own issue. Nothing resolves 195.
+- **Finite-level negative result (this project, PR #141):** no periodic tiling has
+  m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13}, π = {3, 5, 13}; see `search/smooth-colouring/FINITE_LEVEL.md`.
+  [numerical: two independent program families], conditional on the reduction [own argument,
+  refereed in passes 6, 12 and 19; not Lean-checked]. It does not settle 195.
+
+## Review
+
+### PR #141, reviewer-loop on a163ef3 (answered pass 21, 2026-11-29)
+
+Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
+1. Ledger lacks the result, SC4 contradicts it: **fixed.** New row SC5 states the claim with its
+   labels; SC4 marked superseded by SC5 (m_π = 3 is excluded there).
+2. "proved" for own arguments: **fixed.** FINITE_LEVEL §2.2 step 3 and §6 item 4 now say "argued".
+3. SC3 vs FINITE_LEVEL: **fixed.** SC3 is relabelled as the early kper search, superseded by SC5.
+4. Label definitions: **fixed.** FINITE_LEVEL §1 now defines the label actually used and says the
+   pass-19 two-referee review is this document's /review (it followed that protocol).
+5. CCP citation: **fixed** to "[paper: CCP Thm 5.1, reporting FP90 (not read)]".
+6. Known section: **fixed**, one line pointing to FINITE_LEVEL.md with its label.
+7. Audit path: **fixed.** The script now chdirs to its own directory; checked from `/tmp`:
+   `ALL CHECKS PASSED`.
+8. Step labels: **fixed.** Steps 2–4 now carry the pass 6, 12 and 19 label; the pass-19
+   mathematics referee checked them line by line (`pass19_review/REFEREE_MATH.md` items 4–6).
+9. p = 5 negative controls: **fixed**, "no unrestricted NONE control at p = 5" in both places.
+10. Repository size: **kept, with reason.** The audit reads those raw files, every file is under
+   50 MB, and compressing them would change the paths the audit and the document cite. If the
+   maintainer prefers archives, that can be a follow-up.
 
 ## Exploration journal
 

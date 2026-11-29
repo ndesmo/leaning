@@ -34,9 +34,12 @@ How this follows: by §2 such a tiling would give a solution of one of the finit
 (b_3^5) or (b_1^13). By §3 each of these has no solution, according to two independent program
 families.
 
-Labels used: [own argument, refereed once] means an independent subagent read it and found no error,
-but the formal two-reviewer /review has not been run. [numerical: …] says which programs found the
-result.
+Labels used: [own argument, refereed in passes 6, 12 and 19; not Lean-checked] means one independent
+referee subagent read the argument in passes 6 and 12, and in pass 19 two fresh referees who did not
+see the journal (mathematics and claims/evidence, `structure/pass19_review/`) reviewed it; that
+pass-19 review followed the /review protocol (two fresh subagents, findings fixed or rebutted, §8)
+and is this document's /review. It is not a Lean check. [numerical: …] says which programs found
+the result.
 
 ## 2. The objects searched, and the reduction to them
 
@@ -83,20 +86,20 @@ Each step is listed with where it is argued and its current label.
    Per(L) with a divisor-closed excluded set of m_π values (as here) is equivalent to one about
    every period lattice. See the *Quantifier* paragraph of
    `structure/composite_B.md` §0, and `prime_B_reduction.md` §0 (corrected in pass 12).
-   [own argument, refereed in passes 6 and 12]
+   [own argument, refereed in passes 6, 12 and 19; not Lean-checked]
 3. **Theorem 2 (prime-power reduction).** If m_π = p^a, then (a) holds, or a ≥ 1 and (b_a^p)
-   holds. See `structure/composite_B.md` §3. The proof uses dilation D (proved in
-   `prime_B_reduction.md` §1 and quoted from secondary sources in its §5), Lemma V (proved in
-   `composite_B.md` §1) and Lemma C, which is also **proved** in `composite_B.md` §1 for every
+   holds. See `structure/composite_B.md` §3. The proof uses dilation D (argued in
+   `prime_B_reduction.md` §1 and quoted from secondary sources in its §5), Lemma V (argued in
+   `composite_B.md` §1) and Lemma C, which is also argued in `composite_B.md` §1 for every
    finite abelian p-group; the computations that follow are only sanity checks. Lemma C was
    brute-forced exhaustively on every group of
    order p² for p ∈ {3, 5} and every group of order 27, and by sampling on the five groups of order
    81 (Z81, Z27×Z3, Z9², Z9×Z3², Z3⁴). The sampled run never reached Z125, Z25×Z5 or Z5³, so no
    group of order 125 was tested (`composite_B.md` §6). The journal's pass-5 phrase "all groups of
    order p², p³ with p ∈ {3, 5}" overstates this. For |B| = p prime the same theorem is
-   proved separately in `prime_B_reduction.md` §2–3. [own argument, refereed in passes 6 and 12]
+   argued separately in `prime_B_reduction.md` §2–3. [own argument, refereed in passes 6, 12 and 19; not Lean-checked]
 4. **Theorem 1 (monotone hierarchy).** (a) ⇒ (b_1^p) ⇒ (b_2^p) ⇒ …. Each step composes with the
-   injective map x ↦ px. See `composite_B.md` §2. [own argument, refereed in passes 6 and 12]
+   injective map x ↦ px. See `composite_B.md` §2. [own argument, refereed in passes 6, 12 and 19; not Lean-checked]
    So **one NONE at level i excludes every level ≤ i, and also (a).** The claim therefore rests on
    the three top runs (b_4^3), (b_3^5) and (b_1^13). The lower-level runs in §3 are consistency
    checks.
@@ -180,7 +183,7 @@ are cases with a known answer of NONE.
 |---|---|---|
 | p=3 L1 | gtile5 agrees with gtile4 on existence for n = 3m, m ≤ 27 (except 18); gtile6 agrees with gtile5 for m ≤ 64; witnesses pass `check_general.py` | 107 FOUND controls, all pass `direct_check.py` (`independent/out/dfs2_controls.txt`); counts match `brute_count.py` |
 | p=3 L1, negative | n = 162, 189 NONE (`general/out/x162_p3.txt`, `x189_p3.txt`) | NONE at n = 162 and 189, and NONE with `--nosym` at 162 (`symgap_summary.txt`) |
-| p=5, p=13 L1 | positive for n = 5m (m ≤ 29, 5 ∤ m) and n = 13m (m ≤ 11); **no NONE control at p = 5** | of the 107 dfs2 FOUND controls, 31 are p=5 and 14 are p=13 |
+| p=5, p=13 L1 | positive for n = 5m (m ≤ 29, 5 ∤ m) and n = 13m (m ≤ 11); **no unrestricted NONE control at p = 5** | of the 107 dfs2 FOUND controls, 31 are p=5 and 14 are p=13 |
 | p=3 L2 | hd=27 EXISTS for n = 30–180, witnesses checked; n = 162 NONE (`x162_hd27_g7.txt`, 20/20) | 61 p=3 FOUND (of 101 level-2 FOUND, `dfs3_controls.txt`); n = 189 FOUND at L2 (genuine, NONE at L1); n = 162 NONE (`dfs3_controls_extra.txt`) |
 | p=5 L2 | hd=125 EXISTS for n = 50, 100, 145 (n = 100 witness checked). **Raw output not found in the repo; recorded only in `composite_B.md` §6** | 37 p=5 FOUND in `dfs3_controls.txt` |
 | p=3 L3 | hd=81: 21 witnesses with smallest 3-adic valuation of an H-value below 3, at n = 30, 60, 99, 180; 19 are recorded as passing `check_general.py`. Only **8** are genuine in the sense above (valuation 0, at n = 30, 60, 99; none at n = 180); the others are lifts (corrected pass 19); **n = 162 strict control: L2 NONE, L3 EXISTS** (`m27_hd81_controls.txt`, `hd81_controls/`) | 58 FOUND (`dfs3_controls_L3.txt`); n = 162 genuine L3 witness (`p13/dfs3_162_3_L3.*`) |
@@ -193,7 +196,7 @@ Gaps in the controls:
   pass 19): the hd = 125 controls; the hd = 27 controls (only the n = 99 and n = 180 witnesses were
   checked); "gtile5 agrees with gtile4, m ≤ 27 except 18"; "gtile6 agrees with gtile5, m ≤ 64";
   the p = 5 and p = 13 level-1 gtile positive controls.
-- There is no level-wise **negative** control at p = 5 at any level, and none at p = 13.
+- There is no unrestricted level-wise **negative** control at p = 5 at any level, and none at p = 13.
   - The only unrestricted NONE controls are p = 3 (n = 162, 189) and p = 2.
   - The restricted-count zeros of `p13/unitcounts.txt` are the only negative controls at p = 5.
 - The p = 13 level-1 controls are mostly lifts of level-0 solutions (pass-12 audit).
@@ -273,7 +276,7 @@ It does **not** prove:
    - None of it is part of this claim.
 4. The reduction has been read by one referee subagent in passes 6 and 12, and by two fresh
    referees in pass 19 (§8). It is not Lean-checked.
-   - Dilation D is proved in the note. The citations for D, Rédei and Sands come from secondary
+   - Dilation D is argued in the note [own argument, refereed in passes 6, 12 and 19; not Lean-checked]. The citations for D, Rédei and Sands come from secondary
      sources. Of these only D is used here. Horak–Kim Thm 8 (read in the original) is also cited in
      Lemma A, which `pass2.md` additionally proves directly.
    - FP90 was not read, and it is not needed (§2.2 step 5).

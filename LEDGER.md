@@ -87,8 +87,9 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 |---|---|---|---|
 | SC1 (#31) | Existence of a 195-satisfactory colouring | open | notes |
 | SC2 | No multiplicative colouring for n = 195 (known; our exhaustive search agrees) | numerical | search/…/multiplicative |
-| SC3 | No periodic colouring of kper's index-p class for n = 195, p ∈ {3, 5, 13} (kper and gtile agree for p = 3) | numerical | search/…/periodic |
-| SC4 | Existence search: periodic tilings with |G| = 585, |B| = 3, all B (310/776 classes NONE, 4 TIMEOUT, rest pending). Only a hit is decisive (Wang–Wang §7) | running | search/…/general |
+| SC3 | Early search (pass 1–2): no periodic colouring in kper's index-p class for n = 195, p ∈ {3, 5, 13} (kper and gtile agree for p = 3). Superseded by SC5, which covers these cases with two program families for every p | numerical, superseded by SC5 | search/…/periodic |
+| SC4 | Early existence search: periodic tilings with |G| = 585, |B| = 3 (m_π = 3). Stopped at 310/776 classes NONE, 4 TIMEOUT; superseded by SC5, which excludes m_π = 3 (via (b_1^3) and Theorem 1) | superseded by SC5 | search/…/general |
+| SC5 (#31, PR #141) | Finite levels: every periodic tiling T_195 ⊕ L = Z^44 with [Z^44 : Per(L)] = 195·m has m_π ∉ {1, 3, 9, 27, 81, 5, 25, 125, 13}, π = {3, 5, 13}. Does not settle whether 195 is satisfactory | [numerical: two independent program families], conditional on the reduction [own argument, refereed in passes 6, 12 and 19; not Lean-checked] | search/smooth-colouring/FINITE_LEVEL.md |
 
 ## Approaches that failed
 

@@ -1,5 +1,5 @@
 """audit_finite_level.py (pass 18): re-derive the completeness evidence quoted in FINITE_LEVEL.md
-straight from the raw output files. Run from search/smooth-colouring/:  python audit_finite_level.py
+straight from the raw output files. Run from anywhere:  python search/smooth-colouring/audit_finite_level.py
 
 For gtile5/6/7 outputs: one 'result=' line per split, the split set is exactly {0..N-1}, every result
 is NONE (gtile prints TIMEOUT if its node limit is hit and EXISTS on a solution), and the header fields
@@ -7,7 +7,8 @@ is NONE (gtile prints TIMEOUT if its node limit is hit and EXISTS on a solution)
 For dfs2/dfs3 logs: every task id 0..T-1 occurs, no duplicates, every task line says stopped=false
 (stopped=true would mean a solution or an abort), and the final summary line says result=NONE with
 tasks_done=T/T."""
-import glob, gzip, re, sys
+import glob, gzip, os, re, sys
+os.chdir(os.path.dirname(os.path.abspath(__file__)))  # paths below are relative to this file
 
 ok_all = True
 def bad(msg):

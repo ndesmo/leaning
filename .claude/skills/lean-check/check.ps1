@@ -41,11 +41,20 @@ try {
 } finally { Pop-Location }
 
 $lines = @(Get-Content $out, $err -ErrorAction SilentlyContinue)
-$standard = 'depends on axioms: \[propext, Classical\.choice, Quot\.sound\]$|does not depend on any axioms'
+# A theorem is standard when it uses no axioms, or only axioms from this set (any subset of it).
+$standardAxioms = @('propext', 'Classical.choice', 'Quot.sound')
+function Test-StandardAxioms([string]$line) {
+  if ($line -match 'does not depend on any axioms') { return $true }
+  if ($line -notmatch 'depends on axioms: \[([^\]]*)\]\s*$') { return $false }
+  $used = @($Matches[1] -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne '' })
+  if ($used.Count -eq 0) { return $false }
+  foreach ($a in $used) { if ($standardAxioms -cnotcontains $a) { return $false } }
+  return $true
+}
 $errors = @($lines | Where-Object { $_ -match ': error' })
 $sorries = @($lines | Where-Object { $_ -match "declaration uses 'sorry'" })
 $axiomLines = @($lines | Where-Object { $_ -match 'depends on axioms|does not depend on any axioms' })
-$bad = @($axiomLines | Where-Object { $_ -notmatch $standard })
+$bad = @($axiomLines | Where-Object { -not (Test-StandardAxioms $_) })
 
 $errors + $sorries + $bad | ForEach-Object { Write-Output $_ }
 $ok = ($errors.Count -eq 0) -and ($sorries.Count -eq 0) -and ($bad.Count -eq 0) -and ($axiomLines.Count -eq $names.Count)

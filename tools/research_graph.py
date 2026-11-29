@@ -50,7 +50,9 @@ ISSUE_RE = re.compile(r"#[0-9]{1,7}")
 # shown. So it is checked against an allow-list, not a block-list: letters (Latin and Greek),
 # digits, spaces, plain punctuation (brackets included, for intervals) and mathematical symbols.
 # @ # _ ~ ! * & $ % ` { } | \ are refused, and so are schemes, `](`, `GH-<n>` and hex strings of
-# seven or more digits, so there are no links, mentions, issue or commit references, or markup. Comparisons need spaces (`n < k`), so `<` and `>`
+# seven or more characters that mix digits and letters, so there are no links, mentions, issue
+# references or markup. (All-digit or all-letter hex runs can still autolink to a commit of this
+# repository; the README says so.) Comparisons need spaces (`n < k`), so `<` and `>`
 # can never form a tag.
 QUESTION_CHARS = re.compile(r"[A-Za-z0-9 .,;:?'\"()\[\]+\-=/^<>"
                             r"\u00b1\u00b7\u00d7\u00f7\u00c0-\u024f\u0370-\u03ff"

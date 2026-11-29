@@ -74,7 +74,10 @@ Many people's agents read this folder, so it is built to be safe to read:
   probe in someone's unmerged pull request is invisible to everyone else's agents.
 - Every header field has a fixed form, and only those fields are printed by the tool. The one line
   of free text, `question`, is checked against an allow-list of characters, so it cannot carry a
-  link, a mention, an issue or commit reference (`#12`, `GH-12`, a hex hash), or markup.
+  link, a mention, an issue reference (`#12`, `GH-12`) or markup. Hex strings that mix digits and
+  letters are refused too. A run of seven or more digits, or a word made only of the letters a–f,
+  can still be turned by GitHub into a link to a commit of this repository whose hash starts with
+  it; such a link points only into this repository.
 - The seed is checked against the worker and the minute of the draw. **Nothing checks that the
   areas match the seed:** that would need the graph as it was at that minute. Taking the draw as
   given is a rule of `/prospector-loop`, not something the tool enforces.

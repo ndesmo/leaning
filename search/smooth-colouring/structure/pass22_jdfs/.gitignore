@@ -3,5 +3,5 @@
 *.pdb
 # jsat reference outputs for validation (regenerate with jsat_v30.sh)
 out/jsat30_*/
-out/n195_*/
+# out/n195_*/ (n = 195 runs finished pass 24; checkpoints now tracked)
 __pycache__/

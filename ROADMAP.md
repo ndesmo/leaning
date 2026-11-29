@@ -60,6 +60,8 @@ The safety net comes before the merging.
 | 1.4 Merge policy file | Which PRs may merge without the owner (for example notes-only or Lean-only changes), requiring: checks on the merge commit, a clean review under 1.1, and no change to `tools/`, `.claude/`, `.github/` or to novelty claims. Only people can change it | 0.1, 1.1; owner decision 2 | The policy exists and CI validates PRs against it |
 | 1.5 Merging by workflow | A deterministic workflow merges eligible PRs. No agent holds merge rights. A failed audit pauses it | 1.2, 1.3, 1.4 | Two weeks of routine PRs merged by the workflow, every one audited, none needing correction |
 | 1.6 Maintainer pass | Asks for revisions, resolves routine conflicts, escalates what the policy excludes | 1.5 | The owner handles only escalations |
+| 1.7 Page versions | Each proof page carries a "Versions" block: version number, date, what changed (cases added, labels strengthened, corrections), and the commit. `/proof-page` requires it and `check-pages.ps1` checks it; a 1.3 correction is one kind of version entry | — | Every page has the block, and CI fails a page change that does not add an entry |
+| 1.8 Version tags (owner) | A workflow tags each merge to `main` that changes a page as `<slug>/v<n>`, matching the page's latest entry, so every version has a frozen, linkable copy. Agents never push tags. DOIs (Zenodo) wait for vision open decision 9 | 1.7 | Each version entry on a page links to its tag |
 
 ## Phase 2: Structured tasks and scalable memory
 

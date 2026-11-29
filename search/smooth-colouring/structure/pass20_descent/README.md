@@ -15,14 +15,14 @@ in pass 22. Labels:
   mixed member, (J_{2,2,1}), is **exactly** the pass-16/17 system Σ_R: every A_k is a complement of
   Q (§4, checked by exhaustive enumeration).
   - So **cyclic m_π = 15 reduces to Σ_R without Theorem 4 and without Sands**, and Σ_R is NONE by
-    one complete program (`rsearch.rs`, 6831/6831 tasks); `rsat.py` is the second program and is
-    still running (all finished tasks UNSAT). [Status corrected pass 24: rsat confirms, it does not
-    close.]
+    two independent programs (`rsearch.rs`, 6831/6831 tasks; `rsat.py`, 9435/9435 tasks, complete
+    pass 25, all UNSAT) [numerical, unreviewed]. [Status updated pass 25.]
     This also rests on the level-1 NONEs of FINITE_LEVEL §3, "Pure (J) = (b)", `qcomp.py` and
     (T1); the full list is in §4.
   - Theorem D (the descent, not the closure) also applies to m_π = 195, by LL-odd Thm 1.2. It
     lands in some (J_α) with α ≤ (2,2,2), and the mixed members (2,1,2), (1,2,2) and (2,2,2) are
-    open.
+    open. [Status pass 25: (2,1,2) and (1,2,2) are NONE at n = 195 by jdfs and jdfs2, (2,2,2) by
+    j3dfs (one program) [numerical, unreviewed]; see `../../J_ALPHA.md`.]
 - **What it cannot do.** It cannot lower the *level*. Every cyclic case lands on some (J_α), and
   there are infinitely many of these. So the route cannot exclude all periodic tilings unless the
   level problem is solved.
@@ -116,6 +116,11 @@ multiset π_*(1_A) in G/K. ∎
 M = ∏_p p^{n_p} and identify Z_M = ∏_p Z_{p^{n_p}} (CRT). Let A ⊆ Z_M satisfy (T1). For each p with
 p | |A|, let α_p be the unique level with Φ_{p^{α_p}} | A. It is unique because by (T1)
 |A| = ∏_{s∈S_A} Φ_s(1), and Φ_{p^j}(1) = p; at n = 195 each p ∈ π occurs exactly once.
+(Pass 25, referee F1 (`../pass25_review/REFEREE_MIXED15.md`): (T1) for A alone does not bound α_p
+the way Theorem D uses it. The bound comes from B: B also tiles, and (T1) for A and for B with
+|A||B| = M puts each prime power p^j | M (1 ≤ j ≤ n_p) in exactly one of S_A, S_B. Since
+Φ_{p^j}(1) = p, B carries v_p(|B|) = n_p − 1 levels, so n_p = v_p(|B|) + 1 and α_p ≤ v_p(|B|) + 1. E.g. at m_π = 15, v_3(|B|) = 1, so α_3 ≤ 2: if 3 and 9 were both in S_B,
+then 9 | |B| = 15. [own argument, unreviewed])
 
 Put L_p = {1..n_p} \ {α_p}, with L_p = {1..n_p} if p ∤ |A|. Define
 B_p = {Σ_{l∈L_p} c_l p^{l−1} : c_l ∈ [0, p)} ⊆ Z_{p^{n_p}} and B^♭ = ∏_p B_p. Then:
@@ -162,7 +167,12 @@ otherwise B^♭_α restricted to H = ψ(Z^44) tiles H. This is harmless for excl
 
 The statement is for the given Λ. Every quotient Z^44/Λ with Λ ⊆ Per(L) surjects onto
 Z^44/Per(L), so Z^44/Per(L) is cyclic iff some Λ gives a cyclic G. The m_π = 15 consequence below
-is stated for Λ = Per(L), as in the FINITE_LEVEL §2 quantifier remark.
+is stated for Λ = Per(L), as in the FINITE_LEVEL §2 quantifier remark. For an arbitrary period
+lattice Λ whose Hall {3,5}-subgroup H(Λ) is cyclic (Z^44/Λ itself need not be cyclic), apply
+Theorem D not to Z^44/Λ but to the reduced tiling ψ^{-1}(B) of Lemma A step 0, whose period lattice
+ker ψ has cyclic quotient G = (Z^44/Λ)_π, with m = |G|/195: this is the bridge BR of
+`../../MIXED_15.md` §3.1 [refereed pass 24, `../pass24_review/REFEREE_BRIDGE.md`; not
+Lean-checked]. [Added pass 25, REFEREE_BRIDGE MINOR 3.]
 
 *Proof.*
 - **T1 and T2.** Put A = ψ(T) ⊆ Z_{|G|}. (T1) holds because A tiles (LL-FMP Thm 1.1, bullet 2).
@@ -195,7 +205,7 @@ is stated for Λ = Per(L), as in the FINITE_LEVEL §2 quantifier remark.
     without T2, and for non-cyclic G too.
 - **Excluded so far** [numerical, FINITE_LEVEL.md §3]: every α ≤ (5,1,1), (1,4,1) or (1,1,2).
 
-**Consequence (conditional on rsat).** Take cyclic G with m_π = 3^a 5^b (or 3^a 13^c, or 5^b 13^c),
+**Consequence** (descent only; the heading said "conditional on rsat" until pass 25, but nothing in it uses rsat). Take cyclic G with m_π = 3^a 5^b (or 3^a 13^c, or 5^b 13^c),
 any exponents, and any part coprime to 195. Then the tiling lies in some (J_α) with α_13 = 1 (or the
 analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,1}) (§4).
 
@@ -217,12 +227,11 @@ analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,
     breaking]: either the level-1 rows directly, or the top rows plus Theorem 1 monotonicity
     (`composite_B.md`);
   - `qcomp.py` (the identification with Σ_R) and the rsat UNSAT.
-- Status (updated pass 24, 2026-11-29): Σ_R is NONE by the first program `rsearch.rs`
-  (6831/6831 tasks, `../pass16_R/`) [numerical: single program, unreviewed]. The second program
-  rsat has 9417/9435 checkpoint files in `../pass17_R_sat/out/n195_R/`, all UNSAT, and is still
-  running (current log `../pass17_R_sat/logs/n195_R_run5.log`). rsat is **not complete**; its
-  completion criterion is 9435/9435 checkpoints, all UNSAT. It would confirm rsearch's NONE with a
-  second program; it is not what closes the case. For the combined chain see `../../MIXED_15.md`.
+- Status (updated pass 25, 2026-11-29): Σ_R is NONE by two independent programs: `rsearch.rs`
+  (6831/6831 tasks, `../pass16_R/`) and `rsat.py` (9435/9435 checkpoints in
+  `../pass17_R_sat/out/n195_R/`, all UNSAT, runs 1–5) [numerical: two independent programs,
+  unreviewed; both with symmetry breaking, no proof certificate]. For the combined chain and its
+  audit see `../../MIXED_15.md` and `../../audit_mixed15.py`.
 - (c_{x,y}) is the sub-case of (J_{x,y,1}) where every fibre is a P-coset. So the (c_{3,2}) and
   (c_{2,3}) NONEs do **not** settle (J_{3,2,1}) or (J_{2,3,1}).
 
@@ -264,8 +273,7 @@ results]:
 
 **Closure route.** Cyclic m_π = 15 (for Λ = Per(L); for an arbitrary period lattice see the bridge
 BR in `../../MIXED_15.md` §3.1) reduces to Σ_R by a route independent of Theorem 4. Σ_R is NONE by
-`rsearch.rs` (one complete program); rsat, still running, would make it two programs [status
-corrected pass 24]. It also rests on the level-1 (b) NONEs of FINITE_LEVEL §3 (or the
+`rsearch.rs` and `rsat.py` (two independent programs, both complete) [status updated pass 25]. It also rests on the level-1 (b) NONEs of FINITE_LEVEL §3 (or the
 top rows plus Theorem 1), "Pure (J) = (b)", `qcomp.py` and (T1); see §4.
 
 **Not covered.**
@@ -297,7 +305,7 @@ python nc_descent.py ../pass18_noncyclic/wit/w30_*.txt ../pass18_noncyclic/wit/l
 (`bad_w30.txt` is the deliberately invalid witness and is excluded.)
 
 Next steps:
-1. Let rsat finish.
+1. ~~Let rsat finish.~~ Done (pass 25: 9435/9435 UNSAT).
 2. Write a (J_α) solver. This is fibre-free and needs only the seven Φ_s conditions, as linear
    equations on counts over Z_{M_α}. Run it on (3,2,1), (2,3,1), (2,1,2) and (1,2,2), with controls
    at n = 30 and 105.

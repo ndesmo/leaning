@@ -1525,3 +1525,84 @@ Next ideas, ranked:
    gives a two-program result for m_π ∈ {45, 75, 39, 65}, and then its own PR.
 3. Collect j3dfs (2,2,2) at 195. Try to prove the lift conjecture, since it would reduce (2,2,2)
    to the lower levels. After that, (3,3,1) and (4,2,1) with jdfs.
+
+### 2026-11-29: pass 25
+
+Preflight: last pass's logs and checkpoints committed (b99c57d). No search was running except
+jdfs2b's reversed-order run.
+
+1. **rsat finished: Σ_R is 9435/9435 UNSAT, 0 SAT.** So Σ_R is NONE by two independent programs,
+   `rsearch.rs` and `rsat.py`. `MIXED_15.md` is finalized, with Part C no longer pending, and
+   `audit_mixed15.py` checks the run logs against the checkpoints: ALL CHECKS PASSED. Fixed in passing:
+   - BR MINOR items 3 and 4, applied (`pass20_descent`, `pass20_noncyclic` line 19);
+   - the status line of `pass16_R/SPEC.md:3`;
+   - the stale rsat summary file;
+   - the misleading "Consequence (conditional on rsat)" heading.
+2. **Referee of MIXED_15** (`structure/pass25_review/REFEREE_MIXED15.md`): **correct with fixes,
+   no blocker**.
+   - The referee checked the Łaba–Londner Thm 1.1, Thm 6.1 and Cor 6.2 statements word for word against
+     the arXiv PDF, and read `rsearch.rs` and `rsat.py`'s encoding, finding both faithful to Σ_R.
+   - It also wrote `qcomp_indep.py`, an independent second program for the 1575 complements of Q.
+     They are all C/D translates.
+   - **F1 (FIX), applied:** `pass20_descent` L1 needs B's tiling to bound α_p ≤ v_p(|B|) + 1. That
+     sentence is added [own argument, unreviewed].
+   - MINOR items applied: F2 (solver wording), F4, F5 and F7.
+   - MINOR items not yet applied: F3, F6, F8, F9 and F10 (labels and cross-references, listed in the
+     report).
+   - This is one referee. /review uses two, so a second fresh referee is still needed before the PR.
+3. **(J_α) at n = 195 for α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)}: NONE by two programs** (jdfs
+   and jdfs2: task-by-task agreement on 29 415 / 47 685 / 23 443 / 36 445 tasks, 0 disagreements)
+   [numerical: two programs, validated, unreviewed].
+   - The write-up is `J_ALPHA.md`, with `audit_jalpha.py` (ALL CHECKS PASSED).
+   - Claim E: no period lattice with m_π ∈ {45, 75, 39, 65} and a cyclic π-part of Z^44/Λ.
+   - Caveats:
+     - Both programs rely on the C/D fibre lemma (pass21 §2), which has **never been refereed**.
+     - jdfs2 in its default order follows the same search tree as jdfs.
+     - The reversed-order run is at 7/67.
+     - BR's extension beyond m_π = 15 has not been refereed.
+   - The 51 vs 67 TIMEOUT counts are reconciled: 67 tasks ever timed out, 51 remained after runs 1–3.
+4. **(J_{2,2,2}) at n = 195: j3dfs finished, 123 913/123 913 UNSAT** (weights sum to 38025²)
+   [numerical: one program]. Together with LL-odd Thm 1.2 this would exclude m_π = 195 with a
+   cyclic π-part. That rests on one program.
+   - **Second program `structure/pass25_j222b/cover.rs`**, written without reading j3dfs.
+     - It uses its own U-symmetry argument; its tasks map one-to-one onto j3dfs's with equal weights.
+     - Phase 2 is an exact cover by cell (j3dfs uses prime-by-prime packing).
+     - Validation: 23/23 counts, 6290 n = 30 per-task counts and 172/172 brute-force counts agree.
+       Witnesses pass both checkers, and corrupted witnesses are rejected.
+     - Weak SAT-finding: the unfixed n = 105 positive control did not finish in 100 s.
+     - n = 195: 20 981/123 913 done at 12:13, all UNSAT, 0 disagreements. The run is detached
+       (PID in `logs/pids.txt`), with an estimated 3–8 h left. Resume with `./run195.sh`; never run
+       two copies on the same ck file. Its checkpoints are untracked until the run finishes.
+   - Phase 1, which assigns 5, 7, 11 and 13 in increasing order, is close to what j3dfs does.
+5. **Lift conjecture: stuck** (`structure/pass25_lift/LIFT.md`) [own argument, unreviewed].
+   - Proved: Lemmas 1–5 (packing form, line residues, the overlap lemma using multiplicativity,
+     wall rules, orientation cycle). They are checked by `lines.py` with 0 failures.
+   - They do not exclude genuine solutions, because the general brick tilings of pass 24 §2.5 satisfy
+     them all.
+   - The exact gap is the residue on the part of the plane that ψ([n/ℓ]) does not cover. The smallest
+     open sub-case is "Case L": 13 large primes stacked over one rectangle.
+   - New numerics: 0 genuine solutions at n = 42, 66, 70 and 78 (complete sweeps), and at n = 105
+     (40 885/40 885). So the chain 13, 169 inside [n] is not what makes it work.
+
+Dead ends:
+- The lift conjecture by line-residue and overlap arguments alone fails: everything derived holds
+  for the non-multiplicative mixed brick tilings too. A proof needs the chains inside the slabs.
+- Decreasing prime order in cover.rs: 0 of 28 hard tasks in 20 s, against 23 of 28 for increasing.
+
+Frontier (J_ALPHA.md last section):
+- Excluded for all group types: m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13, 15}.
+- Cyclic π-part only: m_π ∈ {45, 75, 39, 65} (two programs) and 195 (one program).
+- Smallest open cases:
+  1. non-cyclic π-part at 39, 45, 65 and 75;
+  2. m_π = 117, which needs (J_{3,1,2});
+  3. m_π = 135, which needs (J_{4,2,1});
+  4. m_π = 169, which needs (b_2^13).
+- 585 is the first m_π where Theorem D's hypothesis (H) fails.
+
+Next ideas, ranked:
+1. A second fresh referee on MIXED_15. Apply F3, F6, F8, F9 and F10, then open the m_π = 15 PR
+   from its own branch (Part of #31).
+2. Referee the C/D fibre lemma (pass21 §2) and BR's extension, then open a J_ALPHA PR.
+3. Collect cover.rs at n = 195 for a two-program (2,2,2). Then run (J_{3,1,2}) and (J_{4,2,1}) with
+   jdfs and jdfs2.
+4. Non-cyclic π-part at m_π = 45 and 75: extend Lemmas D and P beyond |B′| = 15.

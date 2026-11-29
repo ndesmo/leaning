@@ -1,7 +1,13 @@
 # Pass 16: the finite system for the residual case R (cyclic H) at n = 195
 
-Status: written 2026-11-28 by a pass-16 subagent. Not reviewed. Everything is
-[own argument, unreviewed] unless labelled otherwise. Notation as in `../pass13_mixed.md` and
+Status: written 2026-11-28 by a pass-16 subagent. Everything is [own argument, unreviewed] unless
+labelled otherwise. [Status updated pass 25: SPEC §§1–4 (Σ_R covers Theorem 4 outcomes 2 and 3) and
+the faithfulness of `rsearch.rs` to Σ_R were read by the pass-17 adversarial review
+(`../pass17_review/REVIEW.md`, findings 6 and verdict; no blocking error); the definition of Σ_R
+(the C_s / D_t translates of §1) is what `../pass20_descent/` §4 identifies with (J_{2,2,1}),
+refereed pass 21. Not /review-ed, not Lean-checked. Σ_R is NONE at n = 195 by two programs:
+`rsearch.rs` here (6831/6831 tasks) and `../pass17_R_sat/rsat.py` (9435/9435 tasks, complete pass
+25) [numerical: two independent programs, unreviewed].] Notation as in `../pass13_mixed.md` and
 `../pass14_struct/NOTE.md`.
 
 ## 1. Setting (what an R-tiling is)

@@ -1,15 +1,16 @@
-# No periodic tiling with m_π = 15 at n = 195 (P11, issue #31) — DRAFT, cyclic case pending
+# No periodic tiling with m_π = 15 at n = 195 (P11, issue #31)
 
-Status: drafted 2026-11-29 (explorer pass 23) as the document the planned PR "no periodic tiling
-with m_π = 15" is to be reviewed on. **It has not had its /review.** The steps it combines were each
-read by a referee subagent (passes 6, 12, 19, 21, 22; §2 says which step where), but no referee has
-read this combined chain. The bridging remark BR in §3.1 is new in this document; it was refereed
-in pass 24 (`structure/pass24_review/REFEREE_BRIDGE.md`, no blocker).
+Status: drafted 2026-11-29 (explorer pass 23), completed pass 25, as the document the PR "no
+periodic tiling with m_π = 15" is to be reviewed on. **It has not had its /review yet.** The steps
+it combines were each read by a referee subagent (passes 6, 12, 19, 21, 22, 24; §2 says which step
+where), but no referee has yet read this combined chain as a whole. The bridging remark BR in §3.1
+is new in this document; it was refereed in pass 24 (`structure/pass24_review/REFEREE_BRIDGE.md`,
+no blocker).
 
-**The cyclic case is pending.** Its last numerical step, the second-program run `rsat` for Σ_R, is
-not finished: 9295 of 9435 tasks UNSAT, none SAT, at 2026-11-29 04:56 (§4). Until it finishes, the
-cyclic case rests on one program (`rsearch.rs`) for Σ_R, which is below the two-program standard of
-`FINITE_LEVEL.md`, and this document claims only the non-cyclic case (§1, Part N).
+**Both cases are complete numerically.** The last numerical step, the second program `rsat` for
+Σ_R, finished in pass 25: 9435 of 9435 tasks UNSAT, none SAT (§4). So Σ_R, the finite problem of
+the cyclic case, is NONE by two independent programs (`rsearch.rs`, `rsat.py`), the standard of
+`FINITE_LEVEL.md`, and `audit_mixed15.py` prints ALL CHECKS PASSED (§6).
 
 **This does not settle whether 195 is satisfactory.** It rules out one more family of periodic
 colourings. See §7.
@@ -29,14 +30,14 @@ It is split by H = H(Λ):
   Lean-checked], using the FINITE_LEVEL level-1 NONEs [numerical: two independent program
   families].
 - **Part C (H cyclic, H ≅ Z225).** No such Λ with H(Λ) cyclic.
-  Label: **PENDING rsat completion.** The reduction is [own argument, refereed in pass 21 (Theorem D,
-  (J_{2,2,1}) = Σ_R), pass 22 (Lemma A step 0) and pass 24 (the bridge BR in §3.1); not
-  Lean-checked; cites Łaba–Londner], and the final finite problem Σ_R is NONE by one complete
-  program [numerical: single program, `rsearch.rs`], with the second program `rsat.py`
-  [numerical: second program, partial, 9295/9435] still running.
+  Label: the reduction is [own argument, refereed in pass 21 (Theorem D, (J_{2,2,1}) = Σ_R),
+  pass 22 (Lemma A step 0) and pass 24 (the bridge BR in §3.1); not Lean-checked; cites
+  Łaba–Londner], and the final finite problem Σ_R is **NONE by two independent programs
+  (`rsearch.rs`, `rsat.py`)** [numerical: two independent programs, both complete (6831/6831 and
+  9435/9435 tasks), both with symmetry breaking, no proof certificate; unreviewed].
 
 Every step is argued for an arbitrary period lattice Λ, not only for Per(L). Together with
-FINITE_LEVEL (which excludes m_π ∈ {1, 3, 5}), Part N + Part C would give: m_π(Per(L)) ≠ 15 for
+FINITE_LEVEL (which excludes, among others, m_π ∈ {1, 3, 5}, the proper divisors of 15), Part N + Part C give: m_π(Per(L)) ≠ 15 for
 every periodic tiling, and so the excluded set becomes {1, 3, 9, 27, 81, 5, 25, 125, 13, 15},
 which is still divisor-closed.
 
@@ -73,8 +74,8 @@ Labels used:
 | BR | Bridge: Theorem D applied to the reduced tiling of step A (its G is Z^44/ker ψ, cyclic iff H is) | this document §3.1 | [own argument, refereed pass 24 (structure/pass24_review/REFEREE_BRIDGE.md); not Lean-checked] | C |
 | PJ | "Pure (J) = (b)": (J_{1,1,1}) = (a), (J_{2,1,1}) = (b_1^3), (J_{1,2,1}) = (b_1^5) | pass20_descent §3 "Properties" and §4 | [own argument, refereed pass 21; not Lean-checked] | C |
 | Q | (J_{2,2,1}) ⇔ every fibre A_k is a complement of Q = {0,1,2} × {0..4} in Z9 × Z25 ⇔ every A_k is a C_s- or D_t-translate (Σ_R) | pass20_descent §4; `structure/pass16_R/SPEC.md` §1 | [own argument, refereed pass 21; not Lean-checked] + [numerical: `qcomp.py`, exhaustive exact cover, single script: 1575 complements = 1575 translates]; `audit_mixed15.py` C3 re-derives one inclusion independently | C |
-| ΣR-1 | Σ_R has no solution at n = 195 | `structure/pass16_R/README.md` | [numerical: single program `rsearch.rs`, complete: 6831/6831 tasks, NONE; unreviewed] | C |
-| ΣR-2 | the same, second program | `structure/pass17_R_sat/README.md` | [numerical: `rsat.py` (pysat, glucose4), written from SPEC only; **partial: 9295/9435 tasks UNSAT, none SAT; PENDING**; unreviewed] | C |
+| ΣR-1 | Σ_R has no solution at n = 195 | `structure/pass16_R/README.md` | [numerical: first program `rsearch.rs`, complete: 6831/6831 tasks, NONE; its faithfulness to Σ_R was read by the pass-17 adversarial review (`structure/pass17_review/REVIEW.md`); not a /review] | C |
+| ΣR-2 | the same, second program | `structure/pass17_R_sat/README.md` | [numerical: `rsat.py` (pysat, glucose4), written from SPEC only, shares no code with `rsearch.rs`; **complete: 9435/9435 tasks UNSAT, none SAT** (runs 1–5, finished pass 25); unreviewed] | C |
 
 Not used: Theorem 4 (`structure/pass18_thm4/THEOREM4.md`), Sands' goodness results, the (c_{x,y})
 searches, the zpat2 `--tilecut` queries, `ncsat.py`. §5 records Theorem 4 as an alternative route.
@@ -111,8 +112,8 @@ Then (H) of Theorem D holds (m = 15: only 3 and 5 divide m), so (J_α) holds wit
 - α = (1,1,1): (a); (2,1,1): (b_1^3) in Z9 × Z65; (1,2,1): (b_1^5) in Z25 × Z39 (step PJ). All
   three are excluded by FINITE_LEVEL §3 (step FL).
 - α = (2,2,1): exactly Σ_R (step Q): ψ: primes ≤ 195 → Z9 × Z25 × Z13, injective on [195], every
-  Z13-fibre a translate of some C_s or D_t. Σ_R is NONE by `rsearch.rs` (ΣR-1) and, **pending**,
-  by `rsat.py` (ΣR-2).
+  Z13-fibre a translate of some C_s or D_t. Σ_R is NONE by `rsearch.rs` (ΣR-1) and by `rsat.py`
+  (ΣR-2), two independent programs.
 
 ### 3.2 Part N: H non-cyclic
 
@@ -122,10 +123,10 @@ Then (H) of Theorem D holds (m = 15: only 3 and 5 divide m), so (J_α) holds wit
    equally.)
 2. **Fibre form.** A_k ⊕ B' = H for every k ∈ Z13, |A_k| = 15. So Â_k(χ) = 0 whenever
    B̂'(χ) ≠ 0.
-3. **Lemma P** (via Lemma D): since H is non-cyclic, exp H ∈ {15, 45, 75}, and some λ ∈ Ĝ_3,
-   μ ∈ Ĝ_5 have B̂'(λ), B̂'(μ), B̂'(λμ) all ≠ 0. So every A_k vanishes on the Galois classes of λ,
+3. **Lemma P** (via Lemma D): since H is non-cyclic, exp H ∈ {15, 45, 75}, and some nontrivial λ ∈ Ĝ_3,
+   nontrivial μ ∈ Ĝ_5 have B̂'(λ), B̂'(μ), B̂'(λμ) all ≠ 0. So every A_k vanishes on the Galois classes of λ,
    μ and λμ.
-4. **Projection** (step R): π: H → Q = Z_{ord λ} × Z_{ord μ}; with B0 = S_3 × S_5 ⊆ Q,
+4. **Projection** (step R): π: H → Q = Z_{ord λ} × Z_{ord μ}; with B0 = S_3 × S_5 ⊆ Q, S_p = {0, 1, …, d_p/p − 1} (pass20_noncyclic §3.2),
    π(A_k) ⊕ B0 = Q, and (π × id)∘ψ is a homomorphism Z^44 → Q × Z13, injective on T. By
    (ord λ, ord μ):
    - (3, 5): B0 = {0}, a bijection T → Z195: **(a)**;
@@ -138,7 +139,7 @@ Then (H) of Theorem D holds (m = 15: only 3 and 5 divide m), so (J_α) holds wit
 | check | program | result | file(s) |
 |---|---|---|---|
 | Σ_R, first program | `structure/pass16_R/rsearch.rs`, Aut(G) symmetry on ψ(2), tasks (ψ(2), ψ(3)) | NONE, 6831/6831 tasks, 635 s, 5 threads | `structure/pass16_R/out/n195_R_sym.log` |
-| Σ_R, second program | `structure/pass17_R_sat/rsat.py`, pysat glucose4, orbit reps for ψ(2) then Stab(ψ(2)) for ψ(3) | **PENDING: 9295/9435 UNSAT, 0 SAT**; 17 of 18 ψ(2) groups complete; ψ(2) = (3,5,1) at 445/585. Run 5 (`--procs 4`), started 04:49. The last 40 tasks averaged about 3100 s (max 11150 s), so the remaining 140 need on the order of a day or more; this is a rough guess | `structure/pass17_R_sat/out/n195_R/task_*.txt`, `logs/n195_R_run{1..5}.log` |
+| Σ_R, second program | `structure/pass17_R_sat/rsat.py`, pysat (cadical195 in run 1, glucose4 later; the logs do not record the solver), orbit reps for ψ(2) then Stab(ψ(2)) for ψ(3) | **NONE: 9435/9435 UNSAT, 0 SAT**, all 18 ψ(2) groups complete; five resumable runs (task lines 1404 + 218 + 7409 + 264 + 140 = 9435); max task time 11150 s, total task time about 457 000 s | `structure/pass17_R_sat/out/n195_R/task_*.txt`, `logs/n195_R_run{1..5}.log`, `logs/n195_R_summary.txt` |
 | (J_{2,2,1}) = Σ_R | `structure/pass20_descent/qcomp.py` | 1575 complements of Q = 1575 C/D translates, equal | `structure/pass20_descent/qcomp.out` |
 | Lemma D, d = 15, 45, 75 | `structure/pass21_lemmad75/m1_cpsat.py`, `m2_enum.py` | 135 / 11 790 / 119 430 solutions, 0 counterexamples, identical lists (hashes agree) | `structure/pass21_lemmad75/*.log`, `sols_*` (d = 75 lists deleted after `cmp`) |
 | reduction on witnesses | `structure/pass20_noncyclic/reduce20.py` | 7 valid witnesses reduce as predicted; `bad_w30` rejected | `structure/pass20_noncyclic/reduce20.log` |
@@ -148,10 +149,14 @@ Then (H) of Theorem D holds (m = 15: only 3 and 5 divide m), so (J_α) holds wit
 The two Σ_R programs split the search differently (6831 vs 9435 tasks), so their tasks cannot be
 compared one by one; agreement is at the level of the final answer only.
 
-**Completion criterion for Part C:** 9435/9435 checkpoints in `structure/pass17_R_sat/out/n195_R/`,
-every one UNSAT, and `audit_mixed15.py` C1 PASS. If any task is SAT, the witness must be checked by
-`structure/pass17_R_sat/check_own.py` and `structure/pass16_R/check_r.py`, and that would contradict
-`rsearch.rs`: one of the programs or the identification Q would be wrong, and Part C would be void.
+**Completion criterion for Part C (met, pass 25):** 9435/9435 checkpoints in
+`structure/pass17_R_sat/out/n195_R/`, every one UNSAT, and `audit_mixed15.py` C1 PASS.
+
+**A further cross-check, not used by the claim.** (J_{2,2,1}) ⇒ (J_{3,2,1}) by the monotonicity of
+(J_α) (pass20_descent §3 "Properties", refereed pass 21), and (J_{3,2,1}) at n = 195 is NONE by
+`jdfs` and `jdfs2` (`J_ALPHA.md`). Those programs share no code with `rsearch.rs` or `rsat.py` and
+search the group Z27 × Z25 × Z13, so they also exclude Σ_R; but they rely on the C/D fibre argument
+of `structure/pass21_jalpha/README.md` §2 [own argument, unreviewed] instead of `qcomp.py`.
 
 ## 5. Controls, and an alternative route
 
@@ -204,8 +209,9 @@ python class_check.py > class_check.log
 
 `audit_mixed15.py` checks (stdlib only):
 - C1: every rsat checkpoint parses, ids unique in 0..9434, its (ψ(2), ψ(3)) equals the task list
-  recomputed independently, every result UNSAT, no witness file, orbit weights sum to 2925².
-  PENDING until 9435/9435.
+  recomputed independently, every result UNSAT, no witness file, orbit weights sum to 2925²; and
+  (pass 25) every task line of the five run logs is UNSAT with the recomputed (ψ(2), ψ(3)), no id
+  is logged twice, and the logged ids are exactly the checkpoint ids. PENDING until 9435/9435.
 - C2: rsearch log header fields, task ids 0..6830 each once, `sols=0` on every line, final line
   `NONE tasks_done=6831/6831 complete=true`.
 - C3: `qcomp.out`'s line; recomputes the 1575 distinct C/D translates and checks each is a
@@ -221,10 +227,10 @@ python class_check.py > class_check.log
 It does not re-run any solver, does not compare node counts, and reads `lemma_d` d = 75 results
 from the logs only.
 
-Output at 2026-11-29 04:58 (pass 23; the C5 line is shortened here):
+Output at 2026-11-29 11:35 (pass 25; about 30 s; the C5 line is shortened here):
 
 ```
-[PENDING] C1 rsat Sigma_R (second program): 9295/9435 checkpoints, results {'UNSAT': 9295}, weighted split = 2925^2: True, max task time 11150 s; incomplete psi(2) groups: ['(3, 5, 1): 445/585']
+[PASS] C1 rsat Sigma_R (second program): 9435/9435 checkpoints, results {'UNSAT': 9435}, weighted split = 2925^2: True, max task time 11150 s; incomplete psi(2) groups: none; run-log task lines 9435 = checkpoint ids (run1 1404, run2 218, run3 7409, run4 264, run5 140)
 [PASS] C2 rsearch Sigma_R (first program): 6831/6831 task ids, nonzero-sols lines 0, final: NONE tasks_done=6831/6831 complete=true nodes
 [PASS] C3 (J_221) = Sigma_R identification: qcomp.out says 1575/1575 equal; recomputed: 1575 distinct C/D translates, non-complements 0
 [PASS] C4 rsat controls: 13/13 expected count values found, 12 witnesses pass both checkers, bad_w30 rejected: True
@@ -233,7 +239,7 @@ Output at 2026-11-29 04:58 (pass 23; the C5 line is shortened here):
 [PASS] C7 class_check (pass-19 classes are triples): 8/12/24 triples match orbit sums; 5 classes, all triples: True
 [PASS] C8 FINITE_LEVEL rows (via audit_finite_level.py): exit 0, final line 'ALL CHECKS PASSED', level-1 p=3/p=5 lines seen: 4
 [PASS] C9 Z225 G2 check (Theorem-4 route only; not used by the claim): 30 cube files UNSAT, CP-SAT s1/s2 INFEASIBLE
-FINAL: NO FAILURES; PENDING: C1 rsat Sigma_R (second program) -- the cyclic case of MIXED_15.md is not complete
+FINAL: ALL CHECKS PASSED
 ```
 
 ## 7. What this shows, and what it does not
@@ -241,8 +247,7 @@ FINAL: NO FAILURES; PENDING: C1 rsat Sigma_R (second program) -- the cyclic case
 If the arguments of §3 are right and the searches are correct, it shows:
 - Part N: no periodic tiling of Z^44 by T_195 has a period lattice with m_π = 15 and non-cyclic
   {3,5}-part.
-- Part C, once rsat completes UNSAT: the same for cyclic {3,5}-part. Today Part C rests on one
-  program for Σ_R.
+- Part C: the same for cyclic {3,5}-part, with Σ_R NONE by two independent programs.
 
 It does **not** show:
 1. That 195 is not satisfactory. Non-periodic tilings are untouched, and no periodicity theorem for
@@ -250,15 +255,16 @@ It does **not** show:
    high dimension).
 2. Anything for other mixed m_π: 45, 75, 225, … (higher (J_α) in the cyclic case; for non-cyclic H
    Lemma D and Lemma P are stated and checked only for |B'| = 15), or any m_π divisible by 13 together with 3 or 5
-   (39, 65, 195, …), where the dilation into H × 0 fails. The jdfs runs on (J_α) for
-   α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)} (`structure/pass22_jdfs/`) have finished at n = 195 with
-   every task UNSAT [numerical: one program, validated, unreviewed] (status updated pass 24); they
-   are not part of this claim.
+   (39, 65, 195, …), where the dilation into H × 0 fails. The (J_α) runs for
+   α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)} at n = 195 (jdfs and jdfs2, every task UNSAT) bear on
+   the cyclic cases m_π ∈ {45, 75, 39, 65}; that is a separate claim, stated in `J_ALPHA.md`, and
+   not part of this one.
 3. Anything Lean-checked.
 
 **Residual risks.**
-- Σ_R is the load-bearing finite problem of Part C. Both programs use symmetry breaking, neither
-  emits a proof certificate (no DRAT), and `rsat.py` is unreviewed.
+- Σ_R is the load-bearing finite problem of Part C. Both programs use symmetry breaking (with
+  different task splits, so they agree on the final answer only, not task by task), neither emits
+  a proof certificate (no DRAT), and `rsat.py` is unreviewed.
 - The identification Q rests on one exhaustive script (`qcomp.py`) for the inclusion
   "every complement of Q is a C/D translate".
 - FINITE_LEVEL §4 has no unrestricted negative control at p = 5. This matters for (b_1^5), which

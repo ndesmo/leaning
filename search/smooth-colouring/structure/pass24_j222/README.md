@@ -15,7 +15,7 @@ unreviewed], [numerical: script], [paper: …, not re-read this pass]. Nothing h
   structure theorem, and the search uses brick packing directly (§3).
 - Empirically, every (J_{2,2,2}) solution found at n = 30 and n = 105 is a lift (§2.6).
 - At n = 195 the new solver `j3dfs` has finished **86962 of 123913 tasks, all UNSAT, 0 SAT**
-  (snapshot at hand-off, §4). The run is detached and continues; **(2,2,2) is not decided.**
+  (snapshot at hand-off, §4). Pass 25: the run finished, 123913/123913 UNSAT, 0 SAT — NONE by one program.
 
 ## 1. What (J_{2,2,2}) is [own argument, unreviewed; rests on pass20 L0/L1]
 
@@ -224,4 +224,4 @@ pass `python check_j3.py <wit> 5000` and then be reviewed. It would be a periodi
 - **Solver** [numerical]: exact counts on 22 known instances plus 368 per-task (2,2,2) brute-force
   comparisons; 10694 per-task agreements with jdfs; checked positive controls; rejected corrupted
   witnesses.
-- **n = 195:** 86962 of 123913 tasks UNSAT, **no SAT**, run continuing. **Not decided.**
+- **n = 195 (pass 25):** 123913 of 123913 tasks UNSAT, **no SAT** (run2 decided the 54 timeouts); weights sum to 38025². **NONE by one program (j3dfs)**; the second program `../pass25_j222b/cover.rs` is running.

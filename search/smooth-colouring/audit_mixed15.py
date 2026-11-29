@@ -9,6 +9,8 @@ Checks (numbering as in MIXED_15.md §6):
       without reusing rsat.py or summarize.py), every result is UNSAT, there is no SAT checkpoint
       and no witness file. The split itself is checked by orbit-stabiliser weights: the weighted
       task count must be |G|^2. PENDING while fewer than T tasks are done (and nothing is wrong).
+      Pass 25: also the run logs logs/n195_R_run{1..5}.log: every task line is UNSAT, names the
+      recomputed (g2, g3), no id is logged twice, and the logged ids equal the checkpoint ids.
   C2  rsearch (Sigma_R, first program, pass 16): header fields, task ids 0..6830 each exactly
       once, sols=0 on every line, final line NONE tasks_done=6831/6831 complete=true.
   C3  (J_{2,2,1}) = Sigma_R: qcomp.out says 1575 / 1575 / equal: True; and, recomputed here, the
@@ -131,6 +133,31 @@ def check_rsat():
     wits = glob.glob(S + "pass17_R_sat/out/n195_R*/wit_*") + glob.glob(S + "pass17_R_sat/out/n195_R/wit*")
     if wits:
         probs.append(f"witness files present: {wits[:3]}")
+    # pass 25: cross-check against the run logs (runs 1..5). Every "[k/N] task <id> (...) <RES>"
+    # line must name a task whose recomputed (g2, g3) is the one printed, the result must be
+    # UNSAT, and the logged ids together must be exactly the checkpointed ids.
+    logged = {}
+    for lf in sorted(glob.glob(S + "pass17_R_sat/logs/n195_R_run*.log")):
+        for line in open(lf):
+            lm = re.match(r"\[\d+/\d+\] task (\d+) \((\(.*?\)), (\(.*?\))\) (\w+)", line)
+            if not lm:
+                if re.search(r"SAT", line) and "SAT 0" not in line:
+                    probs.append(f"{os.path.basename(lf)}: unparsed SAT-like line {line.strip()[:60]}")
+                continue
+            i = int(lm.group(1))
+            if lm.group(4) != "UNSAT":
+                probs.append(f"{os.path.basename(lf)}: task {i} result {lm.group(4)}")
+            if 0 <= i < T and (tuple(map(int, lm.group(2)[1:-1].split(","))),
+                               tuple(map(int, lm.group(3)[1:-1].split(",")))) != tasks[i][:2]:
+                probs.append(f"{os.path.basename(lf)}: task {i} vals differ from recomputed list")
+            if i in logged:
+                probs.append(f"task {i} logged twice ({logged[i]}, {os.path.basename(lf)})")
+            logged[i] = os.path.basename(lf)
+    if set(logged) != set(seen):
+        probs.append(f"logged ids != checkpoint ids: {len(set(logged) ^ set(seen))} differ")
+    nlog = {}
+    for v in logged.values():
+        nlog[v] = nlog.get(v, 0) + 1
     done = len(seen)
     # per psi(2) group progress
     grp = {}
@@ -140,7 +167,8 @@ def check_rsat():
         a[0] += i in seen
     open_groups = [f"{g}: {a}/{b}" for g, (a, b) in sorted(grp.items()) if a < b]
     msg = (f"{done}/{T} checkpoints, results {res}, weighted split = 2925^2: {wsum == 2925 ** 2}, "
-           f"max task time {tmax:.0f} s; incomplete psi(2) groups: {open_groups or 'none'}")
+           f"max task time {tmax:.0f} s; incomplete psi(2) groups: {open_groups or 'none'}; "
+           f"run-log task lines {sum(nlog.values())} = checkpoint ids ({', '.join(f'{k[7:-4]} {v}' for k, v in sorted(nlog.items()))})")
     if probs:
         report("C1 rsat Sigma_R (second program)", "FAIL", msg + " | PROBLEMS: " + "; ".join(probs[:8]))
     elif done < T:

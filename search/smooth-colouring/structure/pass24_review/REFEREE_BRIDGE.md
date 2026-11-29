@@ -165,3 +165,18 @@ every task UNSAT [numerical: one program, validated, unreviewed]. Edits (status 
 Not changed: MIXED_15's own rsat counts (9295/9435 in the header, §1, §2 ΣR-2, §4) and the §6 audit
 snapshot are dated pass-23 snapshots; `audit_mixed15.py` re-run in pass 24 gives NO FAILURES,
 C1 PENDING.
+
+## Responses to items 3 and 4 (pass 25, parent)
+
+| item | response | where |
+|---|---|---|
+| 3 MINOR | Applied. After "The m_π = 15 consequence below is stated for Λ = Per(L) …" a sentence now says that for an arbitrary period lattice with H(Λ) cyclic (Z^44/Λ itself need not be cyclic) Theorem D is applied to the reduced tiling ψ^{-1}(B) with period lattice ker ψ and m = \|G\|/195, i.e. the bridge BR of MIXED_15 §3.1, with this report as its referee. | `../pass20_descent/README.md`, Theorem D statement remark (old lines 163–165) |
+| 4 MINOR | Applied, with the referee's wording. "H is well defined: two such lattices inside Per(L) differ by an index coprime to 195" is replaced by: H = H(Λ) depends on Λ; it is determined by Per(L) when m_π(Per(L)) = 15 but not in general (P = 3Z × Z: Λ1 = 9Z × Z gives Z9, Λ2 = 3Z × 3Z gives Z3²); the claim and the argument are per Λ, so nothing depends on it. The old sentence is quoted there as corrected. | `../pass20_noncyclic/README.md` §"What is excluded" (old line 19) |
+
+Related status fixes in the same pass (mechanical): `../pass16_R/SPEC.md` line 3 ("Not reviewed")
+was stale, since SPEC §§1–4 and rsearch's faithfulness to Σ_R were read by the pass-17 adversarial
+review (`../pass17_review/REVIEW.md`, finding 6 and verdict); its status line now says so and that
+Σ_R is NONE by two programs. `../pass17_R_sat/README.md` status is now COMPLETE (9435/9435 UNSAT),
+and the rsat status lines of `../pass20_descent/README.md` (Summary, §4, §6, Next steps) are
+updated to "complete". The pass-24 table above refers to `../pass18_noncyclic/SPEC.md`; the
+`../pass16_R/SPEC.md` line 3 it left alone is the one fixed now.

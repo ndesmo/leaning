@@ -4,12 +4,15 @@ Status: written 2026-11-28 by a pass-17 subagent. Not reviewed. This is a second
 system Sigma_R of `../pass16_R/SPEC.md`. It was written from SPEC.md only. `rsearch.rs`,
 `brute_r.py` and `symcheck.py` were not read. `check_r.py` was only run, as an external checker.
 
-**Result in one line: PARTIAL, still running.** At n = 195, every finished task is UNSAT and no SAT
-task was found. Status updated pass 24 (2026-11-29): 9417/9435 checkpoint files, all UNSAT, run 5
-(`logs/n195_R_run5.log`) still going; the "n = 195" section below is the pass-17 snapshot. This
-does not yet independently confirm the pass-16 NONE (`../pass16_R/`, `rsearch.rs`, complete,
-6831/6831 tasks); when complete it would be the second program for Σ_R, confirming that NONE, not
-the result that closes the cyclic case.
+**Result in one line: COMPLETE, NONE.** At n = 195 all 9435/9435 tasks are UNSAT, no SAT task,
+no witness file (runs 1–5, `logs/n195_R_run{1..5}.log`; the run-log task lines 1404 + 218 + 7409 +
+264 + 140 = 9435 are exactly the checkpoint ids; `python summarize.py out/n195_R 195 3 5 13` →
+`logs/n195_R_summary.txt`, all 18 ψ(2) groups COMPLETE; max task time 11150 s, total task time
+457 097 s). Status updated pass 25 (2026-11-29). [numerical: second program, independent of
+`rsearch.rs` (written from SPEC.md only), symmetry breaking, no proof certificate; unreviewed.] This
+independently confirms the pass-16 NONE (`../pass16_R/`, `rsearch.rs`, 6831/6831 tasks), so Σ_R is
+NONE by two programs; `../../audit_mixed15.py` C1 re-reads every checkpoint and log line. The
+"n = 195" section below is the pass-17 snapshot.
 
 ## Files
 

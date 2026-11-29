@@ -16,7 +16,12 @@ It replaces that query. Lemma P has three consequences:
 
 **What is excluded.** If the arguments below are right, there is no periodic tiling at n = 195
 with a period lattice Λ such that m_π(Λ) = 15 and the {3,5}-Sylow subgroup H of Z^44/Λ is
-non-cyclic. H is well defined: two such lattices inside Per(L) differ by an index coprime to 195.
+non-cyclic. H = H(Λ) depends on Λ: it is determined by Per(L) when m_π(Per(L)) = 15, but not in
+general (if m_π(Per(L)) ∈ {1, 3, 5}, two lattices with m_π = 15 can have different Hall subgroups;
+pattern in Z²: P = 3Z × Z, Λ1 = 9Z × Z gives Z9, Λ2 = 3Z × 3Z gives Z3²). The claim and the
+argument are per Λ, splitting on H(Λ), so nothing depends on this. [Corrected pass 25,
+`../pass24_review/REFEREE_BRIDGE.md` MINOR 4; the earlier sentence "H is well defined: two such
+lattices inside Per(L) differ by an index coprime to 195" was false in general.]
 The cyclic case H = Z9 × Z25 stays open here (see `../pass20_descent/README.md`).
 
 This is **closed, conditional** on:

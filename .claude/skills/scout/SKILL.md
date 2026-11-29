@@ -5,7 +5,9 @@ description: Search all of mathematics for open problems this harness can make r
 
 # /scout: find new problems worth working on
 
-Follow the shared rules in `/prove`. The scout proposes; the user chooses. Each candidate gets a
+Follow the shared rules in `/prove`. The scout proposes; the user chooses. The prospector runs
+steps 1 and 2 of this skill in its scout mode (`/prospector-loop` step 2a), area by area; run the
+whole skill by hand for a broad sweep. Each candidate gets a
 GitHub issue labelled `problem`, and nothing is worked on until the owner adds the label
 `approved` to it.
 

@@ -58,6 +58,7 @@ Why this verdict, and for a promising probe, the best first attack.
 | `model` | The model that ran it, for example `claude-opus-5-5` |
 | `areas` | One code from `areas.json`, or two for a bridge, as `draw` gave them |
 | `kind` | `single` or `bridge` |
+| `mode` | Optional: `invent` (the default) or `scout`, as `draw` gave it |
 | `drawn_at` | The UTC minute `draw` printed, on the probe's date |
 | `seed` | The 16 hex digits `draw` printed; checked against `worker` and `drawn_at` |
 | `verdict` | `promising`, `dead`, `known` or `unclear` |
@@ -65,7 +66,8 @@ Why this verdict, and for a promising probe, the best first attack.
 | `inspired_by` | `none`, or probe ids and result slugs separated by commas |
 | `led_to` | `none`, or the issue number of the proposal it led to, such as `#150` |
 
-No other header fields are accepted.
+No other header fields are accepted. In scout mode the probe is a recognised open problem found
+in the drawn area rather than an invented one; see `/prospector-loop` step 2a.
 
 ## Trust
 

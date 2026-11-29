@@ -350,6 +350,14 @@ responses:
 8. The previous Review entry could read as covering the proof. Fixed: note added above.
 9. Sanity-check script was outside the repo. Fixed: `search/sumfree-periodic/conj4prime_check.py`.
 
+**2026-11-29, README (`search/sumfree-periodic/README.md`, #187).** One fresh claims reviewer
+(the README adds no argument, so no mathematics reviewer). It checked labels, quotes, numbers and
+command outputs against these notes and the scripts; 3 wording findings, none blocking, all fixed:
+1. "Checked step by step by two reviewers" overstated the review: only the mathematics reviewer
+   checked step by step. Fixed: the README says which reviewer did what.
+2. "False since every period is a multiple of 8d − 3" omitted that 8d − 3 ∤ 8d − 1. Fixed.
+3. The Lemma 7 summary dropped "consecutive, from position K + 1" and used K undefined. Fixed.
+
 ## Log
 
 - **2026-11-29.** Literature + setup stage (issue #24, branch
@@ -364,3 +372,5 @@ responses:
   unreviewed]; numerical sanity check for 6 ≤ d ≤ 60 (Proof of Conjecture 4′).
 - 2026-11-29: /review of the proof (two reviewers), 9 wording findings fixed, none blocking;
   labels now [own argument, reviewed 2026-11-29] (Review).
+- 2026-11-29: README for `search/sumfree-periodic/` for outside readers (#187); claims review,
+  3 wording findings fixed (Review).

@@ -16,6 +16,8 @@ them. Nothing here has been peer reviewed.
 
 ## Layout
 
+- [`VISION.md`](VISION.md) is the long-term direction; [`ROADMAP.md`](ROADMAP.md) is the ordered
+  work toward it.
 - [`LEDGER.md`](LEDGER.md) indexes every result, the reusable Lean lemmas, the open gaps and the
   approaches that failed.
 - `docs/` is the GitHub Pages site. `docs/index.html` lists the proofs, and each proof has its own

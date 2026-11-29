@@ -1247,6 +1247,20 @@ Rebutted (deferred): "What remains open" (b) and the k ≤ 100 two-prime open li
 that predates this PR, and adding A7.7 to the page is exactly issue #125, the next unit; left for
 that PR.
 
+### 2026-11-29: reviewer-loop on PR #153 (sha 87ac05d)
+
+1. FIX: the LEDGER A7.6 attack entry still said "own argument, unreviewed". Fixed: it now cites
+   `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_24_40_56`, `conjecture_5_2_eight_mul` (#119).
+2. MINOR: the index card's "Lean source" linked only `WeaklyConsecutiveSlice.lean`. Fixed: it links
+   the `halfline_lt/Proofs` folder.
+3. MINOR: "the Lean proof uses neither the slice nor Theorem 4" overlooked that `reduce` calls
+   `s_dvd_of_not_r_dvd` and `eq_r_of_not_s_dvd` from `WeaklyConsecutiveSlice`. Fixed: the commentary
+   says "the `slice` lemma", and the step 1 label names both helpers.
+4. MINOR: step 8 for k = 24, 40 is proved differently in Lean (`window_mod` on σ⁻¹(5) / σ⁻¹(7) plus
+   the class property; T_5, T_7 never determined). Fixed: a "proved differently" note.
+5. MINOR: the table row omitted the helpers of steps 6–8. Fixed: `val_eq_of_window`, `cls`,
+   `window_mod`, `val_symm` are listed.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1376,3 +1390,4 @@ that PR.
 - 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).
 - 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.
 - 2026-11-28: page update for #123 (Theorem 11 now cites Lean)
+- 2026-11-29: reviewer loop on PR #153 (87ac05d): one FIX and four MINOR, all fixed.

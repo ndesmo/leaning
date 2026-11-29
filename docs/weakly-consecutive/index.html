@@ -610,7 +610,8 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
       \(r \ge 11\), \(16r\) for \(r \ge 17\) and \(27r\) for \(r \ge 31\) with \(3 \mid r - 1\), and, by (ii), 24, 40
       and 56. The new ingredient is that the slice through the multiples of \(s^b\) has prime length \(r\), so
       Theorem 4 applies to it; Lemma 5 itself is not applied (only the argument of its step 2). The Lean proof uses
-      neither the slice nor Theorem 4: it applies Lemma 2 at the two ends of \(T_{s^b}\) (see step 3).
+      neither the <code>slice</code> lemma nor Theorem 4 (only the helpers <code>s_dvd_of_not_r_dvd</code> and
+      <code>eq_r_of_not_s_dvd</code> of <code>WeaklyConsecutiveSlice</code>, in step 1): it applies Lemma 2 at the two ends of \(T_{s^b}\) (see step 3).
     </p>
     <div class="proof">
       <p class="lead">Proof of (i), with the steps shared with (ii).</p>
@@ -622,7 +623,8 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
           \(k\) prime to \(s\), i.e. \(r\). The other is prime to \(r\), so it is \(s^\alpha\) with
           \(1 \le \alpha \le b\). By reversal (Lemma 1 (b)) we may assume</p>
         \[ \sigma(1) = s^\alpha, \qquad \sigma(k) = r. \]
-        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveSBR.reduce</code> (reduction to \(\sigma(k) = r\), by reversal);
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveSBR.reduce</code> (reduction to \(\sigma(k) = r\), by reversal, using
+          <code>WeaklyConsecutiveSlice.s_dvd_of_not_r_dvd</code> and <code>WeaklyConsecutiveSlice.eq_r_of_not_s_dvd</code>);
           \(s \mid \sigma(1)\) is proved inside the proof of <code>WeaklyConsecutiveSBR.core</code> (which derives \(\sigma(1) = s^c\), \(c \ge 1\), and keeps only
           \(s \mid \sigma(1)\)), not in a stated lemma</p>
       </div>
@@ -722,7 +724,10 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
         \[ |T_3 \cap T_4| = |\{3, 15, 27, 39, 51\}| = 5 &gt; 4 = \lfloor 56/12 \rfloor = |T_{12}|. \]
         <p class="qed">∎ (ii)</p>
         <p class="evidence"><span class="ev lean">Lean</span> <code>not_24</code>, <code>not_40</code>, <code>not_56</code>, <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>
-          (the \(\alpha\) in the case headers is not used in Lean; for \(k = 56\), proved differently: the count \(|T_{12}| = 4\) is replaced by Lemma 2: position 3 lies in
+          (the \(\alpha\) in the case headers is not used in Lean; for \(k = 24\) and \(40\), proved differently: Lean never
+          determines \(T_5\) or \(T_7\) as sets; it applies the window lemma (<code>window_mod</code>) to \(\sigma^{-1}(5)\), resp. \(\sigma^{-1}(7)\),
+          which fixes its class mod 5 (resp. one of two classes mod 7), and the class property then puts position 15 in \(T_5\)
+          (resp. position 13 or 21 in \(T_7\)); for \(k = 56\), proved differently: the count \(|T_{12}| = 4\) is replaced by Lemma 2: position 3 lies in
           \(T_3 \cap T_4 \subseteq T_{12}\), but \(56 \bmod 12 = 8 \ge 3\))</p>
       </div>
     </div>
@@ -807,7 +812,7 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
           <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>WeaklyConsecutiveS2R.reduce</code> and <code>WeaklyConsecutiveS2R.core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
           <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>
-          <tr><td>Theorem 11</td><td>(i) <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code>; (ii) <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>; \(k = 8r\): <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code>; steps 1–4 are <code>WeaklyConsecutiveSBR.reduce</code> and <code>WeaklyConsecutiveSBR.core</code>, steps 6–8 are <code>not_24</code>, <code>not_40</code>, <code>not_56</code></td></tr>
+          <tr><td>Theorem 11</td><td>(i) <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code>; (ii) <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>; \(k = 8r\): <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code>; steps 1–4 are <code>WeaklyConsecutiveSBR.reduce</code> and <code>WeaklyConsecutiveSBR.core</code>, steps 6–8 are <code>not_24</code>, <code>not_40</code>, <code>not_56</code>, with the helpers <code>val_eq_of_window</code>, <code>cls</code>, <code>window_mod</code> and <code>val_symm</code></td></tr>
         </tbody>
       </table>
     </div>

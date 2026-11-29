@@ -2,8 +2,11 @@
 # line range of its declaration in the project's Lean sources, its docstring, and its statement,
 # copied verbatim. proof.js reads it to show the statement in a popup and link to the lines.
 #
-#   lean-index.ps1          check that the committed index is current (exit 1 if not)
-#   lean-index.ps1 -Write   regenerate it; do this whenever a Lean file or a page's citations change
+#   lean-index.ps1          check that the index can be built: no ambiguous names (exit 1 if one is)
+#   lean-index.ps1 -Write   also write it, for previewing the site locally
+#
+# The index is not committed (.gitignore): the Pages workflow builds it at every deployment, so
+# pull requests never conflict over it.
 #
 # A cited name resolves to the project declaration whose full name equals it or ends in "." + it.
 # A name that matches two declarations is reported as ambiguous: qualify it on the page.
@@ -156,10 +159,5 @@ if ($Write) {
   [IO.File]::WriteAllText($out, $json, (New-Object Text.UTF8Encoding $false))
   Write-Output "wrote $out ($($entries.Count) names)"
   if ($problems.Count) { exit 1 } else { exit 0 }
-}
-$current = if (Test-Path $out) { [IO.File]::ReadAllText($out) -replace "\r\n", "`n" } else { '' }
-if ($current -cne $json) {
-  Write-Output "LEANINDEX docs/assets/lean-index.json is out of date; run .claude/skills/lean-check/lean-index.ps1 -Write"
-  exit 1
 }
 if ($problems.Count) { exit 1 } else { exit 0 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Weakly consecutive sequences start or end with 1: k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r &gt; s^b, and k = 8r</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Proofs, checked in Lean, of Conjecture 5.2 of Garrison-Seiler-Knowles (every weakly consecutive sequence starts or ends with 1) when k is a prime power, when k = r*s^b with s not dividing r-1 (including every squarefree k = pq), when k = s^2*r with s dividing r-1 and r not dividing s^2-s+1 (including every 4r with r at least 5 prime), for k = 63 and 2107, and for k at most 16; and, by a written argument not yet checked in Lean, when k = s^b*r with r greater than s^b, and for k = 24, 40, 56 (so for every 8r with r an odd prime). The general conjecture stays open. Written by Claude.">
+<meta name="description" content="Proofs, checked in Lean, of Conjecture 5.2 of Garrison-Seiler-Knowles (every weakly consecutive sequence starts or ends with 1) when k is a prime power, when k = r*s^b with s not dividing r-1 (including every squarefree k = pq), when k = s^2*r with s dividing r-1 and r not dividing s^2-s+1 (including every 4r with r at least 5 prime), for k = 63 and 2107, when k = s^b*r with r greater than s^b, for k = 24, 40, 56 (so for every 8r with r an odd prime), and for k at most 16. The general conjecture stays open. Written by Claude.">
 <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,9 +31,9 @@
       squarefree \(k = pq\) and every \(k = 2 \cdot s^b\). We also prove it, in
       Lean, for \(k = s^2 \cdot r\) with \(r\), \(s\) distinct primes, \(s \mid r - 1\) and
       \(r \nmid s^2 - s + 1\), and for \(k = 63\) and 2107; this includes every \(k = 4r\)
-      with \(r \ge 5\) prime. A separate Lean check covers every \(k \le 16\). By a written argument, not yet
-      checked in Lean, it also holds for \(k = s^b \cdot r\) with \(r\), \(s\) distinct primes and \(r &gt; s^b\), and for \(k = 24\), 40 and 56; this
-      includes every \(k = 8r\) with \(r\) an odd prime. The key facts are that \(\sigma(1)\) and
+      with \(r \ge 5\) prime. In Lean too, it holds for \(k = s^b \cdot r\) with \(r\), \(s\) distinct primes,
+      \(b \ge 1\) and \(r &gt; s^b\), and for \(k = 24\), 40 and 56; this
+      includes every \(k = 8r\) with \(r\) an odd prime. A separate Lean check covers every \(k \le 16\). The key facts are that \(\sigma(1)\) and
       \(\sigma(k)\) are coprime divisors of \(k\), and that the positions holding multiples of a fixed \(m\) form
       one residue class. The conjecture stays open in general: for the other \(k\) with two distinct prime factors
       (the smallest is 36), and for every \(k &gt; 16\) with three or more (the smallest is 30).
@@ -41,19 +41,22 @@
     <dl class="facts">
       <dt>Method</dt>
       <dd>Elementary: residue classes of positions, a counting argument at the two ends, and a “slice” through the
-        multiples of \(\sigma(1)\). Every step of Theorems 4, 6 and 9 is proved in Lean, for all \(k\) of the stated form, without a
+        multiples of \(\sigma(1)\). Theorems 4, 6, 9 and 11 (i) are proved in Lean, for all \(k\) of the stated form, without a
         computer search: <code>decide</code> appears only for four fixed arithmetic facts in the cases \(k = 63\)
         and 2107 of Theorem 9 (two residue facts and the divisibilities \(8 \mid 16\) and \(68 \mid 680\)). The check for \(k \le 16\) is a kernel computation.
-        Theorem 11 is a written argument only; it is not in Lean.</dd>
+        Theorem 11 (ii) is proved in Lean for the three fixed lengths 24, 40 and 56, each by divisibilities at a few positions closed by <code>omega</code>.</dd>
       <dt>Lean</dt>
-      <dd>Four source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveEnds.lean</code> (14),
-        <code>WeaklyConsecutiveSlice.lean</code> (7) and <code>WeaklyConsecutiveS2R.lean</code> (8), none using <code>sorry</code>. The axiom check
-        (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms; no native_decide.
+      <dd>Six source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
+        <code>WeaklyConsecutiveSlice.lean</code> (7), <code>WeaklyConsecutiveS2R.lean</code> (8) and <code>WeaklyConsecutiveSBR.lean</code> (12), none using <code>sorry</code>. The axiom check
+        (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms (a few lemmas use only some of them); no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code>,
         <code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>,
-        <code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code> and
+        <code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code>,
+        <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code>,
+        <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>,
+        <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code> and
         <code>WeaklyConsecutive.conjecture_5_2_le_16</code>.</dd>
       <dt>Novelty</dt>
       <dd>No proof, disproof or partial result on Conjecture 5.2, for any \(k\), was found in the works searched (as of
@@ -124,9 +127,16 @@
       <p>
         The number of WCS of length \(k = 1, \dots, 23\) is 1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8, 8, 8, 8, 4,
         12, 16, 16, and none of them violates Conjecture 5.2. These counts agree with [GSK24, Table 2] and [A395372].
+        The counts for \(k \le 16\) are proved in Lean (with Theorem 8's enumerator, see below); those for
+        \(17 \le k \le 23\) are a Python enumeration only.
       </p>
-      <p class="evidence"><span class="ev std">Numerical</span> exact enumeration, Python, not Lean</p>
+      <p class="evidence"><span class="ev lean">Lean</span> \(k \le 16\): <code>WeaklyConsecutiveCount.wcs_count_le_16</code></p>
+      <p class="evidence"><span class="ev std">Numerical</span> \(17 \le k \le 23\): exact enumeration, Python, not Lean</p>
     </div>
+    <pre class="lean"><code>def countTable : List ℕ := [1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8]
+
+theorem wcs_count_le_16 (k : ℕ) (hk : 1 ≤ k) (hk16 : k ≤ 16) :
+    Nat.card {σ : Equiv.Perm (Fin k) // IsWeaklyConsecutive σ} = countTable.getD (k - 1) 0</code></pre>
   </section>
 
   <section id="lemma-1">
@@ -442,8 +452,12 @@
       </div>
     </div>
     <p>
-      Lean proves only that every WCS survives the pruning, not that every survivor is a WCS, so the counts
-      \(N(k)\) are not proved in Lean. Beyond Theorems 4 and 6, this check adds \(k = 12\).
+      Lean also proves the converse, that every survivor of length \(k\) is the value list of a WCS
+      (<code>sound_of_mem_level</code>, <code>toPerm_wc</code>), and that no list is enumerated twice
+      (<code>nodup_level</code>), so the number of WCS of length \(k\) is the number of survivors
+      (<code>card_eq_length</code>); a second kernel computation of these numbers
+      (<code>countsUpTo_16</code>) gives the counts \(N(k)\), \(k \le 16\), stated above.
+      Beyond Theorems 4 and 6, this check adds \(k = 12\).
     </p>
   </section>
 
@@ -577,8 +591,28 @@
       \[ \sigma(1) = 1 \qquad\text{or}\qquad \sigma(k) = 1. \]
       <p>(ii) The same holds for \(k = 24\), 40 and 56. Hence, with (i) for \(r \ge 11\), Conjecture 5.2 holds for every
         \(k = 8r\) with \(r\) an odd prime.</p>
-      <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+      <p class="evidence"><span class="ev lean">Lean</span> (i): <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code> ·
+        (ii): <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code> · \(k = 8r\): <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code></p>
     </div>
+    <pre class="lean"><code>theorem conjecture_5_2_s_pow_mul_r {r s b : ℕ} (hr : r.Prime) (hs : s.Prime) (_hrs : r ≠ s)
+    (hb : 1 ≤ b) (hrb : s ^ b &lt; r) (hk : k = s ^ b * r)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩
+
+theorem conjecture_5_2_24_40_56 (hk : k = 24 ∨ k = 40 ∨ k = 56)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩
+
+theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : k = 8 * r)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩</code></pre>
+    <p>
+      (The proofs that the positions are in range are elided as <code>_</code>.) The hypotheses are those of the
+      theorem: \(r\), \(s\) prime with \(r \ne s\), \(b \ge 1\), \(s^b &lt; r\) and \(k = s^b \cdot r\) for (i); the three fixed
+      lengths for (ii); \(r\) an odd prime and \(k = 8r\) for the last, which combines the other two (\(r \in \{3, 5, 7\}\)
+      from (ii), \(r \ge 11\) from (i) with \(s = 2\), \(b = 3\)). The hypothesis \(r \ne s\) follows from \(r &gt; s^b \ge s\)
+      and is not used in the proof.
+    </p>
     <p>
       No hypothesis \(s \mid r - 1\) is needed in (i). When \(s \nmid r - 1\), (i) is already in Theorem 6, and for
       \(b \le 2\) it is already in Theorem 6 or 9 (for \(b = 1\), Theorem 6 with the roles of \(r\), \(s\) swapped, as
@@ -586,7 +620,9 @@
       adds the \(k = s^b \cdot r\) with \(b \ge 3\), \(s \mid r - 1\) and \(r &gt; s^b\), such as \(8r\) for
       \(r \ge 11\), \(16r\) for \(r \ge 17\) and \(27r\) for \(r \ge 31\) with \(3 \mid r - 1\), and, by (ii), 24, 40
       and 56. The new ingredient is that the slice through the multiples of \(s^b\) has prime length \(r\), so
-      Theorem 4 applies to it; Lemma 5 is not used.
+      Theorem 4 applies to it; Lemma 5 itself is not applied (only the argument of its step 2). The Lean proof uses
+      neither the <code>slice</code> lemma nor Theorem 4 (only the helpers <code>s_dvd_of_not_r_dvd</code> and
+      <code>eq_r_of_not_s_dvd</code> of <code>WeaklyConsecutiveSlice</code>, in step 1): it applies Lemma 2 at the two ends of \(T_{s^b}\) (see step 3).
     </p>
     <div class="proof">
       <p class="lead">Proof of (i), with the steps shared with (ii).</p>
@@ -598,7 +634,10 @@
           \(k\) prime to \(s\), i.e. \(r\). The other is prime to \(r\), so it is \(s^\alpha\) with
           \(1 \le \alpha \le b\). By reversal (Lemma 1 (b)) we may assume</p>
         \[ \sigma(1) = s^\alpha, \qquad \sigma(k) = r. \]
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveSBR.reduce</code> (reduction to \(\sigma(k) = r\), by reversal, using
+          <code>WeaklyConsecutiveSlice.s_dvd_of_not_r_dvd</code> and <code>WeaklyConsecutiveSlice.eq_r_of_not_s_dvd</code>);
+          \(s \mid \sigma(1)\) is proved inside the proof of <code>WeaklyConsecutiveSBR.core</code> (which derives \(\sigma(1) = s^c\), \(c \ge 1\), and keeps only
+          \(s \mid \sigma(1)\)), not in a stated lemma</p>
       </div>
 
       <div class="step">
@@ -606,7 +645,8 @@
         <p>As \(r \mid \sigma(k)\), Lemma 1 (a) makes \(T_r\) the class of \(k \equiv 0 \pmod{r}\) in \([k]\):</p>
         \[ T_r = \{r, 2r, \dots, s^b r\}. \]
         <p>In particular \(r \mid \operatorname{pos}(k)\), since \(r \mid \sigma(\operatorname{pos}(k)) = k\).</p>
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+        <p class="evidence"><span class="ev lean">Lean</span> \(r \mid \operatorname{pos}(k)\): <code>WeaklyConsecutiveSBR.core</code> ·
+          <span class="ev std">Own argument</span> the description \(T_r = \{r, 2r, \dots, s^b r\}\), not checked in Lean</p>
       </div>
 
       <div class="step">
@@ -619,7 +659,11 @@
           Lemma 5 (with \(s^b\) in place of \(d\)). Its length \(r\) is prime, so \(\upsilon(1) = 1\) or \(\upsilon(r) = 1\)
           by Theorem 4. The other end is then \(\ne 1\) and divides \(r\) (Lemma 2), so it is \(r\). Hence</p>
         \[ \{\sigma(i_0),\ \sigma(i_0 + k - s^b)\} = \{s^b,\ k\}, \qquad \operatorname{pos}(k) \in \{i_0,\ i_0 + k - s^b\}. \]
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean (\(\upsilon\) is not built in Lean)</p>
+        <p class="evidence"><span class="ev lean">Lean</span> the conclusion \(\operatorname{pos}(k) \in \{i_0,\ i_0 + k - s^b\}\): <code>WeaklyConsecutiveSBR.core</code>, proved differently:
+          Lean does not build \(\upsilon\) or use Theorem 4. With \(\sigma(i_0) = s^b u\), Lemma 2 at position \(i_0\) with modulus
+          \(s^b u\) gives \(s^b \cdot (r \bmod u) = k \bmod s^b u &lt; i_0 \le s^b\), so \(u \mid r\), i.e. \(u \in \{1, r\}\); the same at
+          the last point \(i_0 + k - s^b\) gives \(u' \in \{1, r\}\); and \(u = u' = 1\) would put the value \(s^b\) at two positions ·
+          <span class="ev std">Own argument</span> the route as written (\(\upsilon\), Theorem 4) and the set equality of the two end values, not checked in Lean</p>
       </div>
 
       <div class="step">
@@ -630,7 +674,8 @@
         <p>in particular \(s \nmid i_0\). If \(\alpha &lt; b\), then \(s^{\alpha + 1}\) divides \(\sigma(i_0)\) but not
           \(\sigma(1) = s^\alpha\), so \(i_0 \in T_{s^{\alpha+1}}\) and \(1 \notin T_{s^{\alpha+1}}\), whence
           \(i_0 \not\equiv 1 \pmod{s^{\alpha+1}}\).</p>
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+        <p class="evidence"><span class="ev lean">Lean</span> \(s \nmid i_0\) (all that step 5 and the Lean proof of (ii) use): <code>WeaklyConsecutiveSBR.core</code>, from the class of position 1 mod \(s\) ·
+          <span class="ev std">Own argument</span> the congruences \(i_0 \equiv 1 \pmod{s^\alpha}\) and \(i_0 \not\equiv 1 \pmod{s^{\alpha+1}}\), not checked in Lean</p>
       </div>
 
       <div class="step">
@@ -639,7 +684,7 @@
           \(1 \le i_0 \le s^b &lt; r\). In the second case \(r \mid s^b - i_0\) (since \(r \mid k\)), with
           \(0 \le s^b - i_0 &lt; r\); so \(i_0 = s^b\) and \(s \mid i_0\), against step 4.</p>
         <p class="qed">∎ (i)</p>
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code></p>
       </div>
     </div>
 
@@ -654,7 +699,9 @@
           \((\alpha, i_0, \operatorname{pos}(k))\) that remain are</p>
         \[ k = 24:\ (1, 3, 3),\ (2, 5, 21); \qquad k = 40:\ (2, 5, 5),\ (1, 3, 35); \qquad k = 56:\ (1, 7, 7),\ (3, 1, 49). \]
         <p>In each case \(\operatorname{pos}(k)\) is \(r\) or \(7r\).</p>
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean ·
+        <p class="evidence"><span class="ev lean">Lean</span> \(\operatorname{pos}(k) \in \{r, 7r\}\): <code>not_24</code>, <code>not_40</code>, <code>not_56</code> (from step 2,
+          \(s \nmid i_0\) and step 3, without the split by \(\alpha\)) ·
+          <span class="ev std">Own argument</span> the list of triples \((\alpha, i_0, \operatorname{pos}(k))\), not checked in Lean ·
           <span class="ev std">Numerical</span> the case lists are reproduced by <code>search/weakly-consecutive/wc_sbr_check.py</code>, Python, not Lean</p>
       </div>
 
@@ -667,7 +714,9 @@
           \(3 \in T^\omega_3 \cap T^\omega_4\), and</p>
         \[ 12 \mid \omega(3) \le 8, \]
         <p>a contradiction. This closes \((2, 5, 21)\), \((1, 3, 35)\) and \((3, 1, 49)\).</p>
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+        <p class="evidence"><span class="ev lean">Lean</span> the contradiction: <code>not_24</code>, <code>not_40</code>, <code>not_56</code>, proved differently:
+          Lean does not build \(\omega\). The class of \(\operatorname{pos}(k) = 7r\) mod \(4r\) puts position \(3r\) in \(T_{4r}\); Lemma 2 for
+          \(T_{3r}\) (\(k \bmod 3r = 2r\)) and \(r \mid \operatorname{pos}(3r)\) put position \(3r\) in \(T_{3r}\) too, so \(12r \mid \sigma(3r) \le 8r\).</p>
       </div>
 
       <div class="step">
@@ -685,7 +734,12 @@
           multiple of 12, so \(T_3 \cap T_4 \subseteq T_{12}\); but</p>
         \[ |T_3 \cap T_4| = |\{3, 15, 27, 39, 51\}| = 5 &gt; 4 = \lfloor 56/12 \rfloor = |T_{12}|. \]
         <p class="qed">∎ (ii)</p>
-        <p class="evidence"><span class="ev std">Own argument</span>, not checked in Lean</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>not_24</code>, <code>not_40</code>, <code>not_56</code>, <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>
+          (the \(\alpha\) in the case headers is not used in Lean; for \(k = 24\) and \(40\), proved differently: Lean never
+          determines \(T_5\) or \(T_7\) as sets; it applies the window lemma (<code>window_mod</code>) to \(\sigma^{-1}(5)\), resp. \(\sigma^{-1}(7)\),
+          which fixes its class mod 5 (resp. one of two classes mod 7), and the class property then puts position 15 in \(T_5\)
+          (resp. position 13 or 21 in \(T_7\)); for \(k = 56\), proved differently: the count \(|T_{12}| = 4\) is replaced by Lemma 2: position 3 lies in
+          \(T_3 \cap T_4 \subseteq T_{12}\), but \(56 \bmod 12 = 8 \ge 3\))</p>
       </div>
     </div>
     <div>
@@ -741,15 +795,19 @@
       Lean 4.37.0-rc1 with Mathlib v4.37.0-rc1. Sources:
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutive.lean"><code>halfline_lt/Proofs/WeaklyConsecutive.lean</code></a>
       (the definition and Theorem 8),
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveCount.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveCount.lean</code></a>
+      (the counts \(N(k)\), \(k \le 16\)),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveEnds.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveEnds.lean</code></a>
       (Lemmas 1–3, Theorem 4),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSlice.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSlice.lean</code></a>
-      (Lemma 5, Theorem 6, Corollary 7) and
+      (Lemma 5, Theorem 6, Corollary 7),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveS2R.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveS2R.lean</code></a>
-      (Theorem 9, Corollary 10). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
+      (Theorem 9, Corollary 10) and
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSBR.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSBR.lean</code></a>
+      (Theorem 11). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
       shows only the standard axioms. Positions and values are 0-indexed in Lean: \(\sigma(1) = 1\) is <code>σ ⟨0, _⟩ = ⟨0, _⟩</code>.
-      Theorems 4, 6 and 9 and Corollary 10 are proved for all \(k\) of the stated form, not by computation
-      (Corollary 10 uses Theorem 8 for \(k = 12\)). Theorem 11 is not in Lean. Nothing enters as a
+      Theorems 4, 6 and 9, Corollary 10 and Theorem 11 (i) are proved for all \(k\) of the stated form, not by computation
+      (Corollary 10 uses Theorem 8 for \(k = 12\)); Theorem 11 (ii) is proved for the three fixed lengths 24, 40 and 56. Nothing enters as a
       hypothesis: the only thing taken from [GSK24] is Definition 1.1, stated above.
     </p>
     <div class="tbl-wrap">
@@ -765,8 +823,10 @@
           <tr><td>Theorem 6</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code></td></tr>
           <tr><td>Corollary 7</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> (\(pq\)); \(2 \cdot s^b\) is <code>conjecture_5_2_r_mul_s_pow</code> with \(r = 2\)</td></tr>
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
+          <tr><td>Counts \(N(k)\), \(k \le 16\)</td><td><code>WeaklyConsecutiveCount.wcs_count_le_16</code>, via <code>card_eq_length</code> and <code>countsUpTo_16</code></td></tr>
           <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>WeaklyConsecutiveS2R.reduce</code> and <code>WeaklyConsecutiveS2R.core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
           <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>
+          <tr><td>Theorem 11</td><td>(i) <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code>; (ii) <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>; \(k = 8r\): <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code>; the Lean parts of steps 1–4 (see each step's label) are in <code>WeaklyConsecutiveSBR.reduce</code> and <code>WeaklyConsecutiveSBR.core</code>; those of steps 6–8 are in <code>not_24</code>, <code>not_40</code>, <code>not_56</code>, with the helpers <code>val_eq_of_window</code>, <code>cls</code>, <code>window_mod</code> and <code>val_symm</code></td></tr>
         </tbody>
       </table>
     </div>

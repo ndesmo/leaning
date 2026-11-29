@@ -128,7 +128,8 @@ An evidence label never claims more than the evidence. A step that is partly in 
 **Previews.** `proof.js` makes each cited Lean name and reference key a link with a preview popup
 (on hover, keyboard focus, or a first tap on a touch screen):
 - a Lean name links to its declaration's lines on GitHub; the popup shows its full name, docstring
-  and statement, verbatim from `docs/assets/lean-index.json`. A Mathlib name links to a search of
+  and statement, verbatim from `docs/assets/lean-index.json`, which the Pages workflow builds at
+  deployment. A Mathlib name links to a search of
   the Mathlib docs, and its popup says the site checks only that the name exists;
 - a key inside brackets, such as `[ELU14, Cor. 1.3]`, links to its References entry; the popup
   shows the entry and what it is cited for ("Cor. 1.3").
@@ -149,8 +150,8 @@ for Lean, blue for papers and links, amber for open conjectures, grey for everyt
 
 ## Checks
 
-- CI (`check-pages.ps1`) checks that every cited Lean name exists, that `lean-index.json` is current
-  (regenerate it with `lean-index.ps1 -Write`), and that every page uses the shared
+- CI (`check-pages.ps1`) checks that every cited Lean name exists, that the popup index can be
+  built (no ambiguous short names), and that every page uses the shared
   stylesheet and vendored KaTeX, with no inline `<style>`, no external scripts, no `<var>`,
   `<sup>` or `<sub>`, and no space between inline maths and the punctuation after it.
 - Before opening a PR, load the page in a browser at desktop width and at 390 px: no KaTeX errors (red

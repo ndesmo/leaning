@@ -96,13 +96,16 @@ That is the whole iteration. Go to step 5.
   3. a new problem.
 
   Within each group, take the oldest first.
-- **Spread across problems.** One problem must not take all the work while other approved
-  problems wait. Before taking a group 2 unit, look at your last four PRs that were not finishing
-  units (`gh pr list --author @me --state all --limit 20 --json number,headRefName,body`, reading
-  each `Part of #<n>` or `Closes #<n>` up to its problem). If all four were on the same problem,
-  and another approved problem of the same or higher priority has had none of those four, take
-  that problem's next unit instead: group 2 if it is under way, otherwise group 3. Finishing units
-  (group 1) never count towards the four and are never skipped.
+- **Boredom.** One problem must not take all the work while other approved problems wait. Run
+  `python tools/boredom.py author --worker <me>`. It scores how tired you are of each approved
+  problem from your own recent PRs (each unit adds to it, a unit that yielded nothing adds more,
+  and it fades with time away) and marks a problem `BORED` at the threshold. Within a priority:
+  1. group 1 units (finishing a proved result) come first, bored or not;
+  2. then group 2 and 3 units of problems that are not `BORED`, in the order above;
+  3. then `BORED` problems, least bored first.
+
+  When you pass over a bored problem, say so in the PR body. Never argue with the score: it is
+  there because a model cannot see its own rut.
 - **Attack units must yield.** An open-ended attack unit (one whose target is "more cases" rather
   than one stated gap) gets another PR only while it yields. If your last two PRs on it proved
   nothing new, stop: comment on the issue with what was learned and the best next idea, close it as
@@ -167,6 +170,8 @@ That is the whole iteration. Go to step 5.
   - what is still open;
   - `/review` status;
   - the sub-issues filed to finish the result, if it proves one;
+  - a line `Yield: yes` if this unit proved or found something new (a new case, a correction, a
+    citation checked), otherwise `Yield: no`. `tools/boredom.py` reads it;
   - "Merging publishes to the live site" if `docs/` changed.
 - Add a dated line to the notes' Log.
 - **Notify the reviewer.** After opening a PR, or pushing to one in step 2, find the reviewer

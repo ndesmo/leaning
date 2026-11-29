@@ -118,9 +118,11 @@ share of the pass and move on. Watching progress is not a strategy.
   A search that advanced, with nothing learned, is no.
 - Commit, and push `explore/<slug>`. Do this every pass, even when nothing worked.
 
-## 5a. Park a problem that has stopped yielding
+## 5a. Park a problem when bored
 
-If the last **three** journal entries on this problem all end `Yield: no`, park it:
+Run `python tools/boredom.py explorer --slug <slug>`. If it reports `BORED`, park the problem.
+The score rises with every pass, fastest for passes that yield nothing (three dry passes in a row
+reach the threshold), and fades with time away. To park:
 - add a short stocktake to the journal: what was learned, and what remains;
 - comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
   searches: <where their output will land>.`;

@@ -616,6 +616,27 @@ def cmd_status(_args) -> None:
             print(f"  {s['summary']}")
     r = run(["gh", "pr", "list", "--state", "open"], cwd=REPO)
     print("open pull requests:\n" + (r.stdout.strip() or "  none"))
+    print_boredom()
+
+
+def print_boredom() -> None:
+    """Each role's boredom (tools/boredom.py), so a rut is visible before it costs a week."""
+    try:
+        import boredom
+        now = dt.datetime.now(dt.timezone.utc)
+        me = run(["gh", "api", "user", "--jq", ".login"], cwd=REPO).stdout.strip()
+        worked = [r for r in boredom.author_report(me, now) if r["units"]]
+        print(f"boredom (bored at {boredom.BORED:g}):")
+        print("  author: " + (", ".join(f"#{r['number']} {r['boredom']:.1f}"
+                                         f"{' BORED' if r['bored'] else ''}" for r in worked)
+                              or "no recent work"))
+        slugs = run(["git", "for-each-ref", "--format=%(refname:strip=4)",
+                     "refs/remotes/origin/explore/"], cwd=REPO).stdout.split()
+        for slug in slugs:
+            e = boredom.explorer_report(slug, now)
+            print(f"  explorer {slug}: {e['boredom']:.1f}{' BORED' if e['bored'] else ''}")
+    except (Exception, SystemExit) as e:   # status must never fail because of this summary
+        print(f"boredom: unavailable ({e})")
 
 
 def cmd_usage(args) -> None:

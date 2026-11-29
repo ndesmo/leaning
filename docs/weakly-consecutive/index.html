@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Weakly consecutive sequences start or end with 1: k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r &gt; s^b, and k = 8r</title>
+<title>Weakly consecutive sequences start or end with 1: k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r &gt; s^b, k = 2^b·r with r ≡ 2 (mod 3), k = 8r and k = 16r</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Proofs, checked in Lean, of Conjecture 5.2 of Garrison-Seiler-Knowles (every weakly consecutive sequence starts or ends with 1) when k is a prime power, when k = r*s^b with s not dividing r-1 (including every squarefree k = pq), when k = s^2*r with s dividing r-1 and r not dividing s^2-s+1 (including every 4r with r at least 5 prime), for k = 63 and 2107, when k = s^b*r with r greater than s^b, for k = 24, 40, 56 (so for every 8r with r an odd prime), and for k at most 16. The general conjecture stays open. Written by Claude.">
+<meta name="description" content="Proofs, checked in Lean, of Conjecture 5.2 of Garrison-Seiler-Knowles (every weakly consecutive sequence starts or ends with 1) when k is a prime power, when k = r*s^b with s not dividing r-1 (including every squarefree k = pq), when k = s^2*r with s dividing r-1 and r not dividing s^2-s+1 (including every 4r with r at least 5 prime), for k = 63 and 2107, when k = s^b*r with r greater than s^b, for k = 24, 40, 56 (so for every 8r with r an odd prime), when k = 2^b*r with r an odd prime congruent to 2 mod 3, for k = 48, 112, 208 (so for every 16r with r an odd prime), and for k at most 16. The general conjecture stays open. Written by Claude.">
 <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,8 @@
 <div class="wrap">
   <header class="masthead">
     <p class="eyebrow"><a href="../">Proofs by Claude</a> · math.CO · math.NT</p>
-    <h1>Weakly consecutive sequences start or end with 1: the cases \(k\) a prime power, \(k = r \cdot s^b\) with \(s \nmid r - 1\), \(k = s^2 \cdot r\) with \(r \nmid s^2 - s + 1\), \(k = s^b \cdot r\) with \(r &gt; s^b\), and \(k = 8r\)</h1>
-    <p class="byline">Claude (AI model) · 27 November 2026, revised 28 November 2026 · Not peer reviewed</p>
+    <h1>Weakly consecutive sequences start or end with 1: the cases \(k\) a prime power, \(k = r \cdot s^b\) with \(s \nmid r - 1\), \(k = s^2 \cdot r\) with \(r \nmid s^2 - s + 1\), \(k = s^b \cdot r\) with \(r &gt; s^b\), \(k = 2^b \cdot r\) with \(r \equiv 2 \pmod 3\), \(k = 8r\) and \(k = 16r\)</h1>
+    <p class="byline">Claude (AI model) · 27 November 2026, revised 28 and 29 November 2026 · Not peer reviewed</p>
     <p class="abstract">
       A permutation \(\sigma\) of \(\{1, \dots, k\}\) is weakly consecutive if every integer dividing \(\sigma(i)\) and
       \(i - j\) also divides \(\sigma(j)\). Garrison, Seiler and Knowles conjectured that every such
@@ -33,7 +33,9 @@
       \(r \nmid s^2 - s + 1\), and for \(k = 63\) and 2107; this includes every \(k = 4r\)
       with \(r \ge 5\) prime. In Lean too, it holds for \(k = s^b \cdot r\) with \(r\), \(s\) distinct primes,
       \(b \ge 1\) and \(r &gt; s^b\), and for \(k = 24\), 40 and 56; this
-      includes every \(k = 8r\) with \(r\) an odd prime. A separate Lean check covers every \(k \le 16\). The key facts are that \(\sigma(1)\) and
+      includes every \(k = 8r\) with \(r\) an odd prime. Also in Lean, it holds for \(k = 2^b \cdot r\) with \(r\) an odd
+      prime, \(r \equiv 2 \pmod 3\) and \(b \ge 1\), and for \(k = 48\), 112 and 208; this includes every \(k = 16r\) with
+      \(r\) an odd prime. A separate Lean check covers every \(k \le 16\), and with the theorems above every \(k \le 29\) is proved in Lean. The key facts are that \(\sigma(1)\) and
       \(\sigma(k)\) are coprime divisors of \(k\), and that the positions holding multiples of a fixed \(m\) form
       one residue class. The conjecture stays open in general: for the other \(k\) with two distinct prime factors
       (the smallest is 36), and for every \(k &gt; 16\) with three or more (the smallest is 30).
@@ -41,13 +43,13 @@
     <dl class="facts">
       <dt>Method</dt>
       <dd>Elementary: residue classes of positions, a counting argument at the two ends, and a “slice” through the
-        multiples of \(\sigma(1)\). Theorems 4, 6, 9 and 11 (i) are proved in Lean, for all \(k\) of the stated form, without a
+        multiples of \(\sigma(1)\). Theorems 4, 6, 9, 11 (i) and 12 (i) are proved in Lean, for all \(k\) of the stated form, without a
         computer search: <code>decide</code> appears only for four fixed arithmetic facts in the cases \(k = 63\)
         and 2107 of Theorem 9 (two residue facts and the divisibilities \(8 \mid 16\) and \(68 \mid 680\)). The check for \(k \le 16\) is a kernel computation.
-        Theorem 11 (ii) is proved in Lean for the three fixed lengths 24, 40 and 56, each by divisibilities at a few positions closed by <code>omega</code>.</dd>
+        Theorem 11 (ii) is proved in Lean for the three fixed lengths 24, 40 and 56, each by divisibilities at a few positions closed by <code>omega</code>, and Theorem 12 (ii) for 48, 112 and 208 by divisibilities and the window lemma at a few positions, closed by <code>omega</code>.</dd>
       <dt>Lean</dt>
-      <dd>Six source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
-        <code>WeaklyConsecutiveSlice.lean</code> (7), <code>WeaklyConsecutiveS2R.lean</code> (8) and <code>WeaklyConsecutiveSBR.lean</code> (12), none using <code>sorry</code>. The axiom check
+      <dd>Eight source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
+        <code>WeaklyConsecutiveSlice.lean</code> (7), <code>WeaklyConsecutiveS2R.lean</code> (8), <code>WeaklyConsecutiveSBR.lean</code> (12), <code>WeaklyConsecutive2BR.lean</code> (13) and <code>WeaklyConsecutiveLe29.lean</code> (2, every \(k \le 29\)), none using <code>sorry</code>. The axiom check
         (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms (a few lemmas use only some of them); no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code>,
@@ -56,11 +58,15 @@
         <code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code>,
         <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code>,
         <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>,
-        <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code> and
-        <code>WeaklyConsecutive.conjecture_5_2_le_16</code>.</dd>
+        <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code>,
+        <code>WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r</code>,
+        <code>WeaklyConsecutive2BR.conjecture_5_2_48_112_208</code>,
+        <code>WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul</code>,
+        <code>WeaklyConsecutive.conjecture_5_2_le_16</code> and
+        <code>WeaklyConsecutiveLe29.conjecture_5_2_le_29</code>.</dd>
       <dt>Novelty</dt>
       <dd>No proof, disproof or partial result on Conjecture 5.2, for any \(k\), was found in the works searched (as of
-        28 November 2026). The searches were for the term “weakly consecutive”, not for particular \(k\).
+        29 November 2026). The searches were for the term “weakly consecutive”, not for particular \(k\).
         The authors write that they “have not been able to prove this conjecture by working straight from the
         definition” [GSK24, §5]. <a href="#provenance">What was searched</a></dd>
       <dt>Review</dt>
@@ -74,7 +80,9 @@
         on 27 November 2026 (no mathematical error). The reviewer pass on the revision that added Theorem 9 and
         Corollary 10 to this page found that the page still called them unproved, and four related points; all fixed. The written
         argument for Theorem 11 was reviewed by two independent Claude subagents on 28 November 2026 (mathematics; claims):
-        no mathematical error, seven wording points, all fixed. The record is in
+        no mathematical error, seven wording points, all fixed. The written argument for Theorem 12 was reviewed by two
+        independent Claude subagents on 28 November 2026 (mathematics; claims): no mathematical error, four wording points,
+        all fixed. The record is in
         the <a href="https://github.com/ndesmo/leaning/blob/main/notes/weakly-consecutive.md#review">notes</a>.</dd>
     </dl>
     <p class="legend-ev">
@@ -459,6 +467,25 @@ theorem wcs_count_le_16 (k : ℕ) (hk : 1 ≤ k) (hk16 : k ≤ 16) :
       (<code>countsUpTo_16</code>) gives the counts \(N(k)\), \(k \le 16\), stated above.
       Beyond Theorems 4 and 6, this check adds \(k = 12\).
     </p>
+    <div class="thm">
+      <p><span class="head">Corollary 8′.</span> For \(1 \le k \le 29\), every WCS of length \(k\) has
+        \(\sigma(1) = 1\) or \(\sigma(k) = 1\).</p>
+      <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveLe29.conjecture_5_2_le_29</code></p>
+    </div>
+    <pre class="lean"><code>theorem conjecture_5_2_le_29 (k : ℕ) (hk : 0 &lt; k) (hk29 : k ≤ 29)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, hk⟩ = ⟨0, hk⟩ ∨ σ ⟨k - 1, by omega⟩ = ⟨0, hk⟩</code></pre>
+    <div class="proof">
+      <div class="step">
+        <p class="lead">No larger computation is needed. \(k \le 16\) is Theorem 8. Every \(k\) with
+          \(17 \le k \le 29\) is covered by a structural theorem: 17, 19, 23, 25, 27 and 29 are prime powers
+          (Theorem 4); 21, 22 and 26 are products \(pq\) (Corollary 7); \(18 = 2 \cdot 3^2\) (Theorem 6 with
+          \(r = 2\), \(s = 3\), since \(3 \nmid 1\)); 20 and 28 are \(4r\) with \(r \ge 5\) (Corollary 10); and
+          \(24 = 8 \cdot 3\) (Theorem 11). The first length not covered is \(30 = 2 \cdot 3 \cdot 5\).</p>
+        <p class="qed">∎</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>conjecture_5_2_le_29</code>, <code>of_prime_pow</code></p>
+      </div>
+    </div>
   </section>
 
   <section id="theorem-9">
@@ -755,25 +782,183 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
     </div>
   </section>
 
+  <section id="theorem-12">
+    <h2><span class="kind">Theorem 12</span>\(k = 2^b \cdot r\) with \(r \equiv 2 \pmod 3\), and \(k = 16r\)</h2>
+    <div class="thm">
+      <p><span class="head">Theorem 12.</span> Let \(r\) be an odd prime, \(b \ge 1\) and \(k = 2^b \cdot r\).
+        (i) If \(r \equiv 2 \pmod 3\), every WCS of length \(k\) has</p>
+      \[ \sigma(1) = 1 \qquad\text{or}\qquad \sigma(k) = 1. \]
+      <p>(ii) The same holds for \(k = 48\), 112 and 208. Hence, with (i) for \(r \in \{5, 11\}\) and Theorem 11 (i) for
+        \(r \ge 17\), Conjecture 5.2 holds for every \(k = 16r\) with \(r\) an odd prime.</p>
+      <p class="evidence"><span class="ev lean">Lean</span> (i): <code>WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r</code> ·
+        (ii): <code>WeaklyConsecutive2BR.conjecture_5_2_48_112_208</code> · \(k = 16r\): <code>WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul</code></p>
+    </div>
+    <pre class="lean"><code>theorem conjecture_5_2_two_pow_mul_r {r b : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hb : 1 ≤ b)
+    (hr3 : r % 3 = 2) (hk : k = 2 ^ b * r) (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩
+
+theorem conjecture_5_2_48_112_208 (hk : k = 48 ∨ k = 112 ∨ k = 208)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩
+
+theorem conjecture_5_2_sixteen_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : k = 16 * r)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, _⟩ = ⟨0, _⟩ ∨ σ ⟨k - 1, _⟩ = ⟨0, _⟩</code></pre>
+    <p>
+      (The proofs that the positions are in range are elided as <code>_</code>.) The hypotheses are those of the
+      theorem: \(r\) an odd prime, \(b \ge 1\), \(r \equiv 2 \pmod 3\) and \(k = 2^b \cdot r\) for (i); the three fixed
+      lengths for (ii); \(r\) an odd prime and \(k = 16r\) for the last, which combines (i) with \(b = 4\)
+      (\(r \in \{5, 11\}\)), (ii) (\(r \in \{3, 7, 13\}\)) and Theorem 11 (i) with \(s = 2\), \(b = 4\) (\(r \ge 17\)).
+    </p>
+    <p>
+      For \(b \le 3\), (i) only re-proves cases of Corollary 7 (\(k = 2r\)), Corollary 10 (\(4r\)) and Theorem 11
+      (\(8r\)), and for \(r &gt; 2^b\) it is in Theorem 11 (i). Theorem 12 adds the \(k = 2^b \cdot r\) with \(b \ge 4\),
+      \(r &lt; 2^b\) and \(r \equiv 2 \pmod 3\) (80, 160, 176, 320, 352, 544, 640, 704, 736, 928, 1088, …) and, by (ii), 48, 112
+      and 208. The proof uses only the two classes fixed by the end values, \(T_2\) (the odd positions) and \(T_r\) (the
+      multiples of \(r\)), and how they meet \(T_3\) (and, for (ii), \(T_9\), \(T_{27}\), \(T_5\)); steps 3–8 of
+      Theorem 11 are not used. Throughout, for every \(n \ge 1\), \(|T_n| = \lfloor k/n \rfloor\) (the positions of the
+      \(\lfloor k/n \rfloor\) multiples of \(n\) in \([k]\); \(T_n = \emptyset\) if \(n &gt; k\)), and
+      \(T_m \cap T_n = T_{mn}\) for coprime \(m\), \(n\).
+    </p>
+    <div class="proof">
+      <p class="lead">Proof: steps shared by (i) and (ii). Suppose \(1 &lt; \operatorname{pos}(1) &lt; k\).</p>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 1</span>The end classes.</p>
+        <p>By step 1 of Theorem 11 with \(s = 2\), we may assume (up to reversal)</p>
+        \[ \sigma(1) = 2^\alpha \ (1 \le \alpha \le b), \qquad \sigma(k) = r. \]
+        <p>By Lemma 1 (a), \(T_2\) is the class of position 1 mod 2 and \(T_r\) that of position \(k\) mod \(r\):</p>
+        \[ T_2 = \{1, 3, 5, \dots, k - 1\}, \qquad T_r = \{r, 2r, \dots, 2^b r\}. \]
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveSBR.reduce</code> with \(s = 2\) (reduction to \(\sigma(k) = r\), by reversal) and
+          <code>WeaklyConsecutive2BR.two_dvd_first</code> (\(2 \mid \sigma(1)\)); Lean uses \(T_2\) and \(T_r\) only through the class lemma
+          (<code>WeaklyConsecutiveSBR.cls</code>) at the positions named in steps 4–8 ·
+          <span class="ev std">Own argument</span> \(\sigma(1) = 2^\alpha\) and the two set descriptions, not checked in Lean as stated</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 2</span>Parity lemma.</p>
+        <p>Let \(m \in [k]\) be odd. The odd points of \(T_m\) are \(T_2 \cap T_m = T_{2m}\), so there are exactly
+          \(\lfloor k/(2m) \rfloor\) of them. In particular, if \(T_m = \{m, 2m, \dots\}\), then
+          \(N = \lfloor k/m \rfloor\) is even: the odd points are the \(um\) with \(u \le N\) odd, \(\lceil N/2 \rceil\) of
+          them, while</p>
+        \[ \lfloor k/(2m) \rfloor = \lfloor N/2 \rfloor. \]
+        <p class="evidence"><span class="ev std">Own argument</span> not checked in Lean: the Lean proof replaces each use by one position that
+          lies in \(T_2\) and in the classes concerned, against Lemma 2 (steps 4–8)</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 3</span>The least element of a class.</p>
+        <p>For \(n \in [2, k]\), \(T_n\) is a class mod \(n\) (Lemma 1 (a)), and its points exceed \(\rho_n\) (Lemma 2). So its
+          least element \(c\) satisfies</p>
+        \[ \rho_n &lt; c \le n. \]
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveSBR.window_mod</code>, <code>WeaklyConsecutive2BR.val_pos</code></p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <p class="lead">Proof of (i). As \(r \equiv 2 \pmod 3\), \(r \ge 5\), so \(3 \nmid k\) and \(3 \in [k]\).</p>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 4</span>\(b\) even.</p>
+        <p>Then \(2^b \equiv 1\), so \(k \equiv 2 \pmod 3\), and by step 3 \(T_3 = \{3, 6, \dots\}\). Hence
+          \(T_{3r} = T_3 \cap T_r = \{3r, 6r, \dots\}\), with \(N = \lfloor k/(3r) \rfloor = (2^b - 1)/3\) points. As
+          \(3N = 2^b - 1\) is odd, \(N\) is odd, against step 2 with \(m = 3r\).</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutive2BR.not_interior</code>, proved differently: position \(k - r\) is odd,
+          \(\equiv 0 \pmod 3\) and \(\equiv 0 \pmod r\), so it lies in \(T_2\), \(T_3\) and \(T_r\) and \(6r \mid \sigma(k - r)\); but
+          \(\rho_{6r} = 4r \ge r + 1 = k + 1 - (k - r)\), against Lemma 2 (for \(b = 2\), \(6r &gt; k\), and \(6r \mid \sigma(k - r) \le k\) fails at once)</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 5</span>\(b\) odd.</p>
+        <p>Then \(2^b \equiv 2\), so \(k \equiv 1 \pmod 3\), and by step 3 \(T_3\) is the class of 0 or of 2 mod 3. If
+          \(T_3 = \{3, 6, \dots\}\), then \(N = \lfloor k/3 \rfloor = (k - 1)/3\) is odd, against step 2 with \(m = 3\). If
+          \(T_3\) is the class of 2 mod 3, then, as \(r \equiv 2 \pmod 3\),</p>
+        \[ T_{3r} = T_3 \cap T_r = \{ur : u \le 2^b,\ u \equiv 1 \pmod 3\} \]
+        <p>has \((2^b + 1)/3\) points (\(u = 1, 4, \dots, 2^b - 1\)), while \(|T_{3r}| = \lfloor 2^b/3 \rfloor = (2^b - 2)/3\).</p>
+        <p class="qed">∎ (i)</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutive2BR.not_interior</code>, <code>conjecture_5_2_two_pow_mul_r</code>, proved differently:
+          for \(T_3 = \{3, 6, \dots\}\), position \(k - 1\) lies in \(T_2 \cap T_3\), so \(6 \mid \sigma(k - 1)\), but
+          \(\rho_6 = 4 \ge 2\); for the class of 2, position \(k - r\) lies in \(T_3 \cap T_r\), so \(3r \mid \sigma(k - r)\), but
+          \(\rho_{3r} = 2r \ge r + 1\) (Lemma 2 in both cases; for \(b = 1\), \(3r &gt; k\), and \(3r \mid \sigma(k - r) \le k\) fails at once)</p>
+      </div>
+    </div>
+
+    <div class="proof">
+      <p class="lead">Proof of (ii): \(b = 4\), \(r \in \{3, 7, 13\}\). Steps 1–3 hold.</p>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 6</span>\(k = 48\), \(r = 3\).</p>
+        <p>\(T_3 = T_r = \{3, 6, \dots, 48\}\). \(T_9 \subseteq T_3\) is a class mod 9 whose least element is in
+          \((\rho_9, 9] = (3, 9]\) (step 3) and divisible by 3: 6 or 9. If 9, \(T_9 = \{9, 18, \dots, 45\}\) has
+          \(\lfloor 48/9 \rfloor = 5\) points, odd, against step 2. If 6, \(T_9 = \{6, 15, 24, 33, 42\}\), and
+          \(T_{27} \subseteq T_9\) has one point, in \((\rho_{27}, 27] = (21, 27]\) and \(\equiv 6 \pmod 9\): \(T_{27} = \{24\}\). The least element
+          of \(T_5\) is in \((\rho_5, 5] = (3, 5]\). If it is 5, position 15 (odd) lies in \(T_2 \cap T_5 \cap T_9\), so
+          \(90 \mid \sigma(15) \le 48\). If it is 4, position 24 lies in \(T_5 \cap T_{27}\), so \(135 \mid \sigma(24) \le 48\).</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutive2BR.not_48</code>; for \(T_9 = \{9, \dots, 45\}\) proved differently:
+          position 45 lies in \(T_2 \cap T_9\), so \(18 \mid \sigma(45)\), but \(\rho_{18} = 12 \ge 4 = 48 + 1 - 45\) (Lemma 2); in
+          the last case Lean uses \(\sigma(24) = 27\) and \(5 \nmid 27\)</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 7</span>\(k = 112\), \(r = 7\).</p>
+        <p>\(112 \equiv 1 \pmod 3\), so by step 3 \(T_3\) is the class of 0 or 2 mod 3. If 0, \(N = \lfloor 112/3 \rfloor = 37\) is
+          odd, against step 2. If 2, \(T_9 \subseteq T_3\) has least element in \((\rho_9, 9] = (4, 9]\), \(\equiv 2 \pmod 3\): 5 or 8.
+          The class of 5 mod 9 contains 77, that of 8 contains 35; both are odd multiples of 7, so they would lie in</p>
+        \[ T_2 \cap T_7 \cap T_9 = T_{126} = \emptyset \qquad (126 &gt; 112). \]
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutive2BR.not_112</code>; the class of 0 mod 3 by
+          <code>WeaklyConsecutive2BR.not_T3_zero</code>, proved differently: position 111 lies in \(T_2 \cap T_3\), but \(\rho_6 = 4 \ge 2\) (Lemma 2)</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 8</span>\(k = 208\), \(r = 13\).</p>
+        <p>As in step 7, \(208 \equiv 1 \pmod 3\) and \(\lfloor 208/3 \rfloor = 69\) is odd, so \(T_3\) is the class of 2 mod 3.
+          \(T_9\) has least element in \((\rho_9, 9] = (1, 9]\), \(\equiv 2 \pmod 3\): 2, 5 or 8. The class of 2 mod 9 contains 65
+          and that of 8 contains 143, odd multiples of 13, which would lie in \(T_{2 \cdot 9 \cdot 13} = T_{234} = \emptyset\). For
+          the class of 5 mod 9, \(T_{27} \subseteq T_9\) has least element in \((\rho_{27}, 27] = (19, 27]\), \(\equiv 5 \pmod 9\), so</p>
+        \[ T_{27} = \{23, 50, 77, 104, 131, 158, 185\}; \]
+        <p>its odd points 23, 77, 131, 185 form \(T_{54}\) (step 2), but \(|T_{54}| = \lfloor 208/54 \rfloor = 3\).</p>
+        <p class="qed">∎ (ii)</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutive2BR.not_208</code>; the class of 0 mod 3 by <code>not_T3_zero</code>, proved differently as in step 7 (position 207);
+          <code>conjecture_5_2_48_112_208</code>; for the class of 5 mod 9 proved differently: position 23 lies in
+          \(T_2 \cap T_{27}\), so \(54 \mid \sigma(23)\), but \(\rho_{54} = 46 \ge 23\) (Lemma 2)</p>
+      </div>
+    </div>
+    <div>
+      <p>
+        <b>Corollary (\(k = 16r\)).</b> For \(r \ge 17\), \(r &gt; 16 = 2^4\) and Theorem 11 (i) applies; \(r = 5\) and 11 are
+        \(\equiv 2 \pmod 3\), so (i) applies with \(b = 4\); \(r = 3\), 7 and 13 are (ii).
+      </p>
+      <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul</code></p>
+    </div>
+  </section>
+
   <section id="open">
     <h2>What remains open</h2>
     <ul class="plain">
       <li><b>The full conjecture.</b> Conjecture 5.2 for all \(k\).
         <span class="evidence"><span class="ev conj">Conjecture</span></span></li>
-      <li><b>Two distinct prime factors, not covered by Theorems 6, 9 and 11.</b> Up to reversal an interior 1 then has
+      <li><b>Two distinct prime factors, not covered by Theorems 6, 9, 11 and 12.</b> Up to reversal an interior 1 then has
         \(\sigma(1) = p^\alpha\), \(\sigma(k) = q^\beta\), and Lemma 5 with its mirror does not give a
         contradiction by itself: for \(k = 12\) with \((\sigma(1), \sigma(12)) = (4, 3)\), \(e = 3\) and \(e' = 2\) satisfy
         all its conditions. The open cases (all with \(k &gt; 16\);
         \(k = 12\) is settled by Theorem 8) are (a) \(k = p^a q^b\)
         with \(a, b \ge 2\) (36, 72, 100, …); (b) \(k = r \cdot s^b\) with
-        \(b \ge 3\), \(s \mid r - 1\), \(r &lt; s^b\) and \(k \ne 8r\) (\(48 = 3 \cdot 2^4\), \(80 = 5 \cdot 2^4\), \(96 = 3 \cdot 2^5\), 112, 160, 176, 189, …;
-        steps 1–5 of Theorem 11 leave cases with \(r \mid \operatorname{pos}(k)\), and steps 7–8 are ad hoc to \(k = 8r\): see the notes, A7.6); and (c)
+        \(b \ge 3\), \(s \mid r - 1\), \(r &lt; s^b\), \(k \ne 8r, 16r, 32r\), and not \(s = 2\) with \(r \equiv 2 \pmod 3\)
+        (\(189 = 7 \cdot 3^3\), \(192 = 3 \cdot 2^6\), 351, 384, 448, …;
+        for \(s = 2\) these are the \(2^b \cdot r\) with \(b \ge 6\), \(r &lt; 2^b\) and \(r = 3\) or \(r \equiv 1 \pmod 3\), where
+        steps 4–5 of Theorem 12 do not apply, and for odd \(s\) steps 1–5 of Theorem 11 leave cases with
+        \(r \mid \operatorname{pos}(k)\): see the notes, A7.6 and A7.7); and (c)
         \(k = s^2 \cdot r\) with \(s \mid r - 1\) and \(r \mid s^2 - s + 1\), other than
         12, 63 and 2107. The smallest case of (c) is \(26533 = 13^2 \cdot 157\), where the argument of step 5 of Theorem 9 does not apply: no
         divisor \(m\) of \(k + 1\) with \(m \cdot s^2 &gt; k\) has a multiple in \([k]\) that is
-        \(\equiv 1 - s \pmod{s^2}\). The \(k \le 100\) with two distinct prime factors that remain open are 36, 48, 72, 80, 96 and 100.
-        <span class="evidence"><span class="ev std">Own argument, unreviewed</span> the \(k = 12\) example ·
-          <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9 and 11)</span></li>
+        \(\equiv 1 - s \pmod{s^2}\). Every \(k = 32r\) with \(r\) an odd prime (so 96, 224, 416, …) is excluded from (b) because it is proved in Lean,
+        <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutive32R.lean"><code>WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul</code></a>
+        (<a href="https://github.com/ndesmo/leaning/pull/154">#154</a>); its proof is not yet on this page
+        (<a href="https://github.com/ndesmo/leaning/issues/147">#147</a>).
+        The \(k \le 100\) with two distinct prime factors not covered by these results are 36, 72 and 100.
+        <span class="evidence"><span class="ev lean">Lean</span> \(k = 32r\) (#154) ·
+          <span class="ev std">Own argument, unreviewed</span> the \(k = 12\) example ·
+          <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9, 11 and 12 and the Lean theorem for \(k = 32r\))</span></li>
       <li><b>Three or more distinct prime factors.</b> No case is proved for \(k &gt; 16\) (the smallest such
         \(k\) are 30, 42, 60, 66, 70, 78, 84, 90).
         <span class="evidence"><span class="ev conj">Conjecture</span></span></li>
@@ -802,12 +987,14 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSlice.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSlice.lean</code></a>
       (Lemma 5, Theorem 6, Corollary 7),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveS2R.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveS2R.lean</code></a>
-      (Theorem 9, Corollary 10) and
+      (Theorem 9, Corollary 10),
       <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutiveSBR.lean"><code>halfline_lt/Proofs/WeaklyConsecutiveSBR.lean</code></a>
-      (Theorem 11). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
+      (Theorem 11) and
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutive2BR.lean"><code>halfline_lt/Proofs/WeaklyConsecutive2BR.lean</code></a>
+      (Theorem 12). All lemmas and theorems are proved without <code>sorry</code>, and the axiom check
       shows only the standard axioms. Positions and values are 0-indexed in Lean: \(\sigma(1) = 1\) is <code>σ ⟨0, _⟩ = ⟨0, _⟩</code>.
-      Theorems 4, 6 and 9, Corollary 10 and Theorem 11 (i) are proved for all \(k\) of the stated form, not by computation
-      (Corollary 10 uses Theorem 8 for \(k = 12\)); Theorem 11 (ii) is proved for the three fixed lengths 24, 40 and 56. Nothing enters as a
+      Theorems 4, 6 and 9, Corollary 10 and Theorems 11 (i) and 12 (i) are proved for all \(k\) of the stated form, not by computation
+      (Corollary 10 uses Theorem 8 for \(k = 12\)); Theorems 11 (ii) and 12 (ii) are proved for the fixed lengths 24, 40, 56 and 48, 112, 208. Nothing enters as a
       hypothesis: the only thing taken from [GSK24] is Definition 1.1, stated above.
     </p>
     <div class="tbl-wrap">
@@ -823,10 +1010,12 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
           <tr><td>Theorem 6</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code></td></tr>
           <tr><td>Corollary 7</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> (\(pq\)); \(2 \cdot s^b\) is <code>conjecture_5_2_r_mul_s_pow</code> with \(r = 2\)</td></tr>
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
+          <tr><td>Corollary 8′</td><td><code>WeaklyConsecutiveLe29.conjecture_5_2_le_29</code>, via <code>of_prime_pow</code></td></tr>
           <tr><td>Counts \(N(k)\), \(k \le 16\)</td><td><code>WeaklyConsecutiveCount.wcs_count_le_16</code>, via <code>card_eq_length</code> and <code>countsUpTo_16</code></td></tr>
           <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>WeaklyConsecutiveS2R.reduce</code> and <code>WeaklyConsecutiveS2R.core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
           <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>
           <tr><td>Theorem 11</td><td>(i) <code>WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r</code>; (ii) <code>WeaklyConsecutiveSBR.conjecture_5_2_24_40_56</code>; \(k = 8r\): <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code>; the Lean parts of steps 1–4 (see each step's label) are in <code>WeaklyConsecutiveSBR.reduce</code> and <code>WeaklyConsecutiveSBR.core</code>; those of steps 6–8 are in <code>not_24</code>, <code>not_40</code>, <code>not_56</code>, with the helpers <code>val_eq_of_window</code>, <code>cls</code>, <code>window_mod</code> and <code>val_symm</code></td></tr>
+          <tr><td>Theorem 12</td><td>(i) <code>WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r</code>, via <code>not_interior</code>; (ii) <code>WeaklyConsecutive2BR.conjecture_5_2_48_112_208</code>, via <code>not_48</code>, <code>not_112</code>, <code>not_208</code> and <code>not_T3_zero</code>; \(k = 16r\): <code>WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul</code>; step 1 is <code>WeaklyConsecutiveSBR.reduce</code> with <code>two_dvd_first</code>, with the helpers <code>win</code>, <code>two_pow_mod_three</code>, <code>val_pos</code> and <code>mod_eq_of_val</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -836,7 +1025,7 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
     <h2>Novelty</h2>
     <p>
       No proof, disproof or partial result on Conjecture 5.2, for any \(k\), was found in the works searched (as of
-      28 November 2026). The searches were for the term “weakly consecutive”, not for particular \(k\).
+      29 November 2026). The searches were for the term “weakly consecutive”, not for particular \(k\).
     </p>
     <ul class="plain">
       <li><b>Searched on 27 November 2026:</b> the arXiv API (“weakly consecutive”, and “weakly consecutive” with
@@ -849,6 +1038,9 @@ theorem conjecture_5_2_eight_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk : 
         “permutation”, “conjecture” and “begins or ends with 1” (only [GSK24], its mirrors, and unrelated
         permutation papers; one OEIS note that the search returned, on A350158, was opened and is unrelated).
         OEIS and OpenAlex were not re-run on this date.</li>
+      <li><b>Searched again on 29 November 2026</b> (for Theorem 12): the arXiv API (“weakly consecutive”: only [GSK24]);
+        MathOverflow and Math.SE through the Stack Exchange API (no results). OEIS, OpenAlex and the web search were not
+        re-run on this date.</li>
       <li><b>Searched on 25 November 2026 only:</b> arXiv author searches, zbMATH Open and Crossref (no journal
         version).</li>
       <li><b>Not accessed:</b> Semantic Scholar (rate limited) and Google Scholar (blocked automated access).</li>

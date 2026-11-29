@@ -10,7 +10,7 @@ seed: d53a8999a801fbc2
 verdict: promising
 question: Is the least n for which the n-cube has m points with all pairwise Hamming distances distinct always equal to the parity lower bound?
 inspired_by: none
-led_to: none
+led_to: #170
 ---
 
 ## Question

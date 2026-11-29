@@ -33,8 +33,19 @@ class Score(unittest.TestCase):
                                 b.BORED)
 
     def test_three_dry_passes_bore_the_explorer(self):
-        self.assertGreaterEqual(b.score([(NOW, False)] * 3, "explorer", NOW), b.BORED)
-        self.assertLess(b.score([(NOW, True)] * 3, "explorer", NOW), b.BORED)
+        # Journal entries are dated at noon; checked in the evening, on separate days, the decayed
+        # score is under the threshold, but three dry entries in a row are still BORED.
+        evening = NOW + dt.timedelta(hours=11)
+        units = [(days_ago(d), False) for d in (2, 1, 0)]
+        self.assertLess(b.score(units, "explorer", evening), b.BORED)
+        self.assertTrue(b.is_bored(units, "explorer", evening))
+        self.assertFalse(b.is_bored([(days_ago(d), True) for d in (2, 1, 0)], "explorer", evening))
+        self.assertFalse(b.is_bored([(days_ago(2), False), (days_ago(1), False), (NOW, True)],
+                                    "explorer", evening))
+
+    def test_dry_run_order_is_by_time(self):
+        units = [(NOW, False), (days_ago(3), True), (days_ago(1), False), (days_ago(2), False)]
+        self.assertTrue(b.dry_run(units))
 
 
 class Records(unittest.TestCase):

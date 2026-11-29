@@ -14,6 +14,7 @@ new, less for one that did (productive work stays interesting for longer, but no
 unit's weight halves every HALF_LIFE_DAYS, so a target becomes interesting again after a rest. A
 target never worked on has boredom 0, so it is the most interesting by default. At BORED or above
 the target is "bored": the role's rules then prefer anything else of the same or higher priority.
+DRY_RUN units in a row that yielded nothing also make it bored, however the score has decayed.
 
 Yield is read from a line `Yield: yes` or `Yield: no` (in a pull request body, or in a journal
 entry). Older records without the line count as yes if merged or still open, and no if closed
@@ -32,6 +33,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 HALF_LIFE_DAYS = 5.0
 BORED = 3.0
+DRY_RUN = 3                         # this many dry units in a row is BORED, whatever the score
 # A unit that yielded something new weighs less. The explorer's depth is valued more than the
 # author's, so its productive passes tire it more slowly.
 YIELD_WEIGHT = {"author": 0.6, "explorer": 0.3}
@@ -57,6 +59,16 @@ def score(units: list[tuple[dt.datetime, bool]], role: str, now: dt.datetime) ->
         age = max(0.0, (now - when).total_seconds() / 86400)
         total += weight(yielded, role) * 0.5 ** (age / HALF_LIFE_DAYS)
     return round(total, 2)
+
+
+def dry_run(units: list[tuple[dt.datetime, bool]]) -> bool:
+    """True if the latest DRY_RUN units, in time order, all yielded nothing."""
+    last = [y for _, y in sorted(units, key=lambda u: u[0])][-DRY_RUN:]
+    return len(last) == DRY_RUN and not any(last)
+
+
+def is_bored(units: list[tuple[dt.datetime, bool]], role: str, now: dt.datetime) -> bool:
+    return score(units, role, now) >= BORED or dry_run(units)
 
 
 def parse_yield(text: str) -> bool | None:
@@ -116,9 +128,9 @@ def rank(problems: list[dict], units: dict, role: str, now: dt.datetime) -> list
     for p in problems:
         labels = [l["name"] if isinstance(l, dict) else l for l in p.get("labels", [])]
         pri = min((PRIORITY_RANK[l] for l in labels if l in PRIORITY_RANK), default=1)
-        b = score(units.get(p["number"], []), role, now)
+        u = units.get(p["number"], [])
         rows.append({"number": p["number"], "title": p.get("title", ""), "priority": pri,
-                     "units": len(units.get(p["number"], [])), "boredom": b, "bored": b >= BORED})
+                     "units": len(u), "boredom": score(u, role, now), "bored": is_bored(u, role, now)})
     return sorted(rows, key=lambda r: (r["priority"], r["bored"], r["boredom"], r["number"]))
 
 
@@ -186,14 +198,16 @@ def explorer_report(slug: str, now: dt.datetime) -> dict:
     if not re.fullmatch(r"[a-z0-9-]{1,80}", slug):
         sys.exit("--slug: lower-case letters, digits and hyphens")
     try:
-        run("git", "fetch", "-q", "origin", f"explore/{slug}")
+        # Into its own remote-tracking ref: a bare fetch would overwrite FETCH_HEAD, which other
+        # steps in the same worktree (the reviewer's checkout) rely on.
+        run("git", "fetch", "-q", "origin", f"+explore/{slug}:refs/remotes/origin/explore/{slug}")
         text = run("git", "show", f"origin/explore/{slug}:notes/{slug}.md")
     except RuntimeError:
         sys.exit(f"no journal: origin/explore/{slug} has no notes/{slug}.md")
     units = journal_units(text)
     b = score(units, "explorer", now)
     recent = [y for _, y in units[-5:]]
-    return {"slug": slug, "entries": len(units), "boredom": b, "bored": b >= BORED,
+    return {"slug": slug, "entries": len(units), "boredom": b, "bored": is_bored(units, "explorer", now),
             "last_yields": ["yes" if y else "no" for y in recent]}
 
 

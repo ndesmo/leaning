@@ -1,6 +1,6 @@
 ---
 name: explorer-loop
-description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Stays on a problem only while it yields, parks it otherwise, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
+description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Stays on a problem until simulated boredom (tools/boredom.py) says to park it, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
 ---
 
 # /explorer-loop: one explorer pass
@@ -22,8 +22,8 @@ PRs, and that is expected.
 ## 1. Pick the moonshot
 
 - Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`.
-- **One at a time, while it yields.** If you hold a claim on a moonshot, keep working it. Depth is
-  earned pass by pass (step 5a), not owed.
+- **One at a time, while it holds your interest.** If you hold a claim on a moonshot, keep working
+  it until it is bored (step 5a). Depth is earned pass by pass, not owed, and wears off.
 - **Otherwise take** the highest priority, oldest unclaimed moonshot. Skip one parked less than
   7 days ago (step 5a) unless nothing else is open.
 - **One explorer per moonshot.** Never take one claimed by someone else; stale claims and claiming
@@ -121,8 +121,9 @@ share of the pass and move on. Watching progress is not a strategy.
 ## 5a. Park a problem when bored
 
 Run `python tools/boredom.py explorer --slug <slug>`. If it reports `BORED`, park the problem.
-The score rises with every pass, fastest for passes that yield nothing (three dry passes in a row
-reach the threshold), and fades with time away. To park:
+It does after three entries in a row that end `Yield: no`, or when the score reaches its
+threshold: every pass adds to the score, productive ones less, and it fades with time away. So
+even productive work wears off, and a long run on one problem gives way to another. To park:
 - add a short stocktake to the journal: what was learned, and what remains;
 - comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
   searches: <where their output will land>.`;

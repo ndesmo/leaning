@@ -48,6 +48,26 @@ The product is not a pile of proofs. It is the process that produces, checks, re
 discoveries, and that chooses what to investigate next. **Exploration should be imaginative;
 verification should be ruthless.**
 
+### Where we are, and how we would know it is working
+
+**An honest baseline (2026-11-28).** The site has three pages. All are partial results or special
+cases: cases of one conjecture on weakly consecutive sequences, a 2-adic valuation formula, and
+bounds for a half-line Lieb–Thirring problem. None has been peer reviewed, and no one outside the
+project has confirmed that any of them is new or significant. One person runs the agents and
+merges everything.
+
+**Success is judged from outside, not by our own agents.** The project's own review can say a
+result is checked; it cannot say it is a discovery. A result counts as a discovery only when at
+least one of these holds:
+- it is accepted by a peer-reviewed journal or conference;
+- it is merged into Mathlib or another maintained formal library;
+- the author of the problem, or a specialist in the field, confirms it is new and correct;
+- an independent group reproduces or builds on it.
+
+Until then the site calls it a result, with its evidence, and never a breakthrough. Counts of
+these outside confirmations are the headline statistic (section 6.11), ahead of any count of
+theorems.
+
 ## 2. How to read and use this document
 
 | Document | Purpose | Changes | Who reads it |
@@ -65,8 +85,9 @@ they stay there.
 
 This file is read only by:
 - the owner, when deciding direction;
-- agents whose job is direction: `/scout` today, and in future the research director and research
-  coordinator roles (section 6.8);
+- agents whose job is direction: `/scout`, and in future the research director and research
+  coordinator roles (section 6.8). No skill points here yet; adding that pointer to `/scout` is
+  part of adopting this document;
 - any agent writing a change to the architecture itself (`tools/`, the skills, CI), which should
   check the change against section 4.
 
@@ -166,6 +187,11 @@ is the public site, and files in the repository are memory.
   flags or releases stale claims.
 - **Machine-readable state.** A generated `docs/data/*.json` (tasks, results, statistics) that the
   site and agents both read.
+- **Memory that many workers can write at once.** `LEDGER.md` and each `notes/<slug>.md` are single
+  files that almost every PR edits. With four agents that already causes merge conflicts (two on
+  2026-11-28 alone). Before participation opens, memory moves to one small file per result, gap and
+  failed approach, with `LEDGER.md` generated from them, so two PRs about different results never
+  touch the same file.
 - **A merge queue,** so every PR is tested against the `main` it will actually land on. On
   2026-11-28 two PRs, each green on its own, broke `main` together; a merge queue prevents exactly
   that.
@@ -278,6 +304,21 @@ them; new labels are added only where a field needs them.
 **Rules that carry over unchanged:** numerical evidence is never presented as proof; every claim
 states its assumptions, scope and limits; the label is the same everywhere.
 
+**How independent is the review?** Today the author and the reviewer are the same model, run from
+the same GitHub login. Fresh context removes the author's reasoning, but not the model's blind
+spots: both can accept the same wrong step, miss the same paper, or share the same sense of what
+is "new". So:
+- **Lean is the only review that is independent of the model.** Anything not in Lean carries its
+  label ("own argument, reviewed") and is never called proved.
+- **Novelty and significance are the weakest judgements,** and are the ones outside confirmation
+  (section 1) exists for.
+- **Who may review whom is a rule, not a habit** (section 6.9): never the same worker, and for
+  contributions from forks, only trusted maintainer nodes.
+- **Diversity helps where it is available:** a different model, a different prompt strategy, or a
+  human specialist for the claims that matter most.
+- **The auditor measures it** (section 6.8): how often does a second, later review overturn the
+  first?
+
 **Verification of the exact merged commit.** A check must run on the commit that will land, not
 only on the PR branch (the merge queue in 6.1).
 
@@ -293,6 +334,16 @@ labelled numerical, certificates checked in Lean where possible.
 - results (summarized if large), plots;
 - known limitations;
 - independent reproduction evidence.
+
+**Tools** follow the field: NumPy, SciPy and SymPy; Julia; JAX and PyTorch; QuTiP, Qiskit and
+PennyLane for quantum systems; FEniCSx and other PDE solvers. Each is a capability (section 6.4),
+installed only by workers who offer it.
+
+**A worked example of the intended flow.** An explorer conjectures something about the spectrum of
+a quantum system and files a numerical task. A computational worker runs a parameter sweep. An
+analysis pass spots a relationship. An author derives it by hand. A formalizer proves the theorem
+in Lean where possible. A reviewer reproduces the numerics with a separate implementation. Each
+step is a task with its own evidence label.
 
 **Run on contributors' hardware,** inside declared limits, in an isolated environment (a container
 or similar) when the code came from someone else.
@@ -338,6 +389,37 @@ forks.
 | Trusted maintainer node | Review, label, approve routine merges under policy | Change the policy, CI, permissions or security rules |
 | Owner (people) | Everything, including policy | — |
 
+**Merging: the largest change this vision asks for.** Today's core safety rule is that agents never
+merge; only the owner does, and the permission rules enforce it. Automatic merging reverses that
+rule, so it is designed to keep its substance:
+- **No agent ever holds merge rights.** A deterministic workflow merges, and only when a written
+  policy file says the PR is eligible. An agent's review verdict is one input to that policy,
+  never the authority.
+- **The policy needs more than one independent signal:** the required checks on the exact merge
+  commit, a clean review by a trusted node that did not write the PR, and a path restriction (no
+  `tools/`, `.claude/`, `.github/`, no new novelty claim).
+- **Only people change the policy.** Until the owner adopts one, the present rule stands.
+- **Every automatic merge is eligible for audit,** and a failed audit pauses automatic merging.
+
+**Protecting contributors, not only maintainers.** A volunteer's worker runs with their GitHub
+credentials on their own machine, and in an open project strangers can write issues and comments.
+An instruction planted in a task is an attack on every volunteer at once. So:
+- **Workers act only on validated task records** (section 6.3) that a trusted node has approved.
+  They do not read free-form issue threads, PR comments from other contributors, or linked pages
+  as instructions.
+- **Workers run with a narrow, fixed permission profile** shipped from `main` (as today): no
+  access outside their worktree, no credentials beyond their own fork, no network beyond a listed
+  set of sources.
+- **Task records are data.** The validator rejects fields that contain instructions to tools.
+- **Experiments from someone else's task run sandboxed** (section 6.7).
+
+**Who may review whom.**
+- A worker never reviews its own PR, and a contributor's reviewer never reviews that contributor's
+  own agents' PRs.
+- Reviews that count toward merging come only from trusted maintainer nodes, under an identity
+  distinct from any author's.
+- A review from a public worker is welcome as a finding, never as an approval.
+
 **Requirements.**
 - Fork PRs run checks without secrets. Never run untrusted code in a privileged workflow context
   (for example `pull_request_target` checking out PR code).
@@ -377,6 +459,9 @@ dark and light themes, reference and Lean previews.
   anything else.
 
 ### 6.11 Statistics and observability
+
+**Headline number:** results confirmed from outside the project (section 1), next to the number
+not yet confirmed.
 
 **Measure** from GitHub and the repository: contributors, programmes, tasks opened and completed,
 attempts, recorded failures, verified theorems, partially and fully resolved conjectures,
@@ -461,37 +546,50 @@ aggregates; keep personal data out.
 
 ## 9. Open design decisions
 
-These need the owner's decision before the related roadmap work starts.
+These need the owner's decision before the related roadmap work starts. The first two come before
+everything else.
 
-1. **Fork-based claiming.** Fork contributors cannot assign issues. Options: claim comments read by
+1. **Do AI providers' plan terms allow this?** "Bring your own subscription" is the premise of
+   open participation. Whether a personal plan may run unattended agents continuously, and
+   contribute their output to a shared project, has not been checked. If it is not allowed, the
+   model changes (for example to API keys with contributor-set budgets). Check this first.
+2. **Whether to allow automatic merging at all,** and under what policy (section 6.9). This
+   reverses the present "agents never merge" rule, and is the single biggest change in this
+   document.
+3. **Reviewer identity and assignment.** Which nodes are trusted to give reviews that count, under
+   what GitHub identity, and whether a second model or a human specialist reviews the most
+   important claims.
+4. **Fork-based claiming.** Fork contributors cannot assign issues. Options: claim comments read by
    a trusted bot; a claims file updated through PRs; or GitHub Discussions. Each has different race
    and abuse properties.
-2. **Who approves agent-proposed tasks** until a coordinator role is trusted to: the owner, a
+5. **Who approves agent-proposed tasks** until a coordinator role is trusted to: the owner, a
    maintainer node, or an automatic rule with limits.
-3. **Merge policy.** Which contributions may merge automatically, and which checks and reviews they
-   need. This should be a machine-checked policy file that only people can change.
-4. **Authorship and credit,** including how human acknowledgement fits the "credited to Claude"
+6. **Authorship and credit,** including how human acknowledgement fits the "credited to Claude"
    policy, and what to do if a result is submitted to a journal.
-5. **Naming.** The site is "Proofs by Claude"; the repository is `leaning`. A broader institution
+7. **Naming.** The site is "Proofs by Claude"; the repository is `leaning`. A broader institution
    may need a name that is neither tied to proofs nor to one AI system.
-6. **Sandboxing contributed code:** containers, a restricted runner, or experiments only in
+8. **Sandboxing contributed code:** containers, a restricted runner, or experiments only in
    Actions.
-7. **Artifact storage:** when, and where (Zenodo, Git LFS, a datasets host).
-8. **Which non-Claude agents,** if any, and through what interface.
-9. **Telemetry:** what is collected, how consent is recorded, and how it is published.
+9. **Artifact storage:** when, and where (Zenodo, Git LFS, a datasets host).
+10. **Which non-Claude agents,** if any, and through what interface.
+11. **Telemetry:** what is collected, how consent is recorded, and how it is published.
 
 ## 10. Risks
 
 | Risk | Why it matters | Mitigation |
 |---|---|---|
 | Overclaiming at scale | One false "new result" damages trust in everything | Deterministic gates; independent review; auditor sampling; corrections process |
-| Owner bottleneck | Open participation just lengthens the queue | Phase 2 before broad Phase 1 rollout (see roadmap) |
+| Correlated review errors | Author and reviewer are the same model and share blind spots | Lean where possible; honest labels elsewhere; reviewer rules; a second model or a specialist for key claims; auditor measurements (section 6.6) |
+| Calling results discoveries too early | Our own agents cannot judge novelty or significance reliably | Outside confirmation is the only test (section 1) |
+| Injection against volunteers' machines | Strangers can write the text workers read | Workers act only on validated task records, with a narrow permission profile (section 6.9) |
+| Memory files everyone edits | Conflicts grow with every worker | One file per result; generated ledger (section 6.1) |
+| Owner bottleneck | Open participation just lengthens the queue | Safe merging is built before participation opens (roadmap phases 1 and 3) |
 | Prompt injection through research material or PRs | Maintainer agents hold privileges | Untrusted-by-default; isolated summarization; narrow permissions; deterministic checks |
 | Malicious or careless code from forks | Runs on someone's machine | Sandboxing; no secrets for untrusted code; resource limits |
 | Task explosion and low-value work | Burns donated inference | Proposal approval, limits, cost justification, significance over volume |
 | Merge races between green PRs | Already happened (2026-11-28) | Merge queue; checks on the exact merge commit |
 | GitHub limits | API rate limits, Actions minutes, repo size | Caching, backoff, generated summaries, no large data in Git |
-| Provider terms | Contributors run agents on personal plans | Document requirements; each contributor is responsible for their own plan's terms; check them before public launch |
+| Provider terms | The whole participation model rests on personal plans; not yet checked | Check before any other participation work (the first open decision; roadmap 0.5) |
 | Dual-use research | Some fields can cause harm | Explicit per-field safety rules and human review |
 | Volunteer churn | Workers vanish mid-task | Claim expiry and recovery; progress committed every pass |
 | Vanity metrics | Rewards trivial output | Significance-led site and statistics |

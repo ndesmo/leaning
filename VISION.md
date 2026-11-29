@@ -234,7 +234,7 @@ literature search should write the idea down as a task for someone else and stop
 **Exists in part.** Sub-issues, `follow-up` issues, explorer journals, and `blocked`. The
 prospector's probes are the first part of the graph kept as data: one file per probe in
 `prospects/`, with typed links (areas, inspired by, led to), a validator, and a graph generated
-by `tools/research_graph.py` from merged files only.
+by `tools/research_graph.py` from merged files only (plus, for a draw, the drawing worker's own).
 
 **Extend: a research task record** with:
 - parent question and dependencies (other tasks);

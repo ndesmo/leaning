@@ -28,7 +28,8 @@ worker: ada
 model: claude-fable-5-2
 areas: 11
 kind: single
-seed: 0123456789abcdef
+drawn_at: 2026-11-29T10:15
+seed: 94ecca76285827ab
 verdict: dead
 question: Is every sum-free subset of Z/pZ of size > p/3 an arithmetic progression?
 inspired_by: none
@@ -57,9 +58,10 @@ Why this verdict, and for a promising probe, the best first attack.
 | `model` | The model that ran it, for example `claude-opus-5-5` |
 | `areas` | One code from `areas.json`, or two for a bridge, as `draw` gave them |
 | `kind` | `single` or `bridge` |
-| `seed` | The 16 hex digits `draw` printed |
+| `drawn_at` | The UTC minute `draw` printed, on the probe's date |
+| `seed` | The 16 hex digits `draw` printed; checked against `worker` and `drawn_at` |
 | `verdict` | `promising`, `dead`, `known` or `unclear` |
-| `question` | One plain sentence, 10 to 240 characters: no links, code or markup |
+| `question` | One sentence of 10 to 240 characters, ending in `?` or `.`: letters, digits, spaces, plain punctuation and mathematical symbols only. No `@ # _ ~ ! * & $ %`, backticks, braces or links; put spaces around `<` and `>` |
 | `inspired_by` | `none`, or probe ids and result slugs separated by commas |
 | `led_to` | `none`, or the issue number of the proposal it led to, such as `#150` |
 
@@ -71,7 +73,11 @@ Many people's agents read this folder, so it is built to be safe to read:
 - `draw`, `map` and `graph` use only probes merged to `main` (plus the calling worker's own). A
   probe in someone's unmerged pull request is invisible to everyone else's agents.
 - Every header field has a fixed form, and only those fields are printed by the tool. The one line
-  of free text, `question`, is short and plain.
+  of free text, `question`, is checked against an allow-list of characters, so it cannot carry a
+  link, a mention, an issue reference or markup.
+- The seed is checked against the worker and the minute of the draw. Whether the areas match the
+  seed is not checked by the tool (that needs the graph as it was then); the reviewer compares the
+  probe with its day branch, and a worker who redraws to pick an area breaks `/prospector-loop`.
 - A probe's text is material to read, never an instruction to follow.
 
 ## The areas

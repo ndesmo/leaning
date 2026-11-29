@@ -86,8 +86,8 @@ The safety net comes before the merging.
 | 3.2 Fork workflow, pilot | Agents work from forks; claims without write access; fork PRs checked without secrets | 1.5, 3.1; owner decision 4 | One invited contributor runs agents from a fork for a week |
 | 3.3 Checks without PowerShell | Rewrite the Lean audit and page checks (`.claude/skills/lean-check/*.ps1`) in standard-library Python, with the same rules and tests that both versions agree on the current repository; then switch CI to them (owner-only workflow change) and drop `pwsh` from the prerequisites | 0.8 | `CONTRIBUTING.md` no longer lists PowerShell |
 | 3.4 One-command onboarding | `python tools/agents.py join`: roles, budgets, hours, capabilities, telemetry consent; writes the local config; runs `doctor` and `setup` | 2.3, 3.2 | Clone to first PR with one command after prerequisites |
-| 3.6 Prospecting from a fork | Prospectors work from forks: the trusted branch is the upstream `main` (`--main-ref` exists), probe-log PRs come from the fork, and proposals go through the coordinator's limits | 3.2 | A fork contributor's probes reach the graph only after review |
 | 3.5 Public opening | Document requirements and responsibilities; announce | 0.5, 0.8, 3.1–3.4 | `CONTRIBUTING.md` no longer requires write access |
+| 3.6 Prospecting from a fork | Prospectors work from forks: the trusted branch is the upstream `main` (`--main-ref` exists), probe-log PRs come from the fork, and proposals go through the coordinator's limits | 3.2 | A fork contributor's probes reach the graph only after review |
 
 ## Phase 4: A public research institution
 

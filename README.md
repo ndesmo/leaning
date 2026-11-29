@@ -119,7 +119,7 @@ python tools/agents.py teardown        # remove the worktrees; refuses if work w
 ```
 
 - **Models.** The author, reviewer and formalizer use `claude-opus-5-5`. The explorer and the
-  prospector default to `claude-fable-5-2`. `--models prospector=claude-opus-5-5,explorer=…` sets
+  prospector default to `claude-fable-5-2`. `--models prospector=claude-opus-5-5,explorer=claude-opus-5-5` sets
   any role's model, for example on a plan without the default.
 - **Budgets.** All agents share one plan allowance. Each pass is capped (`--pass-budgets`), and
   each role has a daily cap (`--daily-budgets`, for example `explorer=25`). A role that reaches its

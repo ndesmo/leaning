@@ -19,7 +19,7 @@ harmless, and the draw sends different workers to different places.
   Otherwise say so and stop.
 - `git status --porcelain` is empty, or you are on a `prospect/*` branch with work from the last
   pass. In that case commit and push it first.
-- `git fetch origin`, then `python tools/research_graph.py check` runs.
+- `git fetch origin` succeeds.
 - **Approval.** `gh issue list --state open --label approved --search "Prospecting in:title"`
   shows an open issue whose title starts with `Prospecting:`. That standing issue is your approval
   to probe; call it `#<p>`. If there is none, end the pass with `NEXT: 240`. Don't assign yourself.
@@ -30,13 +30,15 @@ harmless, and the draw sends different workers to different places.
 - **Keep your PRs mergeable.** For each open PR of yours from a `prospect/` branch, handle
   conflicts, failing CI and reviewer-loop findings exactly as `/author-loop` step 2 says.
 - **One branch per UTC day:** `prospect/<me-lower>/<YYYY-MM-DD>`. If it exists on origin, run
-  `git checkout -B <branch> origin/<branch>`; otherwise create it from `origin/main`.
+  `git checkout -B <branch> origin/<branch>`; otherwise create it from `origin/main`. Then run
+  `python tools/research_graph.py check`; fix any problem in your own probe files first.
 - **Open yesterday's log.** For each earlier day branch of yours that has probes and no PR, open
   the PR (step 7) before you start.
 
 ## 2. Draw where to go
 
-Run `python tools/research_graph.py draw --worker <me>` **once**. It prints a seed, a kind
+Run `python tools/research_graph.py draw --worker <me>` **once**. It prints the minute of the
+draw (`drawn_at`), a seed, a kind
 (`single` or `bridge`), one or two areas of the Mathematics Subject Classification, and the
 questions already probed there.
 

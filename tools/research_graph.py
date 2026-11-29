@@ -12,7 +12,9 @@ header of `key: value` lines. The graph is built from files, never from a databa
 Trust. Other people's probes count only once they are merged: `draw`, `map` and `graph` read the
 main branch (`--main-ref`, default origin/main), plus the calling worker's own unmerged probes.
 Every header field is checked against a fixed form, and only checked fields are ever printed, so
-the text one worker's agent reads from another's probe is short, validated and reviewed.
+the text one worker's agent reads from another's probe is short, validated and reviewed. The seed
+is checked against the worker and the minute of the draw; that the areas match the seed is not
+(it would need the graph as it was then), so reviewers compare them with the probe's day branch.
 """
 from __future__ import annotations
 
@@ -33,20 +35,31 @@ MAX_BYTES = 20_000                  # one probe file
 BRIDGE_ONE_IN = 3                   # one draw in three asks for a bridge between two areas
 VERDICTS = ("promising", "dead", "known", "unclear")
 KINDS = ("single", "bridge")
-FIELDS = ("id", "date", "worker", "model", "areas", "kind", "seed", "verdict", "question",
+FIELDS = ("id", "date", "worker", "model", "areas", "kind", "drawn_at", "seed", "verdict", "question",
           "inspired_by", "led_to")
 SECTIONS = ("## Question", "## Triage", "## Evidence", "## Verdict")
 ID_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]{3,80}")
 WORKER_RE = re.compile(r"[A-Za-z0-9-]{1,39}")          # a GitHub login
 MODEL_RE = re.compile(r"claude-[a-z0-9-]{1,40}")
 SEED_RE = re.compile(r"[0-9a-f]{16}")
+DRAWN_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}")   # a UTC minute
 REF_RE = re.compile(r"[a-z0-9-]{1,100}")               # another probe's id, or a result's slug
 ISSUE_RE = re.compile(r"#[0-9]{1,7}")
-# A question is one plain sentence. Links, code and markup are refused (`<` and `>` are allowed as
-# comparisons, not as tags): this line is the only free text of a probe that other workers' agents
-# are shown. Allowed beyond ASCII: Latin and Greek letters, and mathematical symbols.
-QUESTION_BAD = re.compile(r"https?:|www\.|<[A-Za-z/!?]|[`{}|\\]|"
-                          r"[^\x20-\x7e\u00a0-\u024f\u0370-\u03ff\u2010-\u2027\u2030-\u22ff]")
+# A question is one plain sentence, the only free text of a probe that other workers' agents are
+# shown. So it is checked against an allow-list, not a block-list: letters (Latin and Greek),
+# digits, spaces, plain punctuation (brackets included, for intervals) and mathematical symbols.
+# @ # _ ~ ! * & $ % ` { } | \ are refused, and so are schemes and `](`, so there are no links,
+# mentions, issue references or markup. Comparisons need spaces (`n < k`), so `<` and `>`
+# can never form a tag.
+QUESTION_CHARS = re.compile(r"[A-Za-z0-9 .,;:?'\"()\[\]+\-=/^<>"
+                            r"\u00b1\u00b7\u00d7\u00f7\u00c0-\u024f\u0370-\u03ff"
+                            r"\u2010-\u2014\u2018-\u201d\u2070-\u209f\u2190-\u21ff\u2200-\u22ff]+")
+QUESTION_BAD = (
+    (re.compile(r"(?i)www\.|[a-z][a-z0-9+.-]*:\S"), "no link or scheme (write `f: X`, not `f:X`)"),
+    (re.compile(r"<\S|\S>"), "put spaces around < and >"),
+    (re.compile(r"\]\("), "no link"),
+    (re.compile(r"[.?;](?=\s)"), "one sentence: no . ? or ; before the end"),
+)
 
 
 # ---------- areas ----------
@@ -125,11 +138,18 @@ def validate(name: str, text: str, areas: dict) -> list[str]:
             errs.append(f"areas: code {c} is excluded from prospecting")
     need(f["kind"] in KINDS, f"kind: one of {', '.join(KINDS)}")
     need((f["kind"] == "bridge") == (len(codes) == 2), "kind: `bridge` means exactly two areas")
-    need(bool(SEED_RE.fullmatch(f["seed"])), "seed: the 16 hex digits that `draw` printed")
+    need(bool(DRAWN_RE.fullmatch(f["drawn_at"])) and f["drawn_at"][:10] == f["date"],
+         "drawn_at: the UTC minute `draw` printed, on the probe's date")
+    need(bool(SEED_RE.fullmatch(f["seed"])) and f["seed"] == make_seed(f["worker"], f["drawn_at"]),
+         "seed: must be the seed `draw` printed for this worker and drawn_at")
     need(f["verdict"] in VERDICTS, f"verdict: one of {', '.join(VERDICTS)}")
     q = f["question"]
     need(10 <= len(q) <= 240, "question: one sentence of 10 to 240 characters")
-    need(not QUESTION_BAD.search(q), "question: plain text only (no links, code or markup)")
+    need(bool(QUESTION_CHARS.fullmatch(q)), "question: plain text only: letters, digits, spaces, "
+         "punctuation and mathematical symbols (no @ # _ ~ ! * & $ % or markup)")
+    for pattern, why in QUESTION_BAD:
+        need(not pattern.search(q[:-1]), f"question: {why}")
+    need(q.endswith(("?", ".")), "question: end with ? or .")
     if f["inspired_by"] != "none":
         refs = split_list(f["inspired_by"])
         need(bool(refs) and all(REF_RE.fullmatch(r) for r in refs),
@@ -181,6 +201,8 @@ def draw(probes: list[dict], areas: dict, seed: str) -> dict:
     """
     rng = random.Random(int(seed, 16))
     open_codes = sorted(c for c, a in areas.items() if not a["excluded"] and a["check"] > 0)
+    if not open_codes:
+        raise ValueError("no area can be drawn: every area is excluded or has check 0")
     n = area_counts(probes, areas)
     first = rng.choices(open_codes, [areas[c]["check"] / (1 + n[c]) ** 2 for c in open_codes])[0]
     if rng.randrange(BRIDGE_ONE_IN) or len(open_codes) < 2:
@@ -236,7 +258,16 @@ def map_markdown(probes: list[dict], areas: dict) -> str:
 def git(*args: str) -> str:
     r = subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
-    return r.stdout if r.returncode == 0 else ""
+    if r.returncode:
+        raise RuntimeError(f"git {' '.join(args)} failed: {r.stderr.strip()[:300]}")
+    return r.stdout
+
+
+def verify_ref(ref: str) -> None:
+    try:
+        git("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
+    except RuntimeError:
+        sys.exit(f"{ref} is not available: run `git fetch origin`, or pass --main-ref")
 
 
 def files_at(ref: str) -> dict:
@@ -254,28 +285,32 @@ def files_in_tree() -> dict:
 
 
 def areas_for(ref: str) -> dict:
-    """The area table from the main branch, or from the working tree before it exists there."""
-    text = git("show", f"{ref}:{AREAS_FILE}") or (REPO / AREAS_FILE).read_text(encoding="utf-8")
-    return load_areas(text)
+    """The area table on the trusted branch; never the working tree's, which may be unreviewed."""
+    try:
+        return load_areas(git("show", f"{ref}:{AREAS_FILE}"))
+    except RuntimeError:
+        sys.exit(f"{AREAS_FILE} is not on {ref} yet")
+
+
+def is_own(name: str, worker: str) -> bool:
+    """True if a file name is this worker's: <date>-<worker>-<slug>.md."""
+    return bool(ID_RE.fullmatch(name[:-3])) and name[11:].startswith(worker.lower() + "-")
 
 
 def own_files(worker: str) -> dict:
-    """The worker's own probes that are not merged yet: in the working tree and on its branches."""
+    """The worker's own probes that are not merged yet: in the working tree and on its branches.
+    A file counts as the worker's by its name, which `validate` ties to its `worker` field."""
     mine = {}
     refs = git("for-each-ref", "--format=%(refname)",
                f"refs/remotes/origin/prospect/{worker.lower()}/").split()
     for files in [files_at(r) for r in refs] + [files_in_tree()]:
-        for name, text in files.items():
-            try:
-                if parse(text)[0].get("worker", "").lower() == worker.lower():
-                    mine[name] = text
-            except ValueError:
-                pass
+        mine.update({n: t for n, t in files.items() if is_own(n, worker)})
     return mine
 
 
 def trusted(ref: str, worker: str | None = None) -> tuple[list[dict], dict, dict]:
     """(probes, problems, areas): the merged probes, plus the worker's own unmerged ones."""
+    verify_ref(ref)
     areas = areas_for(ref)
     files = files_at(ref)
     if worker:
@@ -301,10 +336,10 @@ def cmd_draw(args) -> int:
     if not WORKER_RE.fullmatch(args.worker):
         sys.exit("--worker must be a GitHub login")
     probes, bad, areas = trusted(args.main_ref, args.worker)
-    salt = args.salt or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
-    d = draw(probes, areas, make_seed(args.worker, salt))
+    drawn_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    d = draw(probes, areas, make_seed(args.worker, drawn_at))
     n = area_counts(probes, areas)
-    print(f"seed: {d['seed']}\nkind: {d['kind']}\nareas: {', '.join(d['areas'])}")
+    print(f"drawn_at: {drawn_at}\nseed: {d['seed']}\nkind: {d['kind']}\nareas: {', '.join(d['areas'])}")
     for c in d["areas"]:
         print(f"\n{c} {areas[c]['name']}: {n[c]} earlier (checkability {areas[c]['check']})")
         for p in probes:
@@ -335,7 +370,6 @@ def main() -> int:
     sub.add_parser("check", help="validate the probe files in the working tree").set_defaults(fn=cmd_check)
     d = sub.add_parser("draw", help="where a worker should prospect next")
     d.add_argument("--worker", required=True, help="your GitHub login")
-    d.add_argument("--salt", default=None, help="default: the current UTC minute")
     d.set_defaults(fn=cmd_draw)
     sub.add_parser("map", help="a Markdown summary of the territory").set_defaults(fn=cmd_map)
     sub.add_parser("graph", help="nodes and edges as JSON").set_defaults(fn=cmd_graph)

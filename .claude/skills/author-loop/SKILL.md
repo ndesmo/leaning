@@ -25,7 +25,8 @@ work, leave all state in files and PRs, then schedule the next wakeup.
 
 - `git fetch origin`, then list your open PRs:
   `gh pr list --state open --author @me --json number,title,headRefName`, keeping those whose
-  branch starts with `agent/`. Other people's PRs are not yours to fix. "Claims" in `/prove`
+  branch starts with `agent/` but not `agent/<me>/lean-`: those are the formalizer's, which may
+  share your login. Other people's PRs, and the formalizer's, are not yours to fix. "Claims" in `/prove`
   defines `<me>`, claiming and releasing.
 - Work only in this worktree. Never edit `.claude/settings*.json` or `.github/workflows/`.
 - Tidy the queue. Release your own claims whose PR was merged or closed, as "Claims" says. Only

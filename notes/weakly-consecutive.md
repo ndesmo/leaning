@@ -65,8 +65,8 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Conjecture 5.2 holds for k = 24, 40, 56; with A7.6 (i), for every k = 8r, r an odd prime | [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_24_40_56`, combined `conjecture_5_2_eight_mul` (#110) | Attack ideas, A7.6 (ii) |
 | On every WCS of length s^b·r (listed for 20 such k between 24 and 513) the values s^b and k sit at the two ends of T_{s^b}; no WCS with an interior 1 for k ≤ 100 (search via the A6.4 form; completeness rests on A6.4 [own argument, unreviewed]) | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_sbr_check.py`, `wc_yform_search.py`) | Attack ideas, A7.6 |
 | Parity lemma: if T_2 is the set of odd positions and m ∈ [k] is odd, the odd points of T_m number ⌊k/(2m)⌋; so T_m = {m, 2m, …} forces ⌊k/m⌋ even | [own argument, unreviewed] | Attack ideas, A7.7, step 2 |
-| Conjecture 5.2 holds for k = 2^b·r, r an odd prime with r ≡ 2 (mod 3), b ≥ 1 (new for b ≥ 4, r < 2^b: 80, 160, 176, 320, 352, …) | [own argument, unreviewed] | Attack ideas, A7.7 (i) |
-| Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [own argument, unreviewed] (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.7 (ii), Corollary |
+| Conjecture 5.2 holds for k = 2^b·r, r an odd prime with r ≡ 2 (mod 3), b ≥ 1 (new for b ≥ 4, r < 2^b: 80, 160, 176, 320, 352, …) | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124) | Attack ideas, A7.7 (i) |
+| Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_48_112_208`, combined `conjecture_5_2_sixteen_mul` (#124) | Attack ideas, A7.7 (ii), Corollary |
 | Class propagation from T_2 = odd positions, T_r = multiples of r, σ(k) = r alone leaves no WCS for every k = 2^b·r, r < 2^b, k ≤ 1100 (29 values, incl. 96, 224, 416); every case of A7.6 steps 1–5 for 16r (r < 16) and 32r (r < 32) dies the same way | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_16r_cert.py`, modes `weak`, `prop`) | Attack ideas, A7.7 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r and not 2^b·r with r ≡ 2 (mod 3) (96, 189, 224, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
@@ -640,7 +640,9 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       b = 2 exceptions (e.g. 26533) are not touched.
     - *Update 2026-11-28 (later).* Closed for 16r by A7.7 by a different route (steps 6–8 are not
       generalized; A7.7 uses only the classes T_2 and T_r fixed by the end values).
-  - **A7.7. k = 2^b·r with r ≡ 2 (mod 3), and every k = 16r (2026-11-28, #68).** [own argument, unreviewed]
+  - **A7.7. k = 2^b·r with r ≡ 2 (mod 3), and every k = 16r (2026-11-28, #68).** [Lean]
+    `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (i), `conjecture_5_2_48_112_208` (ii), and
+    `conjecture_5_2_sixteen_mul` (Corollary) (#124).
     *Let r be an odd prime, b ≥ 1 and k = 2^b·r. (i) If r ≡ 2 (mod 3), every WCS of length k has
     σ(1) = 1 or σ(k) = 1. (ii) The same holds for k = 48, 112 and 208. Hence, with (i) for
     r = 5, 11 and A7.6 (i) for r ≥ 17, Conjecture 5.2 holds for every k = 16r, r an odd prime.*
@@ -695,8 +697,8 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
        its odd points 23, 77, 131, 185 form T_54 (step 2), but |T_54| = ⌊208/54⌋ = 3.
        Contradiction. ∎ (ii)
     - *Corollary.* Conjecture 5.2 holds for every k = 16r, r an odd prime: r ≥ 17 by A7.6 (i)
-      (r > 16 = 2^4), r ∈ {5, 11} by (i), r ∈ {3, 7, 13} by (ii). [own argument, unreviewed]
-      (+ A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).)
+      (r > 16 = 2^4), r ∈ {5, 11} by (i), r ∈ {3, 7, 13} by (ii). [Lean]
+      `WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul` (#124).
     - *Edge cases audited.* Step 1: r odd, so 2 and r are distinct primes as A7.6 step 1 needs;
       α ≥ 1, so 1 ∈ T_2. Step 2: m odd gives gcd(2, m) = 1; when 2m > k, ⌊k/(2m)⌋ = 0 and the
       argument still applies (T_{2m} = ∅). Step 3 needs n ∈ [k] for A6.0 (a); every modulus whose
@@ -1193,3 +1195,10 @@ script scope checked; `weak 1100` rerun (29 values, all contradiction). Findings
   and the window lemma for T_{3r} instead of building ω, and step 8 for k = 56 uses the window
   lemma for T_12 instead of the count |T_12| = 4.
 - 2026-11-28: attack stage A7.7 (#68, 16r): Conjecture 5.2 for k = 2^b·r with r ≡ 2 (mod 3), and for k = 48, 112, 208, so for every k = 16r (own argument, unreviewed; parity of T_2 = odd positions against T_r = multiples of r and T_3, T_9). Exact class-propagation check (`wc_16r_cert.py`, Python, not Lean) closes every 2^b·r with r < 2^b, k ≤ 1100. Open: 2^b·r with r ≡ 1 (mod 3) or r = 3, b ≥ 5 (96, 224, …), uniformly.
+- 2026-11-28: Lean for A7.7 (#124): `halfline_lt/Proofs/WeaklyConsecutive2BR.lean` proves (i)
+  `conjecture_5_2_two_pow_mul_r`, (ii) `conjecture_5_2_48_112_208` and the Corollary
+  `conjecture_5_2_sixteen_mul` (every k = 16r, r an odd prime); standard axioms only. Same
+  statements; the route replaces each count (parity lemma, |T_n| = ⌊k/n⌋) by one concrete
+  position in T_2 ∩ T_3 ∩ T_r (or T_9, T_27) and the window lemma A6.1 for the product modulus:
+  positions k − r and k − 1 in (i); 45, 15, pos(27) for 48; 111, 77, 35 for 112; 207, 65, 143, 23
+  for 208 (23 ∈ T_54 against 208 mod 54 = 46, instead of |T_54| = 3).

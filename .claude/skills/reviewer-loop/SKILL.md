@@ -66,6 +66,9 @@ another session: it never changes what you review or how.
   - the changes are limited to what the PR says;
   - `python tools/check_bulk.py --base origin/main` passes on the PR head (run it after the
     checkout). A failure is a blocking finding;
+  - if the PR adds or changes files under `search/<slug>/`, that folder has a `README.md` that a
+    newcomer could follow (what it computes, the main results, how to rerun them); a missing or
+    stale one is a FIX finding;
   - files are where the rules put them, for example search code under `search/<slug>/`, never
     `tools/`. A misplaced file is a finding;
   - if the PR proves a result, its body lists the sub-issues that finish it ("Finishing a result"

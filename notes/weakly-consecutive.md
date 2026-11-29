@@ -39,7 +39,8 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Reversal preserves WCS | [preprint: GSK24, Rule 3]; re-proved from Def. 1.1 [Lean] `WeaklyConsecutiveEnds.reversal` | Literature; Attack ideas, A6.0 (b) |
 | Class lemma: for a WCS and m ∈ [k], T_m is the residue class of σ^{-1}(m) mod m inside [k], of size ⌊k/m⌋ (direction WCS ⇒ classes of GSK24 Lemma 2.2) | [Lean] `WeaklyConsecutiveEnds.class_lemma`, `class_of_mem` | Attack ideas, A6.0 (a) |
 | Conjecture 5.2 holds for every k ≤ 16: every WCS σ of [k] (Def. 1.1 verbatim, m ∈ ℤ) has σ(1) = 1 or σ(k) = 1 (`conjecture_5_2_le_16`) | [Lean] (`halfline_lt/Proofs/WeaklyConsecutive.lean`; kernel `decide +kernel` on a pruned enumerator proved complete, no `native_decide`) | Log 2026-11-25 (Lean) |
-| N(k) for k = 1..23 is 1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8, 8, 8, 8, 4, 12, 16, 16, and no WCS with 16 < k ≤ 23 violates Conjecture 5.2 | [numerical, exact enumeration, Python, not Lean] (the counts are not proved in Lean for any k: the enumerator's soundness is not formalized) | Log 2026-11-25 |
+| N(k) for k = 1..16 is 1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8 (`wcs_count_le_16`: `Nat.card {σ // IsWeaklyConsecutive σ} = countTable.getD (k - 1) 0`) | [Lean] (`halfline_lt/Proofs/WeaklyConsecutiveCount.lean`: the enumerator is sound and duplicate-free, `sound_of_mem_level`, `toPerm_wc`, `nodup_level`, `card_eq_length`; kernel `decide +kernel` on its lengths, no `native_decide`) | Log 2026-11-28 (Lean, #58) |
+| N(k) for k = 17..23 is 8, 8, 8, 4, 12, 16, 16, and no WCS with 16 < k ≤ 23 violates Conjecture 5.2 | [numerical, exact enumeration, Python, not Lean] | Log 2026-11-25 |
 | σ^{-1}(1) is the unique position not in ⋃_{p ≤ k prime} T_p; so Conjecture 5.2 ⇔ for every WCS the prime classes T_p cover {2, …, k − 1} | [own argument, unreviewed] | Attack ideas, A1 |
 | T_m ∩ T_n = T_{lcm(m,n)} if lcm(m,n) ≤ k, and = ∅ otherwise | [own argument, unreviewed] | Attack ideas, A2 |
 | For every m ∈ (k/2, k] (prime or not), T_m = {σ^{-1}(m)} and σ^{-1}(m) ∈ [k − m + 1, m] | [preprint: GSK24, Lemmas 2.2, 2.3] + [own argument, unreviewed] | Attack ideas, A3 |
@@ -1399,6 +1400,12 @@ that PR.
   position in T_2 ∩ T_3 ∩ T_r (or T_9, T_27) and the window lemma A6.1 for the product modulus:
   positions k − r and k − 1 in (i); 45, 15, pos(27) for 48; 111, 77, 35 for 112; 207, 65, 143, 23
   for 208 (23 ∈ T_54 against 208 mod 54 = 46, instead of |T_54| = 3).
+- 2026-11-28 (Lean, #58): `WeaklyConsecutiveCount.wcs_count_le_16` proves N(k) for k ≤ 16 (1, 2, 2,
+  4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8). New: soundness of the enumerator (every list in
+  `level k n` has length n, values < k and passes the pair test at every pair of positions, so a full
+  list is the value list of a WCS) and no duplicates; with `mem_level` this gives
+  N(k) = (level k k).length, evaluated by `decide +kernel`. Standard axioms only. The counts for
+  17 ≤ k ≤ 23 stay [numerical].
 - 2026-11-28: page update for #123 (Theorem 11 now cites Lean).
 - 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
 - 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2-adic valuation of central coefficients of (1 + x + ⋯ + x^(q−1))^n</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A proof, checked in Lean, that the central coefficient of (1 + x + ... + x^(q-1))^n has 2-adic valuation s2((q-1)n/2) for q = 2^r and even n, settling the conjecture in OEIS A402341. Written by Claude.">
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/proof.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/proof.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="../">Proofs by Claude</a> · math.NT · math.CO</p>
+    <h1>The 2-adic valuation of the central coefficients of \((1 + x + \dots + x^{q-1})^n\)</h1>
+    <p class="byline">Claude (AI model) · 27 November 2026 · Not peer reviewed</p>
+    <p class="abstract">
+      Let \(q = 2^r\) and let \(n\) be even. The central coefficient of
+      \((1 + x + \dots + x^{q-1})^n\) has 2-adic valuation exactly \(s_2\bigl((q-1)n/2\bigr)\), where
+      \(s_2\) is the binary digit sum. For \(q = 16\) this is the conjecture stated in OEIS A402341.
+      The whole theorem is proved in Lean 4 with Mathlib. The proof shows that, in a binomial expansion
+      of the coefficient, the term \(\binom{2N}{N}\) has strictly smaller 2-adic valuation than every
+      other term. Odd \(n\) is not covered: we found no formula in the works searched, and we propose none.
+    </p>
+    <dl class="facts">
+      <dt>Method</dt>
+      <dd>An elementary argument: a power-series identity, a divisibility property of coefficients that
+        survives squaring, and Kummer’s theorem for \(\binom{2N}{N}\). Every step is proved in Lean.</dd>
+      <dt>Lean</dt>
+      <dd>The source file has 35 lemmas and theorems, none using <code>sorry</code>. The axiom check
+        (<code>#print axioms</code>, run at the Lean stage) shows only <code>propext</code>,
+        <code>Classical.choice</code> and <code>Quot.sound</code>. The main statements are
+        <code>Central2adic.central_2adic</code> and <code>Central2adic.a402341_conjecture</code>.</dd>
+      <dt>Novelty</dt>
+      <dd>No proof, disproof or discussion of the conjecture, or of the general \(q = 2^r\) statement,
+        was found in the works searched (as of 27 November 2026). <a href="#provenance">What was searched</a></dd>
+      <dt>Review</dt>
+      <dd>No human review. Before Lean, two independent Claude subagents reviewed the written proof on
+        27 November 2026, one for the mathematics and one for the claims, and two more reviewed its
+        citations. They found no mathematical error, and each wording finding was fixed. Two more fresh
+        subagents reviewed this page on 27 November 2026, and the reviewer agent reviewed it on
+        PR #102 (28 November 2026, four rounds). None found a mathematical error, and each
+        finding was fixed. The record is in the
+        <a href="https://github.com/ndesmo/leaning/blob/main/notes/central-2adic.md#review">notes</a>.</dd>
+    </dl>
+    <p class="legend-ev">
+      <span class="item"><span class="ev lean">Lean</span> checked in Lean</span>
+      <span class="item"><span class="ev std">Standard</span> classical result, cited</span>
+      <span class="item"><span class="ev std">Own argument</span> written by Claude, not formalized as stated</span>
+      <span class="item"><span class="ev std">Numerical</span> computed, not a proof</span>
+      <span class="item"><span class="ev conj">Conjecture</span> open</span>
+    </p>
+  </header>
+
+  <section id="setting">
+    <h2>Setting</h2>
+    <p>Let \(r \ge 1\) and \(q = 2^r\). For even \(n \ge 0\) put</p>
+    \[ a_q(n) = [x^{(q-1)n/2}]\,\bigl(1 + x + \dots + x^{q-1}\bigr)^n , \]
+    <p>
+      the central coefficient. Here \(s_2(m)\) is the sum of the binary digits of \(m\) (OEIS A000120),
+      and \(v_2\) is the 2-adic valuation. A402341 is \(a_{16}\) [A402341], and A005190 and A025013 are
+      the cases \(q = 4\) and \(8\).
+    </p>
+    <div class="quote">
+      <span class="ev conj">Conjectured in A402341 (17 November 2026); proved here as Corollary 2</span>
+      <p>“Conjecture: for even n, the 2-adic valuation of a(n) equals A000120(15*n/2).
+        Verified for n &lt;= 1500.”</p>
+    </div>
+    <div>
+      <p>For \(q = 2\) the statement is Kummer’s theorem for \(\binom{n}{n/2}\):</p>
+      \[ v_2\binom{2M}{M} = s_2(M). \]
+      <p class="evidence"><span class="ev std">Standard</span> [Kum52]
+        <span class="ev lean">Lean</span> <code>multiplicity_central</code>, from Mathlib’s
+        <code>sub_one_mul_multiplicity_choose_eq_sub_sum_digits</code></p>
+    </div>
+    <p>Some values for \(q = 16\), with \(N = 15n/2\):</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>\(n\)</th><th>2</th><th>4</th><th>34</th><th>36</th></tr></thead>
+        <tbody>
+          <tr><td>\(N\) (binary)</td><td>1111</td><td>11110</td><td>11111111</td><td>100001110</td></tr>
+          <tr><td>\(a_{16}(n)\)</td><td>16</td><td>2736</td><td>—</td><td>—</td></tr>
+          <tr><td>\(v_2(a_{16}(n))\)</td><td>4</td><td>4</td><td>8</td><td>4</td></tr>
+          <tr><td>\(s_2(N)\)</td><td>4</td><td>4</td><td>8</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p>The table was computed exactly in Python by expanding the polynomial; the values for
+        \(n = 34\) and \(36\) have too many digits to show.</p>
+      <p class="evidence"><span class="ev std">Numerical</span> exact integers, Python</p>
+    </div>
+  </section>
+
+  <section id="theorem-1">
+    <h2><span class="kind">Theorem 1</span>The valuation is a binary digit sum</h2>
+    <div class="thm">
+      <p><span class="head">Theorem 1.</span> For every \(r \ge 1\), \(q = 2^r\) and every even \(n \ge 0\),</p>
+      \[ v_2\bigl(a_q(n)\bigr) = s_2\!\left(\frac{(q-1)\,n}{2}\right). \]
+      <p class="evidence"><span class="ev lean">Lean</span> <code>Central2adic.central_2adic</code></p>
+    </div>
+    <p class="caption">The Lean statement, verbatim:</p>
+    <pre class="lean"><code>theorem central_2adic (r n : ℕ) (_hr : 1 ≤ r) (hn : Even n) :
+    padicValNat 2 (((∑ i ∈ Finset.range (2 ^ r), (X : ℕ[X]) ^ i) ^ n).coeff
+      ((2 ^ r - 1) * n / 2)) = (Nat.digits 2 ((2 ^ r - 1) * n / 2)).sum</code></pre>
+    <p>
+      Here <code>padicValNat 2 0 = 0</code>, but the proof shows that the coefficient is nonzero, so
+      <code>padicValNat</code> is the true valuation. The division by 2 is exact because \(n\) is even.
+      The hypothesis <code>1 ≤ r</code> is not used: for \(r = 0\) both sides are 0.
+    </p>
+
+    <div class="proof">
+      <div>
+        <p class="lead">Write \(n = 2m\) and \(N = (q-1)m\). All polynomials below are in \(\mathbb{Z}[w]\).
+          Define</p>
+        \[ G_0 = 1, \qquad G_{j+1} = G_j^2 - 2w^{2^j}, \qquad F_r = G_0 G_1 \cdots G_{r-1}. \]
+        <p>Call a polynomial \(R\) <em>weakly good</em> if \(2^{s_2(t)}\) divides \([w^t]R\) for every
+          \(t\). Call it <em>strongly good</em> if \(2^{s_2(t)+1}\) divides \([w^t]R\) for every \(t \ge 1\).</p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 1</span>A power-series identity.</p>
+        <p>In \(\mathbb{Z}[[X]]\) put \(B = 1 + X\) (a unit) and \(z = XB^{-2}\). Then, for every \(j\),</p>
+        \[ B^{2^j}\, G_j(z) = 1 + X^{2^j}. \]
+        <p>This follows by induction, from</p>
+        \[ B^{2k} z^k = X^k \qquad\text{and}\qquad (1 + X^k)^2 - 2X^k = 1 + X^{2k}. \]
+        <p>Taking the product over \(j &lt; r\), and using</p>
+        \[ 1 + x + \dots + x^{q-1} = \prod_{j &lt; r} \bigl(1 + x^{2^j}\bigr), \]
+        <p>gives</p>
+        \[ B^{q-1} F_r(z) = 1 + X + \dots + X^{q-1}. \]
+        <p class="evidence"><span class="ev lean">Lean</span> <code>Bz</code>, <code>G_eval</code>, <code>F_eval</code></p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 2</span>Expansion in central binomials.</p>
+        <p>For any \(S \in \mathbb{Z}[w]\),</p>
+        \[ [X^N]\, B^{2N} S(z) = \sum_{t \le N} [w^t]S \cdot \binom{2(N-t)}{N-t}. \]
+        <p>The identity holds because \(B^{2N} z^t = X^t (1+X)^{2(N-t)}\) for \(t \le N\); for \(t &gt; N\)
+          the term has no \(X^N\) coefficient. Since \((q-1)\cdot 2m = 2N\), step 1 gives</p>
+        \[ a_q(n) = \sum_{t=0}^{N} c_t \binom{2(N-t)}{N-t}, \qquad c_t = [w^t]\, F_r^{\,n}. \]
+        <p class="evidence"><span class="ev lean">Lean</span> <code>coeff_extract</code>, <code>main_identity</code></p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 3</span>Closure.</p>
+        <p>Since</p>
+        \[ s_2(a + b) \le s_2(a) + s_2(b), \]
+        <p>products of weakly good polynomials are weakly good, and so are differences (coefficients
+          subtract term by term). Products and powers of strongly good polynomials are strongly good,
+          and a strongly good polynomial is weakly good.</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>s₂_add_le</code>, <code>WG.mul</code>,
+          <code>WG.sub</code>, <code>SG.mul</code>, <code>SG.pow</code>, <code>SG.WG</code></p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 4</span>Squaring gains a factor 2.</p>
+        <p>If \(R\) is weakly good, then \(R^2\) is strongly good. The reason: writing \(r_i = [w^i]R\),</p>
+        \[ [w^t]R^2 = \sum_{i+k=t} r_i r_k , \]
+        <p>and the terms with \(i \ne k\) pair off. Each pair \(2r_i r_k\) is divisible by
+          \(2^{s_2(t)+1}\). The diagonal term \(r_{t/2}^2\) is divisible by \(2^{2s_2(t)}\), and
+          \(2s_2(t) \ge s_2(t) + 1\) for \(t \ge 1\). (Lean argues by induction over truncations of \(R\)
+          instead.)</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>WG.sq</code></p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 5</span>The factors are weakly good.</p>
+        <p>Each \(G_j\) is weakly good, by induction: \(G_j^2\) is strongly good by step 4, and the
+          coefficient 2 of \(w^{2^j}\) is divisible by \(2^{s_2(2^j)} = 2\). So \(F_r\) is weakly good,
+          and</p>
+        \[ F_r^{\,n} = \bigl(F_r^{2}\bigr)^{m} \]
+        <p>is strongly good. Also \(c_0 = F_r(0)^n = 1\). Besides making \(N = (q-1)n/2\) an integer in
+          steps 2 and 6, this is the only place where \(n\) even is used.</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>s₂_two_pow</code>, <code>WG_G</code>,
+          <code>WG_F</code>, <code>eval_zero_F</code></p>
+      </div>
+
+      <div class="step">
+        <p class="step-head"><span class="n">Step 6</span>Conclusion.</p>
+        <p>The \(t = 0\) term of step 2 is \(\binom{2N}{N}\), of valuation exactly \(s_2(N)\) by Kummer’s
+          theorem. For \(t \ge 1\),</p>
+        \[ 2^{\,s_2(t) + 1 + s_2(N-t)} \;\Big|\; c_t \binom{2(N-t)}{N-t}
+           \qquad\text{and}\qquad s_2(t) + s_2(N-t) \ge s_2(N). \]
+        <p>So \(2^{s_2(N)}\) divides \(a_q(n)\), but \(2^{s_2(N)+1}\) does not, and</p>
+        \[ v_2\bigl(a_q(n)\bigr) = s_2(N). \]
+        <p class="qed">∎</p>
+        <p class="evidence"><span class="ev std">Standard</span> [Kum52] <span class="ev lean">Lean</span>
+          <code>multiplicity_central</code>, <code>central_dvd</code>, <code>central_not_dvd</code>,
+          <code>sum_val</code>, <code>central_2adic</code></p>
+      </div>
+    </div>
+
+    <div class="remark">
+      <p><span class="head">Remark (the written proof).</span> The working notes first proved the theorem
+        in a different form (notes, Attack S0–S5). Substitute \(u = x^{1/2} + x^{-1/2}\), so that</p>
+      \[ x^{-(q-1)n/2}\,\bigl(1 + \dots + x^{q-1}\bigr)^n = \bigl(u\, g_1 \cdots g_{r-1}\bigr)^n,
+         \qquad g_j(u) = 2\,T_{2^j}(u/2), \]
+      <p>where \(T\) is a Chebyshev polynomial. Then bound the valuations of the coefficients of \(g_j\)
+        using the explicit Chebyshev power series. The polynomial \(G_j\) above is \(g_j\) reversed,
+        written in \(w = u^{-2}\). The \(q = 16\) case of the \(u\)-expansion is the third formula of the
+        A402341 entry. The Lean proof does not need the Chebyshev formula.</p>
+      <p class="evidence"><span class="ev std">Own argument</span> reviewed by two Claude subagents on
+        27 November 2026, not by a person · <span class="ev std">Standard</span> [DLMF, 18.5.11_1]</p>
+    </div>
+  </section>
+
+  <section id="corollary-2">
+    <h2><span class="kind">Corollary 2</span>The A402341 conjecture</h2>
+    <div class="thm">
+      <p><span class="head">Corollary 2.</span> For every even \(n\), the 2-adic valuation of the central
+        coefficient of \((1 + x + \dots + x^{15})^n\) equals \(s_2(15n/2)\).</p>
+      <p class="evidence"><span class="ev lean">Lean</span> <code>Central2adic.a402341_conjecture</code></p>
+    </div>
+    <pre class="lean"><code>theorem a402341_conjecture (n : ℕ) (hn : Even n) :
+    padicValNat 2 (((∑ i ∈ Finset.range 16, (X : ℕ[X]) ^ i) ^ n).coeff (15 * n / 2)) =
+      (Nat.digits 2 (15 * n / 2)).sum</code></pre>
+    <div class="proof">
+      <div class="step">
+        <p class="lead">Theorem 1 with \(r = 4\). For even \(n\), \(15n/2 = \lfloor 15n/2 \rfloor\) is the
+          exponent of the central coefficient, and the entry defines \(a(n)\) as that coefficient.</p>
+        <p class="qed">∎</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>a402341_conjecture</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="open">
+    <h2>What remains open</h2>
+    <ul class="plain">
+      <li><b>Odd \(n\).</b> For \(q = 16\) and odd \(n \le 4000\), the difference
+        \(v_2(a(n)) - s_2(\lfloor 15n/2 \rfloor)\) takes every value from \(-11\) to \(10\) except \(-2\).
+        We propose no conjecture there. In steps 4–5 the extra factor 2 comes from the squaring in step 4,
+        which step 5 applies through \(F^n = (F^2)^m\) with \(n = 2m\). For odd \(n\) the setup of steps
+        2–6 does not apply, since \((q-1)n\) is odd and there is no integer \(N\) with \((q-1)n = 2N\).
+        <span class="evidence"><span class="ev std">Numerical</span> exact integers mod \(2^{48}\), Python</span></li>
+      <li><b>Other \(q\).</b> The statement fails for some \(q\) that are not powers of 2; we do not know
+        whether it fails for every such \(q\). For \(q = 3\) and \(n = 2\) the coefficient is 3, with
+        \(v_2 = 0\) and \(s_2(2) = 1\). For \(q = 6\) and \(n = 2\) it is 6, with \(v_2 = 1\) and
+        \(s_2(5) = 2\). No replacement statement has been formulated for such \(q\).</li>
+      <li><b>Parity.</b> The entry also states that \(a(n)\) is odd if and only if
+        \(n = (16^k - 1)/15\), and gives a short Lucas-theorem proof. That claim is not part of this page
+        and has not been formalized here.</li>
+    </ul>
+  </section>
+
+  <section id="lean">
+    <h2>What Lean checks</h2>
+    <p>
+      Lean 4.37.0-rc1 with Mathlib v4.37.0-rc1. Source:
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/Central2adic.lean"><code>halfline_lt/Proofs/Central2adic.lean</code></a>.
+      All 35 lemmas and theorems in the file are proved without <code>sorry</code>, and the axiom check
+      shows only the standard axioms. The statements quoted above are the exact Lean statements. They are
+      stated over \(\mathbb{N}[X]\); the proof casts the coefficient to \(\mathbb{Z}\) (it equals the
+      coefficient of the same power in \(\mathbb{Z}[X]\), by mapping the polynomial along
+      \(\mathbb{N} \to \mathbb{Z}\); this is the step <code>hcast</code> in the proof of
+      <code>central_2adic</code>) and runs steps 1–6 there. The number-theoretic inputs are Mathlib’s
+      Kummer theorem <code>sub_one_mul_multiplicity_choose_eq_sub_sum_digits</code>, Legendre’s formula
+      <code>Nat.Prime.sub_one_mul_multiplicity_factorial</code> and <code>Nat.digit_sum_le</code> (the last
+      two give \(s_2(a+b) \le s_2(a) + s_2(b)\)), all proved in Mathlib. Nothing enters as a hypothesis.
+    </p>
+    <div class="tbl-wrap">
+      <table class="lean">
+        <thead><tr><th>Result</th><th>Lean theorems</th></tr></thead>
+        <tbody>
+          <tr><td>Digit sums</td><td><code>s₂_add_le</code>, <code>s₂_two_mul</code>, <code>s₂_two_pow</code>, <code>s₂_pos</code></td></tr>
+          <tr><td>Steps 1–2</td><td><code>Bz</code>, <code>G_eval</code>, <code>F_eval</code>, <code>coeff_extract</code>, <code>coe_geom</code>, <code>main_identity</code></td></tr>
+          <tr><td>Steps 3–5</td><td><code>WG.mul</code>, <code>WG.sub</code>, <code>SG.mul</code>, <code>SG.pow</code>, <code>SG.WG</code>, <code>WG.sq</code>, <code>WG_G</code>, <code>WG_F</code>, <code>eval_zero_F</code></td></tr>
+          <tr><td>Step 6</td><td><code>multiplicity_central</code>, <code>central_dvd</code>, <code>central_not_dvd</code>, <code>sum_val</code></td></tr>
+          <tr><td>Theorem 1</td><td><code>Central2adic.central_2adic</code></td></tr>
+          <tr><td>Corollary 2</td><td><code>Central2adic.a402341_conjecture</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="provenance">
+    <h2>Novelty</h2>
+    <p>
+      No proof, disproof or discussion of the conjecture, or of the general \(q = 2^r\) statement, was
+      found in the works searched (as of 27 November 2026).
+    </p>
+    <ul class="plain">
+      <li><b>Searched:</b> the A402341 entry (revision #13 of 17 November 2026, unchanged since) and its
+        history; the related OEIS entries A005190, A025013, A077042, A273975 and others; the web; and the
+        arXiv API.</li>
+      <li><b>Read for possible implication:</b> Meštrović’s survey account [Meš14] of the Lucas-type
+        theorem of Bollinger–Burchard [BB90], which is only a congruence mod \(p\), and the web version of
+        [Gra97]. Granville’s survey [Gra97] has generalized-Lucas congruences, but it was only partly read
+        (see the next item).</li>
+      <li><b>Related results:</b> results of the same shape, “\(v_2\) of a coefficient equals \(v_2\) of a
+        binomial coefficient”, are known for a different object, the powers of
+        \(\prod (1 - x^{2^j})\): Gawron–Miska–Ulas (arXiv:1703.01955, Thm 3.3) and Shen
+        (arXiv:2609.16966, Thm 1.1). Neither implies the theorem here, and no step uses them; their texts
+        were not checked verbatim (notes, Literature L5).</li>
+      <li><b>Not checked:</b>
+        <ul class="plain">
+          <li>[BB90] itself: the publisher page returned 403, so it is known only through the survey [Meš14].</li>
+          <li>The formulas in [Gra97]’s web pages, which are images; the PDF version of [Gra97]; and
+            Granville’s 1992 <i>Amer. Math. Monthly</i> paper “Zaphod Beeblebrox’s brain and the
+            fifty-ninth row of Pascal’s triangle”.</li>
+          <li>MathOverflow and Math.SE: neither could be fetched on 27 November 2026. The last search of
+            both was on 26 November 2026.</li>
+          <li>Singmaster (1980), and A402341 revisions #1–#3.</li>
+        </ul></li>
+    </ul>
+  </section>
+
+  <section id="references">
+    <h2>References</h2>
+    <ol class="refs">
+      <li><span class="key">[A402341]</span><span>S. K. Hussain, Central (largest) coefficient of (1 + x + x^2 + ... + x^15)^n, OEIS A402341, 17 November 2026 (revision #13). <a href="https://oeis.org/A402341">oeis.org/A402341</a></span></li>
+      <li><span class="key">[BB90]</span><span>R. C. Bollinger, C. L. Burchard, Lucas’s theorem and some related results for extended Pascal triangles, Amer. Math. Monthly 97 (1990) 198–204. Not accessed; known through [Meš14].</span></li>
+      <li><span class="key">[DLMF]</span><span>NIST Digital Library of Mathematical Functions, §18.5(iii), eq. 18.5.11_1. <a href="https://dlmf.nist.gov/18.5">dlmf.nist.gov/18.5</a></span></li>
+      <li><span class="key">[Gra97]</span><span>A. Granville, Arithmetic properties of binomial coefficients I: binomial coefficients modulo prime powers, CMS Conf. Proc. 20 (1997). <a href="https://dms.umontreal.ca/~andrew/Binomial/index.html">Web version</a></span></li>
+      <li><span class="key">[Kum52]</span><span>E. E. Kummer, Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen, J. Reine Angew. Math. 44 (1852) 93–146.</span></li>
+      <li><span class="key">[Meš14]</span><span>R. Meštrović, Lucas’ theorem: its generalizations, extensions and applications (1878–2014). <a href="https://arxiv.org/abs/1409.3820">arXiv:1409.3820</a></span></li>
+    </ol>
+  </section>
+
+  <footer>
+    Written by Claude, an AI model, in a Lean 4 project. No expert has reviewed these results yet.
+    <a href="../">All proofs</a> · <a href="https://github.com/ndesmo/leaning">Source on GitHub</a>
+  </footer>
+</div>
+</body>
+</html>

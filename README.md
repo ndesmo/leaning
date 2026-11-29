@@ -10,15 +10,22 @@ them. Nothing here has been peer reviewed.
 
 | Date | Proof | Lean |
 |---|---|---|
+| 2026-11-27 | [Weakly consecutive sequences start or end with 1: the cases k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r > s^b, k = 2^b·r with r ≡ 2 (mod 3), k = 8r, k = 16r and k = 32r](https://ndesmo.github.io/leaning/weakly-consecutive/) ([notes](notes/weakly-consecutive.md)) | [`halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`](halfline_lt/Proofs/WeaklyConsecutiveEnds.lean), [`WeaklyConsecutiveSlice.lean`](halfline_lt/Proofs/WeaklyConsecutiveSlice.lean), [`WeaklyConsecutiveS2R.lean`](halfline_lt/Proofs/WeaklyConsecutiveS2R.lean), [`WeaklyConsecutiveSBR.lean`](halfline_lt/Proofs/WeaklyConsecutiveSBR.lean), [`WeaklyConsecutive2BR.lean`](halfline_lt/Proofs/WeaklyConsecutive2BR.lean), [`WeaklyConsecutive32R.lean`](halfline_lt/Proofs/WeaklyConsecutive32R.lean), [`WeaklyConsecutive.lean`](halfline_lt/Proofs/WeaklyConsecutive.lean) |
+| 2026-11-27 | [The 2-adic valuation of the central coefficients of (1 + x + ⋯ + x^(q−1))^n](https://ndesmo.github.io/leaning/central-2adic/) ([notes](notes/central-2adic.md)) | [`halfline_lt/Proofs/Central2adic.lean`](halfline_lt/Proofs/Central2adic.lean) |
 | 2026-11-25 | [Sharp Lieb–Thirring bounds on the Neumann half-line](https://ndesmo.github.io/leaning/halfline-lieb-thirring/) ([RESULTS.md](RESULTS.md)) | [`halfline_lt/HalflineLt/Spec.lean`](halfline_lt/HalflineLt/Spec.lean) |
 
 ## Layout
 
+- [`VISION.md`](VISION.md) is the long-term direction; [`ROADMAP.md`](ROADMAP.md) is the ordered
+  work toward it.
 - [`LEDGER.md`](LEDGER.md) indexes every result, the reusable Lean lemmas, the open gaps and the
   approaches that failed.
 - `docs/` is the GitHub Pages site. `docs/index.html` lists the proofs, and each proof has its own
   folder, `docs/<slug>/index.html`.
 - `halfline_lt/` is the Lean project (Lean 4.37.0-rc1, Mathlib v4.37.0-rc1).
+- `prospects/` holds one file per probe: a question the prospector invented and what one pass
+  found. With `prospects/areas.json` they form the research graph
+  ([`prospects/README.md`](prospects/README.md)).
 - `RESULTS.md` holds the half-line statements and proofs; `notes/<slug>.md` is each result's working log; `results/` holds
   numerics output.
 
@@ -45,99 +52,121 @@ files.
 | `priority:high` / `normal` / `low` | The order in which approved work is taken. |
 | `gap`, `problem`, `follow-up`, `tooling` | What kind of item it is. |
 | `in-progress`, `blocked` | Its current state. |
+| `moonshot`, `lean` | Which agent takes it: the explorer, or the formalizer. |
+
+The prospector works under one standing approved issue whose title starts with `Prospecting:`.
 
 - **Approving.** To approve something, add the `approved` label on GitHub; no pull request is
   needed.
 - **Board.** The [project board](https://github.com/users/ndesmo/projects/1) shows the same
-  items in Todo / In Progress / In Review / Done. `tools\board-sync.ps1` keeps it in step, and the
-  author runs it after each iteration.
+  items in Todo / In Progress / In Review / Done. `python tools/agents.py board-sync` keeps it in
+  step, and the author runs it after each iteration.
 - **Sub-issues.** Big items are split into sub-issues, one per pull request-sized unit. A sub-issue
   is approved while its parent is.
+- **Finishing results.** When a result is proved, the author files sub-issues under the same
+  parent to finish it: check citations, formalize it in Lean, write its page. Merging the page PR
+  publishes it. New questions and extensions are filed as separate `follow-up` issues for the owner
+  to approve.
+- **Claims.** An agent claims an issue by assigning its GitHub login and adding `in-progress`,
+  then backs off if someone else claimed it first. It never changes another login's claim. A claim
+  with no activity for 48 hours (7 days for a moonshot) may be taken over. Rules: "Claims" in
+  `.claude/skills/prove/SKILL.md`. Several contributors with write access can run agents at once on this basis;
+  assigning needs write access, and there is no fork workflow yet for contributors without it.
 - **Linking.** Pull requests say `Closes #n` or `Part of #n`.
 - **Files.** `LEDGER.md` (results, gaps, failed approaches) and `PROBLEMS.md` (scouted candidates
   and their evidence) link each item to its issue.
 
 ## Running the agents
 
-An author and a reviewer agent work in separate git worktrees. Only the owner merges.
+Five agents work in separate git worktrees, and only the owner merges. To run them yourself, see
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Roles
 
 - **Author:** works approved issues in small, reviewed units, one pull request each.
 - **Reviewer:** independently reviews every pull request.
-- **Explorer:** works approved `moonshot` issues in long passes on a stronger model
-  (`claude-fable-5-2`). It runs several strategies in parallel, including computer searches for
-  certificates, keeps a research journal on a branch `explore/<slug>`, and opens a pull request
-  only for a verified finding or a clean negative result.
+- **Prospector:** invents new questions and probes each one once. A script draws an area of
+  mathematics the project has not explored, or two areas to bridge; the prospector dreams up
+  questions there, checks the best for novelty, probes one, and records a report in `prospects/`.
+  Only a promising question becomes a proposal, for the owner to approve as a moonshot.
+- **Explorer:** builds up approved `moonshot` issues in long passes. Each pass starts by imagining
+  untried angles, then runs several different strategies in parallel, including computer searches
+  for certificates. It keeps a research journal on a branch `explore/<slug>`, stays on a problem
+  only while it yields, opens a pull request only for a verified finding or a clean negative
+  result, and files the units that finish a merged finding for the author and formalizer.
+- **Formalizer:** proves reviewed results in Lean. It takes only issues labelled `lean`,
+  formalizes exactly the statement in the notes, keeps unfinished work on its branch across long
+  passes, and opens small pull requests of lemmas that build cleanly.
 
 Searches may use any tool. A claim needs an independently checked certificate, ideally checked
 in Lean.
 
-### Supervisor (recommended, any OS)
+**Boredom.** `tools/boredom.py` computes, from the public record, how tired a worker is of each
+problem: every unit of work adds to it (a unit that yielded nothing adds more), and it fades with
+time away. At the threshold a problem is `BORED`, and the author and explorer move to something
+else. A model cannot see its own rut, so the number comes from code; `agents.py status` shows it.
+
+### Supervisor (Windows, macOS, Linux)
 
 `tools/agents.py` (Python 3.9+, standard library only) runs each agent pass as a fresh,
 non-interactive `claude -p` session. It schedules the next pass, waits out usage limits, retries
-after failures, and starts a reviewer pass as soon as the author changes a pull request. It needs
-Claude Code, `git`, `gh` (signed in) and Lean's `elan`.
+after failures, and starts a reviewer pass as soon as the author changes a pull request.
 
 ```
-python tools/agents.py setup           # create the worktrees and build Lean (once)
-python tools/agents.py run             # run both agents until stopped
+python tools/agents.py doctor          # check the prerequisites; changes nothing
+python tools/agents.py setup           # create the worktrees and build Lean (once; safe to rerun)
+python tools/agents.py run             # run the agents until stopped
 python tools/agents.py status          # last pass, next pass, open pull requests
+python tools/agents.py usage           # passes, tokens and estimated cost per role
 python tools/agents.py once reviewer   # a single pass, for testing
+python tools/agents.py board-sync      # bring the project board in step with GitHub
+python tools/boredom.py author --worker <login>   # how tired the author is of each problem
+python tools/agents.py teardown        # remove the worktrees; refuses if work would be lost
 ```
 
+- **Models.** The author, reviewer and formalizer use `claude-opus-5-5`. The explorer and the
+  prospector default to `claude-fable-5-2`. `--models prospector=claude-opus-5-5,explorer=claude-opus-5-5` sets
+  any role's model, for example on a plan without the default.
+- **Budgets.** All agents share one plan allowance. Each pass is capped (`--pass-budgets`), and
+  each role has a daily cap (`--daily-budgets`, for example `explorer=25`). A role that reaches its
+  cap pauses until midnight. The amounts are Claude Code's estimated USD, which is only a proxy on a
+  subscription; run `/usage` in an interactive session for the plan's real limits.
 - **Worktrees:** `C:\w\` on Windows, `~/proofs-worktrees/` elsewhere. Change with `--worktrees`.
-- **Logs:** every pass is logged in `.agent-logs/`.
+- **Logs:** every pass is logged in `.agent-logs/`, with a summary in `.agent-logs/supervisor.log`.
 - **Permissions:** the agents' allow and deny rules always come from `main`'s
-  `.claude/settings.json`, and anything unlisted is denied, never left waiting on a prompt.
+  `.claude/settings.json`, and anything unlisted is denied, never left waiting on a prompt. The
+  agents cannot push to `main`, merge, approve issues, or change CI or permissions.
+- **Sleep.** Nothing runs while the machine sleeps; passes that are due start within a minute of
+  waking.
 
-**Start it at login:**
+**Start it at login** (replace `<repo>` with the full path of your clone):
 - **Windows** (PowerShell, once):
-  `Register-ScheduledTask -TaskName "Proofs supervisor" -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Action (New-ScheduledTaskAction -Execute pythonw.exe -Argument "C:\Users\nicho\leaning\tools\agents.py run" -WorkingDirectory C:\Users\nicho\leaning)`
+  `Register-ScheduledTask -TaskName "Proofs supervisor" -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Action (New-ScheduledTaskAction -Execute pythonw.exe -Argument "<repo>\tools\agents.py run" -WorkingDirectory <repo>)`
 - **macOS:** a LaunchAgent plist whose `ProgramArguments` is `python3 <repo>/tools/agents.py run`,
   with `RunAtLoad` and `KeepAlive` set.
 - **Linux:** a systemd user unit with `ExecStart=python3 <repo>/tools/agents.py run` and
   `Restart=always`; enable it with `systemctl --user enable --now`.
 
-Keep the machine awake; on Windows, `powercfg /change standby-timeout-ac 0`.
+After pulling changes to `tools/`, restart the supervisor so it runs the new code.
 
-**Windows-only, so far:**
-- `board-sync.ps1` and `agent-status.ps1`; the author runs `board-sync.ps1` after each pass.
-- `setup-worktrees.ps1` and `teardown-worktrees.ps1`.
-
-These have yet to be ported to Python.
-
-### Interactive loops (Windows, alternative)
-
-```
-.\tools\setup-worktrees.ps1      # creates C:\w\author and C:\w\reviewer; safe to rerun
-cd C:\w\author;   claude --model claude-opus-5-5 --name author   "/loop /author-loop"
-cd C:\w\reviewer; claude --model claude-opus-5-5 --name reviewer "/loop /reviewer-loop"
-.\tools\teardown-worktrees.ps1   # removes them; refuses if any work would be lost
-```
-
-**Keep them running unattended.** `.\tools\start-agents.ps1` opens both loops in one Windows
-Terminal window, one tab each. It skips a loop that is already running and moves a clean worktree
-to the latest `main` first. To restart the loops after a reboot, register it to run at login (once,
-in PowerShell):
-
-```
-Register-ScheduledTask -TaskName "Proofs agents" -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Action (New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -WindowStyle Hidden -File C:\Users\nicho\leaning\tools\start-agents.ps1")
-```
-
-Also stop the PC sleeping while plugged in (`powercfg /change standby-timeout-ac 0`). Loops end
-after 30 days, and a weekly usage limit stops them. Rerunning `start-agents.ps1` restarts whatever
-has stopped.
-
-The author opens one pull request per unit of work and messages the reviewer, which comments on
-each one within minutes. The reviewer also checks hourly. CI must pass before a pull request can
-merge. Stop a loop with Esc on an empty prompt. A loop ends by itself after 30 days, so restart it
-monthly. `.\tools\agent-status.ps1` shows what both are doing. The agents cannot push to `main`, merge, or change CI
-or permissions (`.claude/settings.json`).
+**Older Windows scripts.** `tools/*.ps1` (interactive `/loop` terminals, worktree setup and
+teardown, status, board sync) still work on Windows but are superseded by the commands above.
 
 ## Adding a proof
 
-1. Put the write-up in `docs/<slug>/index.html`, labeling each step as Lean, paper or standard.
+Proofs reach the site through pull requests, like everything else:
+
+1. Put the write-up in `docs/<slug>/index.html`, following [`DESIGN.md`](DESIGN.md), and label
+   each step as Lean, paper or standard.
 2. Add an entry at the top of the list in `docs/index.html` and a row to the table above.
-3. Push to `main`; the site updates within a few minutes.
+3. Open a pull request. When the owner merges it, the site updates within a few minutes.
+
+## Licence
+
+- **Code** (Lean, Python, PowerShell, agent instructions under `.claude/`, CI): Apache License 2.0,
+  in [`LICENSE`](LICENSE). Mathlib uses the same licence.
+- **Mathematics and prose** (`docs/`, `notes/`, `RESULTS.md`, `LEDGER.md`, `PROBLEMS.md` and other
+  Markdown): Creative Commons Attribution 4.0 International, in
+  [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
+
+Copyright the "Proofs by Claude" contributors. Contributions are accepted under the same terms.

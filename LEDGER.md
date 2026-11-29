@@ -56,7 +56,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | G6 (#16) | **Fully formal (b):** formalize ∫₀^∞ cosh^{−s} = (√π/2) Γ(s/2)/Γ((s+1)/2), so the half-soliton value 2L1 is computed in Lean | idea | none |
 | G7 (#17) | **Theorem 3, Bargmann and Hardy classes:** at most one Neumann state when ∫xV < 1 or V ≤ 1/(4x²). Stated as a remark, not proved in detail. | idea | RESULTS.md, Thm 3 remarks |
 | G9 (#19) | **Optimizer uniqueness citation:** for γ > 1/2 and V ≢ 0, the one-bound-state optimizers in 1D are exactly c²(γ² − 1/4) sech²(c(x − x₀)). Needed for the "only if" half of Theorem 3's equality case. Found: Carlen–Frank–Lieb, GAFA 24 (2014), Thm 2.1 proves the optimal potential is unique up to translation and dilation for d = 1, γ > 1/2 (the load-bearing source). The sharp constant, equal to L1(γ), is from Dolbeault–Esteban–Loss, C. R. Math. 353 (2015) 813–818, Lemma 1, and Frank, arXiv:2007.09326, eq. (23). DEL15 Lemma 1 also states the equality case, as q(q−1) sech² (q = γ + 1/2) "up to scalings, translations and multiplications by a positive constant"; the constant multiple is spurious (its own proof and CFL14 exclude it), and its "only if" is only sketched. Our own argument, reviewed 2026-11-25 (notes, G9 review): G9 steps 2–5 (combining the citations, the even extension has the Neumann ground energy and evenness forces x₀ = 0, the γ > 5/2 exclusion) and the constant identities. Page and RESULTS.md not yet updated; the page should then also cite DEL15 or Frank eq. (23) for the sharp one-bound-state bound, now cited only to LT76 (not accessed), and label its γ = 1/2 argument. | citation found and reviewed; page update pending | review M3; notes, G9 section and G9 review |
-| G10 (#20) | **DF15 eq. (5) for odd N ≥ 3:** check Demirel–Harrell's claim L_{γ,N} = L_γ (γ ≥ 2) for odd N ≥ 3 with Kirchhoff conditions. This decides where Corollary 2 is new. | open, citation to check | review M6 |
+| G10 (#20) | **DF15 eq. (5) for odd N ≥ 3:** check Demirel–Harrell's claim L_{γ,N} = L_γ (γ ≥ 2) for odd N ≥ 3 with Kirchhoff conditions. This decides where Corollary 2 is new. | **checked 2026-11-25:** eq. (5) holds for star graphs with N ≥ 2 infinite edges and a Kirchhoff centre, by [DH10, Thm 2.5 + Rem. 2.6] on finite stars with Dirichlet ends, plus [standard: Dirichlet truncation limit] as the leaves grow (Rem. 2.10 as corroboration; revised after the PR #6 review). The proof gives nothing at N = 1, which matches the N = 1 failure. Follow-up: drop the "if eq. (5) holds" condition on the page (#32, needs `/review`). | notes, Literature item 4a |
 | G8 (#18) | **Other conditions:** Robin conditions u′(0) = σu(0), or star graphs with even N or N₀ > 1. Do Theorem 1 and Theorem 3 transfer? | idea | none |
 
 ## Problems in progress
@@ -69,11 +69,134 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 - Literature stage done 2026-11-25: no proof or counterexample found, and no citing work other than
   OEIS A395372, which lists counts only (scope in the notes). Exact enumeration finds no counterexample for k ≤ 23 (Python, not yet Lean); the
   authors report checking their stronger Conjecture 5.1 up to k = 500.
+- Attack stage 2026-11-25 (#48): an argument for k a prime power (own argument, unreviewed; /review found no
+  mathematical error; notes A6.3),
+  via σ(1), σ(k) being coprime divisors of k. Gap: k with two or more distinct prime factors; class-size
+  counting alone (A3's plan) cannot work: the size-only relaxation admits an interior 1 (Python search, notes A6.5).
+- Lean 2026-11-25 (#47): Conjecture 5.2 for k ≤ 16 by `decide +kernel` (`conjecture_5_2_le_16`).
+- Lean 2026-11-29 (#59): Conjecture 5.2 for every k ≤ 29 (`WeaklyConsecutiveLe29.conjecture_5_2_le_29`),
+  from the k ≤ 16 kernel check and the structural theorems; k = 30 = 2·3·5 is the first length not covered.
+- Lean 2026-11-28 (#58): the counts N(k), k ≤ 16, by proving the enumerator sound and
+  duplicate-free (`WeaklyConsecutiveCount.wcs_count_le_16`, `card_eq_length`).
+- Lean 2026-11-27 (#81): A6.0–A6.3 for all k (class lemma, reversal, window lemma, coprime ends,
+  Conjecture 5.2 for prime-power k: `conjecture_5_2_prime_pow`), `Proofs/WeaklyConsecutiveEnds.lean`.
+- Lean 2026-11-27 (#82): A7.1 slice lemma and mirror, A7.2 for all k = r·s^b with s ∤ r − 1
+  (`conjecture_5_2_r_mul_s_pow`) and all k = pq (`conjecture_5_2_mul_primes`),
+  `Proofs/WeaklyConsecutiveSlice.lean`.
+- Attack stage 2026-11-26 (#68): a slice lemma (the slice through position 1 starts with 1, so
+  its last value divides its length) gives Conjecture 5.2 for k = r·s^b with r, s distinct
+  primes and s ∤ r − 1, including every squarefree k = pq and every 2·s^b (own argument,
+  unreviewed; `/review` found no mathematical error; notes A7). Gap: p^a q^b with a, b ≥ 2, or r·s^b with b ≥ 2
+  and s ∣ r − 1 (e.g. 12, 20, 36, 63; notes A7.3).
+- Attack stage 2026-11-27 (#68): Conjecture 5.2 for k = 4r, r ≥ 5 prime (own argument, unreviewed;
+  notes A7.4: A7.1 forces σ(1) = 2, σ(k − 1) = 4 up to reversal, the slice of T_4 forces
+  σ(3) = 4r, contradicting T_r = multiples of r); with k = 12 from Lean, every k = 4r is done.
+  Failed: extending the chain to 2^b·r, b ≥ 3 (the second slice need not end in a multiple of r).
+- Page stage 2026-11-27 (#83/#107), revised 2026-11-28: page `docs/weakly-consecutive/index.html`,
+  listed in the site index and the README. It presents A6.0–A6.3, A7.1–A7.2 (k = r·s^b with
+  s ∤ r − 1, all k = pq), `conjecture_5_2_le_16`, A7.5 (Theorem 9: k = s²·r, s ∣ r − 1, with
+  r ∤ s² − s + 1 or k ∈ {63, 2107}; `conjecture_5_2_s_sq_mul_r'`) and A7.4 (Corollary 10: k = 4r,
+  r an odd prime; `conjecture_5_2_four_mul`) as [Lean]; the counts N(k), k ≤ 23, and the uncovered
+  k ≤ 100 as [numerical]. /review: two fresh reviewers found no mathematical error and 9 wording
+  points; the PR reviewer found one overclaim (OEIS scope), 3 minor points, and (on 4188f4f) that
+  the page still called A7.4/A7.5 unproved after #106 merged; all fixed (notes, Review).
+  Remaining gap: A7.3 (a) a, b ≥ 2 (36, 72, 100); (b) r·s^b with b ≥ 3, s ∣ r − 1 (24, 40, 48);
+  b = 2 exceptions with r ∣ s² − s + 1 other than 12, 63, 2107 (smallest 26533).
+- Attack stage 2026-11-27 (#68, later): Conjecture 5.2 for k = s²·r, s ∣ r − 1, when
+  r ∤ s² − s + 1, and for k = 63 and 2107 (own argument, unreviewed; notes A7.5: A7.4's chain with
+  s for 2, plus T_m = multiples of m for m ∣ k + 1). Remaining gap: A7.3 (a) (36, 72, 100),
+  r·s^b with b ≥ 3 (24, 40, 48, 56, 80, 88, 96), and b = 2 exceptions such as 26533 = 13²·157.
+- Attack stage 2026-11-28 (#68): Conjecture 5.2 for k = s^b·r whenever r > s^b, and for
+  k = 24, 40, 56, hence for every k = 8r, r an odd prime ([Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_24_40_56`,
+  `conjecture_5_2_eight_mul` in `WeaklyConsecutiveSBR.lean` (#119); page reviewed (#153); notes A7.6:
+  the slice of T_{s^b} has prime length r, so by A6.3 it ends in s^b and k, and T_r = multiples
+  of r then forces r ≤ s^b). Remaining gap: A7.3 (a) (36, 72, 100), r·s^b with s ∣ r − 1, b ≥ 3,
+  r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions such as 26533. Not generalized: A7.6's
+  ad hoc steps 7–8 (k = 24, 40, 56) to 16r, 32r.
+- Attack stage 2026-11-28 (#68, 16r): Conjecture 5.2 for k = 2^b·r with r an odd prime ≡ 2
+  (mod 3) (any b ≥ 1), and for k = 48, 112, 208; with A7.6 (i), for every k = 16r, r an odd prime
+  (own argument, unreviewed; notes A7.7: the end values make T_2 the odd positions and T_r the
+  multiples of r; a parity count, odd points of T_m = T_{2m}, then excludes every class of T_3,
+  resp. of T_9 / T_27 for 48, 112, 208). A7.6's steps 3–8 are not used. Exact class-propagation
+  check (`search/weakly-consecutive/wc_16r_cert.py`, Python, not Lean): every 2^b·r with r < 2^b
+  and k ≤ 1100 has no WCS with an interior 1. Remaining gap: A7.3 (a) (36, 72, 100); 2^b·r with
+  r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 5 (96, 192, 224, 384, 416, …) by a uniform argument; odd
+  s with b ≥ 3, s ∣ r − 1, r < s^b (189, 351, 513); b = 2 exceptions such as 26533.
+- Attack stage 2026-11-29 (#68, 32r): Conjecture 5.2 for k = 32r with r ∈ {3, 7, 13, 19, 31}
+  (96, 224, 416, 608, 992); with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37, for every
+  k = 32r, r an odd prime (own argument, unreviewed; notes A7.8: per-k hand certificates on top of
+  A7.7 steps 1–3, fixing T_3, T_9, T_27, T_81, T_5, T_25, T_7 by window, nesting and collisions until
+  some class has no candidate). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py`
+  (Python, not Lean). Remaining gap: A7.3 (a) (36, 72, 100); 2^b·r with r ≡ 1 (mod 3) or r = 3,
+  r < 2^b, b ≥ 6 (192, 384, 448, 768, 832, …) by a uniform argument; odd s with b ≥ 3, s ∣ r − 1, r < s^b
+  (e.g. 189, 351, 513, 567, …); b = 2
+  exceptions such as 26533.
 
 | Id | Item | Status | Where |
 |---|---|---|---|
 | WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | idea | notes, A5 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
+| WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
+| WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
+| WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; with the structural theorems every k ≤ 29, [Lean], `conjecture_5_2_le_29`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
+
+### central-2adic: proved in Lean (P2, #22)
+
+- Notes: [notes/central-2adic.md](notes/central-2adic.md)
+- Target: OEIS A402341 conjecture: for even n, v₂(a(n)) = s₂(15n/2), where a(n) is the central
+  coefficient of (1 + x + … + x¹⁵)ⁿ. [conjecture]
+- Literature stage done 2026-11-26: no proof, disproof or discussion found; the entry is unchanged
+  since 2026-11-17 (scope in the notes). Closest known results are for the infinite product
+  ∏(1 − x^{2^j}) (Gawron–Miska–Ulas arXiv:1703.01955, Shen arXiv:2609.16966).
+- Attack stage 2026-11-27 (#65): proof by termwise 2-adic dominance in the entry's u-formula
+  (notes, Attack S0–S5), for every q = 2^r and every even n. [own argument, unreviewed; steps
+  checked numerically; Lean check done (#66, see below); /review 2026-11-27 (two fresh reviewers): no
+  mathematical error found, 12 wording findings, all fixed (notes, Review)]
+- Citation stage 2026-11-27 (#77): both `[standard]` inputs checked against source text. Coefficient
+  formula for 2T_{2^j}(u/2) in S1: [standard: DLMF 18.5.11_1, text checked 2026-11-27] (notes L7,
+  with the specialisation to γ_{j,k}). Kummer v₂(C(2m, m)) = s₂(m) in S5: [standard: Mathlib
+  `sub_one_mul_multiplicity_choose_eq_sub_sum_digits`, statement checked 2026-11-27] (notes L3).
+  Before this the coefficient formula was labelled "no reference text checked". /review 2026-11-27
+  (two fresh reviewers): no error, 4 wording findings, all fixed (notes, Review).
+- Numerics (Python, not Lean): holds for even n ≤ 4000; the analogue for q = 2^r (q = 4, 8, 32,
+  64) holds for even n ≤ 2000 and fails for q = 3, 6, 12. In the entry's u-formula the top term
+  C(15n, 15n/2) strictly dominates every other term 2-adically for even n ≤ 120 (notes A1); termwise dominance
+  for all even n is now part of the Attack proof (S4–S5).
+- Lean stage 2026-11-27 (#66): the full Theorem (every q = 2^r, every even n) is proved in Lean,
+  `Central2adic.central_2adic` and `Central2adic.a402341_conjecture`, standard axioms only.
+- Page stage 2026-11-27 (#78): page `docs/central-2adic/index.html`, listed in the site index and the
+  README. /review 2026-11-27 (two fresh reviewers): no mathematical error, 11 wording findings, all fixed (notes, Review). Novelty re-check 2026-11-27 found nothing new: no proof or discussion in
+  the works searched. Bollinger–Burchard (original not accessible) and Granville (partly read) give
+  only mod p results. MathOverflow and Math.SE could not be fetched this round (notes, Search scope
+  2026-11-27).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA2 | q = 4 case (A005190): termwise carry inequality t + v₂(C(n,t)) + s₂(3n/2 − t) > s₂(3n/2) | proved (special case of CA3, derived in the Attack Audit) [own argument, unreviewed] | notes, Attack |
+| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA4 | Odd n: any closed form for v₂(a(n)) (N3 shows v₂ − s₂(⌊15n/2⌋) ranges −11..10) | open, no conjecture | notes, N3 |
+
+### min-modulus: open (P3, #23)
+
+- Notes: [notes/min-modulus.md](notes/min-modulus.md)
+- Target: Fonollosa's Conjecture 1 (arXiv:2607.08366 v2): for n ≥ 2 and N < 2^n − 2^⌊log₂ n⌋, no
+  set of n residues mod N is valid. [conjecture] Statement in Lean:
+  formal-conjectures `Arxiv/2607.08366/MinModulus.lean`, `min_modulus` (tagged open).
+- Literature + setup 2026-11-27 (#86): not found resolved for n ≥ 8 in the works searched (notes, Search scope); the paper's
+  CP-SAT certifies n ≤ 7.
+  Known: the bound is attained by {2^k − 1} [preprint: Fon26, Thms A, B]; N ≥ 2^{n−1} (Inal, OSF
+  preprint, not accessed; several Lean proofs); third-party Lean claims of n ≤ 6 and
+  N ≥ 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) (Sun16z/min-modulus-gap, 2026-11-27). None re-checked here.
+- Numerics (Python, not Lean): least valid modulus is 2, 6, 12, 28 for n = 2..5 (exhaustive).
+  Rust search (not Lean, 2026-11-27, `search/min-modulus/`): 60, 124, 248 for n = 6, 7, 8 (notes N4).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| MM1 (#23) | **Conjecture 1** for all n | open | notes, Statement |
+| MM2 (#87) | n = 8: no valid set for N < 248 (the scout wrote 252; the threshold is 248) | done by exhaustive search for all 8 ≤ N ≤ 247, valid sets exist at 248 [numerical, exact exhaustive search; Rust, not Lean; symmetry step own argument, reviewed 2026-11-28]; not a proof or Lean certificate | notes, N4 |
+| MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded. /attack 2026-11-28 gave a negative result. The barrier A1: (ℤ/2)^{n−1} carries a valid n-family, so arguments that only use "finite abelian group", including the anchor and other distinct-element families, stop at 2^{n−1}. The lifting lemma A2 and A2′: ℤ/2 × ℤ_{2^{n−1}−2^{⌊log₂(n−1)⌋}} carries a valid n-family of order below 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound (about ℤ_N) has no analogue for these non-cyclic groups. A1, A2, A2′ [own argument, reviewed 2026-11-28]; A2′ conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]. The gap (an input that fails for (ℤ/2)^{n−1} is needed, for example one using cyclicity such as |G[2]| ≤ 2) is stated in the notes [own argument, unreviewed] | notes, L3–L4, Attack on #88 |
+| MM4 (#23) | Use cyclicity / 2-torsion (\|G[2]\| ≤ 2) to beat 2^{n−1} | /attack 2026-11-28: additive gain only. T1 (differences in a valid family repeat only as reversed 2-torsion pairs) and T2: N ≥ 2^{n−1} + n − 1 for N odd, N ≥ 2^{n−1} + n − 2 for N even, \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| [own argument, reviewed 2026-11-28 (single /review reviewer; re-derived by reviewer-loop, PR #130)]; odd-N case also claimed in L3 (s66lem, not re-checked); [numerical, exact] check on all valid families in small groups. Above L4's claimed bound for 4 ≤ n ≤ 17 (and for odd N also n = 3, 18); below it from n = 19. No c·2^{n−1}, c > 1. Numerics (Python, not Lean): for n = 3, 4, 5 the least order with \|G[2]\| ≤ 2 is 6, 12, 28 and the least odd order is 7, 15, 31 = 2^n − 1; conjecture: odd \|G\| needs \|G\| ≥ 2^n − 1 [conjecture]. Refined gap (a dyadic distinct-values family of size c·2^{n−1} for odd groups; a substitute for even N) in the notes [own argument, unreviewed] | notes, Attack on #23 |
 
 ### smooth-colouring: open (P11, #31, moonshot)
 
@@ -107,5 +230,21 @@ Don't repeat these without a new ingredient.
   distant bump has ratio → 1.
 - **The γ = 5/2 KdV trace formula.** Its scattering term has the wrong sign for an upper bound
   (hand derivation, unverified).
+- **WCS: slice lemma alone for k = p^a q^b (#68).** Its divisibility constraints are satisfiable
+  in at least one uncovered case (k = 12, (σ(1), σ(12)) = (4, 3)). For k = 12, (2, 3) the hand
+  check closes it using the singleton class of 7 ∈ (k/2, k]. (notes, A7.3)
+- **WCS: general form of A7.6 step 7 (slice of T_r) for 16r (#68).** A WCS of length 16 ending
+  with 1 can have 16 at position 15: (2, 3, …, 16, 1), as 17 is prime. So the slice of T_r alone
+  cannot exclude pos(k) = k − r; A7.7 uses parity counts on T_2, T_r, T_3, T_9 instead. (notes, A7.7)
+- **min-modulus MM3: distinct-element families with differences in D (#88).** These include
+  anchors, a second anchor and doubled weights. They are capped at 2^{n−1} because the same
+  argument applies in (ℤ/2)^{n−1} (notes A1). A new ingredient must fail for (ℤ/2)^{n−1}, for example
+  one using cyclicity such as |G[2]| ≤ 2. Even |G[2]| ≤ 4 with rank 2 cannot give Conjecture 1's bound: ℤ/2 × ℤ_M has a
+  valid n-family below it unless n is a power of 2 (notes A2′; A2′ conditional on
+  [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]).
+- **min-modulus MM4: 2-torsion on the anchor set (#23).** Adding the doubles 2(g_j − g_i) gives only
+  +O(n) (notes T2). Higher multiples 3(g_j − g_i), the doubled anchor set 2X, and the dyadic safe set
+  2^a D for even N (where 2D is not collision-free) all fail (notes, Attack on #23). Open lead: a
+  dyadic family of size c·2^{n−1} for odd groups (notes T3).
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test
   claims, not as a proof strategy.

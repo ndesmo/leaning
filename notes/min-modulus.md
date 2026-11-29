@@ -61,7 +61,7 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | Least order of an abelian group with a valid n-family: 4, 8, 16 (n = 3, 4, 5); next orders 6, 12, 24 | [numerical, exact exhaustive search over orders ≤ 31; Python], reviewed 2026-11-28; subfamily pruning [own argument, reviewed 2026-11-28 (reviewer-loop, PR #116)] | A3 |
 | No bound beating L4 found (negative result); the gap as stated | [own argument, unreviewed] | Attack on #88 |
 | T1: in a valid family, g_a − g_b = g_c − g_d only for equal or reversed 2-torsion pairs; so k := #{2g_i} ≥ max(n − \|G[2]\| + 1, ⌈n/\|G[2]\|⌉) | [own argument, reviewed 2026-11-28] | Attack on #23 |
-| T2: \|G\| ≥ 2^{n−1} + k − 1; so N ≥ 2^{n−1} + n − 1 (N odd), N ≥ 2^{n−1} + n − 2 (N even), and \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| | [own argument, reviewed 2026-11-28]; disjointness and count checked on all valid families in the groups listed, n = 3..5 [numerical, exact]; odd-N case coincides with the s66lem claim (L3, not re-checked) | Attack on #23 |
+| T2: \|G\| ≥ 2^{n−1} + k − 1; so N ≥ 2^{n−1} + n − 1 (N odd), N ≥ 2^{n−1} + n − 2 (N even), and \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| | [own argument, reviewed 2026-11-28 (single /review reviewer; re-derived by reviewer-loop, PR #130)]; odd-N case also claimed in L3 (s66lem, not re-checked); disjointness and count checked on all valid families in the groups listed, n = 3..5 [numerical, exact] | Attack on #23 |
 | T2 exceeds L4's claimed bound for 4 ≤ n ≤ 17 (all N) and is below it from n = 19 | [own argument, unreviewed], L4 not re-checked | Attack on #23 |
 | T3: for odd \|G\|, any F ⊆ L with F − F ⊆ {0} ∪ ⋃ 2^a D gives \|G\| ≥ \|F\|; largest such F in the boxes searched: 7, 15, 25 for n = 3, 4, 5 | [own argument, unreviewed]; [numerical, exact within each box] | Attack on #23 |
 | T4: for n = 3, 4, 5 no group with \|G[2]\| ≤ 2 of order below 6, 12, 28 has a valid n-family; least odd orders 7, 15, 31 | [numerical, exact exhaustive search; Python, not Lean] | Attack on #23 |
@@ -395,7 +395,7 @@ X ∩ Y ⊆ {0}, |X ∪ Y| = 2^{n−1} + k − 1 and k·|G[2]| ≥ n. All pass. 
 N ≥ 2^{n−1} + t_n, t_n = 2^{n−1}/(72(n−1)√((n−1) ln n)). T2 is strictly larger for 4 ≤ n ≤ 17
 (t_17 ≈ 8.5 < 15), equal for even N at n = 3 and n = 18 (⌈t_18⌉ = 16), larger for odd N there,
 and smaller from n = 19 on (t_19 ≈ 27.8 > 18). Since n ≤ 8 is settled numerically (N4; [Fon26] §7
-for n ≤ 7), T2 adds information beyond L4 for 9 ≤ n ≤ 18, and beyond the s66lem claim only for even N, and only O(n). [own argument, unreviewed]
+for n ≤ 7), T2 adds information beyond L4 for 9 ≤ n ≤ 17, and n = 18 for odd N, and beyond the s66lem claim only for even N, and only O(n). [own argument, unreviewed]
 
 **T3 (odd-order groups: dyadic distinct values; a lead).** If |G| is odd, doubling is injective on
 G, so Σ c_i g_i ≠ 0 for every c ∈ 2^a D (a ≥ 0) and every valid family. Hence any F ⊆ L with
@@ -559,6 +559,16 @@ method; Inal's paper (not accessed).
   - R8 (S ⊆ T membership in D): fixed; now S ⊆ T and T ≠ ∅.
   - R9 (label [arithmetic], MM4 cell label): fixed; [own argument, unreviewed]; MM4 cell split into reviewed label and numerical check.
   - R10 (Outcome label placement): fixed; label now right after the Outcome statement.
+- **2026-11-29, reviewer-loop on PR #130** (sha b58ea22; no blocking findings; the reviewer
+  re-derived T1, the Count and T2 by hand and reran `torsion.py`).
+  - F1 (the "reviewed" label rests on one /review reviewer, not two): fixed; recorded here that the
+    /review pass above was single-reviewer and that the reviewer-loop on PR #130 independently
+    re-derived T1 and T2, and the T2 row now says so.
+  - F2 (odd-N case of T2 is also claimed in L3, so a bare `[own argument]` overstates novelty):
+    fixed; T2 row now reads "odd-N case also claimed in L3 (s66lem, not re-checked)" next to the
+    label, and the PR body headline marks the odd-N bound "(odd N: as claimed in L3)".
+  - F3 (Comparison: "9 ≤ n ≤ 18" but at n = 18 T2 only equals L4 for even N): fixed; now
+    "9 ≤ n ≤ 17, and n = 18 for odd N".
 
 ## Log
 
@@ -593,3 +603,4 @@ method; Inal's paper (not accessed).
   odd groups) and T4 (least orders for |G[2]| ≤ 2: 6, 12, 28; odd 7, 15, 31), script
   `search/min-modulus/torsion.py`. New conjecture: odd |G| needs |G| ≥ 2^n − 1. Gap refined.
 - **2026-11-28.** /review of Attack on #23 (one fresh reviewer): no mathematical error, 10 wording findings, all fixed
+- **2026-11-29.** Answered reviewer-loop findings F1–F3 on PR #130 (labels and one range; no mathematical change).

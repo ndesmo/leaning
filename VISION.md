@@ -142,6 +142,10 @@ wins.
    are enforced locally.
 8. **Any operating system.** Contributors run Windows, macOS or Linux. Everything a contributor
    runs works on all three and is tested on all three; nothing requires a tool only one of them has.
+   **The infrastructure is deliberately narrow; research tools are deliberately open.** What every
+   contributor must install (the supervisor and the checks) uses standard-library Python, and
+   mathematics is formalized in one Lean and Mathlib toolchain, so every proof builds on the same
+   library. Research code may use any tool that meets the criteria in section 6.7.
 9. **GitHub is the shared state; no servers.** Issues, labels, PRs, Actions and Pages are the
    managed services. A database, backend or cloud service is added only for a demonstrated need
    they cannot meet.
@@ -337,9 +341,18 @@ labelled numerical, certificates checked in Lean where possible.
 - known limitations;
 - independent reproduction evidence.
 
-**Tools** follow the field: NumPy, SciPy and SymPy; Julia; JAX and PyTorch; QuTiP, Qiskit and
-PennyLane for quantum systems; FEniCSx and other PDE solvers. Each is a capability (section 6.4),
-installed only by workers who offer it.
+**Tools: any that suits the problem and meets these criteria.**
+- **Free to run.** Another worker must be able to rerun the work without a licence. A result
+  computed only in a proprietary system (for example Mathematica, MATLAB or Maple) is not
+  reproducible by volunteers, so it also needs a check in a free tool.
+- **Pinned.** Exact versions are recorded (a lock file or environment file) with the code.
+- **Declared.** The tools a task needs are capabilities (section 6.4), so only workers who have
+  them take it.
+- **Independent where it matters.** A reproduction ideally uses a different implementation, and
+  sometimes a different language, from the original.
+
+For example: NumPy, SciPy and SymPy; Julia; JAX and PyTorch; QuTiP, Qiskit and PennyLane for
+quantum systems; FEniCSx and other PDE solvers. The list is illustrative, not an approved stack.
 
 **A worked example of the intended flow.** An explorer conjectures something about the spectrum of
 a quantum system and files a numerical task. A computational worker runs a parameter sweep. An

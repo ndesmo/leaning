@@ -239,6 +239,20 @@ def parse_budgets(spec: str, base: dict) -> dict:
     return out
 
 
+def scheduled_resume(saved: dict, now: dt.datetime) -> dt.datetime | None:
+    """When a restarted supervisor should first run a role, from the state the last supervisor
+    saved: its next pass after a finished one, or the reset after a usage limit, if still to come.
+    None means run now: a role that was running (an orphan pass is waited for separately), failed,
+    was paused at its daily cap (re-checked against the caps this supervisor was started with), or
+    has no saved schedule."""
+    key = {"ok": "next", "pass-budget-hit": "next", "usage-limit": "resumes"}.get(saved.get("status"))
+    try:
+        when = dt.datetime.fromisoformat(saved[key]) if key and saved.get(key) else None
+    except ValueError:
+        return None
+    return when if when and when > now else None
+
+
 def is_orphan_pass(command_line: str, role: str) -> bool:
     """True if a process command line is a supervisor-started pass of this role."""
     return f"/{role}-loop [supervisor]" in (command_line or "")
@@ -483,6 +497,15 @@ class Supervisor:
 
     def worker(self, role: str) -> None:
         failures = 0
+        path = LOGS / "state.json"
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8")).get(role, {}) if path.exists() else {}
+        except (OSError, ValueError):
+            saved = {}
+        resume = scheduled_resume(saved, dt.datetime.now())
+        if resume:   # a restart keeps the schedule rather than running every role at once
+            log(f"{role}: keeping its schedule; next pass {resume:%H:%M}")
+            self.wait_until(role, resume)
         while not self.stop.is_set():
             midnight = dt.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
             today = spent(load_records(LOGS), role, midnight)

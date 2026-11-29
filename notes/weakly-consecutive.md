@@ -68,8 +68,8 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Conjecture 5.2 holds for k = 2^b·r, r an odd prime with r ≡ 2 (mod 3), b ≥ 1 (new for b ≥ 4, r < 2^b: 80, 160, 176, 320, 352, …) | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124) | Attack ideas, A7.7 (i) |
 | Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_48_112_208`, combined `conjecture_5_2_sixteen_mul` (#124) | Attack ideas, A7.7 (ii), Corollary |
 | Class propagation from T_2 = odd positions, T_r = multiples of r, σ(k) = r alone leaves no WCS for every k = 2^b·r, r < 2^b, k ≤ 1100 (29 values, incl. 96, 224, 416); every case of A7.6 steps 1–5 for 16r (r < 16) and 32r (r < 32) dies the same way | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_16r_cert.py`, modes `weak`, `prop`) | Attack ideas, A7.7 |
-| Conjecture 5.2 holds for k = 32r, r ∈ {3, 7, 13, 19, 31} (k = 96, 224, 416, 608, 992) | [own argument, unreviewed] | Attack ideas, A7.8 |
-| Conjecture 5.2 holds for every k = 32r, r an odd prime (A7.8 with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37) | [own argument, unreviewed] (+ A7.7 (i), [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124); A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.8, Corollary |
+| Conjecture 5.2 holds for k = 32r, r ∈ {3, 7, 13, 19, 31} (k = 96, 224, 416, 608, 992) | [Lean] `WeaklyConsecutive32R.conjecture_5_2_32r` (#142) | Attack ideas, A7.8 |
+| Conjecture 5.2 holds for every k = 32r, r an odd prime (A7.8 with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37) | [Lean] `WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul` (#142) | Attack ideas, A7.8, Corollary |
 | The hand certificates of A7.8 (candidate lists, hit and count witnesses) are arithmetically correct | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_32r_cert.py`) | Attack ideas, A7.8 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
@@ -744,7 +744,9 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       uniform form of the parity step along the chain T_3 ⊇ T_9 ⊇ T_27 ⊇ … (where step 2's
       counts first fail). Odd s (27r with 3 ∣ r − 1, r < 27: 189, 351, 513), A7.3 (a) and the
       b = 2 exceptions (e.g. 26533) are not touched.
-  - **A7.8. k = 32r for r ∈ {3, 7, 13, 19, 31}, and every k = 32r (2026-11-29, #68).** [own argument, unreviewed]
+  - **A7.8. k = 32r for r ∈ {3, 7, 13, 19, 31}, and every k = 32r (2026-11-29, #68).** [Lean]
+    `WeaklyConsecutive32R.conjecture_5_2_32r` and, for the Corollary,
+    `conjecture_5_2_thirty_two_mul` (#142).
     *Let k = 32r with r ∈ {3, 7, 13, 19, 31}. Every WCS of length k has σ(1) = 1 or σ(k) = 1.
     Hence, with A7.7 (i) for r ∈ {5, 11, 17, 23, 29} (the odd primes r < 32 with r ≡ 2 (mod 3))
     and A7.6 (i) for r ≥ 37 (r > 32 = 2^5), Conjecture 5.2 holds for every k = 32r, r an odd
@@ -827,9 +829,9 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
          No candidate: contradiction. ∎
     - *Corollary.* Conjecture 5.2 holds for every k = 32r, r an odd prime: r ≥ 37 by A7.6 (i)
       (r > 32 = 2^5), r ∈ {5, 11, 17, 23, 29} by A7.7 (i) (b = 5), r ∈ {3, 7, 13, 19, 31} by
-      A7.8. [own argument, unreviewed] (+ A7.7 (i) [Lean]
-      `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124), A7.6 (i) [Lean]
-      `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).)
+      A7.8. [Lean] `WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul` (#142), which uses
+      A7.7 (i) `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124) and A7.6 (i)
+      `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).
     - *Edge cases audited.* Every modulus Q whose least element is located (3, 9, 27, 81, 5, 25,
       7) is ≤ k, so A6.0 (a) and the window apply and T_Q ≠ ∅. The moduli of count witnesses
       (15, 50, 54, 117, 126, 162, 234, 279, 342, 558) are used only through |T_n| = ⌊k/n⌋
@@ -1351,3 +1353,11 @@ Reviewer loop on bada365 (2026-11-29, PR #143): no blocking findings, one FIX.
 - 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
 - 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).
 - 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.
+- 2026-11-29: Lean for A7.8 (#142): `halfline_lt/Proofs/WeaklyConsecutive32R.lean` proves
+  `conjecture_5_2_32r` (k = 32r, r ∈ {3, 7, 13, 19, 31}) and the Corollary
+  `conjecture_5_2_thirty_two_mul` (every k = 32r, r an odd prime); `check.ps1` CLEAN (10
+  theorems, standard axioms only). Same route as the A7.7 Lean: each T_Q is the class of the
+  position of the value Q (window and nesting give the candidates); a hit witness is kept as in
+  the notes, and each count witness is replaced by the least point j of the intersection, which
+  lies in T_M with j ≤ k mod M, against the window lemma (63 for 224; 39, 117, 15, 51, 9 for 416;
+  171 for 608; 93, 279, 23 for 992; 27 for 96). A7.8 and its Corollary are now [Lean].

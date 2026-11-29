@@ -508,6 +508,10 @@ No Lean or claim label changed (the chip change in 2 removes an under-label of a
 
 No mathematical content, Lean or claim label changed.
 
+### 2026-11-28: reviewer-loop comments on PR #102 (sha 758143e and 20f121a), no findings
+
+Both rounds found nothing: the first confirmed the a6aaf6a fix, the second covered only a merge of `origin/main`. The page's Review line said "not yet been reviewed" after this; corrected under #117.
+
 ## Log
 
 - **2026-11-26.** Literature stage (issue #22, branch `agent/central-2adic-literature`). Re-checked
@@ -554,3 +558,4 @@ No mathematical content, Lean or claim label changed.
 - 2026-11-27: `/review` of the page (two fresh reviewers): no mathematical error, 11 wording findings, all fixed (Review).
 - 2026-11-28: answered the reviewer-loop comment on PR #102: 1 FIX and 7 MINOR, all fixed on the page (Review).
 - 2026-11-28: answered the second reviewer-loop comment on PR #102: 1 MINOR, fixed (Review).
+- 2026-11-28: page Review line updated to record the page reviews (#117).

@@ -105,7 +105,8 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   s for 2, plus T_m = multiples of m for m ∣ k + 1). Remaining gap: A7.3 (a) (36, 72, 100),
   r·s^b with b ≥ 3 (24, 40, 48, 56, 80, 88, 96), and b = 2 exceptions such as 26533 = 13²·157.
 - Attack stage 2026-11-28 (#68): Conjecture 5.2 for k = s^b·r whenever r > s^b, and for
-  k = 24, 40, 56, hence for every k = 8r, r an odd prime (own argument, unreviewed; notes A7.6:
+  k = 24, 40, 56, hence for every k = 8r, r an odd prime ([Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_24_40_56`,
+  `conjecture_5_2_eight_mul` in `WeaklyConsecutiveSBR.lean` (#119); page reviewed (#153); notes A7.6:
   the slice of T_{s^b} has prime length r, so by A6.3 it ends in s^b and k, and T_r = multiples
   of r then forces r ≤ s^b). Remaining gap: A7.3 (a) (36, 72, 100), r·s^b with s ∣ r − 1, b ≥ 3,
   r < s^b, k ≠ 8r (48, 80, 96), and b = 2 exceptions such as 26533. Not generalized: A7.6's

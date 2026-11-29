@@ -47,7 +47,7 @@ this folder.
 |---|---|---|
 | `python table1_check.py` | `84 Table 1 rows checked, 0 mismatches`, then one line for each example: initial values, k, p, m, `True` (certified), the first preperiod entries | about 50 s |
 | `python family.py [D]` | for 3 ≤ d ≤ D (default 60), a line `d=… k,p,m=(…) cert=True K=… conj=DIFF (d+3, d, 8d−1)`, then the preperiod entries, one period of entries, and their residues mod m. The saved output is `family_out.txt` | about 1 s |
-| `python pattern_check.py 400` | one line: `d = 6..400: description and (k,p,m) = (d+3, d, 8d-3), K = 4d-1 hold, Lemma-7-certified; failures: []` | over 15 min (`pattern_check.py 200` takes about 2.5 min) |
+| `python pattern_check.py 400` | one line: `d = 6..400: description and (k,p,m) = (d+3, d, 8d-3), K = 4d-1 hold, Lemma-7-certified; failures: []` | about 12 min (`pattern_check.py 200` takes about 2.5 min) |
 | `python conj4prime_check.py` | `bad 0`. This is an independent check of the proof's steps for 6 ≤ d ≤ 60. The proof does not depend on it | about 1 s |
 | `python naive_check.py 6 10` | for each d given, the first 5d + 10 terms from a direct triple-sum test, and the set of s_{n+d} − s_n for n > d + 3 (`[45]` for d = 6, `[77]` for d = 10, i.e. 8d − 3) | under 1 s |
 

@@ -923,15 +923,17 @@ theorem conjecture_5_2_sixteen_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk 
         all its conditions. The open cases (all with \(k &gt; 16\);
         \(k = 12\) is settled by Theorem 8) are (a) \(k = p^a q^b\)
         with \(a, b \ge 2\) (36, 72, 100, …); (b) \(k = r \cdot s^b\) with
-        \(b \ge 3\), \(s \mid r - 1\), \(r &lt; s^b\), \(k \ne 8r, 16r\), and not \(s = 2\) with \(r \equiv 2 \pmod 3\)
-        (\(96 = 3 \cdot 2^5\), \(189 = 7 \cdot 3^3\), \(192 = 3 \cdot 2^6\), \(224 = 7 \cdot 2^5\), 351, 384, 416, 448, …;
-        for \(s = 2\) these are the \(2^b \cdot r\) with \(b \ge 5\), \(r &lt; 2^b\) and \(r = 3\) or \(r \equiv 1 \pmod 3\), where
+        \(b \ge 3\), \(s \mid r - 1\), \(r &lt; s^b\), \(k \ne 8r, 16r, 32r\), and not \(s = 2\) with \(r \equiv 2 \pmod 3\)
+        (\(189 = 7 \cdot 3^3\), \(192 = 3 \cdot 2^6\), 351, 384, 448, …;
+        for \(s = 2\) these are the \(2^b \cdot r\) with \(b \ge 6\), \(r &lt; 2^b\) and \(r = 3\) or \(r \equiv 1 \pmod 3\), where
         steps 4–5 of Theorem 12 do not apply, and for odd \(s\) steps 1–5 of Theorem 11 leave cases with
         \(r \mid \operatorname{pos}(k)\): see the notes, A7.6 and A7.7); and (c)
         \(k = s^2 \cdot r\) with \(s \mid r - 1\) and \(r \mid s^2 - s + 1\), other than
         12, 63 and 2107. The smallest case of (c) is \(26533 = 13^2 \cdot 157\), where the argument of step 5 of Theorem 9 does not apply: no
         divisor \(m\) of \(k + 1\) with \(m \cdot s^2 &gt; k\) has a multiple in \([k]\) that is
-        \(\equiv 1 - s \pmod{s^2}\). The \(k \le 100\) with two distinct prime factors that remain open are 36, 72, 96 and 100.
+        \(\equiv 1 - s \pmod{s^2}\). Every \(k = 32r\) with \(r\) an odd prime (so 96, 224, 416, …) is excluded from (b) because it is proved in Lean,
+        <code>WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul</code> (#154); its proof is not yet on this page (#147).
+        The \(k \le 100\) with two distinct prime factors not covered by these results are 36, 72 and 100.
         <span class="evidence"><span class="ev std">Own argument, unreviewed</span> the \(k = 12\) example ·
           <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9, 11 and 12)</span></li>
       <li><b>Three or more distinct prime factors.</b> No case is proved for \(k &gt; 16\) (the smallest such

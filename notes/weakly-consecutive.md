@@ -1309,6 +1309,16 @@ Findings and responses:
 7. (maths, nit) Step 2 could note that every use has m ≤ k. Rebutted: step 2 already assumes
    m ∈ [k], and the reviewer confirmed every use (3r with b ≥ 2, 3, 9) satisfies it.
 
+### 2026-11-29: reviewer-loop on PR #160 (sha d7521de)
+
+1. BLOCKER: "What remains open" listed 96, 224 and 416 in (b) and said the open k ≤ 100 with two
+   distinct prime factors are 36, 72, 96 and 100, but #154 (merged, and merged into this branch)
+   proves every k = 32r, r an odd prime, in Lean (`WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul`).
+   Fixed: (b) now excludes k = 32r (k ≠ 8r, 16r, 32r; for s = 2, b ≥ 6), its examples are 189,
+   192, 351, 384, 448, …, a sentence names the Lean theorem (#154) and says its page entry is
+   pending (#147), and the k ≤ 100 list is 36, 72 and 100. The PR body's "Still open" paragraph
+   is updated.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1456,3 +1466,4 @@ Findings and responses:
   the notes, and each count witness is replaced by the least point j of the intersection, which
   lies in T_M with j ≤ k mod M, against the window lemma (63 for 224; 39, 117, 15, 51, 9 for 416;
   171 for 608; 93, 279, 23 for 992; 27 for 96). A7.8 and its Corollary are now [Lean].
+- 2026-11-29: reviewer-loop on PR #160: open list (b) and the k ≤ 100 list now exclude k = 32r, proved in Lean in #154 (open k ≤ 100: 36, 72, 100).

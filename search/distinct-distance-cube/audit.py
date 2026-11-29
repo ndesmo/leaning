@@ -8,7 +8,8 @@ def check(pts):
     n = len(pts[0]); assert all(len(p) == n and set(p) <= set('01') for p in pts)
     assert len(set(pts)) == len(pts)
     ds = [ham(x, y) for x, y in itertools.combinations(pts, 2)]
-    return n, len(set(ds)) == len(ds), sorted(ds) == list(range(1, len(ds) + 1))
+    # perfect: distances exactly 1..C(m,2) AND n = C(m,2) (constant coordinates would otherwise pad n)
+    return n, len(set(ds)) == len(ds), sorted(ds) == list(range(1, len(ds) + 1)) and n == len(ds)
 def groups(path):  # maximal runs of lines that are pure bit strings
     g = []
     for line in open(path):

@@ -36,4 +36,5 @@ With the trivial N(m) >= C(m,2):  N(m) = (1/2 + o(1)) m^2.  Equivalently the lar
 
 Literature status: Step 1 is standard (C_{2k} is an isometric subgraph of Q_k); Bose-Chowla and
 Ruzsa sets are standard; the combination is short enough that it may well be known/folklore, but
-it is not in arXiv:2510.10869 (checked: no cycles, no modular Sidon sets there).  No wider search done.
+it is not in arXiv:2510.10869 (checked: no cycles, no modular Sidon sets there; this rests on a
+WebFetch reading of the HTML v1, not checked against the PDF).  No wider search done.

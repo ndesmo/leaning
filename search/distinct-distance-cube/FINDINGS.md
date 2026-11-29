@@ -1,7 +1,8 @@
 # Distinct Hamming distances in the cube: findings of pass 1 (issue #170)
 
 N(m) := the least n such that {0,1}^n contains m points whose C(m,2) pairwise Hamming distances
-are all distinct. A set is *perfect* if its distances are exactly 1, …, C(m,2).
+are all distinct. A set is *perfect* if n = C(m,2) and its distances are exactly 1, …, C(m,2)
+(the condition on n matters: constant coordinates can be added to any set).
 Prior work: such sets are the *rainbow sets* of Brukhim–Bruner–Raz, arXiv:2510.10869, whose
 Theorem 5 gives rainbow sets of size (1/√2 − ε)√n in F_2^n [preprint: BBR25, Thm 5; transcribed
 from HTML v1, not checked against the PDF].
@@ -75,7 +76,7 @@ even and m − 2 when n is odd].
 
 Remarks: both ingredients are classical and the combination may be folklore; a wider literature
 search has not been done. The method gives n ≥ C(m,2) + 1 always (a Sidon set mod M avoids the
-difference M/2), so it never gives perfect sets.
+difference M/2), so it never attains n = C(m,2).
 
 ## Open
 

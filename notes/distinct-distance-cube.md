@@ -9,16 +9,17 @@ Labels: [Lean], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref], [numer
 ## Statement
 
 For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m points whose C(m,2) pairwise
-Hamming distances are all distinct. Equivalently, the least total weight n = Σ c_S of nonnegative
+Hamming distances are all distinct. Equivalently (for m ≥ 3; for m = 2 add "nonzero"), the least total weight n = Σ c_S of nonnegative
 integer weights c_S on the cuts S | S^c of [m] whose cut semimetric Σ c_S δ_S has C(m,2) distinct
-values. A set is **perfect** if its distances are exactly 1, …, C(m,2) (then n = C(m,2)).
+values. A set is **perfect** if n = C(m,2) and its distances are exactly 1, …, C(m,2) (the condition on n
+is needed: constant coordinates can be added to any set).
 
-- **Trivial bound:** N(m) ≥ C(m,2), since the distances are distinct values in {1..n}.
+- **Trivial bound** [own argument, elementary]: N(m) ≥ C(m,2), since the distances are distinct values in {1..n}.
 - **Parity bound L(m)** [own argument, unreviewed; elementary]: split the points by weight parity
   into classes of sizes a + b = m. Cross distances are odd, within-class distances even, so
   ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. L(m) is the least n ≥ C(m,2) for which some a + b = m
   satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10.
-- **Golomb bound:** N(m) ≤ G(m) (thermometer codes of an optimal Golomb ruler).
+- **Golomb bound** [own argument, elementary]: N(m) ≤ G(m) (thermometer codes of an optimal Golomb ruler).
 - **Perfect sets need m = k² or k² + 2** [own argument, unreviewed]: n = C(m,2) forces
   ab = ⌈n/2⌉ with a + b = m, i.e. (a − b)² = m (n even) or m − 2 (n odd).
 

@@ -99,7 +99,8 @@ That is the whole iteration. Go to step 5.
 - **Boredom.** One problem must not take all the work while other approved problems wait. Run
   `python tools/boredom.py author --worker <me>`. It scores how tired you are of each approved
   problem from your own recent PRs (each unit adds to it, a unit that yielded nothing adds more,
-  and it fades with time away) and marks a problem `BORED` at the threshold. Within a priority:
+  and it fades with time away). A problem is `BORED` when the score reaches the threshold, or when
+  your last three PRs on it yielded nothing; a few days' rest clears either. Within a priority:
   1. group 1 units (finishing a proved result) come first, bored or not;
   2. then group 2 and 3 units of problems that are not `BORED`, in the order above;
   3. then `BORED` problems, least bored first.

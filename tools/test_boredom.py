@@ -45,7 +45,14 @@ class Score(unittest.TestCase):
 
     def test_dry_run_order_is_by_time(self):
         units = [(NOW, False), (days_ago(3), True), (days_ago(1), False), (days_ago(2), False)]
-        self.assertTrue(b.dry_run(units))
+        self.assertTrue(b.dry_run(units, NOW))
+
+    def test_rest_clears_a_dry_run(self):
+        old = [(days_ago(d), False) for d in (62, 61, 60)]
+        self.assertFalse(b.is_bored(old, "author", NOW))
+        recent = [(days_ago(d), False) for d in (6, 5, 4)]
+        self.assertTrue(b.dry_run(recent, NOW))
+        self.assertFalse(b.dry_run(recent, NOW + dt.timedelta(days=2)))
 
 
 class Records(unittest.TestCase):

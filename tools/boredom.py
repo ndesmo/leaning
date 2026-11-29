@@ -14,7 +14,8 @@ new, less for one that did (productive work stays interesting for longer, but no
 unit's weight halves every HALF_LIFE_DAYS, so a target becomes interesting again after a rest. A
 target never worked on has boredom 0, so it is the most interesting by default. At BORED or above
 the target is "bored": the role's rules then prefer anything else of the same or higher priority.
-DRY_RUN units in a row that yielded nothing also make it bored, however the score has decayed.
+DRY_RUN units in a row that yielded nothing also make it bored, however the score has decayed, while
+the latest of them is under HALF_LIFE_DAYS old: rest clears boredom of either kind.
 
 Yield is read from a line `Yield: yes` or `Yield: no` (in a pull request body, or in a journal
 entry). Older records without the line count as yes if merged or still open, and no if closed
@@ -33,7 +34,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 HALF_LIFE_DAYS = 5.0
 BORED = 3.0
-DRY_RUN = 3                         # this many dry units in a row is BORED, whatever the score
+DRY_RUN = 3                         # this many recent dry units in a row is BORED, whatever the score
 # A unit that yielded something new weighs less. The explorer's depth is valued more than the
 # author's, so its productive passes tire it more slowly.
 YIELD_WEIGHT = {"author": 0.6, "explorer": 0.3}
@@ -61,14 +62,16 @@ def score(units: list[tuple[dt.datetime, bool]], role: str, now: dt.datetime) ->
     return round(total, 2)
 
 
-def dry_run(units: list[tuple[dt.datetime, bool]]) -> bool:
-    """True if the latest DRY_RUN units, in time order, all yielded nothing."""
-    last = [y for _, y in sorted(units, key=lambda u: u[0])][-DRY_RUN:]
-    return len(last) == DRY_RUN and not any(last)
+def dry_run(units: list[tuple[dt.datetime, bool]], now: dt.datetime) -> bool:
+    """True if the latest DRY_RUN units, in time order, all yielded nothing, and the latest of them
+    is under HALF_LIFE_DAYS old (so a rest clears it)."""
+    last = sorted(units, key=lambda u: u[0])[-DRY_RUN:]
+    return (len(last) == DRY_RUN and not any(y for _, y in last)
+            and (now - last[-1][0]).total_seconds() < HALF_LIFE_DAYS * 86400)
 
 
 def is_bored(units: list[tuple[dt.datetime, bool]], role: str, now: dt.datetime) -> bool:
-    return score(units, role, now) >= BORED or dry_run(units)
+    return score(units, role, now) >= BORED or dry_run(units, now)
 
 
 def parse_yield(text: str) -> bool | None:

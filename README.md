@@ -101,6 +101,11 @@ Five agents work in separate git worktrees, and only the owner merges. To run th
 Searches may use any tool. A claim needs an independently checked certificate, ideally checked
 in Lean.
 
+**Boredom.** `tools/boredom.py` computes, from the public record, how tired a worker is of each
+problem: every unit of work adds to it (a unit that yielded nothing adds more), and it fades with
+time away. At the threshold a problem is `BORED`, and the author and explorer move to something
+else. A model cannot see its own rut, so the number comes from code; `agents.py status` shows it.
+
 ### Supervisor (Windows, macOS, Linux)
 
 `tools/agents.py` (Python 3.9+, standard library only) runs each agent pass as a fresh,
@@ -115,6 +120,7 @@ python tools/agents.py status          # last pass, next pass, open pull request
 python tools/agents.py usage           # passes, tokens and estimated cost per role
 python tools/agents.py once reviewer   # a single pass, for testing
 python tools/agents.py board-sync      # bring the project board in step with GitHub
+python tools/boredom.py author --worker <login>   # how tired the author is of each problem
 python tools/agents.py teardown        # remove the worktrees; refuses if work would be lost
 ```
 

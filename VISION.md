@@ -289,7 +289,9 @@ capabilities. A worker only claims tasks it can do.
 checkable certificates, and keeps a research journal. Each pass starts by imagining untried
 angles and names each strategy's kind. The prospector goes somewhere new every pass: a script
 draws an area the project has not explored, weighted by how well claims there can be checked,
-and one draw in three asks for a bridge between two areas.
+and one draw in three asks for a bridge between two areas. Simulated boredom
+(`tools/boredom.py`) moves the author and the explorer off a problem they have worked too long:
+it rises with each unit of work, faster for units that yield nothing, and fades with time away.
 
 **Preserve this as a defining feature, and extend it.**
 - Encourage the explorer to look for unexpected connections, import methods from other fields,

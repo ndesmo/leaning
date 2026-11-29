@@ -214,10 +214,10 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2–N3 |
-| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | open [conjecture]; holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Statement, N3 |
+| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (SP4) | notes, N2–N3, Proof of Conjecture 4′ |
+| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | proved for all d ≥ 6 [own argument, reviewed 2026-11-29] (/attack 2026-11-29, #174); also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Proof of Conjecture 4′, N3 |
 | SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2 |
-| SP4 | Block-induction proof of SP2 for all d ≥ 6 (blocks of length 8d − 3, modelled on Theorem 19) | open, next (attack) unit | notes, Next target |
+| SP4 (#174) | Proof of SP2 for all d ≥ 6 (residue bound for survival, one-summand covers for exclusion; planned as block induction) | done 2026-11-29 [own argument, reviewed 2026-11-29]. Survival: every 3-sum of the conjectured set has residue sum in [3d − 2, 10d − 6], so it is never ≡ [2d − 2, 3d − 3] mod 8d − 3. Exclusion: one summand in the surviving interval of the same block plus a pair from the first block; d ≥ 6 is used only in the first block. Consequence: Conjecture 4 as stated (8d − 1) is false for every d ≥ 6 [own argument, reviewed 2026-11-29]. Next: citations, Lean, page | notes, Proof of Conjecture 4′ |
 
 ### smooth-colouring: open (P11, #31, moonshot)
 

@@ -31,7 +31,7 @@ Scores are 0–2:
 | P1 | Weakly consecutive sequences start or end with 1 | combinatorics | 2 | 2 | 2 | 1 | taken (#21) |
 | P2 | 2-adic valuation of central coefficients of (1+x+…+x¹⁵)ⁿ (OEIS A402341) | number theory | 1 | 2 | 2 | 1 | taken (#22) |
 | P3 | Minimum modulus for valid residue sets (Fonollosa) | additive combinatorics | 2 | 2 | 2 | 1 | taken (#23) |
-| P4 | Periodicity of 3-sumfree sequences S₁,d−1,2d−1 | combinatorial number theory | 1 | 2 | 2 | 1 | candidate (#24) |
+| P4 | Periodicity of 3-sumfree sequences S₁,d−1,2d−1 | combinatorial number theory | 1 | 2 | 2 | 1 | taken (#24) |
 | P5 | Order reciprocity of prime pairs, case (3,3) | number theory | 1 | 2 | 1 | 1 | candidate (#25) |
 | P6 | Centered maximal function: Var(Mf) bound, small discrete cases | real analysis | 2 | 1 | 1 | 2 | candidate (#26) |
 | P7 | Intersecting families of triangulations (Kalai), 10-gon | combinatorics | 1 | 1 | 1 | 2 | candidate (#27) |
@@ -102,7 +102,7 @@ group.
   Lean on 2026-11-27 (Sun16z/min-modulus-gap). For n = 8 the threshold is 248, not 252.
 
 ### P4. Periodicity of the 3-sumfree sequences S₁,d−1,2d−1
-- **Source:** van Berkel, Bosma, "On t-sumfree sequences", arXiv:2609.16843 (v1 15 Sep 2026).
+- **Source:** van Berkel, Bosma, "On t-sumfree sequences", arXiv:2609.16843 (v1 15 Sep 2026; Conjecture 4 is in v2, 11 Nov 2026).
 - **Statement (verbatim):** "Conjecture 4. For every d≥3 the 3-sumfree sequence S_{1,d−1,2d−1} is
   ultimately periodic, and, with the exception of d=3 or d=5, the preperiod length is d+3 and the
   period length is d modulo 8d−1."
@@ -112,7 +112,11 @@ group.
   is correct, we have not written down a full proof". Theorem 19 proves a similar family by block
   induction.
 - **First target:** write out the block-induction proof modelled on Theorem 19, after reading the
-  residue pattern mod 8d−1 from data.
+  residue pattern mod 8d−3 from data (the printed 8d−1 is not the modulus; see notes N3).
+- **Status:** taken (#24), slug `sumfree-periodic`. Openness re-checked 2026-11-29; notes in
+  [notes/sumfree-periodic.md](notes/sumfree-periodic.md). Conjecture 4 is in v2 (11 Nov 2026), not
+  v1. As stated it fails numerically: for 6 ≤ d ≤ 400 the modulus is 8d − 3, not 8d − 1, and d = 4
+  is also exceptional (likely a misprint); the target is the corrected statement.
 - **Risks:** the authors may post the proof first. The result is modest.
 
 ### P5. Order reciprocity of prime pairs, case (3,3)

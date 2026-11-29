@@ -1,0 +1,235 @@
+# NOTES: periodicity of the 3-sumfree sequences S_{1,d−1,2d−1} (van Berkel–Bosma, Conjecture 4)
+
+Problem P4 of `PROBLEMS.md`, issue #24. Slug `sumfree-periodic`.
+
+Labels: [Lean], [Lean | hyp: …], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref],
+[numerical ± err], [conjecture], [own argument, unreviewed]. See `.claude/skills/prove/SKILL.md`.
+
+Reference: **[vBB26]** Daan van Berkel, Wieb Bosma, "On t-sumfree sequences", arXiv:2609.16843,
+v1 15 Sep 2026 (17 KB), **v2 11 Nov 2026** (41 KB, 41 pages, 3 tables; dated "November 13,
+2026" in the PDF), math.NT, unrefereed. https://arxiv.org/abs/2609.16843 (read: abs page; full
+text of the v2 and v1 PDFs, extracted with `pdftotext`).
+
+**Version note.** Conjecture 4 is in **v2 only**. In v1 the family was (erroneously, per v2)
+inside Theorem 3 ("every g ≥ max(f + 1, d − 1)"), and v1's Conjecture 4 is the folklore
+conjecture (v2's Conjecture 5). `PROBLEMS.md` cites "v1 15 Sep 2026"; the statement it quotes
+is v2's. Theorem numbers below are v2's (v2 Theorem 19 = v1 Theorem 18; v2 Theorem 20 = v1
+Theorem 19).
+
+## Statement
+
+**Target, Conjecture 4 of [vBB26] v2 (§1), verbatim:** "Conjecture 4. For every d ≥ 3 the
+3-sumfree sequence S1,d−1,2d−1 is ultimately periodic, and, with the exception of d = 3 or d = 5,
+the preperiod length is d + 3 and the period length is d modulo 8d − 1." [conjecture]
+[preprint: vBB26 v2, Conj. 4]
+
+**Finding (N2, N3): the statement as written is false; the modulus is 8d − 3.** For every
+6 ≤ d ≤ 400 the sequence is ultimately periodic with preperiod length d + 3 and period length d,
+but the minimal modulus (period of the characteristic sequence) is **8d − 3**, not 8d − 1. Every
+period of C is a multiple of the minimal one, and 8d − 3 ∤ 8d − 1, so S is not periodic modulo
+8d − 1 in the paper's sense for any of these d. Also d = 4 is a further exception (period length
+3, modulus 27), besides d = 3 and d = 5. [numerical, exact; certified per d by
+[preprint: vBB26, Lemma 7]] This is most likely a misprint in the conjecture (the authors say
+they "have not written down a full proof"); not yet reported to the authors.
+
+**Corrected target (Conjecture 4′, ours from data):** for every d ≥ 6,
+
+  z ∈ S_{1,d−1,2d−1}  ⟺  z ∈ {1, d − 1, 3d − 2, 4d − 1}, or z ≥ 2d − 1 and
+                          z mod (8d − 3) ∈ {2d − 2, 2d − 1, …, 3d − 3}.
+
+In particular S is ultimately periodic modulo 8d − 3 with preperiod length d + 3 and period
+length d; and for d = 3, 4, 5, (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104).
+[conjecture]; holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] (N3)
+
+This mirrors the form of [vBB26] Theorem 19 (L4).
+
+## Setting
+
+- **Definition ([vBB26] §1, verbatim):** "initialize the first t ≥ 1 values s1 < s2 < · · · < st,
+  and for n > t let sn be the smallest integer exceeding sn−1 that is not equal to the sum of t
+  different previous elements in the sequence; these are greedy, strict t-sumfree sequences,
+  which we will refer to in what follows in short as t-sumfree sequences." §6: "they are
+  specified by the first 3 values, denoted by f < g < h for Sf,g,h". So S_{1,d−1,2d−1} has
+  s1 = 1, s2 = d − 1, s3 = 2d − 1 (in the f, g, g + d notation of §6: f = 1, g = d − 1, gap d).
+- **Periodicity convention ([vBB26] §1, verbatim):** "Cf,g,h is ultimately periodic with
+  preperiod K and period P if and only if Df,g,h is ultimately periodic and there exist integers
+  k ≥ 0, p ≥ 1 and m ≥ 2 such that Sf,g,h consists of entries a1 < a2 < · · · < ak and all
+  integers of the form bi + j · m for j ≥ 0, with 1 ≤ i ≤ p and b1 < b2 < · · · < bp. Here the
+  `modulus' m corresponds to the period length #P of Cf,g,h and k equals the number of 1s in the
+  preperiod K of Cf,g,h, while p equals the number of 1s in the period P of Cf,g,h." and
+  "Whenever we mention `the (pre)period length' of a sequence, we imply that we refer to the
+  minimal values." Here C is the characteristic sequence (C_z = 1 iff z ∈ S) and D the first
+  difference sequence.
+- So "preperiod length d + 3 and period length d modulo 8d − 1" means k = d + 3, p = d, m = 8d − 1
+  (minimal values).
+- Family position: Theorem 20 needs f + g ≥ d + 1, here f + g = d (one short); Theorem 19 needs
+  g ≥ d + 1, here g = d − 1. Theorem 20's formulas would give modulus 5g + 2d + 3(f − 1) = 7d − 5,
+  preperiod g + f + 2 = d + 2, period g + f = d. The data agree only on the period. [own argument,
+  unreviewed] (arithmetic)
+
+## Claims ledger
+
+| Claim | Label | Where |
+|---|---|---|
+| Conjecture 4 as stated (modulus 8d − 1) | [preprint: vBB26 v2, Conj. 4]; **false for 6 ≤ d ≤ 400 and d = 4** [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | Statement, N2 |
+| Lemma 7 (finite certificate of ultimate periodicity) | [preprint: vBB26, Lemma 7] (proof read, not re-checked line by line) | L3 |
+| Implementation reproduces all 84 rows of Table 1 and Examples 18, 21, 22, 25 | [numerical, exact] | N1 |
+| d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N2 |
+| 6 ≤ d ≤ 400: (k, p, m) = (d + 3, d, 8d − 3), minimal preperiod of C is K = 4d − 1, and the explicit description of Conjecture 4′ | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N3 |
+| Conjecture 4′ for all d ≥ 6 | [conjecture] | Statement |
+| No proof or disproof of Conjecture 4 found in the works searched | literature search, scope as recorded | Search scope |
+| No neighbouring family ((1,d,2d+1), (1,d−1,2d), (1,d,2d), (1,d−2,2d−2), (2,d−1,2d−1), (1,d,2d−1)) has modulus 8d − 1 for 6 ≤ d ≤ 9 | [numerical, exact] | N4 |
+
+## Literature (2026-11-29)
+
+All quotes are from the v2 PDF text (pdftotext), checked by eye against the extraction; symbols
+lost in extraction (≥, ∈, ∪) restored by context.
+
+**L1. Conjecture 4 and its context ([vBB26] v2, §1).** "In an initial version of this paper we
+erroneously included the family f = 1, g = d − 1, h = 2d − 1 for d ≥ 3 in Theorem 3, although this
+is not covered by Theorem 20. In fact, this family behaves slightly differently, and although our
+proof methods apply here and we are convinced the following result is correct, we have not
+written down a full proof and so it is correct to state this case as a conjecture. It is just one
+example of various other parameter families for which computations of small values readily
+provide conjectural period and preperiod lengths." Then Conjecture 4 (Statement).
+
+**L2. Theorem 3 ([vBB26] v2).** "For every d ≥ 1, every f ≥ 1 and every g ≥ max(f + 1, d) the
+3-sumfree sequence Sf,g,g+d is ultimately periodic." (v1: "g ≥ max(f + 1, d − 1)".) Proved via
+Theorems 20, 24 and Example 22. Also Conjecture 5 (folklore): "Every 3-sumfree sequence Sf,g,h is
+ultimately periodic." Theorem 6: among f ≤ 25, d ≤ 25 "there are at most 12 exceptions"; Table 1
+lists "all cases with d ≤ 10 for which neither Theorem 3 nor Conjecture 4 does apply"; Remark 26
+(Shimizu) settles 7 of the 12.
+
+**L3. Lemma 7 ([vBB26] §3).** "Let t ≥ 1. Suppose that the characteristic sequence C
+corresponding to a t-sumfree sequence S contains Q consecutive, identical, non-null blocks of
+length M ≥ 1 from position K + 1 on, such that (Q − t(t+1)/2) M ≥ (t − 1)K. Then C is ultimately
+periodic, with a period E of length m, a divisor of M. Hence S, when taken modulo m is also
+ultimately periodic, with period length p equal to the number of 1s in E, with preperiod length
+k, where k is at most the number of 1s among the first K entries of C." For t = 3 the condition
+is (Q − 6) M ≥ 2K. Corollary 8 (K ≤ M, Q = 8: nine blocks). The proof (shift the largest summand
+by M; uses strictness) was read; not re-checked line by line.
+
+**L4. Theorem 19 ([vBB26] v2, §6; the model for the attack).** "Let d ≥ 2. For every g ≥ d + 1
+the greedy 3-sumfree sequence S1,g,g+d is characterized as follows: z ∈ S1,g,g+d ⟺ z ∈ {1, g,
+2g + d − 1, 2g + d} or z ≥ g + d and z ∈ {g + d − 2, g + d − 1, . . . , 2g + d − 2} mod 5g + 2d. In
+particular, for d ≥ 2 and every g ≥ d + 1 after the first g + 3 entries (in a preperiod) the
+sequence S1,g,g+d modulo 5g + 2d is periodic with period g + 1."
+Proof outline (paraphrase, with verbatim pieces): blocks B_j = {1 + (j − 1)m, …, jm}. (The proof
+says "put m = 5g + 2", evidently a misprint for 5g + 2d.) It shows "S ∩ B1 = {1} ∪ {g} ∪
+{g + d, . . . , 2g + d}", and "by induction that for j ≥ 1: S ∩ Bj+1 = {g + d − 2 + j · m, . . . ,
+2g + d − 2 + j · m}". (a) B1 and B2 by explicit 3-sum lists covering every gap. (b) Exclusion
+in B_{j+1}: the gaps are covered by the same triples with one summand shifted by (j − 1)m (using
+d ≤ g − 1 so the summands stay distinct). (c) Survival: if z in the surviving interval of
+B_{j+1} were a 3-sum a + b + c, subtract m from one summand w to get z − m as a 3-sum,
+contradicting z − m ∈ S ∩ B_j. This fails only when w ∈ B1, w − m is another summand, or
+w − m ∉ S; that leaves five cases "(i) a, b, c ∈ S ∩ B1; (ii) a, b ∈ S ∩ B1 and c ∈ {6g + 3d − 2,
+6g + 3d − 1}; (iii) a, b ∈ S ∩ B1 and c = a + m or c = b + m; (iv) a ∈ S ∩ B1 and b = a + m and
+c = a + 2m; (v) a ∈ {6g + 3d − 2, 6g + 3d − 1} and b = a + m and c = a + 2m". (i), (ii) give sums
+in gaps; (iii)–(iv) are re-written by moving 1 between two summands ("S ∩ Bi contains g + 1 ≥ 4
+> 2 integers"); (v) gives two explicit sums that land in a gap (between B7 and B8).
+
+**L5. Other families ([vBB26] v2, §6).** Theorem 17 (S_{1,g,g+1}, g ≥ 2): "z ∈ S1,g,g+1 ⟺ z ∈ {1,
+2g + 1, 6g + 1} or z ∈ {g, g + 1, . . . , 2g} ∪ {6g + 2, 6g + 3, . . . , 7g + 1} mod 10g + 3", same
+block method with two surviving segments per block; "An independent proof by Orion Shtrezi was
+published before in [16]" (arXiv:2606.17447). Theorem 20: "Let d ≥ 2, and if d = 2 assume
+(f, g) = (1, 2). Then for every f ≥ 1 and every g ≥ f + 1 such that f + g ≥ d + 1 the greedy
+3-sumfree sequence Sf,g,g+d is ultimately periodic modulo 5g + 2d + 3(f − 1), with preperiod
+length g + f + 2 and period length g + f." (proof sketched, "We leave the further details … to the
+reader"). Theorem 24: "For every f ≥ 1 and every g ≥ f + 1 the greedy 3-sumfree sequence Sf,g,g+1
+is ultimately periodic modulo 10g + 6f − 3, with preperiod length g + f + 3 and period length
+2g + 2f − 1" (proof left to the reader). Companion paper on t = 2: arXiv:2609.18522.
+
+### Search scope (2026-11-29)
+
+arXiv abs page of 2609.16843 (versions v1, v2; no v3); v1 and v2 PDFs in full; arXiv API
+searches `abs:sumfree`, `abs:"sumfree sequence"`, `abs:"sum-free sequences"`,
+`abs:"sum-free" AND abs:greedy`, `all:"van Berkel"` (sorted by date; latest relevant hit is
+2609.18522, 16 Sep 2026; nothing after 2026-11-11 on t-sumfree sequences); two web searches
+(van Berkel Bosma 3-sumfree; "3-sumfree"/"t-sumfree" conjecture S_{1,d−1,2d−1}) found only
+the paper, Shtrezi arXiv:2606.17447 (S_{1,g,g+1}) and Bosma et al. (J. Integer Seq. 28, Walnut);
+google-deepmind/formal-conjectures `FormalConjectures/Arxiv` listing (no 2609.16843 entry);
+fifth-postulate/subsumfree commit list (last commit 2026-01-15).
+Not accessed: Semantic Scholar (HTTP 429 twice), Google Scholar, MathOverflow, Shimizu [15].
+
+**Verdict.** No proof or disproof of Conjecture 4 found in the works searched. The literal
+statement fails numerically (N2, N3); the corrected Conjecture 4′ is open as far as found.
+
+## Numerics (2026-11-29, Python, not Lean; `search/sumfree-periodic/`)
+
+Generator `sumfree.py`: big-integer bitsets S1, S2, S3 of elements, sums of 2 and of 3 distinct
+elements; adding x (larger than all earlier) does S3 |= S2≪x, S2 |= S1≪x. The guessed (m, K)
+is certified by Lemma 7 (t = 3): C is recomputed up to K + Qm with Q = 6 + ⌈2K/m⌉, the Q blocks
+are checked identical and non-null, m is checked minimal (no proper divisor period of the block)
+and K minimal (C_K ≠ C_{K+m}). `naive_check.py` is an independent itertools triple test.
+
+**N1. Sanity check** (`table1_check.py`): all 84 rows (k, p, m) of Table 1 reproduced, 0
+mismatches; S_{1,2,3} = (1, 2, 3, 4, 5, 13, 14, 15, 25, …), (6, 5, 23), residues 2, 3, 4, 14, 15
+mod 23 (Example 18); (1,2,4): (13, 2, 13) (Example 22); (3,7,13): (12, 10, 53) (Example 21,
+Thm 20); (4,7,8): (14, 21, 91) (Example 25, Thm 24). [numerical, exact]
+
+**N2. Small d** (`family.py`, output `family_out.txt`). [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]
+
+| d | (k, p, m) found | Conj. 4 says | preperiod entries | one period |
+|---|---|---|---|---|
+| 3 | (5, 1, 5) | exception | 1, 2, 5, 6, 7 | 11 |
+| 4 | (7, 3, 27) | (7, 4, 31) | 1, 3, 7, 8, 9, 10, 15 | 29, 35, 36 |
+| 5 | (13, 10, 104) | exception | 1, 4, 9–13, 19, 37, 45, 46, 72, 79 | 80, 81, 114–116, 123, 149, 150, 158, 176 |
+| 6 | (9, 6, 45) | (9, 6, 47) | 1, 5, 11–16, 23 | 55–60 |
+| 7 | (10, 7, 53) | (10, 7, 55) | 1, 6, 13–19, 27 | 65–71 |
+| d ≥ 6 | (d + 3, d, 8d − 3) | (d + 3, d, 8d − 1) | 1, d − 1, 2d − 1…3d − 2, 4d − 1 | 10d − 5 … 11d − 6 |
+
+The naive generator agrees (d = 4, 6, 7, 10: s_{n+d} − s_n = 8d − 3 for n > d + 3, d ≥ 6).
+
+**N3. Explicit pattern** (`pattern_check.py 400`): for every 6 ≤ d ≤ 400, C is Lemma-7-certified
+periodic with minimal m = 8d − 3, minimal K = 4d − 1, (k, p) = (d + 3, d), and C agrees on
+[1, K + m] with the description in Conjecture 4′ (hence everywhere). Equivalently
+D = (d − 2, d, 1^{d−1}, d + 1, 6d − 4, then period (1^{d−1}, 7d − 2)); residues in one period:
+{2d − 2, …, 3d − 3} mod 8d − 3. [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]
+
+**N4. Neighbouring families** (d = 6..9, (k, p, m)): (1,d,2d+1) → (d+4, d+1, 8d+5);
+(1,d,2d) → (d+3, d+1, 7d); (1,d,2d−1) and (2,d−1,2d−1) → (d+3, d+1, 7d−2); (1,d−1,2d) and
+(1,d−2,2d−2) irregular. None gives 8d − 1. [numerical, exact]
+
+## Next target (attack unit)
+
+**Block-induction claim (Conjecture 4′), modelled on Theorem 19.** Let d ≥ 6, S = S_{1,d−1,2d−1},
+m = 8d − 3, B_j = [1 + (j − 1)m, jm]. Prove
+- (B1) S ∩ B1 = {1, d − 1} ∪ [2d − 1, 3d − 2] ∪ {4d − 1};
+- (B2) S ∩ B2 = [10d − 5, 11d − 6];
+- (Bj) for j ≥ 2, S ∩ B_{j+1} = [2d − 2 + jm, 3d − 3 + jm],
+by (a) explicit 3-sum covers of the gaps [3d − 1, 4d − 2], [4d, 8d − 3], [8d − 2, 10d − 6],
+[11d − 5, 16d − 6] (the least 3-sum is 1 + (d − 1) + (2d − 1) = 3d − 1; the gaps below 2d − 1 are
+just skipped by the initial values), shifted by (j − 1)m for later blocks; (b) the survival argument of L4(c),
+with the exceptional configurations re-derived for this block shape (the surviving interval has
+d ≥ 6 elements; the second block's first element 10d − 5 has 10d − 5 − m = 2d − 2 ∉ S, so
+summands 10d − 5, and 4d − 1 / 3d − 2 / 1 / d − 1 from B1 are the special cases). Then
+(k, p, m) = (d + 3, d, 8d − 3) follows. Small d (3 ≤ d ≤ 400) is already settled by N2/N3; a
+uniform proof for d ≥ d₀ with a finite Lemma 7 check below d₀ also suffices. A Lean route: state
+the description as a decidable predicate and prove the block step for general d.
+Also: report the misprint (8d − 1 → 8d − 3, d = 4 exceptional) to the owner.
+
+## Review
+
+/review 2026-11-29 (one fresh reviewer; it saw the notes, the ledger diff and the scripts, not the
+derivation). The main claim held up: the generator matches the quoted definition, the reviewer's
+own naive generator (d = 6, 7, 11, 20, up to about 96d) agrees with Conjecture 4′, and the tail is
+not (8d − 1)-periodic. Findings and responses:
+1. Theorem 20's preperiod g + f + 2 is d + 2, not d + 1. Fixed (Setting).
+2. The Lemma 7 label differed between LEDGER and these notes. Fixed: one label everywhere,
+   "[numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]".
+3. LEDGER said "as stated is false" without qualification. Fixed: "fails numerically (Lemma 7
+   certificate)".
+4. PROBLEMS.md cited v1 and "mod 8d−1" in the first target. Fixed (v2 cited, 8d − 3).
+5. `python -I` could not import `sumfree`. Fixed: the scripts add their own directory to the path.
+6. "[numerical, exact]" is not in the skill's label list. Rebutted: the project already uses this
+   variant for exhaustive exact computations (LEDGER, min-modulus MM2, MM4), meaning error 0.
+
+## Log
+
+- **2026-11-29.** Literature + setup stage (issue #24, branch
+  `agent/ndesmo/sumfree-periodic-setup`). Read [vBB26] v1 and v2 in full; Conjecture 4 is v2's.
+  Openness re-checked (scope above): no proof found. Implemented the generator with a Lemma 7
+  certificate, reproduced Table 1 (84 rows) and Examples 18, 21, 22, 25; found that Conjecture 4's
+  modulus should be 8d − 3 (true for 6 ≤ d ≤ 400) and that d = 4 is also exceptional; read off the
+  explicit residue pattern (Conjecture 4′) and set the block-induction target.
+- 2026-11-29: /review (one reviewer), 5 findings fixed and 1 rebutted (Review).

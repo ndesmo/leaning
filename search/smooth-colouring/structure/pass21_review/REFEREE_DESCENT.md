@@ -135,3 +135,15 @@ incomplete dependency list for the m_π = 15 closure, and one mislabelled "non-c
   code.
 - **Not done**: I did not read LL-odd beyond Thm 1.2 and the intro remark, did not verify the
   Invent. Math. reference, and did not re-run rsat or audit summarize.py.
+
+## Responses to referees (pass 22)
+
+1. FIX (m_π = 195 bullet): fixed. Summary now says Theorem D gives the descent, not the closure, for m_π = 195, landing in (J_α) with α ≤ (2,2,2), and that (2,1,2), (1,2,2), (2,2,2) are open.
+2. FIX (dependency list): fixed in §4 (new bullet list: LL-FMP Cor 6.2, Thm 1.1 bullet 2 (T1), L0–L2; FINITE_LEVEL §3 level-1 rows or top rows plus Theorem 1 for (1,1,1), (2,1,1), (1,2,1) via "Pure (J) = (b)"; qcomp.py; rsat), in §6 "Conditional closure" and in the Summary.
+3. FIX (lift_9_25 is cyclic): fixed in Summary, §5 and §6 "Conjectured": seven witnesses, six non-cyclic plus the cyclic lift_9_25 (G ≅ Z1575).
+4. MINOR (converse m): fixed in Theorem D: "m dividing ∏ p^{α_p−1}", with the non-surjective ψ case stated.
+5. MINOR (choice of Λ): fixed; one paragraph after Theorem D states the result is for the given Λ, that Z^44/Per(L) is cyclic iff some Λ gives cyclic G, and that the m_π = 15 consequence is for Λ = Per(L) (also in §6).
+6. MINOR (induction): fixed; Theorem D proof now writes the induction on M with P(M), base LL-odd Thm 1.2, step via Tijdeman dilation + LL-FMP Thm 6.1.
+7. MINOR (rsat figure): fixed in §4: timestamped 2026-11-29 02:50, 9264/9435 checkpoints in pass17_R_sat/out/n195_R/, all UNSAT; completion criterion 9435/9435 all UNSAT.
+8. MINOR (Invent. Math. reference): fixed in §1: notes that the arXiv listing has no journal reference and the journal attribution was not checked against a source.
+- Labels: all "[own argument, unreviewed]" and the §6 "Proved" heading changed to "[own argument, refereed pass 21; not Lean-checked]"; "provably fails" changed to "fails".

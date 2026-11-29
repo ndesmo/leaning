@@ -1,21 +1,38 @@
 # pass20_noncyclic: the non-cyclic mixed m_π = 15 case reduces to (a), (b_1^3), (b_1^5)
 
-Status: written 2026-11-28 by a pass-20 subagent. **Not reviewed.** Read with
-`../pass18_noncyclic/SPEC.md`, `../pass19_noncyclic_B/README.md` and `../../FINITE_LEVEL.md`.
+Status: written 2026-11-28 by a pass-20 subagent. **Refereed in pass 21**
+(`../pass21_review/REFEREE_NONCYCLIC.md`, no blocking findings); its FIX and MINOR items were
+applied in pass 22. Read with `../pass18_noncyclic/SPEC.md`, `../pass19_noncyclic_B/README.md` and
+`../../FINITE_LEVEL.md`.
 
 **Summary.** Lemma P below is a short structural fact about any 15-element multiset in a group
 of order 225. It does not use the tiling condition, a SAT run or the `zpat2` completeness query.
 It replaces that query. Lemma P has three consequences:
 - the pass-19 class lists are complete for all three non-cyclic H;
 - the reduction lands on exactly the objects (a), (b_1^3) and (b_1^5) of FINITE_LEVEL.md §2.1;
-- FINITE_LEVEL.md §3 reports NONE for each of those objects.
+- (b_1^3) and (b_1^5) are excluded by FINITE_LEVEL.md §3 [numerical]: its level-1 rows for p = 3
+  and p = 5 (two program families each), or its top rows plus Theorem 1. §3 has no row for (a);
+  (a) is excluded by Theorem 1 ((a) ⇒ (b_1^p), FINITE_LEVEL §2.2 step 4) or by CCP Thm 5.1.
 
-So, if the arguments below are right, **the non-cyclic m_π = 15 case is closed.** This is
-conditional on:
-- the pass-13 setting (G = H × Z13 with B' ⊆ H × 0; SPEC §1);
-- the FINITE_LEVEL claim for m_π ∈ {1, 3, 5} (that is, its §2 reduction and its §3 numerics).
+**What is excluded.** If the arguments below are right, there is no periodic tiling at n = 195
+with a period lattice Λ such that m_π(Λ) = 15 and the {3,5}-Sylow subgroup H of Z^44/Λ is
+non-cyclic. H is well defined: two such lattices inside Per(L) differ by an index coprime to 195.
+The cyclic case H = Z9 × Z25 stays open here (see `../pass20_descent/README.md`).
 
-Labels: [own argument, unreviewed] unless stated otherwise.
+This is **closed, conditional** on:
+- the pass-13 setting (G = H × Z13 with B' ⊆ H × 0; SPEC §1). This includes **the dilation step
+  into H × 0, which is unreviewed.** It is the one inherited step that the pass-19 FINITE_LEVEL
+  review did not cover (Lemma A was covered). Its correct citation is the finite-abelian-group
+  dilation theorem (Tijdeman, extended by Sands; see Szabó–Sands): A ⊕ B = G and
+  gcd(k, |B|) = 1 imply A ⊕ kB = G. SPEC §1's "finite form of Horak–Kim" is not the right form:
+  Horak–Kim Thm 8, as quoted in `../pass2.md`, dilates the tile, not the translation set. The
+  theorem was not re-read this pass;
+- the FINITE_LEVEL level-1 NONEs for (b_1^3) and (b_1^5) (or the top rows plus Theorem 1), and the
+  exclusion of (a). FINITE_LEVEL's §2 Theorem 2 chain is not needed. Residual risk: FINITE_LEVEL §4
+  has no unrestricted negative control at p = 5, and this matters directly for the (3, 25)
+  branch.
+
+Labels: [own argument, refereed pass 21; not Lean-checked] unless stated otherwise.
 
 ## 1. Setting and notation
 
@@ -78,12 +95,21 @@ factors". Its hypotheses, quoted: "Let A∈ℳ(ℤN) for some N|M, M=p_i^{n_i}p_
 [29] that the lemma cites were not retrieved.
 
 [numerical: CP-SAT, own encoding, `lemma_d.py` / `lemma_d2.py`]
-- d = 15 and d = 45: INFEASIBLE.
+- d = 15: INFEASIBLE by both programs.
+- d = 45: INFEASIBLE by the reified `lemma_d.py` only. `lemma_d2.py` finished only d = 15 ("run
+  stopped during a=9 b=5"). `lemma_d.log` was transcribed by hand from the run output.
 - Control: with Σc = 8 = 3 + 5, every run is FEASIBLE.
-- d = 75: **no numerical confirmation.** The reified model was UNKNOWN after 600 s. The
-  case-split linear models (`lemma_d2.py 3,25 60`) were stopped after about 25 min without
-  finishing.
-- The proof above covers d = 75 regardless.
+- d = 75: no result in pass 20. The reified model was UNKNOWN after 600 s. The case-split linear
+  models (`lemma_d2.py 3,25 60`) were stopped after about 25 min without finishing.
+
+[numerical: two independent programs, `../pass21_lemmad75/README.md`, not reviewed] Pass 21
+enumerated the full solution set {c ≥ 0 : Σc = 15, Φ_d | c} for d = 15, 45 and 75, by CP-SAT
+(M1) and by a structure-based enumeration (M2). The lists agree byte for byte, and no solution is
+nonvanishing at both the order-a and the order-b character. Controls with Σc = 8 and 30 give
+counterexamples.
+- The pass-21 referee also ran a separate 4-case CP-SAT model (translation-reduced; script not
+  committed): INFEASIBLE at d = 15, 45 and 75, OPTIMAL for the Σc = 8 control.
+- So d = 45 and d = 75 now each have more than one complete program run.
 
 **Lemma P.** Let B be any multiset of 15 elements of H (H any of the four groups). Let λ be a
 nontrivial character of G_3 and μ a nontrivial character of G_5, with B̂(λ) ≠ 0 and B̂(μ) ≠ 0.
@@ -113,7 +139,12 @@ Every triple T(λ, μ) is realized, i.e. it is exactly W(B) for some 15-set B. E
 The pass-19 class witnesses confirm this (`class_check.py`). By Lemma P, every W(B') contains a
 triple, and distinct triples are incomparable. So the minimal non-vanishing patterns are exactly
 the triples, and the maximal zero patterns are their complements.
-The number of triples is (#3-classes) × (#5-classes):
+- The three realizers also tile H, as pass-19's `--tilecut` completeness requires: ker λ × ker μ
+  is a subgroup; {0,1,2} × ker μ has complement 3Z9 × (a transversal of ker μ); ker λ × {0..4}
+  has complement (a transversal of ker λ) × 5Z25.
+- §3.1 is not needed for the closure in §3.2, which does not use `zpat2` or the class lists.
+The number of triples is (#3-classes) × (#5-classes). This uses the CRT fact of §3.2 step 1: each
+pair ([λ], [μ]) determines a single class [λμ].
 - Z3²×Z25: 4 × 2 = 8;
 - Z9×Z5²: 2 × 6 = 12;
 - Z3²×Z5²: 4 × 6 = 24.
@@ -121,7 +152,10 @@ The number of triples is (#3-classes) × (#5-classes):
 [numerical: `class_check.py`, own code] The witness B of every class in
 `../pass19_noncyclic_B/pat/*.json` was recomputed exactly with `nc20.py`:
 - its W(B) is exactly one triple;
-- the orbit sizes sum to 8, 12 and 24.
+- the orbit sizes sum to 8, 12 and 24. These sizes are read from the pass-19 JSON, not recomputed,
+  so this part is not an independent check. By hand: GL2(F3) and GL2(F5) act transitively on the
+  4 and 6 lines, and Z9 and Z25 each have one class per order. So the orbits are 4 + 4, 6 + 6 and
+  24, matching the JSON.
 
 So the pass-19 lists (2, 2 and 1 classes) are complete. The running `zpat2 --tilecut` queries
 (PIDs 34216, 31284, 17420) are now redundant, and their answer is predicted to be INFEASIBLE. They
@@ -133,7 +167,12 @@ Fix a solution (ψ, B') with H non-cyclic. Choose λ and μ as in Lemma P. Let
 π: H → Q := Z_{dλ} × Z_{dμ}, h ↦ (j_λ, j_μ), with dλ = ord λ and dμ = ord μ. Then:
 
 1. By §1, every A_k vanishes on [λ], [μ] and [λμ]. These classes are all the nontrivial characters
-   of Q of orders (dλ, 1), (1, dμ) and (dλ, dμ).
+   of Q of orders (dλ, 1), (1, dμ) and (dλ, dμ). Two reasons:
+   - (i) vanishing of the transform of an integer multiset is invariant under Gal(Q(ζ)/Q), so A_k
+     vanishes on the whole Galois classes;
+   - (ii) every character λ^s μ^t of Q with s ∈ U(dλ), t ∈ U(dμ) is σ_u(λμ), where u ≡ s (mod dλ)
+     and u ≡ t (mod dμ) by CRT, since gcd(dλ, dμ) = 1. So the class [λμ] covers all characters of
+     order type (dλ, dμ).
 2. Let S_p = {0, 1, …, d_p/p − 1}, and B0 = S_3 × S_5 ⊆ Q. Its mask is a product of Φ_3 or 1 and
    Φ_5 or 1, so B̂0 vanishes at every character of Q in which some component has order strictly
    between 1 and d_p. That is every nontrivial class of Q outside T(λ, μ).
@@ -173,14 +212,28 @@ Thm 5.1. **No mismatch was found.** Two remarks:
 | n = 30 aperiodic witnesses (\|B'\| = 6 = 2·3, the same lemma with 2a + 3b = 6) | (a), (b_1^3) in Z9 × Z10, (b_1^2) in Z4 × Z15 | all checks True |
 | `bad_w30.txt` (negative control) | — | rejected at step (0) |
 
-In every case Lemma P held for every admissible pair.
+Lemma P held for all 12 admissible pairs over the 7 witnesses. This evidence is thin: the
+witnesses are all lifts or n = 30 analogues, each n = 105 witness has exactly one admissible pair,
+and the lift_9_25 line is a pair (9, 25) that Lemma P does not claim.
+
+**Relation to pass 13.** `../pass13_mixed.md` §3 "Consequence" says a reduction of the mixed case
+must use the arithmetic of T, not just homomorphisms of G. The reduction (π × id)∘ψ above is a
+homomorphism of G, but there is no contradiction. Pass 13's Prop. 2 and its 122 "none through G"
+tilings at n = 30 all live in **cyclic** H (Z9×Z25, and Z4×Z9 ≅ Z36), where both Sylow subgroups
+are non-elementary: the excluded pair (p², q²), the analogue of (9, 25). So pass 13's obstruction
+is specific to that cyclic case.
+- Supporting evidence [numerical: `../pass13_mixed/verify.py`, own code, an independent checker
+  that enumerates all homomorphisms]: `../pass13_mixed/verify.out` shows that all 120 sampled
+  tilings in the non-cyclic n = 30 groups Z2²×Z9 and Z4×Z3² have (b^3) or (b^2) through G, as
+  Lemma P predicts for |B'| = 6.
+- The Lemma P / reduction check was not run on those 120 tilings.
 
 **Bug note.** The first run of `reduce20.py` failed the reduced-tiling check on 5 of 7 witnesses.
 The cause was an integer-division bug in `nc20.char_exp`: it computed d//m, which is wrong when
 d < m. It was fixed before the logged run, and `reduce20.log` is the fixed run. `lemma_d*.py` do not
 use `char_exp`.
 
-### 3.3 By-product for cyclic H = Z225 [own argument, unreviewed]
+### 3.3 By-product for cyclic H = Z225 [own argument, refereed pass 21; not Lean-checked]
 
 Lemma P applies to Z225 too. If π_3(B') is not equidistributed mod 3, take λ of order 3. If π_5(B')
 is not equidistributed mod 5, take μ of order 5. Either way the same reduction gives (a), (b_1^3) or
@@ -207,19 +260,27 @@ remains (d = 225, no reduction). This was not compared in detail with Theorem 4'
 ## 5. What this rests on
 
 1. The pass-13 setting: Lemma A, removal of the part of |B| coprime to 195, and the dilation step
-   giving B' ⊆ H × 0 (SPEC §1). This part was not re-reviewed here.
-2. Lemma D, Lemma P and §3.2: own arguments, unreviewed, each short.
-3. FINITE_LEVEL's exclusion of (b_1^3) and (b_1^5), or of the top levels via Theorem 1, and of (a):
-   [numerical: two program families each], and its §2 reduction [own argument, refereed].
+   giving B' ⊆ H × 0 (SPEC §1). The dilation step is **unreviewed**; it should cite the
+   Tijdeman/Sands dilation theorem (Summary), not Horak–Kim.
+2. Lemma D, Lemma P and §3.2: own arguments, refereed pass 21, not Lean-checked, each short.
+   Lemma D also has the numerical checks of §2.
+3. FINITE_LEVEL §3's level-1 NONEs for (b_1^3) and (b_1^5), or the top rows plus Theorem 1
+   [numerical: two program families each]; and the exclusion of (a) by Theorem 1 or CCP Thm 5.1.
+   FINITE_LEVEL's §2 Theorem 2 chain is not needed. There is no unrestricted p = 5 negative
+   control (FINITE_LEVEL §4).
 
 ## Reproduction (from this directory; Python 3.12, ortools 9.15)
 
 ```
 python reduce20.py ../pass18_noncyclic/wit/*.txt   > reduce20.log      # seconds
 python class_check.py                              > class_check.log   # seconds
-python lemma_d2.py                                 > lemma_d2.log      # case-split ILPs, 2 workers
-python lemma_d.py                                                      # reified version; d=75 UNKNOWN at 600 s
+python lemma_d2.py                                 > lemma_d2_rerun.log  # case-split ILPs, 2 workers, slow
+python lemma_d.py                                  > lemma_d_rerun.log   # reified version; d=75 UNKNOWN at 600 s
 ```
+
+Do not overwrite `lemma_d.log` or `lemma_d2.log`. `lemma_d.log` is hand-transcribed throughout,
+and the last two lines of `lemma_d2.log` (in parentheses) were added by hand. The complete d = 75
+check is reproduced from `../pass21_lemmad75/`.
 
 ## Files
 
@@ -228,4 +289,5 @@ python lemma_d.py                                                      # reified
 - `class_check.py`, `class_check.log`: the pass-19 classes compared with the predicted triples.
 - `lemma_d.py`, `lemma_d.log`: the reified CP-SAT check of Lemma D. The log was written by hand
   from the run output, because the run was stopped during d = 75.
-- `lemma_d2.py`, `lemma_d2.log`: the case-split CP-SAT check of Lemma D.
+- `lemma_d2.py`, `lemma_d2.log`: the case-split CP-SAT check of Lemma D. Only d = 15 finished; the
+  last two lines of the log, in parentheses, were written by hand.

@@ -109,6 +109,9 @@ The same run, on these order-36 groups:
 - complements occur with period orders {2}, {3} and {2, 3, 6} for the same B'. This is the
   "different fibres, different periods" phenomenon.
 
+(Pass-22 note: the obstruction below is specific to cyclic H with both Sylow subgroups
+non-elementary; see `pass20_noncyclic/README.md`, "Relation to pass 13".)
+
 **Consequence.** If a reduction of the mixed case exists, it must use the arithmetic of T (the
 lattice M, and in particular the freedom on sparse primes), not just homomorphisms of G.
 

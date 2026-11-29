@@ -13,8 +13,10 @@ gives:
 - B' ⊆ H × {0}, |B'| = 15, with ψ(T) ⊕ B' = G.
 
 The dilation step: Z13 is the 13-Sylow subgroup, and multiplying B by k ≡ 0 (mod 13), k ≡ 1
-(mod 225) keeps the tiling, by the finite form of Horak–Kim with the roles of the two factors
-swapped, since gcd(k, |B|) = 1.
+(mod 225) keeps the tiling, by dilation D for finite abelian groups (argued in `prime_B_reduction.md` §1; secondary
+sources: Zhou arXiv:2412.18132 Prop. 1, attributing it to Sands 2000 Prop. 3; Zhao–Yuan
+arXiv:2002.11872 Prop. 2.1), since gcd(k, |B|) = gcd(k, 15) = 1. This needs 13 ∤ m_π. (Pass-22
+correction: Horak–Kim dilates the tile, not B; see `pass22_review/REFEREE_DILATION.md`.)
 
 There are four choices of H. The cyclic one, Z9 × Z25, is pass 16 and 17. The non-cyclic ones are
 Z3² × Z25, Z9 × Z5² and Z3² × Z5².

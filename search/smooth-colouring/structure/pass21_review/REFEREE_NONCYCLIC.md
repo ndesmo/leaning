@@ -222,3 +222,15 @@ hand. lemma_d.py has no logged command at all.
    byte-identical to the committed logs. I did not re-run lemma_d*.py (it is slow). I replaced it
    with the 4-case model of finding 1.
 10. **Cross-checked against pass13_mixed/verify.out**: consistent (finding 3).
+
+## Responses to referees (pass 22)
+
+1. FIX (Lemma D numerics): fixed in §2. d = 45 now stated as one complete pass-20 run (lemma_d.py only; lemma_d2 finished only d = 15); lemma_d.log marked hand-transcribed; the pass21_lemmad75 two-program complete enumeration (d = 15, 45, 75, with controls) is cited as [numerical: two independent programs, not reviewed]; the referee's 4-case CP-SAT run is recorded as uncommitted. Not done: committing and logging the referee's own 4-case model, since the script was not committed and pass21_lemmad75 already gives a complete check at all three d by two programs.
+2. FIX (§3.2 step 1 Galois/CRT): fixed; (i) Galois invariance and (ii) the CRT σ_u argument added to step 1, and §3.1's triple count now points to it.
+3. FIX (pass 13): partly fixed. A "Relation to pass 13" paragraph after the reduce20 table explains that pass 13's obstruction is specific to cyclic H with both Sylow subgroups non-elementary, and records pass13_mixed/verify.out (120 non-cyclic n = 30 tilings with (b^3) or (b^2) through G) as supporting evidence. Not done: qualifying the "Consequence" sentence in pass13_mixed.md itself (outside the files this pass may edit), and the optional Lemma P run on the 120 tilings.
+4. MINOR (FINITE_LEVEL dependency): fixed in the Summary and §5 item 3: level-1 rows for p = 3, 5 (or top rows plus Theorem 1), (a) by Theorem 1 or CCP Thm 5.1, §2 Theorem 2 chain not needed, p = 5 control gap stated as residual risk.
+5. MINOR (§3.1 gaps): fixed in §3.1: realizers tile H (complements given), orbit sizes marked as read from the pass-19 JSON with the hand orbit count added, and §3.1 stated as not needed for §3.2.
+6. MINOR (Lemma P evidence): fixed; now "12 admissible pairs over 7 witnesses", thin, lifts or n = 30 analogues, and lift_9_25 is a pair Lemma P does not claim.
+7. MINOR (reproduction clobbers logs): fixed; reproduction writes to *_rerun.log, says not to overwrite lemma_d.log / lemma_d2.log, and marks the hand-written lines; Files entry for lemma_d2.log updated.
+8. MINOR (exact theorem, dilation): fixed in the Summary: exact statement (no periodic tiling with a period lattice Λ with m_π(Λ) = 15 and non-cyclic {3,5}-Sylow; H well defined; cyclic case open), dilation step cited as Tijdeman/Sands (Szabó–Sands) instead of Horak–Kim, and kept as an unreviewed condition in the headline and in §5 item 1. Not done: the same citation fix in pass18_noncyclic/SPEC.md §1 (outside the files this pass may edit).
+- Labels: "[own argument, unreviewed]" changed to "[own argument, refereed pass 21; not Lean-checked]" throughout.

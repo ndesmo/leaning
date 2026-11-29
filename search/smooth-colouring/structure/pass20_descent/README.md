@@ -1,9 +1,11 @@
 # pass20_descent: a descent lemma for periodic tilings at n = 195, via Coven–Meyerowitz T2
 
-Status: written 2026-11-28 by a pass-20 subagent. **Not reviewed.** Labels:
+Status: written 2026-11-28 by a pass-20 subagent. **Refereed in pass 21**
+(`../pass21_review/REFEREE_DESCENT.md`, no blocking findings); its FIX and MINOR items were applied
+in pass 22. Labels:
 - [paper: ref, Thm] means quoted verbatim from a source that was actually read (how it was read is
   given in §1);
-- [own argument, unreviewed];
+- [own argument, refereed pass 21; not Lean-checked];
 - [numerical: script].
 
 **Summary.**
@@ -13,12 +15,16 @@ Status: written 2026-11-28 by a pass-20 subagent. **Not reviewed.** Labels:
   mixed member, (J_{2,2,1}), is **exactly** the pass-16/17 system Σ_R: every A_k is a complement of
   Q (§4, checked by exhaustive enumeration).
   - So once rsat finishes UNSAT, **cyclic m_π = 15 is closed without Theorem 4 and without Sands.**
-  - The same holds for m_π = 195 itself (exponents (1,1,1)), by Łaba–Londner Thm 1.2.
+    This also rests on the level-1 NONEs of FINITE_LEVEL §3, "Pure (J) = (b)", `qcomp.py` and
+    (T1); the full list is in §4.
+  - Theorem D (the descent, not the closure) also applies to m_π = 195, by LL-odd Thm 1.2. It
+    lands in some (J_α) with α ≤ (2,2,2), and the mixed members (2,1,2), (1,2,2) and (2,2,2) are
+    open.
 - **What it cannot do.** It cannot lower the *level*. Every cyclic case lands on some (J_α), and
   there are infinitely many of these. So the route cannot exclude all periodic tilings unless the
   level problem is solved.
 - **Non-cyclic G.** Nothing in the literature applies. A per-character analogue of T2 holds on all
-  seven non-cyclic witnesses tested (§5).
+  seven witnesses tested: six non-cyclic ones plus one cyclic one, `lift_9_25` (§5).
 
 ## 1. Sources read
 
@@ -27,7 +33,8 @@ Status: written 2026-11-28 by a pass-20 subagent. **Not reviewed.** Labels:
   `pdftotext` (§1 and §6 used).
 - [paper: Łaba–Londner, "The Coven-Meyerowitz tiling conditions for 3 odd prime factors",
   arXiv:2106.14044v3, Invent. Math. 2023] — **LL-odd**. The HTML was read by a fetch subagent: the
-  abstract, Thm 1.2, §2.1 and §2.4. Only the first part of the paper was read.
+  abstract, Thm 1.2, §2.1 and §2.4. Only the first part of the paper was read. The arXiv listing
+  has no journal reference; "Invent. Math. 2023" was not checked against a source.
 - [paper: Łaba–Londner, "… 3 prime factors: the even case", arXiv:2207.11809v2] — abstract and
   Thm 1.2, read by the fetch subagent.
 - [paper: Łaba–Londner, "Splitting for integer tilings", arXiv:2407.11374] — **listing abstract
@@ -77,7 +84,7 @@ p_3^{n_3−1}".
 **Non-cyclic groups.** None of the papers read states anything for non-cyclic groups. Everything is
 about Z_M.
 
-## 2. Lemmas [own argument, unreviewed]
+## 2. Lemmas [own argument, refereed pass 21; not Lean-checked]
 
 Notation: G is a finite abelian group, Ĝ its dual. For a multiset X on G and χ ∈ Ĝ,
 X̂(χ) = Σ_x χ(x), and Z(X) = {χ ≠ 1 : X̂(χ) = 0}.
@@ -131,7 +138,7 @@ So B^♭ + K_p = B^♭, and Lemma D gives a tiling of Z_{M/p} by π(A), with π 
 The image A' satisfies S_{A'} = S_A ∩ {divisors of M/p}. This is because characters of Z_{M/p} are
 the characters of Z_M trivial on K_p. So the α_p are unchanged.
 
-## 3. Theorem D (cyclic descent to the family (J_α)) [own argument, unreviewed; cites LL]
+## 3. Theorem D (cyclic descent to the family (J_α)) [own argument, refereed pass 21; not Lean-checked; cites LL]
 
 **Definition (J_α).** Let α = (α_3, α_5, α_13) ∈ Z_{≥1}^3 and M_α = 3^{α_3} 5^{α_5} 13^{α_13}.
 (J_α) holds if there is a homomorphism ψ: Z^44 → Z_{M_α} such that, with A = ψ(T) taken as a
@@ -147,16 +154,25 @@ n = 195, with G = Z^44/Λ. Assume
   (H) at most two of 3, 5, 13 divide m, or v_3(m) = v_5(m) = v_13(m) = 1.
 
 Then (J_α) holds for some α with α_p ≤ v_p(|G|), and α_p = 1 whenever p ∤ m. Conversely, (J_α)
-gives a periodic tiling with m = ∏ p^{α_p − 1}, namely ψ(T) ⊕ B^♭_α = Z_{M_α}.
+gives a periodic tiling with m dividing ∏ p^{α_p − 1}: ψ(T) ⊕ B^♭_α = Z_{M_α} if ψ is onto, and
+otherwise B^♭_α restricted to H = ψ(Z^44) tiles H. This is harmless for exclusion.
+
+The statement is for the given Λ. Every quotient Z^44/Λ with Λ ⊆ Per(L) surjects onto
+Z^44/Per(L), so Z^44/Per(L) is cyclic iff some Λ gives a cyclic G. The m_π = 15 consequence below
+is stated for Λ = Per(L), as in the FINITE_LEVEL §2 quantifier remark.
 
 *Proof.*
 - **T1 and T2.** Put A = ψ(T) ⊆ Z_{|G|}. (T1) holds because A tiles (LL-FMP Thm 1.1, bullet 2).
 - (T2) holds under the first alternative of (H) by LL-FMP Cor 6.2: the shared primes of |A| = 195
   and |B| = m are at most two, and every other prime divides only one of them.
-- Under the second alternative, write |G| = 195² m' with gcd(m', 195) = 1. LL-odd Thm 1.2 gives
-  (T2) for both factors in every tiling of Z_{195²} with |A| = |B| = 195. Then induct over the primes
-  of m', exactly as in the proof of LL-FMP Cor 6.2: Tijdeman dilation by p ∤ |A|, then LL-FMP
-  Thm 6.1. (This induction step is LL's argument, reused, not a quoted statement.)
+- Under the second alternative, write |G| = 195² m' with gcd(m', 195) = 1. Induct on M = 195² m'
+  with P(M) = "(T2) holds for both tiles in every tiling of Z_M with |A| = 195".
+  - Base M = 195²: LL-odd Thm 1.2, since |A| = |B| = 195.
+  - Step: take a prime p | m'; it is coprime to |A| = 195. Tijdeman dilation gives a tiling with
+    Ã(X) = A(X^p) ⊂ pZ_M. LL-FMP Thm 6.1 applies, with hypothesis (ii) given by P(M/p). Then (T2)
+    for A follows from Ã, because S_A has no power of p and Φ_s(X) | A(X^p) ⇔ Φ_s | A for p ∤ s.
+  - The induction is on M, not on the number of primes, so v_p(M) ≥ 2 is covered. (This is LL's
+    argument from the proof of Cor 6.2, reused, not a quoted statement.)
 - **Descent.** By L1, A ⊕ B^♭ = Z_{|G|}. Apply L2 repeatedly. Each step either removes a prime not
   dividing 195 or lowers some n_p > α_p. The step preserves the homomorphism property, injectivity,
   the tiling (with the new standard complement) and the α_p.
@@ -164,10 +180,11 @@ gives a periodic tiling with m = ∏ p^{α_p − 1}, namely ψ(T) ⊕ B^♭_α =
 - The converse is L1. ∎
 
 **Properties.**
-- **Monotone** [own argument]: (J_α) ⇒ (J_{α+e_p}). Compose with x ↦ px on the p-component. A
-  character of order p^{α_p+1} or 1 pulls back to one of order p^{α_p} or 1, as in Theorem 1 of
+- **Monotone** [own argument, refereed pass 21; not Lean-checked]: (J_α) ⇒ (J_{α+e_p}). Compose
+  with x ↦ px on the p-component. A character of order p^{α_p+1} or 1 pulls back to one of order p^{α_p} or 1, as in Theorem 1 of
   `composite_B.md`.
-- **Pure members = the (b) problems** [own argument]: (J_{(i+1)e_p + rest 1}) ⇔ (b_i^p).
+- **Pure members = the (b) problems** [own argument, refereed pass 21; not Lean-checked]:
+  (J_{(i+1)e_p + rest 1}) ⇔ (b_i^p).
   - In Z_{p^{i+1}} × Z_{195/p}, the condition says two things. First, every fibre A_k over
     Z_{195/p} has Â_k(χ) = 0 at every χ of order p^{i+1}, which makes A_k a union of cosets of
     p^i Z. Second, the fibre sizes are all equal to p.
@@ -181,7 +198,7 @@ analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,
 
 ## 4. (J_{2,2,1}) = Σ_R exactly
 
-**[own argument + numerical: `qcomp.py`]**
+**[own argument, refereed pass 21; not Lean-checked + numerical: `qcomp.py`]**
 - Take G = Z9 × Z25 × Z13 and fibres A_k over Z13. Separate the ξ-sum in Â(χ_9, χ_25, ξ), as in
   pass-19 Lemma 2. Then (J_{2,2,1}) ⇔ |A_k| = 15 and Φ_9, Φ_25, Φ_225 | A_k for all k. By L1 this is
   A_k ⊕ Q = H with Q = {0,1,2} × {0..4} = B^♭.
@@ -190,10 +207,16 @@ analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,
   (1215 C-sets plus 375 D-sets, with 15 P-cosets in both). Output: `qcomp.out`.
 - **So (J_{2,2,1}) is exactly the system Σ_R** that `../pass17_R_sat` is deciding.
 - With Theorem D, a complete UNSAT for Σ_R closes **every cyclic tiling with m_π = 15**. This route
-  does not use Theorem 4, Sands, the aperiodicity case split, or (c_{2,2}). It uses only
-  LL-FMP Cor 6.2 plus L0–L2.
-- As of this pass the rsat log `../pass17_R_sat/logs/n195_R_run3.log` shows 7334/7813 tasks of the
-  current run done, all UNSAT. It is **not complete.**
+  does not use Theorem 4, Sands, the aperiodicity case split, or (c_{2,2}). It uses:
+  - LL-FMP Cor 6.2, LL-FMP Thm 1.1 bullet 2 ((T1), from CM), and L0–L2;
+  - the exclusion of the members (1,1,1), (2,1,1) and (1,2,1), which are (a), (b_1^3) and (b_1^5)
+    by "Pure (J) = (b)". That rests on the FINITE_LEVEL §3 searches [numerical, with symmetry
+    breaking]: either the level-1 rows directly, or the top rows plus Theorem 1 monotonicity
+    (`composite_B.md`);
+  - `qcomp.py` (the identification with Σ_R) and the rsat UNSAT.
+- rsat status at 2026-11-29 02:50: 9264/9435 checkpoint files in `../pass17_R_sat/out/n195_R/`, all
+  UNSAT (current log `../pass17_R_sat/logs/n195_R_run4.log`). It is **not complete.** The completion
+  criterion is 9435/9435 checkpoints, all UNSAT.
 - (c_{x,y}) is the sub-case of (J_{x,y,1}) where every fibre is a P-coset. So the (c_{3,2}) and
   (c_{2,3}) NONEs do **not** settle (J_{3,2,1}) or (J_{2,3,1}).
 
@@ -203,15 +226,16 @@ analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,
 so there is no analogue of B^♭.
 
 I tested a per-character analogue, GT2: if X̂(χ_p) = 0 for Sylow characters χ_p, p ∈ P,
-|P| ≥ 2, then X̂(∏ χ_p) = 0. `nc_descent.py` ran it on all seven valid pass-18 non-cyclic witnesses
-(n = 30 and 105). **GT2 holds for both A and B in all of them** (`nc_descent.out`)
-[numerical: single script, numeric zero test with tolerance 1e-7].
+|P| ≥ 2, then X̂(∏ χ_p) = 0. `nc_descent.py` ran it on all seven valid pass-18 witnesses
+(n = 30 and 105). Six are non-cyclic; `lift_9_25` (G = Z9 × Z25 × Z7 ≅ Z1575) is cyclic. **GT2
+holds for both A and B in all of them** (`nc_descent.out`), so the non-cyclic support is six
+witnesses [numerical: single script, numeric zero test with tolerance 1e-7].
 
 `nc_descent.py` also tests Lemma D over **all** subgroups K with any B0 (exact cover) for the
 n = 30 witnesses. All three aperiodic n = 30 witnesses **do** descend: K of order 2 or 3 works for
 some B0. Pass 19's "K = 0" refers only to its own zero-pattern quotient, not to Lemma D.
 
-**Where descent provably fails (the precise obstruction)** [own argument]:
+**Where descent fails (the precise obstruction)** [own argument, refereed pass 21; not Lean-checked]:
 - In cyclic G every K ≠ 0 contains some K_p.
 - If A + K_p = A for every p | m, then no K works, because π is not injective on A. The pure (b)
   solutions are like this, since their fibres are K_p-cosets.
@@ -224,15 +248,17 @@ some B0. Pass 19's "K = 0" refers only to its own zero-pattern quotient, not to 
 
 ## 6. Verdict
 
-**Proved** [own argument, unreviewed, conditional on the cited LL results]:
+**Own arguments** [own argument, refereed pass 21; not Lean-checked; conditional on the cited LL
+results]:
 - Lemma D.
 - L1 and L2.
 - Theorem D: under (H), every cyclic periodic tiling at 195 lies in some (J_α).
 - Pure (J) = (b).
 - (J_{2,2,1}) = Σ_R, using the exhaustive enumeration in `qcomp.py`.
 
-**Conditional closure.** Once rsat finishes UNSAT, cyclic m_π = 15 is closed by a route
-independent of Theorem 4.
+**Conditional closure.** Once rsat finishes UNSAT, cyclic m_π = 15 (for Λ = Per(L)) is closed by a
+route independent of Theorem 4. It also rests on the level-1 (b) NONEs of FINITE_LEVEL §3 (or the
+top rows plus Theorem 1), "Pure (J) = (b)", `qcomp.py` and (T1); see §4.
 
 **Not covered.**
 - Cyclic G where 3·5·13 | m and some exponent is ≥ 2 (for example m_π = 585): T2 is open. Neither
@@ -247,8 +273,8 @@ under (H) into one finite problem (J_α). It cannot bound α, so periodic tiling
 **Conjectured.**
 - (T2) holds for every tiling of a cyclic group by A = ψ(T_195). This is the CM conjecture for
   |A| = 195.
-- A GT2-type statement holds in non-cyclic groups. It has numerical support on seven witnesses
-  only.
+- A GT2-type statement holds in non-cyclic groups. It has numerical support on six non-cyclic
+  witnesses only.
 
 **Refuted.** "Every tiling descends to smaller m." The cyclic level-4 witnesses with m = 81 are
 counterexamples; the true floor is the level profile.

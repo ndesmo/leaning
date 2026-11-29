@@ -1340,3 +1340,55 @@ Next ideas, ranked:
 2. A dfs3-style DFS for (J_α) using the C/D fibre rule (pass21_jalpha README §2), validated
    against brute_j.py and jsat.py on small cases, then run on the four α.
 3. Answer any new review on PR #141.
+
+### 2026-11-29: pass 22
+
+1. **PR #141 reviews on d4dc3ff and 183c16d answered** (93647b8); see the Review section. The
+   unfinished n = 195 (J_α) checkpoints are no longer committed (`pass21_jalpha/.gitignore`). The
+   PR body now says that the pass-20/21 material on the branch is not part of its claim.
+2. **The pass-21 referees' FIX items are applied** to `pass20_descent/README.md` and
+   `pass20_noncyclic/README.md`: 16 items, with responses at the end of both files in
+   `pass21_review/`. Labels are now "[own argument, refereed pass 21; not Lean-checked]".
+   - The m_π = 195 bullet now claims only descent.
+   - The dependency list for closing m_π = 15 is complete.
+   - Six of the seven witnesses are non-cyclic.
+   - The exact non-cyclic theorem is stated.
+   - `pass13_mixed.md` §3 "Consequence" now says its obstruction is specific to cyclic H with
+     both Sylow subgroups non-elementary.
+3. **Referee of the dilation into H × 0** (`structure/pass22_review/REFEREE_DILATION.md`): **correct,
+   no blocker** [own argument, refereed pass 22; not Lean-checked].
+   - B′ ⊆ H × 0 holds literally, using dilation D with gcd(k, 15) = 1. This needs 13 ∤ m_π.
+   - D's proof in `prime_B_reduction.md` §1 holds in every finite abelian group.
+   - Small analogues were checked exhaustively (one program): 100 288 tests of D with no failure,
+     and dilations by t with gcd(t, |B|) > 1 broke the tiling in every test.
+   - **Fix applied:** SPEC §1 had cited "Horak–Kim with the factors swapped", which is wrong. It
+     now cites D, with the secondary sources Zhou Prop. 1 and Zhao–Yuan Prop. 2.1.
+   - MINOR items 2–6 are not yet applied: label D's citations in `prime_B_reduction.md` as
+     secondary, notation of H, the choice of dilation (t = 13 or k), and "gives L′".
+   - With this, **every step of the non-cyclic m_π = 15 argument has been refereed.**
+4. **jdfs, a direct Rust DFS for (J_α)** (`structure/pass22_jdfs/`) [numerical: jdfs, validated,
+   unreviewed].
+   - It agrees exactly with brute force on 22 count instances, and with jsat task by task on about
+     19 600 tasks.
+   - All 8 positive controls are SAT and pass `check_j.py`.
+   - The negative control (1,1,1) at n = 195 is completely UNSAT (525 tasks, 1.3 s).
+   - It is about 10²–10⁴ times faster per task than jsat.
+   - n = 195 at the end of the pass, all done tasks UNSAT and none SAT. Nothing is decided yet:
+     - (3,2,1): 2409/29415;
+     - (2,3,1): 7917/47685;
+     - (2,1,2): 4108/23443;
+     - (1,2,2): 2779/36445.
+   - The runs are detached and resumable (README §5). Their checkpoints are not committed until
+     the runs finish.
+5. **rsat: 9287 of 9435 tasks, all UNSAT.** Run 4 is at 256/404 and still going.
+
+Dead ends: none new.
+
+Next ideas, ranked:
+1. When rsat reaches 9435/9435, open the "mixed m_π = 15" PR (`Part of #31`). Cyclic: Theorem D +
+   rsat, and Theorem 4. Non-cyclic: Lemmas D and P + the dilation. Before that, apply
+   REFEREE_DILATION's MINOR items and run /review on the combined document.
+2. Let jdfs finish the four α, then rerun the timed-out tasks with `--tlimit 0`. Get a second,
+   independent check on the hard tasks (jsat with a long time limit, or a fresh checker). A complete
+   UNSAT would extend the exclusion to m_π = 45, 75, 39 and 65 in cyclic G.
+3. Use jdfs to try (2,2,2) and the α with 3·5·13 | m. That is the start of the level problem.

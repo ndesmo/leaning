@@ -18,6 +18,24 @@ sources: Zhou arXiv:2412.18132 Prop. 1, attributing it to Sands 2000 Prop. 3; Zh
 arXiv:2002.11872 Prop. 2.1), since gcd(k, |B|) = gcd(k, 15) = 1. This needs 13 ∤ m_π. (Pass-22
 correction: Horak–Kim dilates the tile, not B; see `pass22_review/REFEREE_DILATION.md`.)
 
+Pass-23 additions (`../pass22_review/REFEREE_DILATION.md` MINOR 3–6):
+- **Notation.** In `../pass2.md` Lemma A, "H" is the whole π-group, of order 2925 here; in this
+  file, `../pass13_mixed.md` and `../pass20_noncyclic/`, that group is called G and
+  H = G_3 × G_5 is its Hall {3,5}-subgroup. The ψ of the setting is ψ = k0·φ from Lemma A step 2–3
+  (φ the quotient map Z^44 → Z^44/Λ, k0 ≡ 1 mod exp of the π-part, k0 ≡ 0 mod exp of the π'-part),
+  not φ itself.
+- **Orders.** |G| = 195·15 = 3²·5²·13, so G = G_3 × G_5 × G_13 with G_13 ≅ Z13, and
+  gcd(k, |B|) = gcd(k, 15) = 1. This is where m_π = 15 exactly (13 ∤ m_π) is used; for
+  m_π ∈ {39, 65, 195, …} the step fails and is not claimed.
+- **Which dilation.** Pass 13 dilates by t = 13 and gets B' = 13·π_H(B) × {0}; this file uses
+  k ≡ 0 (mod 13), k ≡ 1 (mod 225) and gets B' = π_H(B) × {0}. Both are valid by D
+  (gcd(13, 15) = gcd(k, 15) = 1). This file and `../pass20_noncyclic/` use k. In both cases B'
+  lies literally in H × {0}, and ψ is unchanged. Then B' is translated so that 0 ∈ B'.
+- **Direction.** The step *gives* a factorisation ψ(T) ⊕ B' = G; it does not say that L has this
+  shape. The new factorisation corresponds to a different periodic tiling L' = ψ^{-1}(B') of Z^44,
+  with period lattice ker ψ. This is harmless: the setting is only used as a necessary condition
+  (a tiling with m_π = 15 ⇒ an object of this shape ⇒ contradiction).
+
 There are four choices of H. The cyclic one, Z9 × Z25, is pass 16 and 17. The non-cyclic ones are
 Z3² × Z25, Z9 × Z5² and Z3² × Z5².
 

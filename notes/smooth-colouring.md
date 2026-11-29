@@ -1401,3 +1401,52 @@ Next ideas, ranked:
    independent check on the hard tasks (jsat with a long time limit, or a fresh checker). A complete
    UNSAT would extend the exclusion to m_π = 45, 75, 39 and 65 in cyclic G.
 3. Use jdfs to try (2,2,2) and the α with 3·5·13 | m. That is the start of the level problem.
+
+### 2026-11-29: pass 23
+
+Preflight: the worktree held stray non-explorer changes (skills, docs, tools and other notes, a
+newer state than origin/main). They are parked unpushed on the local branch
+`backup/explorer-stray-2026-11-29` so nothing is lost; only this problem's logs were committed here.
+
+1. **PR #141 review on 44093ee answered** (344e1d3): task count 19 358, and the dilation label in
+   `pass20_noncyclic/README.md`. See the Review section.
+2. **jdfs first sweep at n = 195 is complete** for all four α [numerical: jdfs, validated,
+   unreviewed]. Every task id is present in `out/n195_<α>/ck.txt`, with **0 SAT**:
+   - (3,2,1): 29 401 UNSAT, 14 TIMEOUT of 29 415;
+   - (2,3,1): 47 664 UNSAT, 21 TIMEOUT of 47 685;
+   - (2,1,2): 23 433 UNSAT, 10 TIMEOUT of 23 443;
+   - (1,2,2): 36 439 UNSAT, 6 TIMEOUT of 36 445.
+   - The 51 TIMEOUT tasks are rerunning with `--tlimit 0` (run4, detached). Nothing is decided until
+     they finish, and a complete UNSAT still needs a second program on the hard tasks.
+3. **jcnf, an independent CNF checker for (J_α)** (`structure/pass23_jcheck/`) [numerical:
+   independent checker, unreviewed]. It encodes the tiling form (L1) directly, without the C/D fibre
+   rule, solved with CaDiCaL via pysat.
+   - Validation: 20 brute-force counts match; all 10 834 n = 30 split-2 tasks agree with jdfs,
+     including 322 SAT whose witnesses pass `check_j.py`; two n = 105 positive tasks SAT, checked.
+   - n = 195: 251 jdfs-UNSAT tasks agree, 0 disagreements, **but all 251 are root-refuted by jdfs
+     (nodes = 0)**. jcnf decided no hard task and no TIMEOUT task in 20+ minutes each.
+   - Its runs on the (2,1,2) and (1,2,2) TIMEOUT lists continue detached (resumable).
+4. **Draft `search/smooth-colouring/MIXED_15.md` + `audit_mixed15.py`** for the mixed m_π = 15
+   result. The audit has no FAIL; C1 (rsat, the second program) is PENDING at 9295/9435. REFEREE_DILATION's
+   MINOR items 2–6 are applied (`prime_B_reduction.md`, SPEC §1, `pass13_mixed.md`, responses in
+   REFEREE_DILATION.md). Inconsistencies found while drafting:
+   - **Coverage gap:** Theorem D is stated for G = Z^44/Λ cyclic, and the non-cyclic case splits on
+     H. Neither covers H cyclic with a non-cyclic π′-part (e.g. Z2925 × Z2²). The bridge "BR" (apply
+     Theorem D to ψ⁻¹(B), whose quotient is G_π) closes it in MIXED_15 §3.1 [own argument,
+     unreviewed]; it needs a referee.
+   - The cyclic case is already NONE by rsearch (6831/6831); rsat makes it two programs. The
+     descent README and pass-20 journal say rsat "closes" it, which is the wrong way round.
+   - Stale statuses: `pass20_descent/README.md:217`, `pass17_R_sat/README.md:7`, `THEOREM4.md:3,
+     492, 497`, `SPEC.md:3`. Not yet fixed.
+5. **rsat:** run 5 (4 procs) is going, 9295/9435 UNSAT, all done tasks UNSAT.
+
+Dead ends:
+- Plain CDCL on the tiling CNF (3–10 M clauses) is too slow for the hard n = 195 (J_α) tasks on
+  this machine. It cannot be the second program there.
+
+Next ideas, ranked:
+1. Referee bridge BR, fix the stale statuses, and when rsat completes, run /review on MIXED_15 and
+   open its PR from its own branch (Part N could go first on its own).
+2. Collect jdfs run4 on the 51 TIMEOUT tasks. For a second program on hard tasks, write an
+   independent DFS (a different branching order, from the definition), not CDCL.
+3. (2,2,2) and α with 3·5·13 | m via jdfs.

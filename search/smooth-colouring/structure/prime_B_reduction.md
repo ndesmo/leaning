@@ -48,9 +48,16 @@ updated pass 13; originally single implementation)].
 t be an integer with gcd(t, |B|) = 1. Then A ⊕ tB = G, where tB = {tb : b ∈ B}. In particular
 |tB| = |B|, so b ↦ tb is injective on B.
 
-- Source: [paper: Tijdeman 1995, Thm 1] for Z, and [paper: Sands / Szabó–Sands] for finite
-  abelian groups. Verbatim statements are in §5. The Z^n version is
-  [paper: Horak–Kim arXiv:1603.00051v1, Thm 8], quoted verbatim in `pass2.md` §1.
+- Source: the self-contained proof below [own argument, refereed in passes 6, 12, 19 and 22; not
+  Lean-checked]. Literature, **secondary only** (the originals Tijdeman 1995, Sands 2000 and
+  Szabó–Sands were not read; see §5): for Z, [secondary: Coven–Meyerowitz arXiv:math/9802122v1
+  Lemma 2.2, citing Tijdeman 1995 Thm 1]; for finite abelian groups, [secondary: Zhou
+  arXiv:2412.18132v5 Prop. 1, attributing the non-cyclic case to Sands, Bull. LMS 32 (2000)
+  Prop. 3] and [secondary: Zhao–Yuan arXiv:2002.11872v1 Prop. 2.1, citing Szabó–Sands Thm 7.12].
+  Verbatim statements are in §5. The Z^n version that dilates the tile is
+  [paper: Horak–Kim arXiv:1603.00051v1, Thm 8], quoted verbatim in `pass2.md` §1; it is not the
+  form used when B is dilated. (Label corrected pass 23, `pass22_review/REFEREE_DILATION.md`
+  MINOR 2: these were "[paper: …]" labels for sources that were not read.)
 - **Direction.** The dilated set is the one whose size must be coprime to t. Since A ⊕ B = B ⊕ A,
   "gcd(t,|A|) = 1 ⇒ tA ⊕ B = G" and "gcd(t,|B|) = 1 ⇒ A ⊕ tB = G" are the same theorem with the
   roles of the two factors swapped. Below we always dilate **B**, with gcd(t, p) = 1. So A = φ(T)

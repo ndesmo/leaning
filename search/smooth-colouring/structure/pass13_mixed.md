@@ -4,6 +4,12 @@ Status: written 2026-11-28 (explorer pass 13), not reviewed. Code and outputs: `
 Notation as in `prime_B_reduction.md` and `composite_B.md`. After Lemma A (pass2.md) and dilation by
 t = 13 (coprime to 15), a periodic tiling with m_π = 15 is: G = H × Z13, H = G_3 × G_5, |H| = 225,
 B' ⊆ H, |B'| = 15, and the 13 fibres A_k ⊆ H (k ∈ Z13) satisfy A_k ⊕ B' = H, |A_k| = 15.
+(Pass-23 note, `pass22_review/REFEREE_DILATION.md` MINOR 3–6: the dilation is D of
+`prime_B_reduction.md` §1 applied to B, valid because gcd(13, |B|) = gcd(13, 15) = 1, i.e. 13 ∤ m_π;
+|G| = 3²5²13 gives G_13 ≅ Z13. Here B' = 13·π_H(B) × {0}; `pass18_noncyclic/SPEC.md` §1 uses
+k ≡ 0 mod 13, k ≡ 1 mod 225 instead, giving π_H(B) × {0}; both are valid. ψ = k0φ from Lemma A,
+and Lemma A's "H" is this note's G. The setting is a necessary condition only: it gives a
+factorisation for a new tiling ψ^{-1}(B'), not a statement about L itself.)
 
 **Verdict in one line.** The reduction splits into "B' periodic" (closed, Prop. 1) and "B' aperiodic"
 (open). In the open case, **no argument that only uses homomorphisms of G can work**: there are

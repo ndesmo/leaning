@@ -177,3 +177,21 @@ No BLOCKER.
 - Web (via fetch agent, arXiv HTML): Coven–Meyerowitz math/9802122v1 Lemma 2.2; Zhou 2412.18132v5
   Prop. 1; Zhao–Yuan 2002.11872v1 Prop. 2.1. Not obtained: Sands, Bull. LMS 32 (2000) (HTTP 403);
   Tijdeman 1995 (not online).
+
+## Responses (pass 23)
+
+Applied 2026-11-29 by a pass-23 subagent. FIX 1 had already been applied in pass 22 (SPEC §1 now
+cites D, not Horak–Kim).
+
+| item | response | where |
+|---|---|---|
+| 1 FIX (citation) | Applied in pass 22 (before this section). | `../pass18_noncyclic/SPEC.md` §1, first paragraph |
+| 2 MINOR (label) | Applied. D's source line now gives the own proof as the primary support and labels every literature source **[secondary: …]**: Coven–Meyerowitz Lemma 2.2 (Z, citing Tijdeman), Zhou Prop. 1 (attributing the non-cyclic case to Sands 2000 Prop. 3), Zhao–Yuan Prop. 2.1 (citing Szabó–Sands Thm 7.12). It also says Horak–Kim dilates the tile and is not the form used for B. | `../prime_B_reduction.md` §1, "Source" bullet |
+| 3 MINOR (hypothesis) | Applied. Added "|G| = 195·15 = 3²5²13, so G_13 ≅ Z13; gcd(k, |B|) = gcd(k, 15) = 1", and that the step is not claimed for m_π ∈ {39, 65, 195, …}. | SPEC §1 "Pass-23 additions", "Orders"; `../pass13_mixed.md` header note |
+| 4 MINOR (two dilations) | Applied. Both are stated with the B' each gives (13·π_H(B) × 0 for t = 13, π_H(B) × 0 for k), both valid; SPEC and pass20_noncyclic use k. | SPEC §1 "Which dilation"; `../pass13_mixed.md` header note |
+| 5 MINOR (notation) | Applied. One paragraph maps Lemma A's "H" (the whole π-group, order 2925) to this chain's G, and says ψ = k0φ, not φ. | SPEC §1 "Notation"; `../pass13_mixed.md` header note |
+| 6 MINOR (direction) | Applied. SPEC §1 now says the step gives a factorisation for a new tiling L' = ψ^{-1}(B') with period lattice ker ψ, and is used only as a necessary condition. | SPEC §1 "Direction"; `../pass13_mixed.md` header note |
+
+No mathematical content changed. `../composite_B.md` §5 (t = ∏_{q∈π∖Q} q, which is t = 13 here)
+was left as it is; it agrees with the t = 13 choice. The combined document is
+`../../MIXED_15.md`.

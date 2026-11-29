@@ -1269,6 +1269,11 @@ that PR.
    parts of steps 1–4 (see each step's label) are in `reduce` and `core`; those of steps 6–8 are
    in `not_24`, `not_40`, `not_56`".
 
+### 2026-11-29: reviewer-loop on PR #153 (sha fc440af)
+
+1. MINOR: the Log entry "2026-11-28: page update for #123" sat after the 2026-11-29 entries and
+   had no final period. Fixed: moved above the 2026-11-29 entries, period added.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1394,9 +1399,10 @@ that PR.
   position in T_2 ∩ T_3 ∩ T_r (or T_9, T_27) and the window lemma A6.1 for the product modulus:
   positions k − r and k − 1 in (i); 45, 15, pos(27) for 48; 111, 77, 35 for 112; 207, 65, 143, 23
   for 208 (23 ∈ T_54 against 208 mod 54 = 46, instead of |T_54| = 3).
+- 2026-11-28: page update for #123 (Theorem 11 now cites Lean).
 - 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
 - 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).
 - 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.
-- 2026-11-28: page update for #123 (Theorem 11 now cites Lean)
 - 2026-11-29: reviewer loop on PR #153 (87ac05d): one FIX and four MINOR, all fixed.
 - 2026-11-29: reviewer loop on PR #153 (22b2fe7): one FIX (Lean-table row wording), fixed.
+- 2026-11-29: reviewer loop on PR #153 (fc440af): one MINOR (Log order and period), fixed.

@@ -1,0 +1,81 @@
+n=25 split=0/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=False
+n=25 split=1/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=2/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=3/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=4/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=5/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=False
+n=25 split=6/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=7/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=8/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=9/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=10/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=False
+n=25 split=11/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=12/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=13/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=14/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=15/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=False
+n=25 split=16/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=17/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=18/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=25 split=19/20 EXISTS DIRECT3 OK n=25 p=5 level=3 K=5 NOT_A_LIFT_strong=True
+n=40 split=0/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=False
+n=40 split=1/20 result=NONE
+n=40 split=2/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=True
+n=40 split=3/20 result=NONE
+n=40 split=4/20 result=NONE
+n=40 split=5/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=False
+n=40 split=6/20 result=NONE
+n=40 split=7/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=True
+n=40 split=8/20 result=NONE
+n=40 split=9/20 result=NONE
+n=40 split=10/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=False
+n=40 split=11/20 result=NONE
+n=40 split=12/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=True
+n=40 split=13/20 result=NONE
+n=40 split=14/20 result=NONE
+n=40 split=15/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=False
+n=40 split=16/20 result=NONE
+n=40 split=17/20 EXISTS DIRECT3 OK n=40 p=5 level=3 K=8 NOT_A_LIFT_strong=True
+n=40 split=18/20 result=NONE
+n=40 split=19/20 result=NONE
+n=45 split=0/20 EXISTS DIRECT3 OK n=45 p=5 level=3 K=9 NOT_A_LIFT_strong=False
+n=45 split=1/20 result=NONE
+n=45 split=2/20 result=NONE
+n=45 split=3/20 result=NONE
+n=45 split=4/20 result=NONE
+n=45 split=5/20 EXISTS DIRECT3 OK n=45 p=5 level=3 K=9 NOT_A_LIFT_strong=False
+n=45 split=6/20 result=NONE
+n=45 split=7/20 result=NONE
+n=45 split=8/20 result=NONE
+n=45 split=9/20 result=NONE
+n=45 split=10/20 EXISTS DIRECT3 OK n=45 p=5 level=3 K=9 NOT_A_LIFT_strong=False
+n=45 split=11/20 result=NONE
+n=45 split=12/20 result=NONE
+n=45 split=13/20 result=NONE
+n=45 split=14/20 result=NONE
+n=45 split=15/20 EXISTS DIRECT3 OK n=45 p=5 level=3 K=9 NOT_A_LIFT_strong=False
+n=45 split=16/20 result=NONE
+n=45 split=17/20 result=NONE
+n=45 split=18/20 result=NONE
+n=45 split=19/20 result=NONE
+n=50 split=0/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=False
+n=50 split=1/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=2/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=3/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=4/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=5/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=False
+n=50 split=6/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=7/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=8/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=9/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=10/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=False
+n=50 split=11/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=12/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=13/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=14/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=15/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=False
+n=50 split=16/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=17/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=18/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+n=50 split=19/20 EXISTS DIRECT3 OK n=50 p=5 level=3 K=10 NOT_A_LIFT_strong=True
+done

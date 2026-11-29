@@ -1,0 +1,7 @@
+built n=195 m=(25, 169, 3) B=(5, 13, 1) vars=89641 clauses=9673882 large=19 elems=176 in 186.7s; 6 tasks to do
+task 2792 0,13,1 0,104,2 UNKNOWN time 1525.19 conflicts_le 220000
+task 2793 0,13,1 0,117,0 UNKNOWN time 1556.10 conflicts_le 240000
+task 2799 0,13,1 0,143,0 UNKNOWN time 1603.37 conflicts_le 240000
+task 2802 0,13,1 0,156,0 UNKNOWN time 1624.12 conflicts_le 220000
+task 2803 0,13,1 0,156,1 UNKNOWN time 1622.78 conflicts_le 240000
+task 26830 1,13,1 15,0,0 UNKNOWN time 1765.39 conflicts_le 280000

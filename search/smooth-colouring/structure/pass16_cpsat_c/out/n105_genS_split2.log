@@ -1,0 +1,21 @@
+# cpsat_c n=105 p=3 x=2 q=5 y=2 r=7 reduced=True genuine=S count=False split2=True split23=False workers=5
+# splits=18 already_done=0
+SPLIT 0 fix={2: (0, 0, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 1 fix={2: (0, 0, 1)} INFEASIBLE time=0.1s conflicts=0 branches=0
+SPLIT 2 fix={2: (0, 1, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 3 fix={2: (0, 1, 1)} INFEASIBLE time=0.1s conflicts=0 branches=0
+SPLIT 4 fix={2: (0, 5, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 5 fix={2: (0, 5, 1)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 6 fix={2: (1, 0, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 7 fix={2: (1, 0, 1)} INFEASIBLE time=0.1s conflicts=0 branches=0
+SPLIT 8 fix={2: (1, 1, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 9 fix={2: (1, 1, 1)} INFEASIBLE time=4.9s conflicts=22713 branches=53686
+SPLIT 10 fix={2: (1, 5, 0)} INFEASIBLE time=0.1s conflicts=0 branches=0
+SPLIT 11 fix={2: (1, 5, 1)} INFEASIBLE time=0.2s conflicts=0 branches=0
+SPLIT 12 fix={2: (3, 0, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 13 fix={2: (3, 0, 1)} INFEASIBLE time=0.3s conflicts=0 branches=0
+SPLIT 14 fix={2: (3, 1, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 15 fix={2: (3, 1, 1)} INFEASIBLE time=0.2s conflicts=0 branches=0
+SPLIT 16 fix={2: (3, 5, 0)} INFEASIBLE time=586.5s conflicts=668559 branches=1324522
+SPLIT 17 fix={2: (3, 5, 1)} INFEASIBLE time=0.1s conflicts=0 branches=0
+NONE splits_infeasible=18/18 unknown=0 total_time=593.6s

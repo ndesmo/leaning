@@ -1,0 +1,1 @@
+N=36 |A|=6 |C|=6 mode=aper p,q=None,None: vars=3492 clauses=9402 solver=glucose4 -> UNSAT (107.8s)

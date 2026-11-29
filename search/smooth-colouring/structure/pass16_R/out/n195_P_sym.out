@@ -1,0 +1,2 @@
+# rsearch n=195 p=3 q=5 r=13 |G|=2925 vars=25 large=19 sym=true count=false alllarge=false onlyC=true onlyD=true needC=false needD=false fix=None tasks=3583 already_done=0
+NONE tasks_done=3583/3583 complete=true nodes~253131 time=47.5s

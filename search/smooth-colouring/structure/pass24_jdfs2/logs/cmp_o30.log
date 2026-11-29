@@ -1,0 +1,15 @@
+SUMMARY tasks_run=140 sat=40 unsat_or_count=100 timeout=0 nodes=1823 wall=0.0s
+mine status: {'UNSAT': 100, 'SAT': 40}
+agree 140  DISAGREE 0  undecided 0
+SUMMARY tasks_run=3710 sat=86 unsat_or_count=3624 timeout=0 nodes=21891 wall=0.6s
+mine status: {'UNSAT': 3624, 'SAT': 86}
+agree 3710  DISAGREE 0  undecided 0
+SUMMARY tasks_run=1850 sat=54 unsat_or_count=1796 timeout=0 nodes=17526 wall=0.1s
+mine status: {'UNSAT': 1796, 'SAT': 54}
+agree 1850  DISAGREE 0  undecided 0
+SUMMARY tasks_run=2618 sat=84 unsat_or_count=2534 timeout=0 nodes=25603 wall=0.1s
+mine status: {'UNSAT': 2534, 'SAT': 84}
+agree 2618  DISAGREE 0  undecided 0
+SUMMARY tasks_run=2516 sat=58 unsat_or_count=2458 timeout=0 nodes=13236 wall=0.0s
+mine status: {'UNSAT': 2458, 'SAT': 58}
+agree 2516  DISAGREE 0  undecided 0

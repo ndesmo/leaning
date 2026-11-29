@@ -1,0 +1,3 @@
+task 1356 0,7,1 3,35,1 SAT time 69.09 conflicts_le 60000 wit out/c105\wit_105_32725_task_1356.txt
+task 7409 3,7,0 6,42,1 SAT time 54.71 conflicts_le 40000 wit out/c105\wit_105_32725_task_7409.txt
+task 7464 3,7,1 0,28,4 SAT time 80.80 conflicts_le 40000 wit out/c105\wit_105_32725_task_7464.txt

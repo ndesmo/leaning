@@ -277,6 +277,22 @@ class Board(unittest.TestCase):
         self.assertIsNone(agents.find_project(ps[1:2], "myrepo"))
 
 
+class ScheduledResume(unittest.TestCase):
+    def test_future_next_is_kept(self):
+        r = agents.scheduled_resume({"status": "ok", "next": "2026-11-25T15:30"}, NOW)
+        self.assertEqual(r, dt.datetime(2026, 11, 25, 15, 30))
+        r = agents.scheduled_resume({"status": "usage-limit", "resumes": "2026-11-25T16:00"}, NOW)
+        self.assertEqual(r, dt.datetime(2026, 11, 25, 16, 0))
+
+    def test_run_now(self):
+        for saved in ({}, {"status": "ok", "next": "2026-11-25T13:00"},          # already due
+                      {"status": "running", "next": "2026-11-25T15:30"},
+                      {"status": "failed", "next": "2026-11-25T15:30"},
+                      {"status": "budget-paused", "resumes": "2026-11-26T00:01"},
+                      {"status": "ok", "next": "garbage"}):
+            self.assertIsNone(agents.scheduled_resume(saved, NOW), saved)
+
+
 if __name__ == "__main__":
     unittest.main()
 

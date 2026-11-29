@@ -1,0 +1,32 @@
+== out/v30_23325/wit_task_1034.txt
+(D) 174 characters tested, max |A^(chi)| = 3.1e-15
+(C) colouring OK for all a <= 166 (x <= 5000)
+RESULT PASS
+== out/v30_22335/wit_task_1047.txt
+(D) 284 characters tested, max |A^(chi)| = 3.3e-15
+(C) colouring OK for all a <= 166 (x <= 5000)
+RESULT PASS
+== out/v30_22523/wit_task_1152.txt
+(D) 188 characters tested, max |A^(chi)| = 5.87e-15
+(C) colouring OK for all a <= 166 (x <= 5000)
+RESULT PASS
+== out/v30_32522/wit_task_1469.txt
+(D) 293 characters tested, max |A^(chi)| = 4.93e-15
+(C) colouring OK for all a <= 166 (x <= 5000)
+RESULT PASS
+== out/c105_33527/wit_task_38.txt
+(D) 2792 characters tested, max |A^(chi)| = 2e-14
+(C) colouring OK for all a <= 47 (x <= 5000)
+RESULT PASS
+== out/c105_32537/wit_task_45.txt
+(D) 4948 characters tested, max |A^(chi)| = 1.02e-14
+(C) colouring OK for all a <= 47 (x <= 5000)
+RESULT PASS
+== out/c105_32725/wit_task_1093.txt
+(D) 1504 characters tested, max |A^(chi)| = 1.03e-14
+(C) colouring OK for all a <= 47 (x <= 5000)
+RESULT PASS
+== out/c105_52723/wit_task_832.txt
+(D) 2708 characters tested, max |A^(chi)| = 2.15e-14
+(C) colouring OK for all a <= 47 (x <= 5000)
+RESULT PASS

@@ -1,0 +1,11 @@
+# cpsat_c n=195 p=3 x=2 q=5 y=2 r=13 reduced=True genuine=None strong=False table=True count=False split2=True split23=False workers=5
+# splits=18 already_done=0
+SPLIT 0 fix={2: (0, 0, 0)} INFEASIBLE time=0.0s conflicts=0 branches=0
+SPLIT 1 fix={2: (0, 0, 1)} UNKNOWN time=362.5s conflicts=2538 branches=90800
+SPLIT 2 fix={2: (0, 1, 0)} INFEASIBLE time=1.7s conflicts=0 branches=0
+SPLIT 3 fix={2: (0, 1, 1)} UNKNOWN time=363.6s conflicts=130 branches=12854
+SPLIT 4 fix={2: (0, 5, 0)} INFEASIBLE time=1.1s conflicts=0 branches=0
+SPLIT 5 fix={2: (0, 5, 1)} UNKNOWN time=368.0s conflicts=6557 branches=53518
+SPLIT 6 fix={2: (1, 0, 0)} INFEASIBLE time=2.4s conflicts=0 branches=0
+SPLIT 7 fix={2: (1, 0, 1)} UNKNOWN time=362.0s conflicts=51 branches=26042
+SPLIT 8 fix={2: (1, 1, 0)} INFEASIBLE time=1.6s conflicts=0 branches=0

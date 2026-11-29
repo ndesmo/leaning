@@ -1,0 +1,1 @@
+BRUTE_R n=30 p=2 q=3 r=5 mode=onlyC fix2=(1, 1, 1) count=768

@@ -1,0 +1,35 @@
+../pass18_noncyclic/wit/bad_w30.txt: n=30 G=[4, 3, 3, 5] |B'|=6  original tiling: False
+../pass18_noncyclic/wit/lift_3x3_25.txt: n=105 G=[3, 3, 25, 7] |B'|=15  original tiling: True
+  nonvanishing pure classes: p=3 orders [3]; q=5 orders [25]
+  Lemma P (all 1 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (3,25), Q = Z3 x Z25, |B0|=5; reduced tiling holds: True; reduced object: (b_1^5) in Z_25 x Z_21
+  fibre check: all 21 fibres are cosets of 5Z_25: True
+../pass18_noncyclic/wit/lift_3x3_5x5.txt: n=105 G=[3, 3, 5, 5, 7] |B'|=15  original tiling: True
+  nonvanishing pure classes: p=3 orders [3]; q=5 orders [5]
+  Lemma P (all 1 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (3,5), Q = Z3 x Z5, |B0|=1; reduced tiling holds: True; reduced object: (a) multiplicative: bijection onto Z_105
+  injective onto Q x Z_r: True
+../pass18_noncyclic/wit/lift_9_25.txt: n=105 G=[9, 25, 7] |B'|=15  original tiling: True
+  nonvanishing pure classes: p=3 orders [9]; q=5 orders [25]
+  Lemma P (all 1 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (9,25), Q = Z9 x Z25, |B0|=15; reduced tiling holds: True; reduced object: no reduction (d = |H|-type, both orders > prime)
+../pass18_noncyclic/wit/lift_9_5x5.txt: n=105 G=[9, 5, 5, 7] |B'|=15  original tiling: True
+  nonvanishing pure classes: p=3 orders [9]; q=5 orders [5]
+  Lemma P (all 1 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (9,5), Q = Z9 x Z5, |B0|=3; reduced tiling holds: True; reduced object: (b_1^3) in Z_9 x Z_35
+  fibre check: all 35 fibres are cosets of 3Z_9: True
+../pass18_noncyclic/wit/w30_2x2x3x3_aper.txt: n=30 G=[2, 2, 3, 3, 5] |B'|=6  original tiling: True
+  nonvanishing pure classes: p=2 orders [2]; q=3 orders [3, 3, 3]
+  Lemma P (all 3 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (2,3), Q = Z2 x Z3, |B0|=1; reduced tiling holds: True; reduced object: (a) multiplicative: bijection onto Z_30
+  injective onto Q x Z_r: True
+../pass18_noncyclic/wit/w30_2x2x9_aper.txt: n=30 G=[2, 2, 9, 5] |B'|=6  original tiling: True
+  nonvanishing pure classes: p=2 orders [2, 2]; q=3 orders [9]
+  Lemma P (all 2 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (2,9), Q = Z2 x Z9, |B0|=3; reduced tiling holds: True; reduced object: (b_1^3) in Z_9 x Z_10
+  fibre check: all 10 fibres are cosets of 3Z_9: True
+../pass18_noncyclic/wit/w30_4x3x3_aper.txt: n=30 G=[4, 3, 3, 5] |B'|=6  original tiling: True
+  nonvanishing pure classes: p=2 orders [4]; q=3 orders [3, 3, 3]
+  Lemma P (all 3 pairs, |B'|=pq: True): pairs with B'^(lambda mu)=0: 0
+  chosen orders (4,3), Q = Z4 x Z3, |B0|=2; reduced tiling holds: True; reduced object: (b_1^2) in Z_4 x Z_15
+  fibre check: all 15 fibres are cosets of 2Z_4: True

@@ -1,0 +1,9 @@
+N=72 sa=8 sc=9 mode=plain solver=cadical153: vars=7550 clauses=33337 (built 0.0s)
+exit 124
+N=72 sa=9 sc=8 mode=plain solver=cadical153: vars=7550 clauses=33337 (built 0.0s)
+exit 124
+N=72 sa=6 sc=12 mode=plain solver=cadical153: vars=7550 clauses=33337 (built 0.0s)
+exit 127
+N=72 sa=12 sc=6 mode=plain solver=cadical153: vars=7550 clauses=33337 (built 0.0s)
+SAT (272.3s): A=[0, 4, 7, 13, 19, 24, 28, 43, 48, 49, 52, 55] C=[0, 14, 16, 32, 54, 70]; independent re-verification (factorization, sizes, both aperiodic): True
+exit 10

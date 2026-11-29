@@ -1,0 +1,3 @@
+n=6 pi=[2, 3] G_pi=[12] (cyclic=True) G_pi'=[5, 5] G0 cyclic=False |G0|=300 m_pi=2
+tried=4244 inj=1353 pi_tiles=231 G0_SAT=200 G0_NONE=0 G0_LIMIT=0 stepA_ok=200 stepA_fail=0 onto_fail=0 J_ok=200 J_fail=0 ctrl_tests=0 ctrl_fail=0 ctrl_limit=0 not_onto_G0_skipped=31
+alpha (from T1) of reduced cyclic tilings: {(1, 1): 184, (2, 1): 16}

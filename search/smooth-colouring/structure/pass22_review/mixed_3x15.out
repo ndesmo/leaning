@@ -1,0 +1,2 @@
+mixed H=[3, 15] p=2 |B|=15: lifts tried=300 tiling B=0 factorizations=0  noncollapsing_ctrl_tests=0 noncollapsing_ctrl_fail=0
+exit 0

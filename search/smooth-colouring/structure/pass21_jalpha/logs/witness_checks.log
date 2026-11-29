@@ -1,0 +1,10 @@
+out/c105_231s2/wit_task_46.txt: (D) 4948 characters tested, max |A^(chi)| = 1.21e-14 (C) colouring OK for all a <= 47 (x <= 5000) RESULT PASS 
+out/c105_212s2/wit_task_1093.txt: (D) 1504 characters tested, max |A^(chi)| = 1.25e-14 (C) colouring OK for all a <= 47 (x <= 5000) RESULT PASS 
+out/c105_122s2/wit_task_833.txt: (D) 2708 characters tested, max |A^(chi)| = 1.97e-14 (C) colouring OK for all a <= 47 (x <= 5000) RESULT PASS 
+out/c105_321/wit_task_1.txt: (D) 2792 characters tested, max |A^(chi)| = 1.91e-14 (C) colouring OK for all a <= 47 (x <= 5000) RESULT PASS 
+out/c30_122/wit_task_4.txt: (D) 293 characters tested, max |A^(chi)| = 4.02e-15 (C) colouring OK for all a <= 166 (x <= 5000) RESULT PASS 
+out/c30_212/wit_task_4.txt: (D) 188 characters tested, max |A^(chi)| = 5.11e-15 (C) colouring OK for all a <= 166 (x <= 5000) RESULT PASS 
+out/c30_231/wit_task_1.txt: (D) 284 characters tested, max |A^(chi)| = 3.61e-15 (C) colouring OK for all a <= 166 (x <= 5000) RESULT PASS 
+out/c30_321/wit_task_1.txt: (D) 174 characters tested, max |A^(chi)| = 3.61e-15 (C) colouring OK for all a <= 166 (x <= 5000) RESULT PASS 
+wit/bad2_c105_321.txt: (D) 2792 characters tested, max |A^(chi)| = 1.9 FAIL definition FAIL injectivity FAIL tiling: 4680 sums RESULT FAIL 
+wit/bad_c105_321.txt: (D) 2792 characters tested, max |A^(chi)| = 33.9 FAIL definition FAIL tiling: 4415 sums RESULT FAIL 

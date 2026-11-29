@@ -93,7 +93,7 @@ Strategies run:
   all 115 certificate sets: `python search/distinct-distance-cube/audit.py` → `ALL OK 115 sets`.
 - **Lean:** `halfline_lt/Proofs/DistinctDistanceCube.lean` checks by `decide` the certificates for
   (m, n) = (6, 15), (7, 22), (8, 29), (9, 36), (10, 47), and that the m = 9 set is perfect
-  (`check.ps1`: CLEAN, 6 theorems, standard axioms only, 21 s). Not yet imported in `Proofs.lean`.
+  (`check.ps1`: CLEAN, 6 theorems, standard axioms only, 21 s); imported in `Proofs.lean`, `lake build` succeeds.
 
 **Results of the pass.**
 - N(m) ≤ L(m) for m = 6..10 [Lean: certificates]; with the parity bound

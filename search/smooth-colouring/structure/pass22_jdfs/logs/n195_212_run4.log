@@ -1,1 +1,12 @@
 jdfs n=195 (p,ea,q,eb,r)=(3,2,13,2,5) N=7605 vars=25 elems=176 large=19 alllarge=false split=2 tasks=23443 weightsum=57836025 done=23433 todo=10
+task 3760 0,13,0 3,156,0 done UNSAT nodes 202905 time 71.056 weight 24  (elapsed 71.2s)
+task 15121 1,13,0 2,156,0 done UNSAT nodes 168693 time 88.846 weight 72  (elapsed 89.0s)
+task 22610 3,13,0 0,117,0 done UNSAT nodes 110961 time 31.813 weight 24  (elapsed 120.9s)
+task 22614 3,13,0 0,143,0 done UNSAT nodes 136053 time 39.335 weight 24  (elapsed 160.2s)
+task 15271 1,13,0 5,156,0 done UNSAT nodes 168693 time 92.407 weight 72  (elapsed 163.7s)
+task 22748 3,13,0 3,39,0 done UNSAT nodes 111609 time 53.374 weight 24  (elapsed 217.0s)
+task 22616 3,13,0 0,156,0 done UNSAT nodes 206037 time 92.542 weight 24  (elapsed 252.7s)
+task 22766 3,13,0 3,156,0 done UNSAT nodes 187953 time 67.496 weight 24  (elapsed 284.6s)
+task 22800 3,13,0 6,52,0 done UNSAT nodes 136305 time 37.585 weight 24  (elapsed 290.3s)
+task 22804 3,13,0 6,78,0 done UNSAT nodes 154821 time 34.621 weight 24  (elapsed 319.2s)
+SUMMARY: tasks this run SAT 0 UNSAT/COUNT 10 TIMEOUT 0 wall 319.2s

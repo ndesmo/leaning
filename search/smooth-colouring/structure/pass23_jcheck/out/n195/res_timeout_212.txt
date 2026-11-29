@@ -1,0 +1,5 @@
+task 3760 0,13,0 3,156,0 UNKNOWN time 1514.82 conflicts_le 280000
+task 15121 1,13,0 2,156,0 UNKNOWN time 1517.66 conflicts_le 500000
+task 15271 1,13,0 5,156,0 UNKNOWN time 1507.18 conflicts_le 400000
+task 22610 3,13,0 0,117,0 UNKNOWN time 1591.94 conflicts_le 320000
+task 22614 3,13,0 0,143,0 UNKNOWN time 1503.39 conflicts_le 280000

@@ -1,6 +1,6 @@
 ---
 name: prospector-loop
-description: One unattended pass of the prospector agent, which invents new questions and probes each one once. A script draws an area of mathematics (or a pair to bridge) that the project has not explored; the prospector dreams up questions there, checks the best for novelty, probes one, and records a probe report in prospects/. Only a promising question becomes a proposal for the owner. It never works a question for more than one pass, and never merges or pushes to main. Use only as the pass prompt of the prospector role in tools/agents.py.
+description: One unattended pass of the prospector agent, which invents new questions and probes each one once. A script draws an area of mathematics (or a pair to bridge) that the project has not explored; the prospector dreams up questions there, checks the best for novelty, probes one, and records a probe report in prospects/. Only a promising question becomes a proposal for the owner, and at most three wait at once. It never works a question for more than one pass, and never merges or pushes to main. Use only as the pass prompt of the prospector role in tools/agents.py.
 ---
 
 # /prospector-loop: one prospector pass
@@ -116,10 +116,14 @@ File a proposal only for a `promising` probe that meets **every** point of this 
 4. there is a named way to check a solution (Lean, or a certificate);
 5. you can say in two sentences why a mathematician would care.
 
-Limits, per worker:
-- at most **one proposal per UTC day**;
-- **none while three of your proposals are open and unapproved**
-  (`gh issue list --state open --author @me --label moonshot --search "Prospect in:title -label:approved"`).
+**The queue limit.** File none while three of your proposals are open and unapproved
+(`gh issue list --state open --author @me --label moonshot --search "Prospect in:title -label:approved"`):
+that keeps the owner's queue short however good a day is.
+
+**Below the limit, propose the best you have,** not only this pass's probe. Your earlier probes
+with verdict `promising` and `led_to: none` are candidates too: `python tools/research_graph.py
+graph` lists every merged probe with its verdict, and your unmerged ones are on your day branches. Take the one that meets the bar most clearly, re-run its novelty search
+if the probe is more than a week old, and propose it. One proposal per pass.
 
 To propose: `gh issue create --label follow-up --label moonshot --title "Prospect: <question>"`,
 with a body that gives the objective, motivation, evidence, the novelty search and its scope, a

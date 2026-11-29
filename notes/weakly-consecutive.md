@@ -200,6 +200,16 @@ which links the paper and lists the counts but does not discuss Conjecture 5.2.
   that the searches were for the term "weakly consecutive" and not for particular k, and lists
   the 2026-11-28 searches separately.
 
+### Novelty re-check for the page revision adding A7.7 (2026-11-29, #125)
+
+- arXiv API `all:"weakly consecutive"`: only 2401.09497v1. Stack Exchange API
+  (`search/advanced`, q = "weakly consecutive"), MathOverflow and Math.SE: 0 items each.
+- Not re-run on 2026-11-29: web search (last 2026-11-28); OEIS, OpenAlex (last 2026-11-27); arXiv
+  author searches, zbMATH Open, Crossref (last 2026-11-25). Still not accessed: Semantic Scholar,
+  Google Scholar.
+- Verdict: nothing on Conjecture 5.2 for any k. The page's Novelty line now says "as of 29 November
+  2026" and lists the 2026-11-29 searches separately.
+
 ## Attack ideas
 
 Write T_m = T_m^σ and pos(v) = σ^{-1}(v). For a WCS, T_m is the residue class of pos(m) mod m
@@ -1275,6 +1285,28 @@ that PR.
 1. MINOR: the Log entry "2026-11-28: page update for #123" sat after the 2026-11-29 entries and
    had no final period. Fixed: moved above the 2026-11-29 entries, period added.
 
+### 2026-11-29: page update for #125 (Theorem 12 = A7.7 added), `/review` (two fresh subagents)
+
+Mathematics (Theorem 12 and "What remains open"); claims and Lean (the diff of the page, index card
+and README). Reviewers saw only the page, the Literature section and the Lean files. No
+mathematical error; the Lean blocks match the source; the k-lists (added: 80, 160, 176, 320, …;
+open (b): 96, 189, 192, 224, …; open k ≤ 100: 36, 72, 96, 100) and the file counts were re-derived.
+Findings and responses:
+1. (claims) The page cited a 2026-11-29 search not recorded in the notes. Fixed: Literature,
+   "Novelty re-check for the page revision adding A7.7".
+2. (claims) Step 8's label did not say that Lean excludes the class of 0 mod 3 by a position
+   (207) rather than by parity. Fixed: "proved differently as in step 7 (position 207)".
+3. (claims) The Method line described Theorem 12 (ii) as divisibilities closed by `omega`, but Lean
+   also uses the window lemma. Fixed: "by divisibilities and the window lemma at a few positions".
+4. (claims, nit) Step 3 said n ∈ [k]; the Lean helpers need n ≥ 2. Fixed: n ∈ [2, k].
+5. (maths, nit) Open item (b)'s "k ≠ 8r, 16r" only matters for s = 2. Rebutted: accurate as
+   written, and the s = 2 description follows in the same item.
+6. (maths, nit) The open lists carry a Conjecture label though computed by a script. Rebutted: the
+   label states that the cases are open, and the same label already says the lists are computed
+   by a Python script; this convention predates this revision.
+7. (maths, nit) Step 2 could note that every use has m ≤ k. Rebutted: step 2 already assumes
+   m ∈ [k], and the reviewer confirmed every use (3r with b ≥ 2, 3, 9) satisfies it.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1413,3 +1445,4 @@ that PR.
 - 2026-11-29: reviewer loop on PR #153 (87ac05d): one FIX and four MINOR, all fixed.
 - 2026-11-29: reviewer loop on PR #153 (22b2fe7): one FIX (Lean-table row wording), fixed.
 - 2026-11-29: reviewer loop on PR #153 (fc440af): one MINOR (Log order and period), fixed.
+- 2026-11-29: page update for #125: Theorem 12 (A7.7 (i), (ii) and k = 16r, [Lean] `WeaklyConsecutive2BR`) added to docs/weakly-consecutive/index.html, with title, abstract, facts, open list (k ≤ 100 open: 36, 72, 96, 100), Lean table, index card and README; novelty re-check (arXiv, Stack Exchange); `check-pages.ps1` clean; `/review`: no mathematical error, four wording fixes, three nits rebutted (Review section). A7.8 not added (unreviewed).

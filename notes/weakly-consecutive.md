@@ -1223,6 +1223,30 @@ Reviewer loop on bada365 (2026-11-29, PR #143): no blocking findings, one FIX.
 1. The PR body's "Claimed" bullet gave A7.7 (i) no [Lean] label. Fixed: the PR body now labels it
    [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124), as the notes do.
 
+### 2026-11-28: page update for #123 (Theorem 11 / A7.6 relabelled Lean), `/review` (two fresh subagents)
+
+Mathematics; claims and Lean, on the changed sections of the page, the index card and the README.
+No mathematical error. Findings and responses (all wording or labels):
+1. Step 1's label cited only `WeaklyConsecutiveSBR.reduce`, which only reduces (by reversal) to an
+   interior 1 with σ(k) = r; s ∣ σ(1) is derived inside the proof of `core`, not in a stated lemma.
+   Fixed: the label says so.
+2. Step 2 was labelled Lean as a whole, but `core` states only r ∣ pos(k). Fixed: Lean for
+   r ∣ pos(k) via `core`; the description T_r = {r, 2r, …, s^b r} labelled own argument.
+3. Step 3's written route (υ, Theorem 4, Lemma 2) and the set equality of the two end values had no
+   label. Fixed: added "Own argument: the route as written (υ, Theorem 4) and the set equality of
+   the two end values, not checked in Lean".
+4. Step 8's case headers use (α, i₀) from step 6, which Lean never uses. Fixed: the label notes
+   that the α in the case headers is not used in Lean.
+5. The commentary "Lemma 5 is not used" contradicted steps 3 and 7, which use the argument of
+   Lemma 5, step 2. Fixed: "Lemma 5 itself is not applied (only the argument of its step 2)", and
+   the Lean route (Lemma 2 at the two ends of T_{s^b}, no slice, no Theorem 4) is stated.
+6. The index card did not say that r, s are distinct primes and b ≥ 1. Fixed at their first use
+   on the card.
+Rebutted (deferred): "What remains open" (b) and the k ≤ 100 two-prime open list still list 48, 80,
+112, 176, although `WeaklyConsecutive2BR.lean` (A7.7, #124) proves them. This is an under-claim
+that predates this PR, and adding A7.7 to the page is exactly issue #125, the next unit; left for
+that PR.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1351,3 +1375,4 @@ Reviewer loop on bada365 (2026-11-29, PR #143): no blocking findings, one FIX.
 - 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
 - 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).
 - 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.
+- 2026-11-28: page update for #123 (Theorem 11 now cites Lean)

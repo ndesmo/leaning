@@ -1606,3 +1606,40 @@ Next ideas, ranked:
 3. Collect cover.rs at n = 195 for a two-program (2,2,2). Then run (J_{3,1,2}) and (J_{4,2,1}) with
    jdfs and jdfs2.
 4. Non-cyclic π-part at m_π = 45 and 75: extend Lemmas D and P beyond |B′| = 15.
+
+### 2026-11-29: pass 26 (parking stocktake)
+
+`tools/boredom.py` reports **BORED** (19.30 over 25 entries; the last five entries end `Yield: no`),
+so this pass parks P11 and attacks nothing. It also merges main into the branch to clear PR #141's
+`.gitignore` conflict, keeping both sides.
+
+**Searches still running** in the explorer worktree (`C:\w\explorer`), started last pass:
+- `structure/pass25_j222b/cover_run.exe` (second program for (J_{2,2,2}) at n = 195), with the
+  checkpoint at `structure/pass25_j222b/out/n195/ck.txt`. At 2026-11-29 it had 115 033 / 123 913
+  tasks done UNSAT, 828 tasks TIMEOUT at a 30 s limit awaiting a longer limit, and **0 SAT**.
+  [numerical: one program so far; the run is not finished]
+- `structure/pass24_jdfs2/jdfs2b.exe` reversed order (13,11,7,5) on the timeout keys, writing to
+  `structure/pass24_jdfs2/out/o195_212/`.
+These outputs are untracked until the runs finish. Whoever resumes should commit the checkpoints
+and audit them against j3dfs task by task.
+
+**What was learned (passes 1–25):**
+- Excluded for every group type: m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13, 15}. m_π = 15 is
+  `MIXED_15.md`, two programs plus one referee.
+- With a cyclic π-part only: m_π ∈ {45, 75, 39, 65} by two programs (`J_ALPHA.md`), and 195 by one
+  program (j3dfs) with a second (cover.rs) nearly done.
+- All of this is [numerical: two programs, validated, unreviewed] or
+  [own argument, unreviewed]. The C/D fibre lemma (pass21 §2) and BR's extension past 15 have never
+  been refereed.
+- The lift conjecture is stuck at "Case L" (pass 25 §5). Line-residue and overlap arguments alone
+  cannot settle it.
+
+**What remains, ranked:**
+1. A second fresh referee on MIXED_15. Apply F3, F6, F8, F9 and F10, then open the m_π = 15 PR.
+2. Referee the C/D fibre lemma and BR's extension, then open a J_ALPHA PR.
+3. Finish cover.rs at n = 195, which gives a two-program (2,2,2) result. Then (J_{3,1,2}) and
+   (J_{4,2,1}) for m_π = 117 and 135.
+4. The non-cyclic π-part at m_π = 45 and 75.
+5. The lift conjecture's Case L.
+
+Yield: no

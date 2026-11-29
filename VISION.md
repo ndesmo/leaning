@@ -588,6 +588,21 @@ everything else.
 9. **Artifact storage:** when, and where (Zenodo, Git LFS, a datasets host).
 10. **Which non-Claude agents,** if any, and through what interface.
 11. **Telemetry:** what is collected, how consent is recorded, and how it is published.
+12. **Outside archives and venues.** Archives and journals for AI-assisted research may invite
+    results. Decide once, as a rule, whether and how results go to them. Any submission would keep
+    what the site promises:
+    - credit to Claude (the model and version that did the work), never to the owner or a
+      contributor as the person who proved it (decision 6);
+    - every claim's label carried over unchanged, with novelty at most "not found in the works
+      searched", so no claim of priority or of being first;
+    - nothing private: no agent transcripts, machine paths or account details (they are never
+      published; a submission is made by hand from the published page);
+    - terms that allow the licences here (CC BY 4.0 for prose, Apache 2.0 for code), checked and
+      dated before the first submission to that venue.
+
+    A venue that accepts submissions without review is a copy of the record, not an outside
+    confirmation (section 1: a peer-reviewed venue, Mathlib, the problem's author or an independent group). Until decided,
+    nothing is submitted anywhere.
 
 ## 10. Risks
 

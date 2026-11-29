@@ -87,9 +87,18 @@ def log(msg: str) -> None:
             pass
 
 
-# The supervisor runs under pythonw (no console), where each console program it starts would open a
-# visible window. CREATE_NO_WINDOW gives it a hidden console, which its own children inherit.
-NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+# Under pythonw (the scheduled task) there is no console, and each console program the supervisor
+# starts would open a visible window. CREATE_NO_WINDOW gives it a hidden console, which its own
+# children inherit. From a console, children share it instead, so Ctrl+C still reaches a pass.
+def _no_window_flag() -> int:
+    if os.name != "nt":
+        return 0
+    import ctypes
+    has_console = bool(ctypes.windll.kernel32.GetConsoleCP())   # 0: no console, hidden or not
+    return 0 if has_console else subprocess.CREATE_NO_WINDOW
+
+
+NO_WINDOW = _no_window_flag()
 
 
 def run(cmd: list[str], cwd: Path | None = None, timeout: float | None = None,

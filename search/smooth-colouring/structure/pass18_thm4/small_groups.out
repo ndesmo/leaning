@@ -1,0 +1,24 @@
+Z9: small factor C (0 in C, 1<|C|<=|A|): 1 periodic C (each the subgroup of order |C|, inside some rZ_N); aperiodic C give these factorizations A(+)C:
+   |A|= 3 |C|= 3, C aperiodic:     27 factorizations, A periodic in 27
+   violations (L2.4 / good / coset / L3b): 0
+Z15: small factor C (0 in C, 1<|C|<=|A|): 1 periodic C (each the subgroup of order |C|, inside some rZ_N); aperiodic C give these factorizations A(+)C:
+   |A|= 5 |C|= 3, C aperiodic:     72 factorizations, A periodic in 72
+   violations (L2.4 / good / coset / L3b): 0
+Z25: small factor C (0 in C, 1<|C|<=|A|): 1 periodic C (each the subgroup of order |C|, inside some rZ_N); aperiodic C give these factorizations A(+)C:
+   |A|= 5 |C|= 5, C aperiodic:   3125 factorizations, A periodic in 3125
+   violations (L2.4 / good / coset / L3b): 0
+Z45: small factor C (0 in C, 1<|C|<=|A|): 2 periodic C (each the subgroup of order |C|, inside some rZ_N); aperiodic C give these factorizations A(+)C:
+   |A|= 9 |C|= 5, C aperiodic:  42400 factorizations, A periodic in 42400
+   |A|=15 |C|= 3, C aperiodic:   3483 factorizations, A periodic in 3483
+   violations (L2.4 / good / coset / L3b): 0
+Z75: small factor C (0 in C, 1<|C|<=|A|): 2 periodic C (each the subgroup of order |C|, inside some rZ_N); aperiodic C give these factorizations A(+)C:
+   |A|=15 |C|= 5, C aperiodic: 578125 factorizations, A periodic in 578125
+   |A|=25 |C|= 3, C aperiodic:   7632 factorizations, A periodic in 7632
+   violations (L2.4 / good / coset / L3b): 0
+Lemma 3(a)=E6(a) in Z9: 3 subsets E of size 3 with Phi_9 | E(x); all cosets of 3Z: True
+Lemma 3(a)=E6(a) in Z25: 5 subsets E of size 5 with Phi_25 | E(x); all cosets of 5Z: True
+ALL CHECKS PASSED
+
+real	5m17.235s
+user	0m0.000s
+sys	0m0.030s

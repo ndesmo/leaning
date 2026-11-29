@@ -1,0 +1,4 @@
+M1 d=15 a=3 b=5 s=15: cubes 136, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 135 (sha caba0719e5712c82); nonvanishing at a: 9, at b: 125, at BOTH (Lemma D counterexamples): 0
+M1 d=45 a=9 b=5 s=15: cubes 136, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 11790 (sha e18fae1e0d51bd23); nonvanishing at a: 162, at b: 11385, at BOTH (Lemma D counterexamples): 0
+M1 d=15 a=3 b=5 s=8: cubes 45, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 15 (sha 7af59a2147cdd55b); nonvanishing at a: 15, at b: 15, at BOTH (Lemma D counterexamples): 15
+  example counterexample: (1, 0, 1, 0, 0, 2, 0, 0, 1, 0, 1, 1, 0, 0, 1)

@@ -2,5 +2,8 @@
 .agent-logs/
 __pycache__/
 
+# Build outputs of search code
+search/**/*.exe
+search/**/*.pdb
 # Built by the Pages workflow at deployment (lean-index.ps1 -Write to preview locally)
 docs/assets/lean-index.json

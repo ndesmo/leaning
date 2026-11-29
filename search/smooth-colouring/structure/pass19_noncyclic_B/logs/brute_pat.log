@@ -1,0 +1,6 @@
+BRUTE M=(3, 3, 5) b=3 |Aut|=192 distinct zero sets=17 maximal=4 classes=1 [(30, 4)]
+BRUTE M=(3, 3, 5) b=5 |Aut|=192 distinct zero sets=7 maximal=1 classes=1 [(36, 1)]
+BRUTE M=(9, 5) b=3 |Aut|=24 distinct zero sets=5 maximal=2 classes=2 [(10, 1), (30, 1)]
+BRUTE M=(9, 5) b=5 |Aut|=24 distinct zero sets=4 maximal=1 classes=1 [(36, 1)]
+BRUTE M=(2, 2, 3, 3) b=4 |Aut|=288 distinct zero sets=139 maximal=1 classes=1 [(27, 1)]
+BRUTE M=(2, 2, 3, 3) b=6 |Aut|=288 distinct zero sets=1778 maximal=12 classes=1 [(30, 12)]

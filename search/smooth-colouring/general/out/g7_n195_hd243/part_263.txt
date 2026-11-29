@@ -1,0 +1,1 @@
+gtile7 split=263/400 n=195 p=3 H=[243] B=coset-of-81Z243 mode=coset complements=3 result=NONE nodes=5123645817 secs=1219.98 depth=[1, 13, 352, 27196, 233706, 62634, 447, 47, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

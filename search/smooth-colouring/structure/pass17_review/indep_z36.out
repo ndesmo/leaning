@@ -1,0 +1,8 @@
+signatures 36 sets 324632
+((2, 3), False, False) {'naper': 7020, 'C': 0, 'D': 0, 'P': 1, 'other': 0, 'pper': 0, 'qper': 0}
+((2, 3), False, True) {'naper': 270, 'C': 3, 'D': 0, 'P': 1, 'other': 0, 'pper': 0, 'qper': 0}
+((2, 3), True, False) {'naper': 468, 'C': 0, 'D': 2, 'P': 1, 'other': 0, 'pper': 0, 'qper': 0}
+((2, 3), True, True) {'naper': 18, 'C': 3, 'D': 2, 'P': 1, 'other': 0, 'pper': 0, 'qper': 0}
+((2, 9), False, True) {'naper': 90, 'C': 0, 'D': 0, 'P': 0, 'other': 45, 'pper': 0, 'qper': 0}
+((3, 4), True, False) {'naper': 936, 'C': 0, 'D': 0, 'P': 0, 'other': 8, 'pper': 0, 'qper': 0}
+both-aperiodic pairs: 0

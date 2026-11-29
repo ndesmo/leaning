@@ -1,0 +1,6 @@
+n=195 G=Z25xZ169xZ3 |G|=12675 branched primes=25 large=19 tasks=36445 weight sum=160655625 |G|^2=160655625 OK
+pending tasks: 36145 (skipped 300 done)
+task 25083 1,13,0 12,26,0 done UNSAT nodes 1124 time 14.054 weight 240
+task 35368 5,13,0 0,156,0 done UNSAT nodes 2260 time 7.251 weight 48
+task 35660 5,13,0 10,104,0 done UNSAT nodes 2194 time 5.824 weight 48
+SUMMARY tasks_run=36145 sat=0 unsat_or_count=36145 timeout=0 nodes=281071 wall=36.8s

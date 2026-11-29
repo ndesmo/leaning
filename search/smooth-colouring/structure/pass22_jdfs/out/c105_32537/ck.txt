@@ -1,0 +1,49 @@
+task 0 0,0,0 0,0,0 done UNSAT nodes 0 time 0.000 weight 1 
+task 2 0,0,0 0,1,0 done UNSAT nodes 0 time 0.000 weight 100 
+task 5 0,0,0 0,5,1 done UNSAT nodes 0 time 0.000 weight 120 
+task 6 0,0,0 0,25,0 done UNSAT nodes 0 time 0.000 weight 4 
+task 7 0,0,0 0,25,1 done UNSAT nodes 0 time 0.000 weight 24 
+task 8 0,0,0 1,0,0 done UNSAT nodes 0 time 0.000 weight 6 
+task 9 0,0,0 1,0,1 done UNSAT nodes 0 time 0.000 weight 36 
+task 10 0,0,0 1,1,0 done UNSAT nodes 0 time 0.000 weight 600 
+task 11 0,0,0 1,1,1 done UNSAT nodes 0 time 0.000 weight 3600 
+task 12 0,0,0 1,5,0 done UNSAT nodes 0 time 0.000 weight 120 
+task 13 0,0,0 1,5,1 done UNSAT nodes 0 time 0.000 weight 720 
+task 14 0,0,0 1,25,0 done UNSAT nodes 0 time 0.000 weight 24 
+task 15 0,0,0 1,25,1 done UNSAT nodes 0 time 0.000 weight 144 
+task 16 0,0,0 3,0,0 done UNSAT nodes 0 time 0.000 weight 2 
+task 17 0,0,0 3,0,1 done UNSAT nodes 0 time 0.000 weight 12 
+task 18 0,0,0 3,1,0 done UNSAT nodes 0 time 0.000 weight 200 
+task 19 0,0,0 3,1,1 done UNSAT nodes 0 time 0.000 weight 1200 
+task 20 0,0,0 3,5,0 done UNSAT nodes 0 time 0.000 weight 40 
+task 21 0,0,0 3,5,1 done UNSAT nodes 0 time 0.000 weight 240 
+task 22 0,0,0 3,25,0 done UNSAT nodes 0 time 0.000 weight 8 
+task 23 0,0,0 3,25,1 done UNSAT nodes 0 time 0.000 weight 48 
+task 4 0,0,0 0,5,0 done UNSAT nodes 0 time 0.000 weight 20 
+task 25 0,0,1 0,0,1 done UNSAT nodes 0 time 0.000 weight 6 
+task 26 0,0,1 0,0,2 done UNSAT nodes 0 time 0.000 weight 6 
+task 27 0,0,1 0,0,3 done UNSAT nodes 0 time 0.000 weight 6 
+task 28 0,0,1 0,0,4 done UNSAT nodes 0 time 0.000 weight 6 
+task 29 0,0,1 0,0,5 done UNSAT nodes 0 time 0.000 weight 6 
+task 30 0,0,1 0,0,6 done UNSAT nodes 0 time 0.000 weight 6 
+task 31 0,0,1 0,1,0 done UNSAT nodes 0 time 0.000 weight 600 
+task 32 0,0,1 0,1,1 done UNSAT nodes 0 time 0.000 weight 600 
+task 33 0,0,1 0,1,2 done UNSAT nodes 0 time 0.000 weight 600 
+task 34 0,0,1 0,1,3 done UNSAT nodes 0 time 0.000 weight 600 
+task 35 0,0,1 0,1,4 done UNSAT nodes 0 time 0.000 weight 600 
+task 36 0,0,1 0,1,5 done UNSAT nodes 0 time 0.000 weight 600 
+task 37 0,0,1 0,1,6 done UNSAT nodes 0 time 0.000 weight 600 
+task 38 0,0,1 0,5,0 done UNSAT nodes 0 time 0.000 weight 120 
+task 39 0,0,1 0,5,1 done UNSAT nodes 0 time 0.000 weight 120 
+task 40 0,0,1 0,5,2 done UNSAT nodes 0 time 0.000 weight 120 
+task 41 0,0,1 0,5,3 done UNSAT nodes 0 time 0.000 weight 120 
+task 42 0,0,1 0,5,4 done UNSAT nodes 0 time 0.000 weight 120 
+task 43 0,0,1 0,5,5 done UNSAT nodes 0 time 0.000 weight 120 
+task 44 0,0,1 0,5,6 done UNSAT nodes 0 time 0.000 weight 120 
+task 1 0,0,0 0,0,1 done UNSAT nodes 0 time 0.000 weight 6 
+task 3 0,0,0 0,1,1 done UNSAT nodes 0 time 0.000 weight 600 
+task 24 0,0,1 0,0,0 done UNSAT nodes 0 time 0.000 weight 6 
+task 46 0,0,1 0,25,1 done SAT nodes 706 time 0.093 weight 24 out/c105_32537/wit_task_46.txt
+task 45 0,0,1 0,25,0 done SAT nodes 1418 time 0.148 weight 24 out/c105_32537/wit_task_45.txt
+task 47 0,0,1 0,25,2 done SAT nodes 2256 time 0.216 weight 24 out/c105_32537/wit_task_47.txt
+task 48 0,0,1 0,25,3 done SAT nodes 3990 time 0.277 weight 24 out/c105_32537/wit_task_48.txt

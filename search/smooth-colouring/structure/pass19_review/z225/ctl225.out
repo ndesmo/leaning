@@ -1,0 +1,3 @@
+Z225 s1 aperiodicity of C dropped: SAT (1.4s) factorization=True A=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] C=[0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210]
+exit 127
+(ctl225 stopped by referee after the s1 line, to free a core)

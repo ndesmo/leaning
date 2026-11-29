@@ -1,0 +1,4 @@
+a=3 b=5 d=15 s=15: 32 cases, FEASIBLE 0, UNKNOWN 0, INFEASIBLE 32
+a=3 b=5 d=15 s=8: 32 cases, FEASIBLE 32, UNKNOWN 0, INFEASIBLE 0
+(run stopped during a=9 b=5; restarted below for a=3 b=25 only, 60 s per case)
+(a=3 b=25 s=15 case-split run with 60 s/case stopped after ~25 min without finishing; no result for d=75)

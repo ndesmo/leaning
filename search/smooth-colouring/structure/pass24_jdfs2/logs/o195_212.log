@@ -1,0 +1,4 @@
+branching order: [2, 3, 13, 11, 7, 5, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
+n=195 G=Z9xZ169xZ5 |G|=7605 branched primes=25 large=19 tasks=23443 weight sum=57836025 |G|^2=57836025 OK
+--keys: 11 tasks selected (of 11 keys)
+pending tasks: 11 (skipped 0 done)

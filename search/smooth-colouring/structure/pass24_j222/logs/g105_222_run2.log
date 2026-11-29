@@ -1,0 +1,1 @@
+j3dfs n=105 (p,ea,q,eb,r,ec)=(3,2,5,2,7,2) N=11025 brick=105 vars=15 elems=93 large=12 alllarge=false covprune=true split=2 tasks=40885 weightsum=121550625 done=40872 todo=13

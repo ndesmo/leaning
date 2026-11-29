@@ -3,7 +3,8 @@
 Status: drafted 2026-11-29 (explorer pass 23) as the document the planned PR "no periodic tiling
 with m_π = 15" is to be reviewed on. **It has not had its /review.** The steps it combines were each
 read by a referee subagent (passes 6, 12, 19, 21, 22; §2 says which step where), but no referee has
-read this combined chain, and the bridging remark in §3.1 is new in this document.
+read this combined chain. The bridging remark BR in §3.1 is new in this document; it was refereed
+in pass 24 (`structure/pass24_review/REFEREE_BRIDGE.md`, no blocker).
 
 **The cyclic case is pending.** Its last numerical step, the second-program run `rsat` for Σ_R, is
 not finished: 9295 of 9435 tasks UNSAT, none SAT, at 2026-11-29 04:56 (§4). Until it finishes, the
@@ -29,7 +30,7 @@ It is split by H = H(Λ):
   families].
 - **Part C (H cyclic, H ≅ Z225).** No such Λ with H(Λ) cyclic.
   Label: **PENDING rsat completion.** The reduction is [own argument, refereed in pass 21 (Theorem D,
-  (J_{2,2,1}) = Σ_R) and pass 22 (Lemma A step 0); the bridge in §3.1 is unrefereed; not
+  (J_{2,2,1}) = Σ_R), pass 22 (Lemma A step 0) and pass 24 (the bridge BR in §3.1); not
   Lean-checked; cites Łaba–Londner], and the final finite problem Σ_R is NONE by one complete
   program [numerical: single program, `rsearch.rs`], with the second program `rsat.py`
   [numerical: second program, partial, 9295/9435] still running.
@@ -69,7 +70,7 @@ Labels used:
 | FL | (a), (b_1^3), (b_1^5) have no solution at n = 195 | `FINITE_LEVEL.md` §3 level-1 rows (or its top rows + Theorem 1); (a) also by Theorem 1 or CCP Thm 5.1 | [numerical: two independent program families each; PR #141]; reduction there [own argument, refereed passes 6, 12, 19; not Lean-checked] | N, C |
 | T | (T1) and (T2) for A = ψ(T) in a cyclic group with |A| = 195, |B| = 15 | `structure/pass20_descent/README.md` §1, §3 | [paper: Łaba–Londner, Forum Math. Pi, arXiv:2106.14042v3, Thm 1.1 (restating Coven–Meyerowitz, bullet "A tiles ⇒ (T1)") and Cor 6.2, read in full via pdftotext]. Cor 6.2's hypothesis: M = 3²·5²·13, and the only prime beyond the first two, 13, divides |A| = 195 but not |B| = 15 | C |
 | TD | L0, L1 (standard complement), L2 (descent step), Theorem D: (J_α) for some α with α_p ≤ v_p(2925), α_13 = 1 | pass20_descent §2–3 | [own argument, refereed pass 21 (`structure/pass21_review/REFEREE_DESCENT.md`, no blocker); not Lean-checked] | C |
-| BR | Bridge: Theorem D applied to the reduced tiling of step A (its G is Z^44/ker ψ, cyclic iff H is) | this document §3.1 | **[own argument, this document; not refereed]** — two lines, but no referee has read it | C |
+| BR | Bridge: Theorem D applied to the reduced tiling of step A (its G is Z^44/ker ψ, cyclic iff H is) | this document §3.1 | [own argument, refereed pass 24 (structure/pass24_review/REFEREE_BRIDGE.md); not Lean-checked] | C |
 | PJ | "Pure (J) = (b)": (J_{1,1,1}) = (a), (J_{2,1,1}) = (b_1^3), (J_{1,2,1}) = (b_1^5) | pass20_descent §3 "Properties" and §4 | [own argument, refereed pass 21; not Lean-checked] | C |
 | Q | (J_{2,2,1}) ⇔ every fibre A_k is a complement of Q = {0,1,2} × {0..4} in Z9 × Z25 ⇔ every A_k is a C_s- or D_t-translate (Σ_R) | pass20_descent §4; `structure/pass16_R/SPEC.md` §1 | [own argument, refereed pass 21; not Lean-checked] + [numerical: `qcomp.py`, exhaustive exact cover, single script: 1575 complements = 1575 translates]; `audit_mixed15.py` C3 re-derives one inclusion independently | C |
 | ΣR-1 | Σ_R has no solution at n = 195 | `structure/pass16_R/README.md` | [numerical: single program `rsearch.rs`, complete: 6831/6831 tasks, NONE; unreviewed] | C |
@@ -89,18 +90,21 @@ steps 1–4; REFEREE_DILATION §2 step 0) with k0 ≡ 1 mod exp(G0_π), k0 ≡ 0
 (Sylow decomposition; G_13 ≅ Z13). Note: in pass2 this G is called "H"; here H always means the
 {3,5}-part.
 
-The new factorisation is the tiling L' = ψ^{-1}(B) with period lattice ker ψ of index 2925. It
+The new factorisation is the tiling L' = ψ^{-1}(B) with period lattice ker ψ of index 2925
+(T ⊕ L' = Z^44: for z ∈ Z^44, ψ(z) = ψ(t) + b with (ψ(t), b) unique, and ψ is injective on T, so t
+is unique and z − t ∈ L'; ker ψ has index |G| = 2925 because ψ is onto; ψ(L') = B). It
 is not claimed that L itself has this shape; everything below is a necessary condition.
 
 ### 3.1 Part C: H cyclic
 
 H ≅ Z9 × Z25 iff G ≅ Z9 × Z25 × Z13 ≅ Z2925 is cyclic.
 
-**Bridge [own argument, this document; not refereed].** `pass20_descent/README.md` Theorem D is
-stated for "G cyclic, G = Z^44/Λ". It is applied here not to Z^44/Λ (whose π'-part may be
-non-cyclic, e.g. Z2925 × Z2²), but to the tiling L' of §3.0, whose period lattice ker ψ has
-Z^44/ker ψ ≅ G (ψ is surjective), which is cyclic of order 195·15. Theorem D's proof uses only
-that ψ is a homomorphism injective on T with ψ(T) ⊕ B = G, G finite cyclic.
+**Bridge BR [own argument, refereed pass 24 (structure/pass24_review/REFEREE_BRIDGE.md); not Lean-checked].** `pass20_descent/README.md` Theorem D is
+stated for "G cyclic, G = Z^44/Λ", for the given period lattice Λ (its line 160). It is applied
+here not to Z^44/Λ (which may be non-cyclic even when H is cyclic, e.g. Z^44/Λ ≅ Z2925 × Z2², whose
+π'-part Z2² is non-cyclic), but verbatim to the tiling L' of §3.0 and its period lattice ker ψ:
+Z^44/ker ψ ≅ G (ψ is surjective), which is cyclic of order 195·15, and the induced factorisation
+is ψ(T) ⊕ B = G. Theorem D's m is then the reduced m = |G|/195 = 15, not the m of Λ.
 
 Then (H) of Theorem D holds (m = 15: only 3 and 5 divide m), so (J_α) holds with
 α_3 ≤ 2, α_5 ≤ 2, α_13 = 1:
@@ -247,8 +251,9 @@ It does **not** show:
 2. Anything for other mixed m_π: 45, 75, 225, … (higher (J_α) in the cyclic case; for non-cyclic H
    Lemma D and Lemma P are stated and checked only for |B'| = 15), or any m_π divisible by 13 together with 3 or 5
    (39, 65, 195, …), where the dilation into H × 0 fails. The jdfs runs on (J_α) for
-   α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)} (`structure/pass22_jdfs/`) are unfinished and are not
-   part of this claim.
+   α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)} (`structure/pass22_jdfs/`) have finished at n = 195 with
+   every task UNSAT [numerical: one program, validated, unreviewed] (status updated pass 24); they
+   are not part of this claim.
 3. Anything Lean-checked.
 
 **Residual risks.**
@@ -260,6 +265,7 @@ It does **not** show:
   both parts use.
 - Lemma P / §3.2 have only thin witness support (7 witnesses, all lifts or n = 30 analogues); the
   argument is short and was refereed, but the numerics do not test it in the n = 195 groups.
-- The bridge BR (§3.1) is new and unrefereed.
+- The bridge BR (§3.1) is new; it has one referee (pass 24, `structure/pass24_review/REFEREE_BRIDGE.md`,
+  no blocker), not a /review.
 - CM / Łaba–Londner: Theorem D uses LL-FMP Cor 6.2 and Thm 1.1 as black boxes (read, hypotheses
   checked by the pass-21 referee).

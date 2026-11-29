@@ -1450,3 +1450,78 @@ Next ideas, ranked:
 2. Collect jdfs run4 on the 51 TIMEOUT tasks. For a second program on hard tasks, write an
    independent DFS (a different branching order, from the definition), not CDCL.
 3. (2,2,2) and α with 3·5·13 | m via jdfs.
+
+### 2026-11-29: pass 24
+
+Preflight: last pass's logs committed (e4ff572). The two jcnf runs on the TIMEOUT lists (a recorded
+dead end) are still running; killing them was refused by the permission classifier, so they were
+left alone.
+
+1. **jdfs finished (J_α) at n = 195 for all four α, with every task UNSAT and 0 SAT**
+   [numerical: jdfs, validated, unreviewed; one program]. The tracked checkpoints are
+   `structure/pass22_jdfs/out/n195_<α>/ck.txt` (2bec6a0). The run4 reruns with `--tlimit 0`
+   decided every TIMEOUT task UNSAT. Counts: (3,2,1) 29 415, (2,3,1) 47 685, (2,1,2) 23 443,
+   (1,2,2) 36 445.
+   - "51 TIMEOUT" in pass 23 counted the TIMEOUT tasks left after the sweep. jdfs2's author counts
+     67 distinct (ψ2, ψ3) pairs with *some* TIMEOUT line (15/30/11/11). Both counts are consistent,
+     since some tasks timed out in run 1 and were decided in a later run. To reconcile exactly.
+   - With a second program this would exclude m_π = 45, 75, 39 and 65 in cyclic G.
+2. **jdfs2, a second (J_α) solver** (`structure/pass24_jdfs2/`) [numerical: jdfs2, validated,
+   unreviewed].
+   - It was written from pass20 §3 and pass21 §2 without reading jdfs.rs. It works in coordinates,
+     tests box-disjointness plus the explicit C/D shapes, uses a fixed prime order (`--order`) and
+     computes its own orbit split.
+   - Validation: 22/22 brute-force counts match. Against jdfs, task by task: 10 834 tasks at n = 30
+     and 66 020 at n = 105, 0 disagreements. All 790 SAT witnesses pass check_j. The (1,1,1)
+     control at 195 is UNSAT, agreeing on all 525 tasks. Its orbit split at 195 is identical to
+     jdfs's.
+   - **Caveat:** in the default increasing order its node counts equal jdfs's, or are exactly 1
+     higher, on every n = 105 task. So it independently implements the same search tree, not a
+     different one. With `--order 13,11,7,5` the tree really is different: about 10× more nodes
+     at n = 30, with the same answers.
+   - n = 195 at hand-off: all 300 hardest (3,2,1) tasks were UNSAT and agreed; (2,3,1) was at 96/300.
+     The runs are detached and resumable: `run195.sh 8` (hard lists, then full sweeps) and
+     `run195_order.sh 2` (reversed order on the TIMEOUT tasks). The PIDs are in `logs/pids.txt`.
+3. **Referee of bridge BR** (`structure/pass24_review/REFEREE_BRIDGE.md`): **correct, no BLOCKER
+   and no FIX, four MINOR findings** [own argument, refereed pass 24; not Lean-checked].
+   - Theorem D applies word for word to (L′ = ψ⁻¹(B), ker ψ) with the reduced m = 15.
+   - "Cyclic iff H is" holds. The case split over the four H covers every period group with
+     m_π = 15, so the pass-23 coverage gap is closed.
+   - Small-analogue check: n = 6, G0 = Z12 × Z5², 200/200 pass.
+   - MINOR items 1–2 are applied in MIXED_15.
+   - Not yet applied:
+     - item 3, `pass20_descent` lines 160–162 are narrower than what MIXED_15 now uses (true, but
+       narrower);
+     - item 4, `pass20_noncyclic` line 19, "H is well defined" is false in general (9Z×Z vs 3Z×3Z).
+       Nothing depends on it, since the argument is per Λ, but the sentence must be fixed.
+   - The stale statuses are fixed in `pass20_descent/README.md`, `pass17_R_sat/README.md`,
+     `pass18_thm4/THEOREM4.md` and `pass18_noncyclic/SPEC.md`. Check whether `pass16_R/SPEC.md:3`
+     was the one meant.
+4. **(J_{2,2,2}) (m_π = 195), first attack** (`structure/pass24_j222/`) [own argument,
+   unreviewed; numerical: j3dfs, validated, unreviewed].
+   - It is the tiling ψ(T) ⊕ [0,3)×[0,5)×[0,13) = Z9 × Z25 × Z169.
+   - The C/D fibre reduction fails here, and no coset-shape theorem holds. There are explicit
+     "mixed" brick tilings that are aligned in no coordinate. So any exclusion must use the
+     multiplicative structure.
+   - Lift lemma: solutions that are ≡ 0 mod p_c in one coordinate are lifts of a lower level, and
+     at 195 those levels are all NONE. Empirically every (2,2,2) solution at n = 30 is a lift, and
+     n = 105 had 40 872/40 885 tasks done with 0 genuine. [conjecture] Every (2,2,2) solution is a
+     lift.
+   - j3dfs (jdfs generalised, with an exact-cover leaf for the large primes) passes 22 counts and
+     the n = 30 per-task brute force; the n = 30/105 witnesses pass `check_j3.py`.
+   - **n = 195: 86 962 / 123 913 tasks done, all UNSAT, 0 SAT, 46 TIMEOUT**. The run continues
+     detached (PIDs in `logs/pids.txt`), with a chained no-limit retry of the timeouts.
+5. **rsat: 9420 / 9435, all UNSAT** (run 5 still going).
+
+Dead ends:
+- jdfs2 in its default order is not a "different search", because it reproduces jdfs's tree node
+  for node. Only a different branching order counts as a different search.
+- C/D-style shape classification for (2,2,2) is ruled out by the mixed tilings.
+
+Next ideas, ranked:
+1. When rsat reaches 9435, run /review on MIXED_15 and open the mixed m_π = 15 PR from its own
+   branch (Part of #31). Fix BR MINOR items 3–4 first.
+2. Collect jdfs2 (`summary.sh`): full agreement on all four α, plus the reversed-order hard tasks,
+   gives a two-program result for m_π ∈ {45, 75, 39, 65}, and then its own PR.
+3. Collect j3dfs (2,2,2) at 195. Try to prove the lift conjecture, since it would reduce (2,2,2)
+   to the lower levels. After that, (3,3,1) and (4,2,1) with jdfs.

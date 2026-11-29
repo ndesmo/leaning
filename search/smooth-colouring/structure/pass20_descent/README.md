@@ -14,7 +14,10 @@ in pass 22. Labels:
   finite problems (§3). The pure members of this family are exactly the (b) problems. The first
   mixed member, (J_{2,2,1}), is **exactly** the pass-16/17 system Σ_R: every A_k is a complement of
   Q (§4, checked by exhaustive enumeration).
-  - So once rsat finishes UNSAT, **cyclic m_π = 15 is closed without Theorem 4 and without Sands.**
+  - So **cyclic m_π = 15 reduces to Σ_R without Theorem 4 and without Sands**, and Σ_R is NONE by
+    one complete program (`rsearch.rs`, 6831/6831 tasks); `rsat.py` is the second program and is
+    still running (all finished tasks UNSAT). [Status corrected pass 24: rsat confirms, it does not
+    close.]
     This also rests on the level-1 NONEs of FINITE_LEVEL §3, "Pure (J) = (b)", `qcomp.py` and
     (T1); the full list is in §4.
   - Theorem D (the descent, not the closure) also applies to m_π = 195, by LL-odd Thm 1.2. It
@@ -214,9 +217,12 @@ analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,
     breaking]: either the level-1 rows directly, or the top rows plus Theorem 1 monotonicity
     (`composite_B.md`);
   - `qcomp.py` (the identification with Σ_R) and the rsat UNSAT.
-- rsat status at 2026-11-29 02:50: 9264/9435 checkpoint files in `../pass17_R_sat/out/n195_R/`, all
-  UNSAT (current log `../pass17_R_sat/logs/n195_R_run4.log`). It is **not complete.** The completion
-  criterion is 9435/9435 checkpoints, all UNSAT.
+- Status (updated pass 24, 2026-11-29): Σ_R is NONE by the first program `rsearch.rs`
+  (6831/6831 tasks, `../pass16_R/`) [numerical: single program, unreviewed]. The second program
+  rsat has 9417/9435 checkpoint files in `../pass17_R_sat/out/n195_R/`, all UNSAT, and is still
+  running (current log `../pass17_R_sat/logs/n195_R_run5.log`). rsat is **not complete**; its
+  completion criterion is 9435/9435 checkpoints, all UNSAT. It would confirm rsearch's NONE with a
+  second program; it is not what closes the case. For the combined chain see `../../MIXED_15.md`.
 - (c_{x,y}) is the sub-case of (J_{x,y,1}) where every fibre is a P-coset. So the (c_{3,2}) and
   (c_{2,3}) NONEs do **not** settle (J_{3,2,1}) or (J_{2,3,1}).
 
@@ -256,8 +262,10 @@ results]:
 - Pure (J) = (b).
 - (J_{2,2,1}) = Σ_R, using the exhaustive enumeration in `qcomp.py`.
 
-**Conditional closure.** Once rsat finishes UNSAT, cyclic m_π = 15 (for Λ = Per(L)) is closed by a
-route independent of Theorem 4. It also rests on the level-1 (b) NONEs of FINITE_LEVEL §3 (or the
+**Closure route.** Cyclic m_π = 15 (for Λ = Per(L); for an arbitrary period lattice see the bridge
+BR in `../../MIXED_15.md` §3.1) reduces to Σ_R by a route independent of Theorem 4. Σ_R is NONE by
+`rsearch.rs` (one complete program); rsat, still running, would make it two programs [status
+corrected pass 24]. It also rests on the level-1 (b) NONEs of FINITE_LEVEL §3 (or the
 top rows plus Theorem 1), "Pure (J) = (b)", `qcomp.py` and (T1); see §4.
 
 **Not covered.**

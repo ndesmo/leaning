@@ -4,9 +4,12 @@ Status: written 2026-11-28 by a pass-17 subagent. Not reviewed. This is a second
 system Sigma_R of `../pass16_R/SPEC.md`. It was written from SPEC.md only. `rsearch.rs`,
 `brute_r.py` and `symcheck.py` were not read. `check_r.py` was only run, as an external checker.
 
-**Result in one line: PARTIAL.** At n = 195, every finished task is UNSAT and no SAT task was found,
-but the run did not finish within the time budget. See "n = 195" below for the exact progress. This
-does not independently confirm the pass-16 NONE yet.
+**Result in one line: PARTIAL, still running.** At n = 195, every finished task is UNSAT and no SAT
+task was found. Status updated pass 24 (2026-11-29): 9417/9435 checkpoint files, all UNSAT, run 5
+(`logs/n195_R_run5.log`) still going; the "n = 195" section below is the pass-17 snapshot. This
+does not yet independently confirm the pass-16 NONE (`../pass16_R/`, `rsearch.rs`, complete,
+6831/6831 tasks); when complete it would be the second program for Σ_R, confirming that NONE, not
+the result that closes the cyclic case.
 
 ## Files
 

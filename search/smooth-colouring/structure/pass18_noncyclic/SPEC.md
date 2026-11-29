@@ -1,6 +1,9 @@
 # Pass 18: the finite system for mixed m_π = 15 with non-cyclic H
 
-Status: written 2026-11-28 by a pass-18 subagent. Not reviewed. Everything is
+Status: written 2026-11-28 by a pass-18 subagent. §1 (the setting) was refereed in pass 22
+(`../pass22_review/REFEREE_DILATION.md`, verdict "Correct", no blocker) and read by the pass-21
+referee (`../pass21_review/REFEREE_NONCYCLIC.md`); the rest is not reviewed [status updated pass
+24]. Everything is
 [own argument, unreviewed] unless labelled otherwise. Notation as in `../pass13_mixed.md`,
 `../pass14_struct/NOTE.md` and `../pass16_R/SPEC.md`.
 

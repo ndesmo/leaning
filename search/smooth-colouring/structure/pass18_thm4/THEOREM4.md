@@ -1,6 +1,9 @@
 # Theorem 4, rewritten: mixed m_π = 15 with cyclic H, without Sands
 
-Status: written 2026-11-28 by a pass-18 subagent. **[own argument, unreviewed]** throughout, except
+Status (updated pass 24): refereed once in pass 19 (`../pass19_review/REFEREE_THM4.md`, no fatal
+error; its W1–W5 applied in "Revision (pass 20)" below); not a /review, not Lean-checked. It is the
+alternative route for cyclic H and is not used by `../../MIXED_15.md`. Original status line:
+written 2026-11-28 by a pass-18 subagent. **[own argument, unreviewed]** throughout, except
 where a line is labelled [cited, read] (quoted verbatim from the source) or [numerical: brute force]
 (script and output in this directory). This file supersedes §§1–3 of `../pass14_struct/NOTE.md`. It
 applies every fix from `../pass17_review/REVIEW.md`:
@@ -489,12 +492,16 @@ This is the corrected text for SPEC §5. I could not edit SPEC under this brief.
 status:
 
 1. **Lemma A** (`../pass2.md` §2) and the dilation by 13 (pass 13; `../composite_B.md` step 3) give
-   the setting of §0. Status: own argument, reviewed in earlier passes as part of the reduction notes.
+   the setting of §0. Status: own argument; Lemma A refereed in passes 6, 12, 19 and 22, and the
+   dilation step first refereed in pass 22 (`../pass22_review/REFEREE_DILATION.md`). [Corrected pass
+   24; previously "reviewed in earlier passes as part of the reduction notes".]
 2. **B' periodic.** This is pass-13 Prop 1 (`../pass13_mixed.md` §1). A period of order d reduces
    m_π = 15 to m_π/d ∈ {1, 3, 5}, giving three cases:
    - (a), excluded by CCP/FP90;
    - m_π = 5 or 3, prime |B|, handled by `../prime_B_reduction.md`: (a) or (b_1^p);
-   - the (b_1^3) and (b_1^5) NONEs, from passes 2–3 [numerical: single implementation].
+   - the (b_1^3) and (b_1^5) NONEs, from passes 2–3 [numerical: two independent program families
+     since pass 5; see `../../FINITE_LEVEL.md` §3]. [Corrected pass 24; previously "single
+     implementation".]
 
    `../composite_B.md` Theorem 2 covers prime-power m_π. Status: own argument, unreviewed in this
    chain (REVIEW finding 9).

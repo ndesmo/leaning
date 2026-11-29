@@ -1,0 +1,16 @@
+jdfs n=195 (p,ea,q,eb,r)=(3,3,5,2,13) N=8775 vars=25 elems=176 large=19 alllarge=false split=2 tasks=29415 weightsum=77000625 done=29401 todo=14
+task 2706 1,0,1 8,0,12 done UNSAT nodes 97845 time 53.574 weight 216  (elapsed 53.6s)
+task 153 0,0,1 9,0,12 done UNSAT nodes 108825 time 76.072 weight 24  (elapsed 76.1s)
+task 15098 1,5,1 8,20,12 done UNSAT nodes 25241 time 16.898 weight 864  (elapsed 93.0s)
+task 16151 1,5,1 17,20,12 done UNSAT nodes 25241 time 16.123 weight 864  (elapsed 109.1s)
+task 3057 1,0,1 17,0,12 done UNSAT nodes 97845 time 61.612 weight 216  (elapsed 115.2s)
+task 17541 3,0,1 6,0,12 done UNSAT nodes 97845 time 75.585 weight 72  (elapsed 184.7s)
+task 17736 3,0,1 15,0,12 done UNSAT nodes 97845 time 71.644 weight 72  (elapsed 186.8s)
+task 24593 3,5,1 6,20,12 done UNSAT nodes 27893 time 41.569 weight 288  (elapsed 226.3s)
+task 25178 3,5,1 15,20,12 done UNSAT nodes 27893 time 40.348 weight 288  (elapsed 227.2s)
+task 25581 9,0,1 0,0,9 done UNSAT nodes 32241 time 21.903 weight 24  (elapsed 248.2s)
+task 25584 9,0,1 0,0,12 done UNSAT nodes 112941 time 75.121 weight 24  (elapsed 302.3s)
+task 29260 9,5,1 9,10,1 done UNSAT nodes 9224 time 3.406 weight 96  (elapsed 305.8s)
+task 25779 9,0,1 9,0,12 done UNSAT nodes 109329 time 69.863 weight 24  (elapsed 318.1s)
+task 29297 9,5,1 9,20,12 done UNSAT nodes 30245 time 15.589 weight 96  (elapsed 321.3s)
+SUMMARY: tasks this run SAT 0 UNSAT/COUNT 14 TIMEOUT 0 wall 321.4s

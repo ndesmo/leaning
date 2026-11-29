@@ -1,0 +1,2 @@
+N=225 sa=15 sc=15 mode=s2 solver=cadical153: vars=65971 clauses=374569 (built 0.5s)
+exit 124 wall 2401s

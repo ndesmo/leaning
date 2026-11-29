@@ -1,0 +1,27 @@
+../pass18_noncyclic/wit/w30_2x2x3x3_aper.txt n=30 G=[2, 2, 3, 3, 5] |B|=6
+  GT2[A]: 92 product characters tested, 0 violations
+  GT2[B]: 4 product characters tested, 0 violations
+  DESCENT: subgroups K tried (|K|, result: None = pi not injective on A, True/False = tiles): [(2, None), (2, True), (2, True), (3, None), (3, True), (3, True), (3, True), (6, None), (6, None), (6, None), (6, None), (6, None), (6, None), (6, True), (6, True), (6, True), (6, True), (6, True), (6, True)]
+  DESCENT possible: True
+../pass18_noncyclic/wit/w30_2x2x9_aper.txt n=30 G=[2, 2, 9, 5] |B|=6
+  GT2[A]: 92 product characters tested, 0 violations
+  GT2[B]: 2 product characters tested, 0 violations
+  DESCENT: subgroups K tried (|K|, result: None = pi not injective on A, True/False = tiles): [(2, None), (2, True), (2, True), (3, None), (6, None), (6, None), (6, None)]
+  DESCENT possible: True
+../pass18_noncyclic/wit/w30_4x3x3_aper.txt n=30 G=[4, 3, 3, 5] |B|=6
+  GT2[A]: 92 product characters tested, 0 violations
+  GT2[B]: 2 product characters tested, 0 violations
+  DESCENT: subgroups K tried (|K|, result: None = pi not injective on A, True/False = tiles): [(2, None), (3, None), (3, True), (3, True), (3, True), (6, None), (6, None), (6, None), (6, None)]
+  DESCENT possible: True
+../pass18_noncyclic/wit/lift_3x3_25.txt n=105 G=[3, 3, 25, 7] |B|=15
+  GT2[A]: 996 product characters tested, 0 violations
+  GT2[B]: 24 product characters tested, 0 violations
+../pass18_noncyclic/wit/lift_3x3_5x5.txt n=105 G=[3, 3, 5, 5, 7] |B|=15
+  GT2[A]: 996 product characters tested, 0 violations
+  GT2[B]: 120 product characters tested, 0 violations
+../pass18_noncyclic/wit/lift_9_25.txt n=105 G=[9, 25, 7] |B|=15
+  GT2[A]: 996 product characters tested, 0 violations
+  GT2[B]: 8 product characters tested, 0 violations
+../pass18_noncyclic/wit/lift_9_5x5.txt n=105 G=[9, 5, 5, 7] |B|=15
+  GT2[A]: 996 product characters tested, 0 violations
+  GT2[B]: 40 product characters tested, 0 violations

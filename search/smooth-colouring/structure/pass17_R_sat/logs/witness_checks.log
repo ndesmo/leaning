@@ -1,0 +1,13 @@
+out/t30/wit_task_1.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_11.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_13.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_15.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_16.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_17.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_3.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_5.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_7.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/t30/wit_task_9.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/n105_any_wit.txt | own: RESULT PASS | check_r: CHECK PASSED
+out/n105_needC/wit_task_1.txt | own: RESULT PASS | check_r: CHECK PASSED
+../pass16_R/wit/bad_w30.txt | own: RESULT FAIL | check_r: AssertionError: fibre 4 is neither a C- nor a D-shape: [(0, 0), (0, 6), (1, 3), (2, 0), (2, 3), (2, 6)]

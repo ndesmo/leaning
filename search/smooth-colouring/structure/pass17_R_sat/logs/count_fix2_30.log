@@ -1,0 +1,12 @@
+n=30 (p,q,r)=(2,3,5) alllarge=True onlyC=False onlyD=False split=0 tasks=1 todo=1
+built: vars=2180 build 0.0s
+[1/1] task 0 ((1, 1, 1),) COUNT 960 0.6s (elapsed 1s)
+WEIGHTED TOTAL COUNT (this run's tasks) = 960
+
+real	0m0.752s
+user	0m0.000s
+sys	0m0.000s
+WEIGHTED TOTAL COUNT (this run's tasks) = 768
+WEIGHTED TOTAL COUNT (this run's tasks) = 8256
+WEIGHTED TOTAL COUNT (this run's tasks) = 6000
+WEIGHTED TOTAL COUNT (this run's tasks) = 6144

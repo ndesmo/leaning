@@ -278,7 +278,8 @@ It does **not** prove:
    referees in pass 19 (§8). It is not Lean-checked.
    - Dilation D is argued in the note [own argument, refereed in passes 6, 12 and 19; not Lean-checked]. The citations for D, Rédei and Sands come from secondary
      sources. Of these only D is used here. Horak–Kim Thm 8 (read in the original) is also cited in
-     Lemma A, which `pass2.md` additionally proves directly.
+     Lemma A, which `pass2.md` additionally argues directly [own argument, refereed in passes 6, 12
+     and 19; not Lean-checked].
    - FP90 was not read, and it is not needed (§2.2 step 5).
 
 **Residual risks in the numerics:**
@@ -326,7 +327,7 @@ Two fresh referee subagents, who did not see the journal, reviewed this document
 (`structure/pass19_review/REFEREE_MATH.md`, 9 findings) and claims/evidence
 (`structure/pass19_review/REFEREE_CLAIMS.md`, 10 findings). Neither found anything that blocks the
 claim. Every finding was a wording or evidence finding, and all are applied above:
-- math F1 and claims F9 (Lemma C is proved) → §2.2 step 3. Math F2 (divisor-closed) → §1 and
+- math F1 and claims F9 (Lemma C is argued in `composite_B.md` §1, not only brute-forced) → §2.2 step 3. Math F2 (divisor-closed) → §1 and
   step 2. F3 (coset wording) → §2.1. F4 (Lemma A gcd) → step 1 note. F5 ("period group") → the §6
   sentence is removed. F6 (label) → step 1. F7 (Horak–Kim) → §6 item 4. F8 (run5.sh) → §5.
   F9 (.exe vs .rs) → §6 residual risks.

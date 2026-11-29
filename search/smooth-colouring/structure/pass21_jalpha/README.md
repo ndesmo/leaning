@@ -42,6 +42,8 @@ definition of (J_α) is in `../pass20_descent/README.md` §3.
   is then tested against the definition (D).
 - `jsummarize.py`: progress of a split-2 run (done / timed out / per ψ(2) group).
 - `logs/`, `out/` (checkpoints and witnesses), and `wit/` (deliberately corrupted witnesses).
+  The unfinished n = 195 checkpoints `out/n195_*` are not committed (`.gitignore`) until the
+  runs finish; they stay on the explorer's disk so the runs can resume.
 
 ## 2. Why the fibre encoding is exact for these α [own argument, unreviewed]
 

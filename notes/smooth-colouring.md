@@ -57,6 +57,19 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
    50 MB, and compressing them would change the paths the audit and the document cite. If the
    maintainer prefers archives, that can be a follow-up.
 
+### PR #141, reviewer-loop on d4dc3ff and 183c16d (answered pass 22, 2026-11-29)
+
+1. FINITE_LEVEL §6 item 4 "proves directly": **fixed**, now "argues directly [own argument,
+   refereed in passes 6, 12 and 19; not Lean-checked]".
+2. FINITE_LEVEL §8 "(Lemma C is proved)": **fixed**, now "(Lemma C is argued in `composite_B.md`
+   §1, not only brute-forced)".
+3. Pass-21 journal "all nine fixed": **fixed**, it now says finding 2 was only partly fixed then.
+4. Scope: **fixed in part, with reason.** The unfinished n = 195 (J_α) checkpoints (6629 files,
+   `pass21_jalpha/out/n195_*`) are untracked and ignored until the runs finish. The PR head is the
+   journal branch, so the other pass-21 material stays; the PR body now says it is journal material
+   for the next result and not part of this claim, and that the audit reads none of it.
+5. Local path and classifier note in the pass-21 preamble: **fixed**, reduced to one line.
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)
@@ -1267,7 +1280,7 @@ waiting for review and has no comments yet.
 
 Housekeeping:
 - The pass-18 ncsat run (PID 39760) and the three zpat2 `--tilecut` runs are still alive. Stopping
-  them was denied by the permission classifier, so they need a manual `taskkill`. Both are now
+  them was not possible from the agent session, so they need a manual `taskkill`. Both are now
   redundant (item 1).
 - The descent subagent left a scratch copy of a Forum Pi PDF in `C:/w/tmp_ll`, outside the repo. It
   can be deleted.
@@ -1287,14 +1300,11 @@ Next ideas, ranked:
 
 ### 2026-11-29: pass 21
 
-Preflight found the worktree polluted with a stale copy of main's files (tooling, other problems'
-notes, LEDGER.md), not explorer work. Cleaning it was denied by the permission classifier. Only
-LEDGER.md was restored to the branch version (the stray copy is in `C:/w/explorer-stray-backup-20261129/`);
-the other stray files are left untouched and are **not** committed. The rsat run 3 had died with a
-FileNotFoundError writing a checkpoint (probably the same event); it was restarted as run 4.
+Preflight found stray non-explorer files in the worktree; none were committed. The rsat run 3 had
+died writing a checkpoint and was restarted as run 4.
 
-1. **PR #141 reviewer-loop findings answered** (d4dc3ff): all nine fixed, repo size kept with a
-   reason. Details in the Review section above.
+1. **PR #141 reviewer-loop findings answered** (d4dc3ff): eight fixed in full, finding 2 only in part
+   (one "proves" left; closed in pass 22), repo size kept with a reason. Details in the Review section above.
 2. **Referee of pass20_descent** (`structure/pass21_review/REFEREE_DESCENT.md`): **no blocking
    findings.** Theorem D holds, Łaba–Londner statements checked against arXiv HTML and their
    hypotheses met, (J_{2,2,1}) = Σ_R both ways, rsat.py read in full and judged a correct encoding.

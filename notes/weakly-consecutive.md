@@ -68,7 +68,10 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Conjecture 5.2 holds for k = 2^b·r, r an odd prime with r ≡ 2 (mod 3), b ≥ 1 (new for b ≥ 4, r < 2^b: 80, 160, 176, 320, 352, …) | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124) | Attack ideas, A7.7 (i) |
 | Conjecture 5.2 holds for k = 48, 112, 208; with A7.6 (i) and A7.7 (i), for every k = 16r, r an odd prime | [Lean] `WeaklyConsecutive2BR.conjecture_5_2_48_112_208`, combined `conjecture_5_2_sixteen_mul` (#124) | Attack ideas, A7.7 (ii), Corollary |
 | Class propagation from T_2 = odd positions, T_r = multiples of r, σ(k) = r alone leaves no WCS for every k = 2^b·r, r < 2^b, k ≤ 1100 (29 values, incl. 96, 224, 416); every case of A7.6 steps 1–5 for 16r (r < 16) and 32r (r < 32) dies the same way | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_16r_cert.py`, modes `weak`, `prop`) | Attack ideas, A7.7 |
-| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r and not 2^b·r with r ≡ 2 (mod 3) (96, 189, 224, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7 |
+| Conjecture 5.2 holds for k = 32r, r ∈ {3, 7, 13, 19, 31} (k = 96, 224, 416, 608, 992) | [own argument, unreviewed] | Attack ideas, A7.8 |
+| Conjecture 5.2 holds for every k = 32r, r an odd prime (A7.8 with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37) | [own argument, unreviewed] (+ A7.7 (i), [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124); A7.6 (i), [Lean] `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110)) | Attack ideas, A7.8, Corollary |
+| The hand certificates of A7.8 (candidate lists, hit and count witnesses) are arithmetically correct | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_32r_cert.py`) | Attack ideas, A7.8 |
+| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
 
 ## Literature (2026-11-25)
@@ -429,6 +432,10 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       (b): s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r, and not 2^b·r with r ≡ 2 (mod 3) (e.g. 96,
       224, 416; odd s, e.g. 189 = 27·7), and the b = 2 exceptions such as 26533. The uncovered
       k ≤ 100 are now (a) 36, 72, 100 and (b) 96.
+    - *Update 2026-11-29.* A7.8 (own argument, unreviewed) closes k = 32r for r ∈ {3, 7, 13, 19, 31}
+      by per-k class certificates; so every k = 32r is covered. Still open in (b): as above but k
+      not 32r either (e.g. 192, 384, 448; odd s, e.g. 189), and the b = 2 exceptions. The uncovered
+      k ≤ 100 are now (a) 36, 72, 100 only.
   - **A7.4. k = 4r (2026-11-27, #68).** [Lean] `conjecture_5_2_four_mul` (2026-11-27, #106; the
     own argument below is not the Lean route: Lean uses A7.5 (i) with s = 2) *Let r ≥ 5 be a prime and
     k = 4r. Then every WCS of length k has σ(1) = 1 or σ(k) = 1.* With k = 12 (r = 3) from the
@@ -737,6 +744,114 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       uniform form of the parity step along the chain T_3 ⊇ T_9 ⊇ T_27 ⊇ … (where step 2's
       counts first fail). Odd s (27r with 3 ∣ r − 1, r < 27: 189, 351, 513), A7.3 (a) and the
       b = 2 exceptions (e.g. 26533) are not touched.
+  - **A7.8. k = 32r for r ∈ {3, 7, 13, 19, 31}, and every k = 32r (2026-11-29, #68).** [own argument, unreviewed]
+    *Let k = 32r with r ∈ {3, 7, 13, 19, 31}. Every WCS of length k has σ(1) = 1 or σ(k) = 1.
+    Hence, with A7.7 (i) for r ∈ {5, 11, 17, 23, 29} (the odd primes r < 32 with r ≡ 2 (mod 3))
+    and A7.6 (i) for r ≥ 37 (r > 32 = 2^5), Conjecture 5.2 holds for every k = 32r, r an odd
+    prime.* The five k are 96, 224, 416, 608, 992; they are in the remaining gap of A7.7 and in
+    no earlier result of these notes (first proof in these notes; the `weak` run of
+    `wc_16r_cert.py` already closed them numerically). Coverage: the odd primes below 32 are
+    3, 5, 7, 11, 13, 17, 19, 23, 29, 31; those ≡ 2 (mod 3) are 5, 11, 17, 23, 29, the rest are
+    the five above; every odd prime r ≥ 37 has r > 32. No uniform argument: each k gets a short
+    hand certificate built from A7.7 steps 1–3 only.
+    *Proof.* Suppose 1 < pos(1) < k. As in A7.7, |T_n| = ⌊k/n⌋ for every n ≥ 1 and
+    T_m ∩ T_n = T_{mn} for coprime m, n.
+    1. (Input.) A7.7 step 1 (b = 5): up to reversal, σ(1) = 2^α (α ≥ 1), σ(k) = r,
+       **T_2 = the odd positions**, **T_r = the multiples of r**, and position 1 lies in no T_q
+       with q an odd prime, hence in no T_Q with Q a power of an odd prime (T_Q ⊆ T_q).
+    2. (Candidates.) Let Q = q^e ≤ k be a power of a prime q. By A6.0 (a), T_Q is the class mod Q
+       of its least element c ∈ [1, Q]; by A7.7 step 3 (window), c ∈ (k mod Q, Q]; T_Q ⊆ T_{Q/q}
+       gives c ≡ (the class of T_{Q/q}) mod Q/q when e ≥ 2; and c ≠ 1 when q is odd (step 1).
+       Each step below lists the candidates c allowed by these conditions and kills all but at
+       most one.
+    3. (Kills.) A candidate c for T_Q is killed by either witness:
+       - *hit* "i ∈ c_1 mod M_1, …, c_t mod M_t": the M_j are pairwise coprime, each class
+         c_j mod M_j is T_{M_j} (already fixed, or the candidate T_Q itself), and i ∈ [k] lies in
+         all of them; then M_1⋯M_t ∣ σ(i), so σ(i) ≥ M_1⋯M_t > k: impossible.
+       - *count* "|c_1 mod M_1 ∩ … ∩ c_t mod M_t| = n ≠ ⌊k/M⌋": same conditions on the classes,
+         M = M_1⋯M_t; the intersection is T_M, so it has ⌊k/M⌋ points in [k], not n. (With
+         T_2 and T_m, m odd, this is A7.7 step 2, the parity lemma.)
+       If every candidate for some T_Q is killed, there is no WCS with an interior 1.
+    Below, "c mod M" is the class of c inside [k] (a set of positions). For r ≠ 3, r ≡ 1 (mod 3)
+    and 2^5 ≡ 2, so k ≡ 2 (mod 3), the window for T_3 is (2, 3] and **T_3 = 0 mod 3**; for r = 3,
+    T_3 = T_r = 0 mod 3.
+    4. (k = 224 = 32·7.) T_9: window (224 mod 9, 9] = (8, 9], so c = 9 only. Kill 9 (count):
+       0 mod 9 ∩ odd ∩ 0 mod 7 = odd multiples of 63 in [224] = {63, 189}, 2 ≠ ⌊224/126⌋ = 1.
+       No candidate: contradiction.
+    5. (k = 416 = 32·13.)
+       - T_9: window (2, 9], ≡ 0 (mod 3): 3, 6, 9. Kill 3 (count): 3 mod 9 ∩ 0 mod 13 =
+         {13u : u ≤ 32, u ≡ 3 (mod 9)} (13 ≡ 4 and 4·3 ≡ 3 mod 9) = {39, 156, 273, 390}, 4 ≠
+         ⌊416/117⌋ = 3. Kill 9 (count): odd multiples of 117 = {117, 351}, 2 ≠ ⌊416/234⌋ = 1.
+         **T_9 = 6 mod 9.**
+       - T_27: window (416 mod 27, 27] = (11, 27], ≡ 6 (mod 9): 15, 24. Kill 15 (count):
+         15 mod 27 = {15 + 27j : 0 ≤ j ≤ 14}, odd for j even: 8 ≠ ⌊416/54⌋ = 7.
+         **T_27 = 24 mod 27.**
+       - T_81: window (416 mod 81, 81] = (11, 81], ≡ 24 (mod 27): 24, 51, 78. Kill 51 (count):
+         51 mod 81 = {51, 132, 213, 294, 375}, odd points 51, 213, 375: 3 ≠ ⌊416/162⌋ = 2.
+         Kill 78 (hit): 78 = 6·13 ∈ 78 mod 81, 0 mod 13; 81·13 = 1053 > 416.
+         **T_81 = 24 mod 81 = {24, 105, 186, 267, 348}.**
+       - T_5: window (416 mod 5, 5] = (1, 5]: 2, 3, 4, 5. Kill 5 (hit): 105 ∈ 0 mod 5, 24 mod 81,
+         odd; 5·81·2 = 810 > 416. Kill 2 (hit): 267 ∈ 2 mod 5, 24 mod 81 (267 = 243 + 24), odd;
+         810 > 416. Kill 3 (hit): 78 ∈ 3 mod 5, 24 mod 27 (78 = 54 + 24), 0 mod 13;
+         5·27·13 = 1755 > 416. Kill 4 (count): 4 mod 5 ∩ 0 mod 3 = {3u : u ≤ 138, u ≡ 3 (mod 5)}
+         (u = 3, 8, …, 138): 28 ≠ ⌊416/15⌋ = 27. No candidate: contradiction.
+    6. (k = 608 = 32·19.)
+       - T_9: window (608 mod 9, 9] = (5, 9], ≡ 0 (mod 3): 6, 9. Kill 9 (count): odd multiples of
+         171 = {171, 513}, 2 ≠ ⌊608/342⌋ = 1. **T_9 = 6 mod 9.**
+       - T_5: window (608 mod 5, 5] = (3, 5]: 4, 5. Kill 5 (hit): 285 = 15·19 ∈ 0 mod 5, 6 mod 9
+         (285 = 279 + 6), odd, 0 mod 19; 5·9·2·19 = 1710 > 608. Kill 4 (hit): 114 = 6·19 ∈
+         4 mod 5, 6 mod 9 (114 = 108 + 6), 0 mod 19; 5·9·19 = 855 > 608. No candidate:
+         contradiction.
+    7. (k = 992 = 32·31.)
+       - T_9: window (992 mod 9, 9] = (2, 9]: 3, 6, 9. Kill 3 (count): 3 mod 9 ∩ 0 mod 31 =
+         {31u : u ≤ 32, u ≡ 3 (mod 9)} (31 ≡ 4) = {93, 372, 651, 930}, 4 ≠ ⌊992/279⌋ = 3.
+         Kill 9 (count): odd multiples of 279 = {279, 837}, 2 ≠ ⌊992/558⌋ = 1. **T_9 = 6 mod 9.**
+       - T_5: window (992 mod 5, 5] = (2, 5]: 3, 4, 5. Kill 5 (hit): 465 = 15·31 ∈ 0 mod 5,
+         6 mod 9 (465 = 459 + 6), odd, 0 mod 31; 5·9·2·31 = 2790 > 992. Kill 4 (hit):
+         744 = 24·31 ∈ 4 mod 5, 6 mod 9 (744 = 738 + 6), 0 mod 31; 5·9·31 = 1395 > 992.
+         **T_5 = 3 mod 5.**
+       - T_25: window (992 mod 25, 25] = (17, 25], ≡ 3 (mod 5): 18, 23. Kill 18 (hit):
+         93 = 3·31 ∈ 18 mod 25, 0 mod 3, odd, 0 mod 31; 25·3·2·31 = 4650 > 992. Kill 23 (count):
+         23 mod 25 = {23 + 25j : 0 ≤ j ≤ 38}, odd for j even: 20 ≠ ⌊992/50⌋ = 19.
+         No candidate: contradiction.
+    8. (k = 96 = 32·3.)
+       - T_9: window (96 mod 9, 9] = (6, 9], ≡ 0 (mod 3): 9 only. **T_9 = 0 mod 9.**
+       - T_27: window (96 mod 27, 27] = (15, 27], ≡ 0 (mod 9): 18, 27. Kill 27 (count): odd
+         multiples of 27 = {27, 81}, 2 ≠ ⌊96/54⌋ = 1. **T_27 = 18 mod 27 = {18, 45, 72}.**
+       - T_5: window (96 mod 5, 5] = (1, 5]: 2, 3, 4, 5. Kill 5 (hit): 45 ∈ 0 mod 5, 18 mod 27,
+         odd; 5·27·2 = 270 > 96. Kill 2 (hit): 72 ∈ 2 mod 5, 18 mod 27; 5·27 = 135 > 96. Kill 3
+         (hit): 18 ∈ 3 mod 5, 18 mod 27; 135 > 96. **T_5 = 4 mod 5.**
+       - T_25: window (96 mod 25, 25] = (21, 25], ≡ 4 (mod 5): 24 only. **T_25 = {24, 49, 74}.**
+       - T_7: window (96 mod 7, 7] = (5, 7]: 6, 7. Kill 7 (hit): 49 ∈ 0 mod 7, 24 mod 25, odd;
+         7·25·2 = 350 > 96. Kill 6 (hit): 27 ∈ 6 mod 7, 0 mod 9, odd; 7·9·2 = 126 > 96.
+         No candidate: contradiction. ∎
+    - *Corollary.* Conjecture 5.2 holds for every k = 32r, r an odd prime: r ≥ 37 by A7.6 (i)
+      (r > 32 = 2^5), r ∈ {5, 11, 17, 23, 29} by A7.7 (i) (b = 5), r ∈ {3, 7, 13, 19, 31} by
+      A7.8. [own argument, unreviewed] (+ A7.7 (i) [Lean]
+      `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124), A7.6 (i) [Lean]
+      `WeaklyConsecutiveSBR.conjecture_5_2_s_pow_mul_r` (#110).)
+    - *Edge cases audited.* Every modulus Q whose least element is located (3, 9, 27, 81, 5, 25,
+      7) is ≤ k, so A6.0 (a) and the window apply and T_Q ≠ ∅. The moduli of count witnesses
+      (15, 50, 54, 117, 126, 162, 234, 279, 342, 558) are used only through |T_n| = ⌊k/n⌋
+      (valid for every n ≥ 1), and each is a product of pairwise coprime moduli of fixed
+      classes or of the candidate, so the intersection is T_n. In every hit the moduli are
+      powers of distinct primes, and each class is a fixed T_M or the candidate. No window
+      used contains 1 (k mod Q ≥ 1 for every Q stepped), so the condition c ≠ 1 is never
+      needed. The candidate lists are complete: every c in the window that meets nesting is
+      listed (checked again by the script). For r = 3, T_r = T_3 is the parent of T_9.
+      T_2 = odd positions needs α ≥ 1 (A7.7 step 1). The interior hypothesis enters only
+      through step 1. Hypotheses used: those of A7.7 steps 1–3 (Def. 1.1 via A6.0 (a), reversal
+      A6.0 (b), A6.1, A6.2), uniqueness of the value 1, primality of r.
+    - *Numerics.* [numerical, Python, not Lean] `search/weakly-consecutive/wc_32r_cert.py`
+      (`python -I search/weakly-consecutive/wc_32r_cert.py`, under a second) re-checks each
+      step above: the candidate list of each T_Q (window, nesting, c ≠ 1), and for each kill the
+      coprimality, the memberships and product > k (hit) or the intersection count (count). For
+      416 it also fixes T_243 = {186}, which the proof does not need. Not part of the proof.
+    - *Remaining gap.* 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, 768,
+      832, …), uniformly; odd s with b ≥ 3, s ∣ r − 1, r < s^b (e.g. 189, 351, 513, 567, …); A7.3 (a); the b = 2 exceptions (e.g. 26533).
+      [conjecture] (k ≤ 1100 with s = 2 closed numerically, A7.7 Numerics.) The certificates
+      use T_3, T_9, T_27, T_81, T_5, T_25, T_7 with no common pattern, so A7.8 does not suggest
+      the uniform step.
 - **A8. Citation check (#80) (2026-11-27).** Finishing item 2 for A6.1–A6.3 and A7.1–A7.2. Each
   [GSK24] ingredient these steps used is now re-proved in the notes, so none is cited; the only
   thing taken from the paper is Definition 1.1 itself (the statement of the problem, quoted
@@ -1077,6 +1192,37 @@ script scope checked; `weak 1100` rerun (29 values, all contradiction). Findings
 3. Lean-target sentence omitted reversal A6.0 (b), used in step 1. Fixed.
 4. (Optional) intro line mentioned only T_3, T_9; (ii) also uses T_27 and T_5. Fixed.
 
+### Review of A7.8 (2026-11-29, #68, /review with two fresh reviewers)
+
+Notes-level review (no page). Mathematics reviewer: every window, candidate list (completeness
+under window and nesting), residue, hit membership, coprimality, product and count of A7.8
+rechecked by hand, plus the class-by-class logic, the Corollary's coverage split and the
+hypotheses of A7.6 (i) with s = 2, b = 5; no mathematical error. Claims reviewer: script output
+matches every certificate; `conjecture_5_2_s_pow_mul_r` gives k = 32r for r ≥ 37; labels agree
+across the notes and LEDGER. Findings and responses (all fix-wording):
+1. (Both reviewers) The edge-case list of count moduli included 171, which is never a count
+   modulus (the 608 count is T_342). Fixed: 171 deleted.
+2. Remaining gap (and LEDGER bullet) listed "odd s (189, 351, 513)" as if complete; 567 = 81·7,
+   1375 = 125·11 are also open. Fixed: "odd s with b ≥ 3, s ∣ r − 1, r < s^b (e.g. 189, 351, 513,
+   567, …)".
+3. Log 2026-11-29 omitted r < 2^b (r > 2^b is closed by A7.6 (i)) and the other open families.
+   Fixed.
+4. LEDGER bullet omitted T_7 from the classes used. Fixed.
+5. Date 2026-11-29 is a day after the reviewers' "today". Rebutted: the dating 2026-11-29 for this
+   stage was set by the task; no content depends on it.
+Labels: A7.8 has passed /review only (not yet the reviewer loop); following A7.6, whose label was
+changed only after both, it stays [own argument, unreviewed] in the claims rows, header and LEDGER
+until the reviewer loop also passes.
+
+Reviewer loop on 61527f9 (2026-11-29, PR #143): no blocking findings, two FIX.
+1. The Corollary and its claims row labelled A7.7 (i) as [own argument, unreviewed]; it is [Lean]
+   `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124). Fixed in both.
+2. No page issue for A7.8. Fixed: filed #147 (proof page update for A7.8, under #21).
+
+Reviewer loop on bada365 (2026-11-29, PR #143): no blocking findings, one FIX.
+1. The PR body's "Claimed" bullet gave A7.7 (i) no [Lean] label. Fixed: the PR body now labels it
+   [Lean] `WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r` (#124), as the notes do.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1202,3 +1348,6 @@ script scope checked; `weak 1100` rerun (29 values, all contradiction). Findings
   position in T_2 ∩ T_3 ∩ T_r (or T_9, T_27) and the window lemma A6.1 for the product modulus:
   positions k − r and k − 1 in (i); 45, 15, pos(27) for 48; 111, 77, 35 for 112; 207, 65, 143, 23
   for 208 (23 ∈ T_54 against 208 mod 54 = 46, instead of |T_54| = 3).
+- 2026-11-29: attack stage A7.8 (#68, 32r): Conjecture 5.2 for k = 32r, r ∈ {3, 7, 13, 19, 31} (96, 224, 416, 608, 992) by hand class certificates (window, nesting, hit and count witnesses on top of A7.7 steps 1–3); with A7.7 (i) and A7.6 (i), for every k = 32r, r an odd prime (own argument, unreviewed). Arithmetic re-checked by `search/weakly-consecutive/wc_32r_cert.py` (Python, not Lean). Open in the s = 2 family: 2^b·r with r ≡ 1 (mod 3) or r = 3, r < 2^b, b ≥ 6 (192, 384, 448, …), uniformly; also odd s, A7.3 (a) and the b = 2 exceptions (A7.8, Remaining gap). `/review` of A7.8: no mathematical errors, five wording findings (four fixed, one rebutted; Review section).
+- 2026-11-29: reviewer loop on PR #143 (A7.8): two FIX, both fixed (A7.7 (i) labelled [Lean] in the Corollary and claims row; page issue #147 filed).
+- 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.

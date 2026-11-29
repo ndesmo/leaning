@@ -1319,6 +1319,16 @@ Findings and responses:
    pending (#147), and the k ≤ 100 list is 36, 72 and 100. The PR body's "Still open" paragraph
    is updated.
 
+### 2026-11-29: reviewer-loop on PR #160 (sha 5752d7a)
+
+No blocking findings.
+
+1. FIX: the k = 32r sentence had no Lean evidence tag, and the evidence note said the lists come
+   from Theorems 4, 6, 8, 9, 11 and 12 only. Fixed: a `Lean` tag "k = 32r (#154)" is added, and
+   the note now ends "… and the Lean theorem for k = 32r".
+2. MINOR: "(#154)" and "(#147)" were bare text. Fixed: they link to PR #154 and issue #147, and
+   the theorem name links to `halfline_lt/Proofs/WeaklyConsecutive32R.lean`.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1467,3 +1477,4 @@ Findings and responses:
   lies in T_M with j ≤ k mod M, against the window lemma (63 for 224; 39, 117, 15, 51, 9 for 416;
   171 for 608; 93, 279, 23 for 992; 27 for 96). A7.8 and its Corollary are now [Lean].
 - 2026-11-29: reviewer-loop on PR #160: open list (b) and the k ≤ 100 list now exclude k = 32r, proved in Lean in #154 (open k ≤ 100: 36, 72, 100).
+- 2026-11-29: reviewer-loop on PR #160 (5752d7a): Lean evidence tag and links for the k = 32r sentence.

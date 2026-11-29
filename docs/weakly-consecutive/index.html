@@ -932,10 +932,13 @@ theorem conjecture_5_2_sixteen_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk 
         12, 63 and 2107. The smallest case of (c) is \(26533 = 13^2 \cdot 157\), where the argument of step 5 of Theorem 9 does not apply: no
         divisor \(m\) of \(k + 1\) with \(m \cdot s^2 &gt; k\) has a multiple in \([k]\) that is
         \(\equiv 1 - s \pmod{s^2}\). Every \(k = 32r\) with \(r\) an odd prime (so 96, 224, 416, …) is excluded from (b) because it is proved in Lean,
-        <code>WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul</code> (#154); its proof is not yet on this page (#147).
+        <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/WeaklyConsecutive32R.lean"><code>WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul</code></a>
+        (<a href="https://github.com/ndesmo/leaning/pull/154">#154</a>); its proof is not yet on this page
+        (<a href="https://github.com/ndesmo/leaning/issues/147">#147</a>).
         The \(k \le 100\) with two distinct prime factors not covered by these results are 36, 72 and 100.
-        <span class="evidence"><span class="ev std">Own argument, unreviewed</span> the \(k = 12\) example ·
-          <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9, 11 and 12)</span></li>
+        <span class="evidence"><span class="ev lean">Lean</span> \(k = 32r\) (#154) ·
+          <span class="ev std">Own argument, unreviewed</span> the \(k = 12\) example ·
+          <span class="ev conj">Conjecture</span> (the lists are computed by a Python script from the hypotheses of Theorems 4, 6, 8, 9, 11 and 12 and the Lean theorem for \(k = 32r\))</span></li>
       <li><b>Three or more distinct prime factors.</b> No case is proved for \(k &gt; 16\) (the smallest such
         \(k\) are 30, 42, 60, 66, 70, 78, 84, 90).
         <span class="evidence"><span class="ev conj">Conjecture</span></span></li>

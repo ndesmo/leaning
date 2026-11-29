@@ -20,13 +20,13 @@ non-cyclic. H is well defined: two such lattices inside Per(L) differ by an inde
 The cyclic case H = Z9 × Z25 stays open here (see `../pass20_descent/README.md`).
 
 This is **closed, conditional** on:
-- the pass-13 setting (G = H × Z13 with B' ⊆ H × 0; SPEC §1). This includes **the dilation step
-  into H × 0, which is unreviewed.** It is the one inherited step that the pass-19 FINITE_LEVEL
-  review did not cover (Lemma A was covered). Its correct citation is the finite-abelian-group
-  dilation theorem (Tijdeman, extended by Sands; see Szabó–Sands): A ⊕ B = G and
-  gcd(k, |B|) = 1 imply A ⊕ kB = G. SPEC §1's "finite form of Horak–Kim" is not the right form:
-  Horak–Kim Thm 8, as quoted in `../pass2.md`, dilates the tile, not the translation set. The
-  theorem was not re-read this pass;
+- the pass-13 setting (G = H × Z13 with B' ⊆ H × 0; SPEC §1). This includes the dilation step
+  into H × 0 [own argument, refereed pass 22 (`../pass22_review/REFEREE_DILATION.md`); not
+  Lean-checked]. It rests on dilation D for finite abelian groups (A ⊕ B = G and gcd(k, |B|) = 1
+  imply A ⊕ kB = G), as cited in SPEC §1: argued in `../prime_B_reduction.md` §1, with secondary
+  sources Zhou arXiv:2412.18132 Prop. 1 (attributing it to Sands 2000 Prop. 3) and Zhao–Yuan
+  arXiv:2002.11872 Prop. 2.1. Horak–Kim Thm 8 is not the right form: it dilates the tile, not the
+  translation set;
 - the FINITE_LEVEL level-1 NONEs for (b_1^3) and (b_1^5) (or the top rows plus Theorem 1), and the
   exclusion of (a). FINITE_LEVEL's §2 Theorem 2 chain is not needed. Residual risk: FINITE_LEVEL §4
   has no unrestricted negative control at p = 5, and this matters directly for the (3, 25)
@@ -260,8 +260,9 @@ remains (d = 225, no reduction). This was not compared in detail with Theorem 4'
 ## 5. What this rests on
 
 1. The pass-13 setting: Lemma A, removal of the part of |B| coprime to 195, and the dilation step
-   giving B' ⊆ H × 0 (SPEC §1). The dilation step is **unreviewed**; it should cite the
-   Tijdeman/Sands dilation theorem (Summary), not Horak–Kim.
+   giving B' ⊆ H × 0 (SPEC §1). The dilation step is [own argument,
+   refereed pass 22 (`../pass22_review/REFEREE_DILATION.md`); not Lean-checked] and cites dilation D
+   as SPEC §1 does, not Horak–Kim.
 2. Lemma D, Lemma P and §3.2: own arguments, refereed pass 21, not Lean-checked, each short.
    Lemma D also has the numerical checks of §2.
 3. FINITE_LEVEL §3's level-1 NONEs for (b_1^3) and (b_1^5), or the top rows plus Theorem 1

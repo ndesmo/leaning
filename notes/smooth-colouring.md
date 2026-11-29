@@ -70,6 +70,15 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
    for the next result and not part of this claim, and that the audit reads none of it.
 5. Local path and classifier note in the pass-21 preamble: **fixed**, reduced to one line.
 
+### PR #141, reviewer-loop on 44093ee (answered pass 23, 2026-11-29)
+
+1. Pass 22 item 4, "about 19 600 tasks": **fixed**, now "19 358 distinct tasks (n = 30: 10 834;
+   n = 105: 1 973; n = 195: 6 551)", the count the reviewer derived from `logs/cmp_jsat_*.log`.
+2. `pass20_noncyclic/README.md`, dilation step "unreviewed" and "should cite": **fixed** in both
+   places. It is now "[own argument, refereed pass 22 (`../pass22_review/REFEREE_DILATION.md`); not
+   Lean-checked]" and cites dilation D as SPEC §1 does.
+3. Scope: **noted.** The planned mixed m_π = 15 PR will be opened from its own branch.
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)
@@ -1368,8 +1377,8 @@ Next ideas, ranked:
    - With this, **every step of the non-cyclic m_π = 15 argument has been refereed.**
 4. **jdfs, a direct Rust DFS for (J_α)** (`structure/pass22_jdfs/`) [numerical: jdfs, validated,
    unreviewed].
-   - It agrees exactly with brute force on 22 count instances, and with jsat task by task on about
-     19 600 tasks.
+   - It agrees exactly with brute force on 22 count instances, and with jsat task by task on 19 358
+     distinct tasks (n = 30: 10 834; n = 105: 1 973; n = 195: 6 551).
    - All 8 positive controls are SAT and pass `check_j.py`.
    - The negative control (1,1,1) at n = 195 is completely UNSAT (525 tasks, 1.3 s).
    - It is about 10²–10⁴ times faster per task than jsat.

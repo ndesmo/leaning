@@ -27,7 +27,10 @@ never to the user. Nothing here is peer reviewed, and every page says so.
   - Searches and experiments may use any tool: Lean, Python, solvers.
   - A computation proves nothing until its output is a certificate that is checked independently,
     ideally in Lean. Until then it is `[numerical]`, never "proved".
-  - Keep search code and exact reproduction commands under `search/<slug>/`.
+  - Keep search code and exact reproduction commands under `search/<slug>/`, with a short
+    `README.md` written for a mathematician who has never seen this project: what it computes, the
+    main results in a small table with their labels, and the one command that reproduces each.
+    Notes are working logs; this README is what anything sent outside the project links to.
 - **Never overclaim.**
   - Novelty is at most "not found in the works searched".
   - Partial results are published as partial, with the gap stated exactly.

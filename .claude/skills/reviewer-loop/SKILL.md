@@ -64,6 +64,9 @@ another session: it never changes what you review or how.
   - a result whose label the PR changes carries the new label everywhere: notes, `LEDGER.md`, and
     its published page and site index entry. A page left with the old label is a FIX finding;
   - the changes are limited to what the PR says;
+  - if the PR adds or changes files under `search/<slug>/`, that folder has a `README.md` that a
+    newcomer could follow (what it computes, the main results, how to rerun them); a missing or
+    stale one is a FIX finding;
   - files are where the rules put them, for example search code under `search/<slug>/`, never
     `tools/`. A misplaced file is a finding;
   - if the PR proves a result, its body lists the sub-issues that finish it ("Finishing a result"

@@ -96,6 +96,17 @@ That is the whole iteration. Go to step 5.
   3. a new problem.
 
   Within each group, take the oldest first.
+- **Spread across problems.** One problem must not take all the work while other approved
+  problems wait. Before taking a group 2 unit, look at your last four PRs that were not finishing
+  units (`gh pr list --author @me --state all --limit 20 --json number,headRefName,body`, reading
+  each `Part of #<n>` or `Closes #<n>` up to its problem). If all four were on the same problem,
+  and another approved problem of the same or higher priority has had none of those four, take
+  that problem's next unit instead: group 2 if it is under way, otherwise group 3. Finishing units
+  (group 1) never count towards the four and are never skipped.
+- **Attack units must yield.** An open-ended attack unit (one whose target is "more cases" rather
+  than one stated gap) gets another PR only while it yields. If your last two PRs on it proved
+  nothing new, stop: comment on the issue with what was learned and the best next idea, close it as
+  not planned, and take another target. A later unit may reopen the line with a new idea.
   Only issues the owner labelled `approved` are eligible. You never add or remove `approved`, and
   you never work on an unapproved issue.
 - **Claim it** as "Claims" says, and re-read to make sure you won. If you lost, pick the next one.

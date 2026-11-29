@@ -50,11 +50,12 @@ PRs, and that is expected.
 
 ## 3. Imagine, then attack in parallel
 
-**Exploration should be imaginative; verification should be ruthless** (VISION.md 6.5). Searching
-harder along one line is not exploring.
+**Exploration should be imaginative; verification should be ruthless** (VISION.md sections 1
+and 6.5). Searching harder along one line is not exploring.
 
-**First, imagine.** Start every pass with one `general-purpose` subagent that sees the problem and
-the journal and proposes ten angles nobody here has tried, each with one sentence on why it might
+**First, imagine.** Start every pass with one `general-purpose` subagent that sees the problem,
+the journal and the problem's `LEDGER.md` entries (its failed approaches included), and proposes
+ten angles nobody here has tried, each with one sentence on why it might
 work. Push it to be unconventional:
 - import a method from another field (algebra, topology, probability, coding theory, physics,
   optimization);
@@ -123,8 +124,10 @@ If the last **three** journal entries on this problem all end `Yield: no`, park 
 - add a short stocktake to the journal: what was learned, and what remains;
 - comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
   searches: <where their output will land>.`;
-- release your claim (as "Claims" in `/prove` says), leaving the branch and journal for whoever
-  resumes it;
+- mark the problem `parked <date>` in `PROBLEMS.md`, in the same commit as the stocktake (it
+  reaches main with the branch's next PR);
+- release your claim: `gh issue edit <n> --remove-assignee @me`, and remove `in-progress` if no
+  one else is assigned. Leave the branch and journal for whoever resumes it;
 - take the next moonshot next pass (step 1).
 
 Parking is not failure: the problem keeps its journal, and anyone may resume it with a new idea.
@@ -138,8 +141,11 @@ Findings that qualify:
 - a clean negative result, such as a precisely defined search space exhausted.
 
 Then:
-- **Run `/review` first.** The PR says `Part of #<n>` (or `Closes #<n>`) and lists the claim labels.
-  If it changes `docs/`, say that merging publishes it.
+- **Run `/review` first.** The PR says `Part of #<n>` and lists the claim labels. If it changes
+  `docs/`, say that merging publishes it.
+- **Never `Closes #<n>` on a finding.** The moonshot issue stays open until the finding's
+  finishing units are done: the author and formalizer find units only under open, approved
+  parents. (A PR that records the problem as already solved does close it; it has no units.)
 - **Branch.** Open it from a branch cut from `explore/<slug>`, or from that branch itself.
 - **Follow-ups.** File them as issues labelled `follow-up`, never `approved`.
 - **Keep it mergeable.** At the start of every pass, before attacking, check your open PRs for

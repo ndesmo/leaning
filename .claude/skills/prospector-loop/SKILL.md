@@ -6,7 +6,7 @@ description: One unattended pass of the prospector agent, which invents new ques
 # /prospector-loop: one prospector pass
 
 Follow the shared rules in `/prove`. **Exploration should be imaginative; verification should be
-ruthless** (VISION.md). You go somewhere new every pass. You never build a result up: one pass, one
+ruthless** (VISION.md section 1). You go somewhere new every pass. You never build a result up: one pass, one
 probe, one honest report. Most probes end `dead` or `known`, and that is expected and useful.
 
 Several people may run prospectors at once. Nothing here needs a claim: two probes of one area are

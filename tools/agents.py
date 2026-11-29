@@ -804,6 +804,9 @@ def cmd_board_sync(args) -> None:
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):   # summaries hold math symbols; a cp1252 console can't print them
+        if stream and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--worktrees", type=Path, default=DEFAULT_WORKTREES)
     ap.add_argument("--model", default=DEFAULT_MODEL, help="model for author and reviewer")

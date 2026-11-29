@@ -13,8 +13,9 @@ Trust. Other people's probes count only once they are merged: `draw`, `map` and 
 main branch (`--main-ref`, default origin/main), plus the calling worker's own unmerged probes.
 Every header field is checked against a fixed form, and only checked fields are ever printed, so
 the text one worker's agent reads from another's probe is short, validated and reviewed. The seed
-is checked against the worker and the minute of the draw; that the areas match the seed is not
-(it would need the graph as it was then), so reviewers compare them with the probe's day branch.
+is checked against the worker and the minute of the draw. Nothing checks that the areas match the
+seed, because that would need the graph as it was at that minute; taking the draw as given rests on
+`/prospector-loop`, not on this tool.
 """
 from __future__ import annotations
 
@@ -48,8 +49,8 @@ ISSUE_RE = re.compile(r"#[0-9]{1,7}")
 # A question is one plain sentence, the only free text of a probe that other workers' agents are
 # shown. So it is checked against an allow-list, not a block-list: letters (Latin and Greek),
 # digits, spaces, plain punctuation (brackets included, for intervals) and mathematical symbols.
-# @ # _ ~ ! * & $ % ` { } | \ are refused, and so are schemes and `](`, so there are no links,
-# mentions, issue references or markup. Comparisons need spaces (`n < k`), so `<` and `>`
+# @ # _ ~ ! * & $ % ` { } | \ are refused, and so are schemes, `](`, `GH-<n>` and hex strings of
+# seven or more digits, so there are no links, mentions, issue or commit references, or markup. Comparisons need spaces (`n < k`), so `<` and `>`
 # can never form a tag.
 QUESTION_CHARS = re.compile(r"[A-Za-z0-9 .,;:?'\"()\[\]+\-=/^<>"
                             r"\u00b1\u00b7\u00d7\u00f7\u00c0-\u024f\u0370-\u03ff"
@@ -58,6 +59,9 @@ QUESTION_BAD = (
     (re.compile(r"(?i)www\.|[a-z][a-z0-9+.-]*:\S"), "no link or scheme (write `f: X`, not `f:X`)"),
     (re.compile(r"<\S|\S>"), "put spaces around < and >"),
     (re.compile(r"\]\("), "no link"),
+    (re.compile(r"(?i)\bgh-[0-9]"), "no issue reference (GitHub links GH-<n>)"),
+    (re.compile(r"(?i)\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b"),
+     "no commit reference (GitHub links hex strings of 7 or more digits)"),
     (re.compile(r"[.?;](?=\s)"), "one sentence: no . ? or ; before the end"),
 )
 
@@ -297,14 +301,22 @@ def is_own(name: str, worker: str) -> bool:
     return bool(ID_RE.fullmatch(name[:-3])) and name[11:].startswith(worker.lower() + "-")
 
 
+def worker_of(text: str) -> str:
+    try:
+        return parse(text)[0].get("worker", "").lower()
+    except ValueError:
+        return ""
+
+
 def own_files(worker: str) -> dict:
     """The worker's own probes that are not merged yet: in the working tree and on its branches.
-    A file counts as the worker's by its name, which `validate` ties to its `worker` field."""
+    A file counts only if both its name and its `worker` field are the worker's: a name alone is
+    ambiguous, because logins may contain hyphens (`ada` and `ada-x`)."""
     mine = {}
     refs = git("for-each-ref", "--format=%(refname)",
                f"refs/remotes/origin/prospect/{worker.lower()}/").split()
     for files in [files_at(r) for r in refs] + [files_in_tree()]:
-        mine.update({n: t for n, t in files.items() if is_own(n, worker)})
+        mine.update({n: t for n, t in files.items() if is_own(n, worker) and worker_of(t) == worker.lower()})
     return mine
 
 

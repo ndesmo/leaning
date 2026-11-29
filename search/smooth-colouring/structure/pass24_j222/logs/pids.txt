@@ -1,0 +1,3 @@
+222 PID 26164 (run1, first sweep, started 2026-11-29): j3dfs.exe 195 3 2 5 2 13 2 --split 2 --threads 4 --tlimit 60 --ckpt out\n195_222\ck.txt --witdir out\n195_222
+g105 genuine resume PID 18388: j3dfs.exe 105 3 2 5 2 7 2 --split 2 --genuine --threads 1 --tlimit 0 --ckpt out\g105_222\ck.txt --witdir out\g105_222
+chain195 waiter PID 18032 (powershell): waits for 26164 to exit, then runs .\run195.ps1 -Threads 4 -TLimit 0 -Tag run2 (retries the TIMEOUT tasks with no limit)

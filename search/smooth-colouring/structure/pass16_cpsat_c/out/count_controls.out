@@ -1,0 +1,18 @@
+COUNT 10 raw=10 f=1 status=OPTIMAL time=0.0s
+BRUTE n=6 p=2 x=1 q=3 y=1 r=1 cap=1 count=10
+COUNT 10 raw=10 f=1 status=OPTIMAL time=0.0s
+BRUTE n=6 p=2 x=2 q=3 y=2 r=1 cap=1 count=10
+COUNT 105216 raw=4384 f=4 status=OPTIMAL time=38.9s
+BRUTE n=30 p=2 x=1 q=3 y=1 r=5 cap=1 count=105216
+COUNT 105216 raw=4384 f=4 status=OPTIMAL time=52.6s
+BRUTE n=30 p=3 x=1 q=5 y=1 r=2 cap=1 count=105216
+COUNT 114432 raw=4768 f=4 status=OPTIMAL time=11.1s
+BRUTE n=30 p=2 x=2 q=3 y=1 r=5 cap=1 count=114432
+COUNT 123648 raw=5152 f=4 status=OPTIMAL time=92.6s
+BRUTE n=30 p=2 x=1 q=3 y=2 r=5 cap=1 count=123648
+COUNT 105216 raw=4384 f=4 status=OPTIMAL time=43.5s
+BRUTE n=30 p=3 x=2 q=5 y=1 r=2 cap=1 count=105216
+COUNT 151296 raw=6304 f=4 status=OPTIMAL time=121.0s
+BRUTE n=30 p=2 x=2 q=3 y=2 r=5 cap=1 count=151296
+COUNT 105216 raw=4384 f=4 status=OPTIMAL time=15.5s
+BRUTE n=30 p=3 x=2 q=5 y=2 r=2 cap=1 count=105216

@@ -1,0 +1,1 @@
+{"id": 16, "vals": [[2, 3, 0]], "result": "SAT", "time": 0.009071588516235352, "wit": "out/t30\\wit_task_16.txt"}

@@ -1,0 +1,10 @@
+H=[4] p=3 |B|=2 (<= 200 complements per B): factorizations(0 in A,B)=48 B_not_in_Hx0=8 D_tests=288 ctrl_fail=288 ctrl_tests=288 t=k_tests=48 t=p_tests=48
+H=[2, 2] p=3 |B|=2 (<= 200 complements per B): factorizations(0 in A,B)=108 B_not_in_Hx0=12 D_tests=324 ctrl_fail=324 ctrl_tests=324 t=k_tests=108 t=p_tests=108
+H=[2, 2, 2] p=3 |B|=2 (<= 200 complements per B): factorizations(0 in A,B)=1512 B_not_in_Hx0=112 D_tests=4536 ctrl_fail=4536 ctrl_tests=4536 t=k_tests=1512 t=p_tests=1512
+H=[2, 2, 2] p=3 |B|=4 (<= 200 complements per B): factorizations(0 in A,B)=6328 B_not_in_Hx0=4480 D_tests=18984 ctrl_fail=18984 ctrl_tests=18984 t=k_tests=6328 t=p_tests=6328
+H=[2, 4] p=3 |B|=2 (<= 200 complements per B): factorizations(0 in A,B)=792 B_not_in_Hx0=64 D_tests=4752 ctrl_fail=4752 ctrl_tests=4752 t=k_tests=792 t=p_tests=792
+H=[2, 4] p=3 |B|=4 (<= 200 complements per B): factorizations(0 in A,B)=3144 B_not_in_Hx0=1840 D_tests=18864 ctrl_fail=18864 ctrl_tests=18864 t=k_tests=3144 t=p_tests=3144
+H=[3, 3] p=2 |B|=3 (<= 200 complements per B): factorizations(0 in A,B)=1052 B_not_in_Hx0=180 D_tests=4208 ctrl_fail=2104 ctrl_tests=2104 t=k_tests=1052 t=p_tests=1052
+H=[9] p=2 |B|=3 (<= 200 complements per B): factorizations(0 in A,B)=281 B_not_in_Hx0=54 D_tests=3372 ctrl_fail=1686 ctrl_tests=1686 t=k_tests=281 t=p_tests=281
+H=[3, 3] p=5 |B|=3 (<= 200 complements per B): factorizations(0 in A,B)=4184 B_not_in_Hx0=1440 D_tests=41840 ctrl_fail=20920 ctrl_tests=20920 t=k_tests=4184 t=p_tests=4184
+H=[2, 2] p=5 |B|=2 (<= 200 complements per B): factorizations(0 in A,B)=624 B_not_in_Hx0=24 D_tests=3120 ctrl_fail=3120 ctrl_tests=3120 t=k_tests=624 t=p_tests=624

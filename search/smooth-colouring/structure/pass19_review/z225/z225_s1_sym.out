@@ -1,0 +1,2 @@
+N=225 sa=15 sc=15 mode=s1 sym=True solver=cadical153: vars=92010 clauses=452448 (built 0.4s)
+exit 124 wall 1816s

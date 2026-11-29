@@ -1,0 +1,30 @@
+### alpha 321
+tasks done 124 / 29415 ; results {'UNSAT': 124} ; timed out (to retry) 48
+psi(2) rep (0, 0, 0) : 24 / 24 done, 0 timed out  COMPLETE
+psi(2) rep (0, 0, 1) : 100 / 156 done, 48 timed out
+untouched psi(2) groups: 22 of 24
+max task time 88.2s, total task time 138s
+### alpha 231
+tasks done 103 / 47685 ; results {'UNSAT': 103} ; timed out (to retry) 19
+psi(2) rep (0, 0, 0) : 24 / 24 done, 0 timed out  COMPLETE
+psi(2) rep (0, 0, 1) : 79 / 156 done, 19 timed out
+untouched psi(2) groups: 22 of 24
+max task time 325.6s, total task time 346s
+### alpha 212
+tasks done 3627 / 23443 ; results {'UNSAT': 3627} ; timed out (to retry) 14
+psi(2) rep (0, 0, 0) : 18 / 18 done, 0 timed out  COMPLETE
+psi(2) rep (0, 0, 1) : 45 / 45 done, 0 timed out  COMPLETE
+psi(2) rep (0, 1, 0) : 1014 / 1014 done, 0 timed out  COMPLETE
+psi(2) rep (0, 1, 1) : 2535 / 2535 done, 0 timed out  COMPLETE
+psi(2) rep (0, 13, 0) : 15 / 150 done, 14 timed out
+untouched psi(2) groups: 13 of 18
+max task time 2.6s, total task time 647s
+### alpha 122
+tasks done 2674 / 36445 ; results {'UNSAT': 2674} ; timed out (to retry) 20
+psi(2) rep (0, 0, 0) : 18 / 18 done, 0 timed out  COMPLETE
+psi(2) rep (0, 0, 1) : 27 / 27 done, 0 timed out  COMPLETE
+psi(2) rep (0, 1, 0) : 1014 / 1014 done, 0 timed out  COMPLETE
+psi(2) rep (0, 1, 1) : 1521 / 1521 done, 0 timed out  COMPLETE
+psi(2) rep (0, 13, 0) : 94 / 150 done, 20 timed out
+untouched psi(2) groups: 13 of 18
+max task time 2.0s, total task time 466s

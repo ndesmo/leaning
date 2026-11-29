@@ -1,0 +1,9 @@
+N=36 sa=6 sc=6 mode=plain solver=cadical153: vars=2334 clauses=8753 (built 0.0s)
+UNSAT (25.1s): no factorization with both factors aperiodic
+exit 0
+N=36 sa=6 sc=6 mode=s1 solver=cadical153: vars=2874 clauses=11573 (built 0.0s)
+UNSAT (0.4s): no factorization with both factors aperiodic
+exit 0
+N=36 sa=6 sc=6 mode=s2 solver=cadical153: vars=2874 clauses=11573 (built 0.0s)
+UNSAT (0.6s): no factorization with both factors aperiodic
+exit 0

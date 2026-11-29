@@ -198,6 +198,26 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded. /attack 2026-11-28 gave a negative result. The barrier A1: (ℤ/2)^{n−1} carries a valid n-family, so arguments that only use "finite abelian group", including the anchor and other distinct-element families, stop at 2^{n−1}. The lifting lemma A2 and A2′: ℤ/2 × ℤ_{2^{n−1}−2^{⌊log₂(n−1)⌋}} carries a valid n-family of order below 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound (about ℤ_N) has no analogue for these non-cyclic groups. A1, A2, A2′ [own argument, reviewed 2026-11-28]; A2′ conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]. The gap (an input that fails for (ℤ/2)^{n−1} is needed, for example one using cyclicity such as |G[2]| ≤ 2) is stated in the notes [own argument, unreviewed] | notes, L3–L4, Attack on #88 |
 | MM4 (#23) | Use cyclicity / 2-torsion (\|G[2]\| ≤ 2) to beat 2^{n−1} | /attack 2026-11-28: additive gain only. T1 (differences in a valid family repeat only as reversed 2-torsion pairs) and T2: N ≥ 2^{n−1} + n − 1 for N odd, N ≥ 2^{n−1} + n − 2 for N even, \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| [own argument, reviewed 2026-11-28 (single /review reviewer; re-derived by reviewer-loop, PR #130)]; odd-N case also claimed in L3 (s66lem, not re-checked); [numerical, exact] check on all valid families in small groups. Above L4's claimed bound for 4 ≤ n ≤ 17 (and for odd N also n = 3, 18); below it from n = 19. No c·2^{n−1}, c > 1. Numerics (Python, not Lean): for n = 3, 4, 5 the least order with \|G[2]\| ≤ 2 is 6, 12, 28 and the least odd order is 7, 15, 31 = 2^n − 1; conjecture: odd \|G\| needs \|G\| ≥ 2^n − 1 [conjecture]. Refined gap (a dyadic distinct-values family of size c·2^{n−1} for odd groups; a substitute for even N) in the notes [own argument, unreviewed] | notes, Attack on #23 |
 
+### sumfree-periodic: open (P4, #24)
+
+- Notes: [notes/sumfree-periodic.md](notes/sumfree-periodic.md)
+- Target: van Berkel–Bosma Conjecture 4 (arXiv:2609.16843 **v2**, 11 Nov 2026; not in v1): for
+  d ≥ 3, S_{1,d−1,2d−1} is ultimately periodic, and except for d = 3, 5 has preperiod length d + 3
+  and period length d modulo 8d − 1. [conjecture]
+- Literature + setup 2026-11-29: no proof or disproof found in the works searched (notes, Search
+  scope). Closest proved results: Theorems 17, 19, 20, 24 of the paper (block induction), and its
+  Lemma 7, which certifies ultimate periodicity of a fixed sequence by a finite computation.
+- Numerics (Python, not Lean, `search/sumfree-periodic/`): the generator reproduces all 84 rows of
+  the paper's Table 1. **The conjecture as stated fails numerically (Lemma 7 certificate)**: for 6 ≤ d ≤ 400 the modulus is
+  8d − 3, not 8d − 1, and d = 4 is a further exception. Most likely a misprint.
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2–N3 |
+| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | open [conjecture]; holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Statement, N3 |
+| SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2 |
+| SP4 | Block-induction proof of SP2 for all d ≥ 6 (blocks of length 8d − 3, modelled on Theorem 19) | open, next (attack) unit | notes, Next target |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

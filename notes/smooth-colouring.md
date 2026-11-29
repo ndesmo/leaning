@@ -1590,7 +1590,8 @@ Dead ends:
 - Decreasing prime order in cover.rs: 0 of 28 hard tasks in 20 s, against 23 of 28 for increasing.
 
 Frontier (J_ALPHA.md last section):
-- Excluded for all group types: m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13, 15}.
+- Excluded for all group types: m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13}; and 15 (`MIXED_15.md`,
+  one referee, fixes pending, no /review).
 - Cyclic π-part only: m_π ∈ {45, 75, 39, 65} (two programs) and 195 (one program).
 - Smallest open cases:
   1. non-cyclic π-part at 39, 45, 65 and 75;
@@ -1613,10 +1614,11 @@ Next ideas, ranked:
 so this pass parks P11 and attacks nothing. It also merges main into the branch to clear PR #141's
 `.gitignore` conflict, keeping both sides.
 
-**Searches still running** in the explorer worktree (`C:\w\explorer`), started last pass:
+**Searches still running** in the explorer role's worktree, started last pass:
 - `structure/pass25_j222b/cover_run.exe` (second program for (J_{2,2,2}) at n = 195), with the
   checkpoint at `structure/pass25_j222b/out/n195/ck.txt`. At 2026-11-29 it had 115 033 / 123 913
-  tasks done UNSAT, 828 tasks TIMEOUT at a 30 s limit awaiting a longer limit, and **0 SAT**.
+  tasks done UNSAT, 828 tasks TIMEOUT at a 30 s limit awaiting a longer limit, and **0 SAT**
+  (snapshot of an uncommitted checkpoint; not checkable from the repo).
   [numerical: one program so far; the run is not finished]
 - `structure/pass24_jdfs2/jdfs2b.exe` reversed order (13,11,7,5) on the timeout keys, writing to
   `structure/pass24_jdfs2/out/o195_212/`.
@@ -1624,8 +1626,9 @@ These outputs are untracked until the runs finish. Whoever resumes should commit
 and audit them against j3dfs task by task.
 
 **What was learned (passes 1–25):**
-- Excluded for every group type: m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13, 15}. m_π = 15 is
-  `MIXED_15.md`, two programs plus one referee.
+- Excluded for every group type: m_π ∈ {1, 3, 9, 27, 81, 5, 25, 125, 13} (`FINITE_LEVEL.md`, the
+  SC5 claim of PR #141); and 15 (`MIXED_15.md`: two programs, one referee, fixes F3/F6/F8–F10
+  pending, no /review).
 - With a cyclic π-part only: m_π ∈ {45, 75, 39, 65} by two programs (`J_ALPHA.md`), and 195 by one
   program (j3dfs) with a second (cover.rs) nearly done.
 - All of this is [numerical: two programs, validated, unreviewed] or

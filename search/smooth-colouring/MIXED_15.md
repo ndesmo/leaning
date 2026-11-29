@@ -3,7 +3,9 @@
 Status: drafted 2026-11-29 (explorer pass 23), completed pass 25, as the document the PR "no
 periodic tiling with m_π = 15" is to be reviewed on. **It has not had its /review yet.** The steps
 it combines were each read by a referee subagent (passes 6, 12, 19, 21, 22, 24; §2 says which step
-where), but no referee has yet read this combined chain as a whole. The bridging remark BR in §3.1
+where). The combined chain as a whole was read by one referee in pass 25
+(`structure/pass25_review/REFEREE_MIXED15.md`, verdict "correct with fixes", F1–F10; F1 applied,
+F3, F6, F8, F9 and F10 still pending). The bridging remark BR in §3.1
 is new in this document; it was refereed in pass 24 (`structure/pass24_review/REFEREE_BRIDGE.md`,
 no blocker).
 
@@ -211,7 +213,7 @@ python class_check.py > class_check.log
 - C1: every rsat checkpoint parses, ids unique in 0..9434, its (ψ(2), ψ(3)) equals the task list
   recomputed independently, every result UNSAT, no witness file, orbit weights sum to 2925²; and
   (pass 25) every task line of the five run logs is UNSAT with the recomputed (ψ(2), ψ(3)), no id
-  is logged twice, and the logged ids are exactly the checkpoint ids. PENDING until 9435/9435.
+  is logged twice, and the logged ids are exactly the checkpoint ids. (Complete: 9435/9435.)
 - C2: rsearch log header fields, task ids 0..6830 each once, `sols=0` on every line, final line
   `NONE tasks_done=6831/6831 complete=true`.
 - C3: `qcomp.out`'s line; recomputes the 1575 distinct C/D translates and checks each is a

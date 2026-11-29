@@ -184,6 +184,10 @@ Do not run two processes on the same ck.txt.
 
 ### Snapshot at hand-off (2026-11-29 08:06)
 
+The `o195 alpha=212` run had not finished any task at hand-off ("0 done" means no task
+completed yet, not an empty sweep). This snapshot is of uncommitted outputs and is not checkable
+from the repo.
+
 ```
 == n195 alpha=321 (3 3 5 2 13): 300 done, 0 SAT, 0 TIMEOUT lines
 mine status: {'UNSAT': 300}

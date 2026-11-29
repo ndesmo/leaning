@@ -1,4 +1,4 @@
-# (J_α) at n = 195 for α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)}: no cyclic periodic tiling with m_π ∈ {45, 75, 39, 65} (P11, issue #31)
+# (J_α) at n = 195 for α ∈ {(3,2,1), (2,3,1), (2,1,2), (1,2,2)}: no cyclic periodic tiling with m_π ∈ {45, 75, 39, 65} (P11, issue #31) — cyclic π-part only; [numerical, conditional, unreviewed]
 
 Status: written 2026-11-29 (explorer pass 25). **Not reviewed** (no /review, no referee of this
 document). The reduction steps it cites were refereed in passes 21–24 (§3 says which). Two
@@ -198,7 +198,7 @@ Lean-checked] and searches [numerical]; nothing is proved.
 | m_π | source | evidence |
 |---|---|---|
 | 1, 3, 9, 27, 81, 5, 25, 125, 13 | `FINITE_LEVEL.md` | reduction refereed passes 6, 12, 19 (its /review); [numerical: two independent program families] |
-| 15 | `MIXED_15.md` (Part N non-cyclic, Part C cyclic) | Part N refereed passes 21, 22; Part C refereed 21, 22, 24; [numerical: Σ_R two independent programs; FINITE_LEVEL rows]; no /review yet |
+| 15 | `MIXED_15.md` (Part N non-cyclic, Part C cyclic) | Part N refereed passes 21, 22; Part C refereed 21, 22, 24; combined chain refereed once in pass 25 (`structure/pass25_review/REFEREE_MIXED15.md`, fixes F3, F6, F8–F10 pending); [numerical: Σ_R two independent programs; FINITE_LEVEL rows]; no /review yet |
 
 **Excluded only for cyclic G0_π:**
 

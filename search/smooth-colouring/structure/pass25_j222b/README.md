@@ -127,7 +127,7 @@ Build: `rustc -O -C target-cpu=native cover.rs -o cover.exe` (the .exe and .pdb 
 - An accidental duplicate run was killed in the first minutes. It left a few duplicate lines in
   ck.txt, which are harmless because readers take distinct ids. It also left a stale
   `logs/n195_sweep2.log`, which the real sweep 2 overwrites.
-- **Snapshot at 12:13: 20981 of 123913 tasks done, all UNSAT, 0 SAT, 0 disagreements with j3dfs,
+- **Snapshot at 12:13 (of an uncommitted checkpoint; not checkable from the repo): 20981 of 123913 tasks done, all UNSAT, 0 SAT, 0 disagreements with j3dfs,
   260 pending after TIMEOUT(30 s).** The timeouts are mostly in the ψ(2) groups (0,1,13), (0,0,13)
   and (0,5,13), the same lift-like region where j3dfs timed out.
 - **Speed and ETA.**

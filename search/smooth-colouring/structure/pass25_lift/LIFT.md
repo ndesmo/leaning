@@ -6,7 +6,7 @@ Status: written 2026-11-29 by a pass-25 subagent. **Not reviewed.** Every argume
 ## 0. Verdict (read this first)
 
 - **Stuck.** The lift conjecture is **not proved**, and no counterexample was found.
-- **Proved (elementary, §1–§3):** a packing form of (J_{2,2,2}); line-residue functions; an
+- **Argued (own argument, unreviewed; checked numerically by `lines.py`), §1–§3:** a packing form of (J_{2,2,2}); line-residue functions; an
   *overlap lemma* that turns the tiling into a multiplicative statement; wall rules; an
   orientation-cycle lemma. Together they say: a non-lift ("genuine") solution must split every one
   of the three 2-D projections into ≥ 2 regions, and the digit homomorphisms must be constant on
@@ -17,7 +17,7 @@ Status: written 2026-11-29 by a pass-25 subagent. **Not reviewed.** Every argume
   projections at once. The cleanest sub-case still open is "Case L" (§4.2): d_13 is supported on
   13 primes in (97, 195] that form one column.
 - **Numerical, new this pass:**
-  - The conjecture holds (0 genuine solutions, full sweeps) at **n = 42, 66, 70, 78**, the analogues
+  - [numerical: one program, unreviewed] The conjecture holds (0 genuine solutions, full sweeps) at **n = 42, 66, 70, 78**, the analogues
     (2,3,7), (2,3,11), (2,5,7), (2,3,13).
   - (J_{2,2,2}) itself is satisfiable at each of these n, so the 0 is not vacuous.
   - Together with pass24, this gives **0 genuine solutions at every tested n:

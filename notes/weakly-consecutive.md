@@ -1261,6 +1261,14 @@ that PR.
 5. MINOR: the table row omitted the helpers of steps 6–8. Fixed: `val_eq_of_window`, `cls`,
    `window_mod`, `val_symm` are listed.
 
+### 2026-11-29: reviewer-loop on PR #153 (sha 22b2fe7)
+
+1. FIX: the Lean-table row for Theorem 11 said "steps 1–4 are `reduce` and `core`, steps 6–8 are
+   `not_24`, `not_40`, `not_56`", which reads as if those steps were formalized as written; the
+   step labels say parts are own argument or proved differently. Fixed: the row now says "the Lean
+   parts of steps 1–4 (see each step's label) are in `reduce` and `core`; those of steps 6–8 are
+   in `not_24`, `not_40`, `not_56`".
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1391,3 +1399,4 @@ that PR.
 - 2026-11-29: reviewer loop on bada365: one FIX (PR body label for A7.7 (i)), fixed in the PR body.
 - 2026-11-28: page update for #123 (Theorem 11 now cites Lean)
 - 2026-11-29: reviewer loop on PR #153 (87ac05d): one FIX and four MINOR, all fixed.
+- 2026-11-29: reviewer loop on PR #153 (22b2fe7): one FIX (Lean-table row wording), fixed.

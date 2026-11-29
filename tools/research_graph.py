@@ -63,7 +63,7 @@ QUESTION_BAD = (
     (re.compile(r"\]\("), "no link"),
     (re.compile(r"(?i)\bgh-[0-9]"), "no issue reference (GitHub links GH-<n>)"),
     (re.compile(r"(?i)\b(?=[0-9a-f]*[0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{7,}\b"),
-     "no commit reference (GitHub links hex strings of 7 or more digits)"),
+     "no commit reference (hex strings of 7 or more characters mixing digits and letters)"),
     (re.compile(r"[.?;](?=\s)"), "one sentence: no . ? or ; before the end"),
 )
 

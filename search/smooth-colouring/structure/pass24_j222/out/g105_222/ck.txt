@@ -40883,3 +40883,16 @@ task 40868 3,5,7 6,15,21 notdone TIMEOUT nodes 64512 time 121.269 weight 48
 task 40883 3,5,7 6,20,35 done UNSAT nodes 1024 time 0.562 weight 48 
 task 40884 3,5,7 6,20,42 done UNSAT nodes 0 time 0.000 weight 48 
 task 40882 3,5,7 6,20,28 done UNSAT nodes 73807 time 91.297 weight 48 
+task 494 0,0,7 0,5,0 done UNSAT nodes 843819 time 907.568 weight 24 
+task 501 0,0,7 0,5,7 done UNSAT nodes 846603 time 1233.416 weight 24 
+task 505 0,0,7 0,5,35 done UNSAT nodes 499533 time 296.558 weight 24 
+task 506 0,0,7 0,5,42 done UNSAT nodes 595797 time 728.192 weight 24 
+task 583 0,0,7 3,5,35 done UNSAT nodes 339332 time 421.810 weight 48 
+task 584 0,0,7 3,5,42 done UNSAT nodes 59713 time 82.076 weight 48 
+task 6968 0,5,7 0,20,0 done UNSAT nodes 302223 time 169.105 weight 24 
+task 40401 3,5,7 0,15,28 done UNSAT nodes 236563 time 227.942 weight 48 
+task 40725 3,5,7 3,5,21 done UNSAT nodes 195641 time 139.380 weight 48 
+task 40742 3,5,7 3,15,0 done UNSAT nodes 86719 time 138.296 weight 48 
+task 40775 3,5,7 6,0,7 done UNSAT nodes 76751 time 108.862 weight 48 
+task 40856 3,5,7 6,10,28 done UNSAT nodes 235696 time 251.632 weight 48 
+task 40868 3,5,7 6,15,21 done UNSAT nodes 138078 time 146.664 weight 48 

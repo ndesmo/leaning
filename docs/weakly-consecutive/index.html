@@ -35,7 +35,7 @@
       \(b \ge 1\) and \(r &gt; s^b\), and for \(k = 24\), 40 and 56; this
       includes every \(k = 8r\) with \(r\) an odd prime. Also in Lean, it holds for \(k = 2^b \cdot r\) with \(r\) an odd
       prime, \(r \equiv 2 \pmod 3\) and \(b \ge 1\), and for \(k = 48\), 112 and 208; this includes every \(k = 16r\) with
-      \(r\) an odd prime. A separate Lean check covers every \(k \le 16\). The key facts are that \(\sigma(1)\) and
+      \(r\) an odd prime. A separate Lean check covers every \(k \le 16\), and with the theorems above every \(k \le 29\) is proved in Lean. The key facts are that \(\sigma(1)\) and
       \(\sigma(k)\) are coprime divisors of \(k\), and that the positions holding multiples of a fixed \(m\) form
       one residue class. The conjecture stays open in general: for the other \(k\) with two distinct prime factors
       (the smallest is 36), and for every \(k &gt; 16\) with three or more (the smallest is 30).
@@ -48,8 +48,8 @@
         and 2107 of Theorem 9 (two residue facts and the divisibilities \(8 \mid 16\) and \(68 \mid 680\)). The check for \(k \le 16\) is a kernel computation.
         Theorem 11 (ii) is proved in Lean for the three fixed lengths 24, 40 and 56, each by divisibilities at a few positions closed by <code>omega</code>, and Theorem 12 (ii) for 48, 112 and 208 by divisibilities and the window lemma at a few positions, closed by <code>omega</code>.</dd>
       <dt>Lean</dt>
-      <dd>Seven source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
-        <code>WeaklyConsecutiveSlice.lean</code> (7), <code>WeaklyConsecutiveS2R.lean</code> (8), <code>WeaklyConsecutiveSBR.lean</code> (12) and <code>WeaklyConsecutive2BR.lean</code> (13), none using <code>sorry</code>. The axiom check
+      <dd>Eight source files: <code>WeaklyConsecutive.lean</code> (11 lemmas and theorems), <code>WeaklyConsecutiveCount.lean</code> (22, the counts \(N(k)\), \(k \le 16\)), <code>WeaklyConsecutiveEnds.lean</code> (14),
+        <code>WeaklyConsecutiveSlice.lean</code> (7), <code>WeaklyConsecutiveS2R.lean</code> (8), <code>WeaklyConsecutiveSBR.lean</code> (12), <code>WeaklyConsecutive2BR.lean</code> (13) and <code>WeaklyConsecutiveLe29.lean</code> (2, every \(k \le 29\)), none using <code>sorry</code>. The axiom check
         (<code>check.ps1</code>, run at each Lean stage) shows only the standard axioms (a few lemmas use only some of them); no native_decide.
         The main statements are <code>WeaklyConsecutiveEnds.conjecture_5_2_prime_pow</code>,
         <code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code>,
@@ -61,8 +61,9 @@
         <code>WeaklyConsecutiveSBR.conjecture_5_2_eight_mul</code>,
         <code>WeaklyConsecutive2BR.conjecture_5_2_two_pow_mul_r</code>,
         <code>WeaklyConsecutive2BR.conjecture_5_2_48_112_208</code>,
-        <code>WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul</code> and
-        <code>WeaklyConsecutive.conjecture_5_2_le_16</code>.</dd>
+        <code>WeaklyConsecutive2BR.conjecture_5_2_sixteen_mul</code>,
+        <code>WeaklyConsecutive.conjecture_5_2_le_16</code> and
+        <code>WeaklyConsecutiveLe29.conjecture_5_2_le_29</code>.</dd>
       <dt>Novelty</dt>
       <dd>No proof, disproof or partial result on Conjecture 5.2, for any \(k\), was found in the works searched (as of
         29 November 2026). The searches were for the term “weakly consecutive”, not for particular \(k\).
@@ -466,6 +467,25 @@ theorem wcs_count_le_16 (k : ℕ) (hk : 1 ≤ k) (hk16 : k ≤ 16) :
       (<code>countsUpTo_16</code>) gives the counts \(N(k)\), \(k \le 16\), stated above.
       Beyond Theorems 4 and 6, this check adds \(k = 12\).
     </p>
+    <div class="thm">
+      <p><span class="head">Corollary 8′.</span> For \(1 \le k \le 29\), every WCS of length \(k\) has
+        \(\sigma(1) = 1\) or \(\sigma(k) = 1\).</p>
+      <p class="evidence"><span class="ev lean">Lean</span> <code>WeaklyConsecutiveLe29.conjecture_5_2_le_29</code></p>
+    </div>
+    <pre class="lean"><code>theorem conjecture_5_2_le_29 (k : ℕ) (hk : 0 &lt; k) (hk29 : k ≤ 29)
+    (σ : Equiv.Perm (Fin k)) (h : IsWeaklyConsecutive σ) :
+    σ ⟨0, hk⟩ = ⟨0, hk⟩ ∨ σ ⟨k - 1, by omega⟩ = ⟨0, hk⟩</code></pre>
+    <div class="proof">
+      <div class="step">
+        <p class="lead">No larger computation is needed. \(k \le 16\) is Theorem 8. Every \(k\) with
+          \(17 \le k \le 29\) is covered by a structural theorem: 17, 19, 23, 25, 27 and 29 are prime powers
+          (Theorem 4); 21, 22 and 26 are products \(pq\) (Corollary 7); \(18 = 2 \cdot 3^2\) (Theorem 6 with
+          \(r = 2\), \(s = 3\), since \(3 \nmid 1\)); 20 and 28 are \(4r\) with \(r \ge 5\) (Corollary 10); and
+          \(24 = 8 \cdot 3\) (Theorem 11). The first length not covered is \(30 = 2 \cdot 3 \cdot 5\).</p>
+        <p class="qed">∎</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>conjecture_5_2_le_29</code>, <code>of_prime_pow</code></p>
+      </div>
+    </div>
   </section>
 
   <section id="theorem-9">
@@ -990,6 +1010,7 @@ theorem conjecture_5_2_sixteen_mul {r : ℕ} (hr : r.Prime) (hr2 : r ≠ 2) (hk 
           <tr><td>Theorem 6</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow</code></td></tr>
           <tr><td>Corollary 7</td><td><code>WeaklyConsecutiveSlice.conjecture_5_2_mul_primes</code> (\(pq\)); \(2 \cdot s^b\) is <code>conjecture_5_2_r_mul_s_pow</code> with \(r = 2\)</td></tr>
           <tr><td>Theorem 8</td><td><code>WeaklyConsecutive.conjecture_5_2_le_16</code></td></tr>
+          <tr><td>Corollary 8′</td><td><code>WeaklyConsecutiveLe29.conjecture_5_2_le_29</code>, via <code>of_prime_pow</code></td></tr>
           <tr><td>Counts \(N(k)\), \(k \le 16\)</td><td><code>WeaklyConsecutiveCount.wcs_count_le_16</code>, via <code>card_eq_length</code> and <code>countsUpTo_16</code></td></tr>
           <tr><td>Theorem 9</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_s_sq_mul_r'</code>, combining <code>conjecture_5_2_s_sq_mul_r</code> (\(r \nmid s^2 - s + 1\)), <code>conjecture_5_2_63</code> and <code>conjecture_5_2_2107</code>; steps 1–3 are <code>WeaklyConsecutiveS2R.reduce</code> and <code>WeaklyConsecutiveS2R.core</code>, step 5 uses <code>dvd_of_dvd_succ</code></td></tr>
           <tr><td>Corollary 10</td><td><code>WeaklyConsecutiveS2R.conjecture_5_2_four_mul</code></td></tr>

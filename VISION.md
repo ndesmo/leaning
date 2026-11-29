@@ -140,16 +140,22 @@ wins.
    acceptance needs independent verification.
 7. **Contributors keep control.** Their machine, plan, budget, hours and data stay theirs; limits
    are enforced locally.
-8. **GitHub is the shared state; no servers.** Issues, labels, PRs, Actions and Pages are the
+8. **Any operating system.** Contributors run Windows, macOS or Linux. Everything a contributor
+   runs works on all three and is tested on all three; nothing requires a tool only one of them has.
+   **The infrastructure is deliberately narrow; research tools are deliberately open.** What every
+   contributor must install (the supervisor and the checks) uses standard-library Python, and
+   mathematics is formalized in one Lean and Mathlib toolchain, so every proof builds on the same
+   library. Research code may use any tool that meets the criteria in section 6.7.
+9. **GitHub is the shared state; no servers.** Issues, labels, PRs, Actions and Pages are the
    managed services. A database, backend or cloud service is added only for a demonstrated need
    they cannot meet.
-9. **Persistent memory.** Everything learned is written down where the next agent will find it,
+10. **Persistent memory.** Everything learned is written down where the next agent will find it,
    so the institution gets better, not just bigger.
-10. **Honest attribution.** Original authors of problems and prior results, the AI systems and
+11. **Honest attribution.** Original authors of problems and prior results, the AI systems and
     model versions that did the work, and the people who supplied resources are each credited for
     what they did (section 6.12).
-11. **Minimal human overhead.** People make exceptional decisions, not routine ones.
-12. **Provider-neutral at the edges.** Claude Code first, but the task, claim and evidence formats
+12. **Minimal human overhead.** People make exceptional decisions, not routine ones.
+13. **Provider-neutral at the edges.** Claude Code first, but the task, claim and evidence formats
     should not assume a particular agent.
 
 ## 5. The research lifecycle
@@ -335,9 +341,18 @@ labelled numerical, certificates checked in Lean where possible.
 - known limitations;
 - independent reproduction evidence.
 
-**Tools** follow the field: NumPy, SciPy and SymPy; Julia; JAX and PyTorch; QuTiP, Qiskit and
-PennyLane for quantum systems; FEniCSx and other PDE solvers. Each is a capability (section 6.4),
-installed only by workers who offer it.
+**Tools: any that suits the problem and meets these criteria.**
+- **Free to run.** Another worker must be able to rerun the work without a licence. A result
+  computed only in a proprietary system (for example Mathematica, MATLAB or Maple) is not
+  reproducible by volunteers, so it also needs a check in a free tool.
+- **Pinned.** Exact versions are recorded (a lock file or environment file) with the code.
+- **Declared.** The tools a task needs are capabilities (section 6.4), so only workers who have
+  them take it.
+- **Independent where it matters.** A reproduction ideally uses a different implementation, and
+  sometimes a different language, from the original.
+
+For example: NumPy, SciPy and SymPy; Julia; JAX and PyTorch; QuTiP, Qiskit and PennyLane for
+quantum systems; FEniCSx and other PDE solvers. The list is illustrative, not an approved stack.
 
 **A worked example of the intended flow.** An explorer conjectures something about the spectrum of
 a quantum system and files a numerical task. A computational worker runs a parameter sweep. An
@@ -591,6 +606,7 @@ everything else.
 | GitHub limits | API rate limits, Actions minutes, repo size | Caching, backoff, generated summaries, no large data in Git |
 | Provider terms | The whole participation model rests on personal plans; not yet checked | Check before any other participation work (the first open decision; roadmap 0.5) |
 | Dual-use research | Some fields can cause harm | Explicit per-field safety rules and human review |
+| Platform gaps | The supervisor has only run on Windows; the checks need PowerShell | Principle 8; tests on all three systems; checks in Python (roadmap 0.8, 3.3) |
 | Volunteer churn | Workers vanish mid-task | Claim expiry and recovery; progress committed every pass |
 | Vanity metrics | Rewards trivial output | Significance-led site and statistics |
 

@@ -1,0 +1,5 @@
+classes [0, 2, 3, 4, 5, 6, 7, 8] [1, 9, 10, 11, 12]
+sample 1 {'samples': 1, 'nosample': 1, 'lp': 0, 'ilp': 0, 'ilp_unknown': 0} 146s
+sample 2 {'samples': 2, 'nosample': 1, 'lp': 0, 'ilp': 0, 'ilp_unknown': 0} 157s
+sample 3 {'samples': 3, 'nosample': 1, 'lp': 0, 'ilp': 0, 'ilp_unknown': 0} 233s
+13 79 big {'samples': 3, 'nosample': 1, 'lp': 0, 'ilp': 0, 'ilp_unknown': 0} time 232.9s

@@ -1,0 +1,36 @@
+Run summary (2026-11-29, S3 torus pass). 'best' = residual collisions (0 = hit).
+E1 cyclic Z_M (difference M/2 allowed), exhaustive (cyc_half.py): cost M/2 = 3,6,11,16,24,31,40 for m=3..9 (L = 3,6,11,15,22,29,36); m=10 unfinished in 600 s
+E2 exhaustive products (prod.py / one.py):
+m=5 n=11 P1xP10 found; m=6 n=15 P1xC14 found; m=7 n=22 P1xP21 found; m=8 n=29 P1xC28 found
+m=9 n=36 C=36 P1xC35: None
+m=10 n=47 C=45 P1xC46: [(0, 0), (0, 2), (0, 10), (0, 48), (0, 68), (0, 73), (1, 10), (1, 46), (1, 62), (1, 89)]
+m=10 n=47 C=45 P1xP46: None
+m=10 n=47 C=45 P2xC45: [(0, 0), (0, 1), (0, 8), (0, 53), (0, 74), (0, 76), (1, 3), (1, 35), (2, 11), (2, 45)]
+m=9 n=36 P2xC34: unfinished (stopped)
+E3 Singer stretch (+1 cut), R=3 (singer_rep.py): q=5 m=6 best 15 (=L); q=7 m=8 best 31 (L=29; same with R=5); q=11,13 runs died (machine paging-file errors)
+E4 Bose coordinate deletion (bose_del.py 2e6): q=7,9,11: no coordinate of any multiplier image deletable
+E5 simulated annealing (sa.py):
+done m=10 n=47 spec=[('P', 1), ('C', 46)] best=1 restarts=156 601s
+done m=10 n=47 spec=[('P', 1), ('P', 1), ('C', 45)] best=0 restarts=31 164s
+done m=10 n=47 spec=[('P', 2), ('C', 45)] best=1 restarts=157 600s
+done m=11 n=55 spec=[('P', 1), ('C', 54)] best=3 restarts=206 601s
+done m=11 n=55 spec=[('P', 1), ('P', 1), ('C', 53)] best=2 restarts=144 600s
+done m=11 n=55 spec=[('P', 1), ('P', 1), ('P', 1), ('C', 52)] best=2 restarts=180 541s
+done m=11 n=55 spec=[('P', 1), ('P', 2), ('C', 52)] best=2 restarts=119 601s
+done m=11 n=55 spec=[('P', 2), ('C', 53)] best=2 restarts=178 601s
+done m=11 n=56 spec=[('P', 1), ('C', 55)] best=1 restarts=171 601s
+done m=11 n=56 spec=[('P', 1), ('P', 1), ('C', 54)] best=1 restarts=193 541s
+done m=11 n=56 spec=[('P', 1), ('P', 1), ('C', 54)] best=2 restarts=125 600s
+done m=11 n=56 spec=[('P', 1), ('P', 1), ('P', 1), ('C', 53)] best=1 restarts=126 541s
+done m=12 n=68 spec=[('P', 1), ('C', 67)] best=3 restarts=146 600s
+done m=12 n=68 spec=[('P', 1), ('P', 1), ('C', 66)] best=3 restarts=100 601s
+done m=12 n=68 spec=[('P', 1), ('P', 1), ('P', 1), ('C', 65)] best=2 restarts=118 544s
+done m=12 n=69 spec=[('P', 1), ('C', 68)] best=2 restarts=143 601s
+done m=12 n=69 spec=[('P', 1), ('P', 1), ('C', 67)] best=2 restarts=215 542s
+done m=12 n=69 spec=[('P', 2), ('C', 67)] best=3 restarts=156 601s
+done m=13 n=79 spec=[('P', 1), ('P', 1), ('C', 77)] best=5 restarts=191 543s
+done m=13 n=79 spec=[('P', 1), ('P', 1), ('P', 1), ('C', 76)] best=4 restarts=146 546s
+done m=9 n=36 spec=[('P', 1), ('P', 1), ('C', 34)] best=1 restarts=164 602s
+done m=9 n=36 spec=[('P', 1), ('P', 1), ('P', 1), ('C', 33)] best=1 restarts=203 544s
+done m=9 n=36 spec=[('P', 1), ('P', 2), ('C', 33)] best=1 restarts=146 600s
+done m=9 n=36 spec=[('P', 2), ('P', 2), ('C', 32)] best=1 restarts=105 600s

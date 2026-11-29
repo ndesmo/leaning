@@ -1,0 +1,41 @@
+S2 (lateral: LP duality / cut cone) on N(m) = L(m).  2026-11-29.  [numerical unless labelled]
+
+HEADLINE: perfect 11-point sets EXIST (n = 55): 4 found, file found_perfect_11_55_seed3.txt,
+checked from the definition by verify.py (independent of the sampler) and by ../exact/check.py.
+Hence N(11) = 55 = L(11) [upper bound numerical certificate; lower bound = parity bound].
+Perfect sets now known for m = 2, 3, 4, 6, 9, 11.  No second obstruction at m = 11.
+
+Observation [own argument, unreviewed]. For any cut decomposition d = sum c_S delta_S,
+sum c_S >= max d (each cut adds <= 1 to any distance).  If d(x,y) = n = sum c_S (perfect case, or
+any set where the value n occurs as a distance) then every cut with c_S > 0 separates x and y, so
+d(x,z) + d(z,y) = n for all z.  Conversely, if d is in the (rational) cut cone and
+d(x,z) + d(z,y) = d(x,y) for all z, every cut in every decomposition separates x, y (a cut not
+separating them adds 2 to d(x,z)+d(z,y) - d(x,y) for z on the other side), so sum c_S = d(x,y).
+So sum c_S is NOT fixed by d in general (e.g. m=4, all distances 2: 4 singleton cuts, total 4, or
+3 bisections, total 3), but it IS fixed (= n) for geodesic d; "LP min sum c = n" is then plain
+cut-cone membership over the 2^(m-2) cuts separating x, y.  For m = 11..20, L(m) always has
+the parity of the "full" class, so n = L(m) is attained and this structure applies at n = L(m).
+
+Experiment: sample_lp.py (perfect case, CLI: m nsamples seed) / sample_gen.py (CLI: m n a nsamples seed [big|small]).  CP-SAT samples a distance map d with the forced parity
+split (classes from (a-b)^2 = m or m-2), all values distinct in 1..n, triangle inequalities,
+perimeter <= 2n, d(0,1) = n and d(0,z)+d(1,z) = n; randomised by fixing 2 random edges.  Then
+HiGHS LP: d in cone of cuts separating 0,1;  then scipy milp: integer version.
+  m=6  n=15 : 20 samples, 20 LP-feasible, 20 integer (0.5 s)        python sample_lp.py 6 30 5
+  m=9  n=36 : 174 samples, 48 LP-feasible, 48 integer (275 s)        python sample_lp.py 9 200 2
+  m=11 n=55 : 29 samples, 4 LP-feasible, 4 integer (64-81 s); a second run 3 samples, 0   python sample_lp.py 11 30 3   (2nd: sample_gen.py 11 55 7 5 3)
+  m=8  n=29 : 10 samples, 4 LP, 4 integer (non-perfect, n attained)   python sample_gen.py 8 29 5 10 3
+  m=12 n=68 (8,4): 4 samples, 0 LP-feasible (83 s)                    python sample_gen.py 12 68 8 4 21 big
+  m=13 n=79 (8,5): 3+6 samples, 0 LP-feasible                         python sample_gen.py 13 79 8 4 22
+  m=16 n=120: sampler itself found 1 sample in 12 x 120 s (both class choices), 0 LP
+  (m=18 run killed by timeout without output.)
+Every LP-feasible sample was integer-feasible (56/56): no integrality gap seen.
+Counts named 'nosample' are CP-SAT time-outs, not proofs of infeasibility; the machine was loaded.
+
+Task 3 (7/4 arithmetic): moot, since perfect 11-sets exist; any mod-k / moment argument for the
+7/4 structure must be consistent with these certificates.
+
+Verdict: the obstruction route is dead at m = 11 (it is a construction, not an obstruction), and
+the cut-cone relaxation shows no gap where tested.  At m >= 12 random metric samples rarely lie
+in the cut cone, which is a weakness of the sampler (it ignores hypermetric constraints), not
+evidence for an obstruction.  A better m >= 12 attack: CP-SAT on the cut weights directly
+(2^(m-2) cuts all separating 0,1) or LP-guided column generation.

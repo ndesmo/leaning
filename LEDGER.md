@@ -245,7 +245,9 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`]; lower bound = parity bound [own argument, unreviewed] | notes, entry 1 |
 | DD2 | A perfect set (distances exactly 1..36) for m = 9 | [Lean] | notes, entry 1 |
 | DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, unreviewed] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
-| DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |
+| DD4 | Perfect sets for infinitely many m | open | notes |
+| DD5 | A perfect set for m = 11 (distances exactly 1..55), hence N(11) = 55 | [Lean: `perfect_m11n55`, `good_m11n55`] + trivial bound N(m) ≥ C(m,2) | notes, entry 2 |
+| DD6 | No perfect 11-set has a planar (Z², ℓ1) thermometer representation; exactly one planar perfect 9-set up to the stated symmetries | [numerical: exhaustive search, completeness cross-checked, unreviewed] | notes, entry 2; `search/distinct-distance-cube/lattice/` |
 
 ## Approaches that failed
 

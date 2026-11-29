@@ -2,3 +2,8 @@ __pycache__/
 *.exe
 *.pdb
 *.log
+lattice/test/
+lattice/test2/
+lattice/runs/sols_m9d3.txt
+lattice/runs/ckpt_m11d2probe.txt
+lattice/runs/ckpt_*.txt

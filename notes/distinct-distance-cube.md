@@ -124,6 +124,73 @@ Next ideas, ranked:
 
 Yield: yes
 
+### 2026-11-29: pass 2 (PR #185 fixes; perfect 11-set; planar search; tori)
+
+Start of pass: PR #185 had a merge conflict (`Proofs.lean` imports) and one reviewer blocker
+(the "perfect" definition lacked n = C(m,2)); both fixed, plus the minor findings, and two
+committed `.log` files replaced by `singer/cpsat_runs_summary.txt`.
+
+Imagination subagent: ten angles. Checked insights: (Q1) cube sets are ℓ1 sets in Z^d (one
+thermometer chain per coordinate); 26 of the 51 perfect 6-sets are planar, perfect 9-sets have
+d = 4, 5. (Q2) moment identity for perfect sets: Σ_S c_S |S|(m − |S|) = n(n + 1)/2. (Q3) the
+Delsarte LP is vacuous here (Σ_j K_k(j) = C(n+1, k+1) or 0) — dead end, do not retry. (Q4) the
+antipodal interval-matching filter is weak (17% pass at m = 9). (Q5) Singer difference sets in
+2·C_v give exact even-distance covers.
+
+Strategies run:
+
+- **S2. Lateral: metric relaxation + cut-cone LP duality** (`obstruction/`), aimed at a second
+  obstruction for perfect m = 11. Observation [own argument, unreviewed]: Σ c_S ≥ max d, and if
+  n = d(x, y) every weighted cut separates x, y, so the h-size is then fixed and the question is
+  membership in the cone of the 2^(m−2) x|y-separating cuts. CP-SAT on distance variables
+  (parity classes, triangle, perimeter, antipodal) then LP/ILP: m = 9: 48 of 174 samples
+  realisable; **m = 11: 4 of 29 realisable — four perfect 11-sets**. No LP/ILP gap seen (56/56).
+  m = 12, 13, 16 at L(m): 0 realisable samples (the metric sampler is too weak there; not
+  evidence). Verdict: the obstruction route is dead at m = 11; the method is a construction tool.
+- **S1. Radical representation: exhaustive ℓ1 lattice search** (`lattice/ddc.rs`, Rust, with a
+  Windows power-throttling opt-out). Completeness cross-checked: m = 6, d = 2 gives exactly the
+  26 planar classes of the independent pass-1 enumeration; prunes on/off give identical counts.
+  **m = 11, d = 2: all 27 boxes exhausted, no perfect set.** m = 9, d = 2: exactly one solution
+  under the symmetry breaking (box 10×26). m = 9, d = 3: 43/108 boxes done, 1961 solutions.
+  [numerical: exhaustive search, unreviewed]. m = 11, d = 3 not started.
+- **S3. Radical construction: Lee tori / products** (`torus/`). Cycles alone: least cost
+  3, 6, 11, 16, 24, 31, 40 for m = 3..9 (excess over L grows to 4) — dead for O(1) excess.
+  Cycle plus one or two cut coordinates reaches L(m) for m = 5..8 and 10 (Z_92 × {0,1} at
+  n = 47); exhaustively none for m = 9 in Z_70 × {0,1}. Deleting coordinates from Bose sets never
+  works (q = 7, 9, 11). Singer stretch-and-repair: q = 5 hits L, q = 7 gets 31 vs 29. Annealing
+  left 1–4 collisions at m = 9, 11..13. No general C(m,2) + O(m) construction.
+
+**Verification.** All four 11-sets pass `audit.py` (now 145 sets, ALL OK) and a separate inline
+check from the definition; set 1 is `m11n55` in `Proofs/DistinctDistanceCube.lean`
+(`good_m11n55`, `perfect_m11n55`; `check.ps1`: CLEAN, 8 theorems, standard axioms, 28 s).
+`torus/check_certs.py certs.txt` → ALL OK.
+
+**Results.** **N(11) = 55** [Lean + trivial bound], so N = L holds for m ≤ 11 and perfect sets
+exist for m = 2, 3, 4, 6, 9, 11 (sub-target (a) extended). No perfect 11-set is planar
+[numerical, unreviewed].
+
+Environment note: windowless child processes on this machine get throttled by Windows EcoQoS to
+~1–2% CPU after a few seconds; `ddc.rs` opts out via `SetProcessInformation`. Pass-1 "loaded
+machine" timeouts were probably this. Worth a systemic fix in the job launcher.
+
+Imagined angles not taken: moment identities as CP-SAT constraints and an arithmetic filter for
+m = 16, 18; Schrijver/Lasserre SDP (low prior after Q3); ℓ∞ algebraic planar families
+(Costas/Welch); q-ary analogue N_q(m); top-down peeling.
+
+Dead ends: Delsarte LP (vacuous, Q3); obstruction for perfect m = 11 (it exists); pure cycles for
+L(m) + O(1); coordinate deletion from Bose sets; simulated annealing (weaker than exhaustive).
+
+Next ideas, ranked:
+1. Perfect m = 16 (n = 120) and m = 18 (n = 153): S2's pipeline but with CP-SAT directly on the
+   2^(m−2) separating cut weights (column generation), plus the moment identity, instead of
+   random metrics then LP.
+2. m = 12, 13 at n = L(m) = 68, 79 by the same, to push N = L.
+3. Structure of the four perfect 11-sets (cuts used, ℓ1 dimension, weights) for a pattern towards
+   infinitely many perfect m; S3's Z_{2c} × {0,1}^k with k ≤ 3 for m = 11, 12.
+4. m = 11, d = 3 exhaustive (resumable, long).
+
+Yield: yes
+
 ## Review
 
 ### Review (2026-11-29): /review of `search/distinct-distance-cube/FINDINGS.md` (pass 1)

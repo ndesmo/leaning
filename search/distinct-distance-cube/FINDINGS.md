@@ -78,9 +78,20 @@ Remarks: both ingredients are classical and the combination may be folklore; a w
 search has not been done. The method gives n ≥ C(m,2) + 1 always (a Sidon set mod M avoids the
 difference M/2), so it never attains n = C(m,2).
 
+## Claim 5 (a perfect 11-point set; N(11) = 55) [Lean + trivial bound]
+
+Pass 2. A CP-SAT model on the distance variables (parity classes 7/4, triangle and perimeter
+inequalities, antipodal pair), followed by an LP/ILP over the cuts separating the antipodal pair,
+found four perfect 11-sets in {0,1}^55: `obstruction/found_perfect_11_55_seed3.txt`. All four
+pass `audit.py` and an inline check written from the definition; set 1 is `m11n55` in
+`Proofs/DistinctDistanceCube.lean`, where `good_m11n55` and `perfect_m11n55` check by `decide`
+that its 55 distances are distinct and are exactly 1..55. With the trivial bound N(m) ≥ C(m,2),
+**N(11) = 55 = L(11)**, and perfect sets exist for m = 2, 3, 4, 6, 9, 11. Reproduce:
+`cd obstruction; python sample_lp.py 11 30 3` (CP-SAT; timings depend on load).
+
 ## Open
 
-- The conjecture N(m) = L(m) for all m; perfect sets for m = 11 (n = 55) and for infinitely many m.
+- The conjecture N(m) = L(m) for all m; perfect sets for infinitely many m (next: m = 16, n = 120; m = 18, n = 153).
 - Novelty of the constant 1/2 (Claim 4): the literature search is incomplete (scope in the notes),
   and the BBR25 quotes were not checked against the PDF.
 - Whether the error term O(m^1.525) can be improved, e.g. to C(m,2) + O(m) for all m.

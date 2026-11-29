@@ -432,7 +432,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       (b): s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r, and not 2^b·r with r ≡ 2 (mod 3) (e.g. 96,
       224, 416; odd s, e.g. 189 = 27·7), and the b = 2 exceptions such as 26533. The uncovered
       k ≤ 100 are now (a) 36, 72, 100 and (b) 96.
-    - *Update 2026-11-29.* A7.8 (own argument, unreviewed) closes k = 32r for r ∈ {3, 7, 13, 19, 31}
+    - *Update 2026-11-29.* A7.8 (label at that date; now [Lean] `conjecture_5_2_32r`, #142) closes k = 32r for r ∈ {3, 7, 13, 19, 31}
       by per-k class certificates; so every k = 32r is covered. Still open in (b): as above but k
       not 32r either (e.g. 192, 384, 448; odd s, e.g. 189), and the b = 2 exceptions. The uncovered
       k ≤ 100 are now (a) 36, 72, 100 only.

@@ -235,6 +235,18 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | SC4 | Early existence search: periodic tilings with |G| = 585, |B| = 3 (m_π = 3). Stopped at 310/776 classes NONE, 4 TIMEOUT; superseded by SC5, which excludes m_π = 3 (via (b_1^3) and Theorem 1) | superseded by SC5 | search/…/general |
 | SC5 (#31, PR #141) | Finite levels: every periodic tiling T_195 ⊕ L = Z^44 with [Z^44 : Per(L)] = 195·m has m_π ∉ {1, 3, 9, 27, 81, 5, 25, 125, 13}, π = {3, 5, 13}. Does not settle whether 195 is satisfactory | [numerical: two independent program families], conditional on the reduction [own argument, refereed in passes 6, 12 and 19; not Lean-checked] | search/smooth-colouring/FINITE_LEVEL.md |
 
+### distinct-distance-cube: open (P15, #170)
+
+- Notes: [notes/distinct-distance-cube.md](notes/distinct-distance-cube.md)
+- Target: N(m) = least n with m points of {0,1}^n at pairwise distinct Hamming distances; [conjecture] N(m) = L(m), the parity bound. Object studied as "rainbow sets" in [preprint: BBR25, arXiv:2510.10869, Thm 5].
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`]; lower bound = parity bound [own argument, unreviewed] | notes, entry 1 |
+| DD2 | A perfect set (distances exactly 1..36) for m = 9 | [Lean] | notes, entry 1 |
+| DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, unreviewed] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
+| DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

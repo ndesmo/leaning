@@ -42,6 +42,7 @@ Scores are 0–2:
 | P12 | Erdős #677: equal lcms of disjoint intervals | number theory | 1 | 2 | 1 | 0 | candidate (#37), crowded |
 | P13 | Erdős #287: gaps in Egyptian fractions of 1 | number theory | 1 | 2 | 1 | 0 | candidate (#38), crowded |
 | P14 | WOWII graph conjectures 61, 133, 199 | graph theory | 1 | 2 | 1 | 0 | candidate (#39), crowded |
+| P15 | Distinct Hamming distances in the cube: N(m) = parity bound? (prospect) | combinatorics / coding | 2 | 2 | 1 | 1 | taken (#170) |
 
 The leading candidates (P1–P4) are elementary, already well suited to Lean, and quiet: no citing
 work or competing claims were found. Their limitation is modest value; a result would be a solid

@@ -1132,3 +1132,61 @@ Next ideas, ranked:
 3. Let rsat finish (2594 tasks remain), then record that the R NONE rests on two programs.
 4. Non-cyclic H: enumerate the size-15 tiles B′ of each H up to Aut and translation, then solve
    one fixed-B′ instance per class, which is fast.
+
+### 2026-11-28: pass 19
+
+Pass 19 was first interrupted after its preflight, and this entry covers the rerun. Four parallel
+subagents ran: two fresh referees of FINITE_LEVEL.md, one referee of THEOREM4.md, and a non-cyclic H
+attack. The finite-level PR is opened this pass.
+
+1. **Formal two-reviewer review of `FINITE_LEVEL.md`** (`structure/pass19_review/REFEREE_MATH.md`
+   and `REFEREE_CLAIMS.md`). Neither referee saw this journal.
+   - **No finding blocks the claim.** There are 9 math findings and 10 claims findings, all wording
+     or evidence. All are applied, by `structure/pass19_review/patch_finite_level.py`, and recorded
+     in FINITE_LEVEL §8.
+   - The most substantive correction: the hd = 81 controls have **8** genuine witnesses, not 19.
+   - Several §4 controls have no raw output in the repo (hd = 27, the gtile4/5/6 agreement, and
+     the p = 5 and p = 13 L1 gtile controls).
+   - The claims referee checked all 19 rows of the §3 table by hand. It also rebuilt gtile7 and
+     dfs2 from source and reproduced four node counts exactly.
+   - The math referee checked the reduction chain, the encodings and the symmetry breaking, and
+     found them sound.
+2. **Referee of THEOREM4.md** (`structure/pass19_review/REFEREE_THM4.md`).
+   - **No fatal error.** The three declared gaps are the only substantive ones.
+   - CM Lemma 2.4's proof was checked against the paper, so gap 2 now covers only Theorem B2.
+   - Five wording findings (W1–W5) are **not yet applied**.
+   - **Gap 1 (Z225) is still open.** There is an independent SAT checker in `pass19_review/z225/`
+     (`goodcheck.py`, with self-tests in `selftest.py`). Its negative control finds a bad Z72
+     factorization, and Z36 is UNSAT. Four single-core Z225 runs, s1 and s2 with and without sym,
+     all timed out after 1816–2401 s with no answer.
+3. **rsat second program for R: 8944 of 9435 tasks done, all UNSAT.** The only group left is
+   ψ(2) = (3,5,1), at 94 of 585. The run is still going; the resume command is in pass 17.
+4. **Non-cyclic H** (`structure/pass19_noncyclic_B/README.md`) [own argument, unreviewed].
+   - Enumerating B′ directly is hopeless, at about 15^14 classes.
+   - New ingredient: **decoupling by zero set (Lemma 2).** B′ matters only through Z(B′), so it is
+     enough to take the inclusion-maximal realizable zero patterns up to Aut(H). `zpat2.py`
+     enumerates them. It matches the independent `brute_pat.py` on 6 small cases, and
+     `count_ctl.py` reproduces the pass-18 brute_nc counts.
+   - **Quotient reduction (`reduce.py`).** Every pattern class found reduces to a periodic tiling
+     of a *cyclic* group:
+     - Z3²×Z25 → Z195 and Z975 (|B0| = 1, 5);
+     - Z9×Z5² → Z585 and Z195 (3, 1);
+     - Z3²×Z5² → Z195 (1).
+   - The reduction was checked on the real n = 105 witnesses.
+   - **Not complete:** the "no more classes" `--tilecut` queries were still running at the end of
+     the pass (commands in the README). The ψ CP-SAT solver failed its n = 105 positive control.
+     That solver is a dead end like ncsat, but it is no longer needed if the reduction closes.
+
+Dead ends:
+- Enumerating size-15 tiles B′ of non-cyclic H directly, because there are too many classes.
+- The CP-SAT ψ-solver with B′ fixed at n = 105 (UNKNOWN after 300 s).
+
+Next ideas, ranked:
+1. Answer review comments on the finite-level PR.
+2. Finish the zpat2 `--tilecut` completeness runs. Then check that the cyclic exclusions cover
+   Z195 with |B0| = 1, Z585 with |B0| = 3 and Z975 with |B0| = 5. If they do, the non-cyclic mixed
+   m_π = 15 case closes, conditional on reviewing Lemma 2 and the quotient lemma. Try the same
+   reduction for cyclic H.
+3. Let rsat finish its last group, then record that the R NONE rests on two programs.
+4. Z225 gap: cube-and-conquer by residue-count vectors, or enumerate C up to units and then solve
+   the exact cover. Apply THEOREM4 W1–W5.

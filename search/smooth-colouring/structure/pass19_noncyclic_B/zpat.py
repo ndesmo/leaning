@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""zpat.py M b [--out FILE] [--workers 4] -- enumerate the maximal zero patterns of b-subsets of H.
+r"""zpat.py M b [--out FILE] [--workers 4] -- enumerate the maximal zero patterns of b-subsets of H.
 
 Z(B) = { kernel tuples kt in X : B^(chi_kt) = 0 }.  A pattern Z is *realizable* if Z is contained
 in Z(B) for some B subset of H with |B| = b.  We list the inclusion-maximal realizable patterns up to

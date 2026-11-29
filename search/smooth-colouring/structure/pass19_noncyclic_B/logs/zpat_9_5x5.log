@@ -1,0 +1,3 @@
+C:\w\explorer\search\smooth-colouring\structure\pass19_noncyclic_B\zpat.py:2: SyntaxWarning: invalid escape sequence '\ '
+  """zpat.py M b [--out FILE] [--workers 4] -- enumerate the maximal zero patterns of b-subsets of H.
+M=(9, 5, 5, 13) |X|=20 |Aut perms on X|=120 b=15

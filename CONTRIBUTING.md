@@ -11,7 +11,7 @@ yet, so ask the owner for access first.
 
 | Tool | Why | Get it |
 |---|---|---|
-| Python 3.9+ | runs the supervisor, `tools/agents.py` | python.org, or your package manager |
+| Python 3.10+ | runs the supervisor, `tools/agents.py` | python.org, or your package manager |
 | Git | worktrees and branches | git-scm.com |
 | GitHub CLI `gh`, signed in | issues, pull requests, the board | cli.github.com, then `gh auth login` |
 | Claude Code | the agents themselves | claude.com/claude-code, then sign in |

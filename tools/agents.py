@@ -317,8 +317,8 @@ def doctor_checks(which, runner, py: tuple = sys.version_info[:2], claude: str |
     def add(ok: bool, name: str, good: str, fix: str, hard: bool = True) -> None:
         out.append(("OK" if ok else "MISSING" if hard else "WARN", name, good if ok else fix))
 
-    add(tuple(py) >= (3, 9), "python", ".".join(map(str, py)),
-        f"Python {'.'.join(map(str, py))} is too old; install Python 3.9 or newer")
+    add(tuple(py) >= (3, 10), "python", ".".join(map(str, py)),
+        f"Python {'.'.join(map(str, py))} is too old; install Python 3.10 or newer")
     add(bool(which("git")), "git", "found", "install Git: https://git-scm.com/downloads")
     gh = bool(which("gh"))
     add(gh, "gh", "found", "install the GitHub CLI: https://cli.github.com")

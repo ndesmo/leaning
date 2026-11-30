@@ -62,6 +62,15 @@ class Policy(unittest.TestCase):
         self.assertTrue(m.reasons_not(pr(mergeable="CONFLICTING"), BOT, []))
         self.assertTrue(m.reasons_not(pr(), BOT, ["adds 400 files"]))
 
+    def test_up_to_date_required(self):
+        self.assertEqual(m.reasons_not(pr(), BOT, [], behind=True), [m.BEHIND])
+
+    def test_review_survives_a_merge_of_main(self):
+        older = pr(comments=[review(sha="b" * 7)])
+        self.assertTrue(m.reasons_not(older, BOT, []))
+        self.assertEqual(m.reasons_not(older, BOT, [], same_change=lambda r, h: True), [])
+        self.assertTrue(m.reasons_not(older, BOT, [], same_change=lambda r, h: False))
+
     def test_settle_mergeable(self):
         calls = []
         real = m.gh

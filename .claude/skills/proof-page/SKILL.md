@@ -14,7 +14,8 @@ Do this before writing the page, and again before updating a page that adds a re
 pass from weeks ago is not enough, because new preprints and comments appear all the time.
 
 1. **Search again.** Repeat the search recorded in the notes' Literature section, with the same
-   sources plus anything new: the problem's source (paper, OEIS entry, forum thread) and its
+   sources plus every one in `/literature`'s **Required sources** list, plus anything new: the
+   problem's source (paper, OEIS entry, forum thread) and its
    history, arXiv, the web, MathOverflow and Math.SE. Look for anything posted since the last
    search date.
 2. **Read the sources not yet read.** Any source the notes list as "not accessed", "not checked"

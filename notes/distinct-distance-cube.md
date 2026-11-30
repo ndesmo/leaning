@@ -26,6 +26,25 @@ is needed: constant coordinates can be added to any set).
 
 **[conjecture]** N(m) = L(m) for all m ≥ 2.
 
+### Significance (2026-11-30, #239)
+
+**Why it matters:** to people working on distinct-distance and Golomb-ruler problems, and on
+rainbow sets in F_2^n (BBR25, who give a lower bound on the largest rainbow set but pose no
+question about it). Nobody outside this project has asked for N(m); the question is the
+prospector's. The asymptotics are already settled (DD3), so an answer would add exact values: the
+size of the largest rainbow set in F_2^n for every n. It would also show whether parity is the only
+obstruction in the cube, unlike on the line, where perfect Golomb rulers stop at m = 4.
+
+**Significant result:** a proof of N(m) = L(m) for all m, or an m with N(m) > L(m) together with
+the second obstruction that explains it; or a construction of perfect sets for infinitely many m
+(DD4). Another exact value N(m) found by search, or one more perfect set (by the necessary
+condition above the next candidates are m = 16 and 18), is a special case. It is worth a unit only
+as a test of a conjectured general construction or obstruction.
+
+**Stop when:** the conjecture or DD4 is settled; or two consecutive units on the general question
+(an attack, or an explorer pass) end without a new idea beyond searching one more m. Then park the
+problem with the best next idea recorded on #170, and do not open more single-m searches.
+
 ## Literature
 
 - **[BBR25]** N. Brukhim, A. Bruner, O. E. Raz, "A note on the distinct distances problem over
@@ -494,3 +513,5 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
   the page updated; novelty re-checked.
 - 2026-11-30: the m = 11 additions (#235) reviewed by /review; 4 findings, all wording, 4 fixed,
   0 rebutted (Review, "Review of the m = 11 additions"); m = 11 marked reviewed on the page.
+- 2026-11-30: significance fields written (#239, part of #165): Statement, "Significance", and the
+  body of #170.

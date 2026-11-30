@@ -290,9 +290,9 @@ main.
 
 **What it implies.**
 - N(11) ≤ 55 [Lean: `good_m11n55`] and N(11) ≥ C(11,2) = 55 (55 distinct values in 1..n)
-  [own argument, elementary; not in Lean], so N(11) = 55. `L_values` covers only m = 2..10; that
+  [own argument, elementary, reviewed 2026-11-30; not in Lean], so N(11) = 55. `L_values` covers only m = 2..10; that
   L(11) = 55 follows from the definition (55 = C(11,2), and the split (7, 4) satisfies
-  28 ≤ 28 and 6 + 21 ≤ 27) [own argument, elementary; also computed, Python, 2026-11-30]. Hence
+  28 ≤ 28 and 6 + 21 ≤ 27) [own argument, elementary, reviewed 2026-11-30; also computed, Python, 2026-11-30]. Hence
   **N(m) = L(m) for 2 ≤ m ≤ 11** (DD1), N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55. The m = 11 case
   combines a Lean upper bound with a paper lower bound.
 - Perfect sets are known for m = 2, 3, 4, 6, 9, 11 (DD2) [Lean: `perfect_m9n36`,
@@ -442,6 +442,35 @@ point they raised is either one of the 8 findings above or fixed here:
   under "What remains open").
 - Site index linked only DistinctDistanceParity.lean: fixed (added a link to DistinctDistanceCube.lean).
 
+### Review of the m = 11 additions (2026-11-30, #235)
+
+/review of what commit 2de169e9 changed (page, site index, `good_m11n55`, `perfect_m11n55`): two
+fresh subagents (mathematics; claims, labels and Lean statements) saw only the page, the Literature
+section and the two Lean files. Both independently recomputed the certificate (bitmasks < 2^55,
+distances exactly 1..55, weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9, bit strings on the page
+match the Lean bitmasks and set 1 of the certificate file; the other three sets are also perfect),
+confirmed that the two Lean statements say what the page claims, that N(11) ≥ C(11,2) is valid
+(distinct distances in 1..n) and that L(11) = 55 follows from `ParityOK` (which contains
+C(m,2) ≤ n); L(12) = 68, L(13) = 79, L(16) = 120, L(18) = 153 recomputed. Nothing blocking.
+
+1. (Both) Step 4 of Theorem 2 called (7, 4) "the only" split the counting allows at n = 55, but
+   (4, 7) passes too: **fixed**, "up to order (the counting conditions are symmetric in a and b),
+   it is the only split". The same "forced" wording for m = 9 (Steps 3, 5, and the table's (3, 6)
+   for a 6-even/3-odd set) predates this commit and is read the same way, as an unordered split;
+   left as is (out of scope).
+2. (Both) Theorem 1's table stopped at m = 10 while the page claims N = L for m ≤ 11: **fixed**,
+   m = 11 column added (C = 55, L = 55, split (4, 7)) marked as not in `L_values`, own argument,
+   pointing to Theorem 2, Step 1.
+3. (Math) "L(12) = 68 and L(13) = 79" under What remains open had no label: **fixed**, labelled
+   Numerical, exact, from the definition of L, not in Lean (recomputed again 2026-11-30).
+4. (Claims) Meta description read as if the Lean-checked set alone gave N(11) = 55 = L(11):
+   **fixed**, now "gives N(11) ≤ 55; with the trivial bound N(11) ≥ C(11,2) = 55 (on paper),
+   N(11) = 55 = L(11)".
+
+All wording; no theorem statement or proof step changed, so no Lean re-check or re-review. 4 fixed,
+0 rebutted. The m = 11 additions are marked reviewed 2026-11-30 (page header, Theorem 2 labels,
+Provenance; notes entry 2; FINDINGS; LEDGER DD1).
+
 ## Log
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
@@ -463,3 +492,5 @@ point they raised is either one of the 8 findings above or fixed here:
   (#235): `m11n55`, `good_m11n55`, `perfect_m11n55` in `DistinctDistanceCube.lean`; N(11) = 55, so
   N = L for m ≤ 11 and perfect sets for m = 2, 3, 4, 6, 9, 11 (entry 2); LEDGER DD1, DD2, DD4 and
   the page updated; novelty re-checked.
+- 2026-11-30: the m = 11 additions (#235) reviewed by /review; 4 findings, all wording, 4 fixed,
+  0 rebutted (Review, "Review of the m = 11 additions"); m = 11 marked reviewed on the page.

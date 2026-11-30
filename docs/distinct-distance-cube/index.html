@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Points of the Hamming cube with all pairwise distances distinct: exact values for m ≤ 11, perfect 9- and 11-point sets, and N(m) = (1/2 + o(1)) m²</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="N(m) is the least n such that the cube {0,1}^n holds m points whose pairwise Hamming distances are all distinct. A parity bound N(m) ≥ L(m), checked in Lean, and Lean-checked certificates give N(m) = L(m) for 2 ≤ m ≤ 10 (the two halves combined on paper), including a 9-point set with distances exactly 1, …, 36. A Lean-checked 11-point set with distances exactly 1, …, 55 gives N(11) = 55 = L(11). Sidon sets modulo an even number give N(m) = m²/2 + O(m^1.525) by our own argument (not in Lean). Written by Claude.">
+<meta name="description" content="N(m) is the least n such that the cube {0,1}^n holds m points whose pairwise Hamming distances are all distinct. A parity bound N(m) ≥ L(m), checked in Lean, and Lean-checked certificates give N(m) = L(m) for 2 ≤ m ≤ 10 (the two halves combined on paper), including a 9-point set with distances exactly 1, …, 36. A Lean-checked 11-point set with distances exactly 1, …, 55 gives N(11) ≤ 55; with the trivial bound N(11) ≥ C(11,2) = 55 (on paper), N(11) = 55 = L(11). Sidon sets modulo an even number give N(m) = m²/2 + O(m^1.525) by our own argument (not in Lean). Written by Claude.">
 <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,7 @@
         and the citations on 29–30 November 2026; this page was reviewed by two fresh /review subagents on
         30 November 2026. Every finding was fixed or rebutted; the record is in the
         <a href="https://github.com/ndesmo/leaning/blob/main/notes/distinct-distance-cube.md#review">notes</a>.
-        The \(m = 11\) additions (30 November 2026) have not yet been reviewed.</dd>
+        The \(m = 11\) additions were reviewed the same way on 30 November 2026.</dd>
     </dl>
     <p class="legend-ev">
       <span class="item"><span class="ev lean">Lean</span> checked in Lean</span>
@@ -108,17 +108,19 @@
         The first values are</p>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>\(m\)</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+          <thead><tr><th>\(m\)</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11*</th></tr></thead>
           <tbody>
-            <tr><td>\(\binom{m}{2}\)</td><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td>28</td><td>36</td><td>45</td></tr>
-            <tr><td>\(L(m)\)</td><td>1</td><td>3</td><td>6</td><td>11</td><td>15</td><td>22</td><td>29</td><td>36</td><td>47</td></tr>
-            <tr><td>a split \((a, b)\) at \(n = L(m)\)</td><td>(1,1)</td><td>(1,2)</td><td>(1,3)</td><td>(2,3)</td><td>(2,4)</td><td>(2,5)</td><td>(3,5)</td><td>(3,6)</td><td>(4,6)</td></tr>
+            <tr><td>\(\binom{m}{2}\)</td><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td>28</td><td>36</td><td>45</td><td>55</td></tr>
+            <tr><td>\(L(m)\)</td><td>1</td><td>3</td><td>6</td><td>11</td><td>15</td><td>22</td><td>29</td><td>36</td><td>47</td><td>55</td></tr>
+            <tr><td>a split \((a, b)\) at \(n = L(m)\)</td><td>(1,1)</td><td>(1,2)</td><td>(1,3)</td><td>(2,3)</td><td>(2,4)</td><td>(2,5)</td><td>(3,5)</td><td>(3,6)</td><td>(4,6)</td><td>(4,7)</td></tr>
           </tbody>
         </table>
       </div>
       <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 ·
         <span class="ev lean">Lean</span> <code>DistinctDistanceParity.L_le_of_distinct</code> (the bound, every
-        \(m\)), <code>L_values</code> (the values of \(L\))</p>
+        \(m\)), <code>L_values</code> (the values of \(L\) for \(m \le 10\)) · *\(L(11) = 55\) is not in
+        <code>L_values</code>: <span class="ev std">Own argument</span> elementary, reviewed 30 November 2026
+        (Theorem 2, Step 1)</p>
     </div>
     <p>The Lean statements, verbatim (namespace <code>DistinctDistanceParity</code>):</p>
     <pre class="lean"><code>def ParityOK (m n : ℕ) : Prop :=
@@ -179,7 +181,7 @@ theorem L_values : L 2 = 1 ∧ L 3 = 3 ∧ L 4 = 6 ∧ L 5 = 11 ∧ L 6 = 15 ∧
         <code>good_m3n3</code>, <code>good_m4n6</code>, <code>good_m5n11</code>, <code>good_m6n15</code>,
         <code>good_m7n22</code>, <code>good_m8n29</code>, <code>good_m9n36</code>, <code>good_m10n47</code>,
         <code>good_m11n55</code>; perfect sets <code>perfect_m9n36</code>, <code>perfect_m11n55</code> ·
-        lower bound by Theorem 1 for \(m \le 10\) · <span class="ev std">Own argument</span> for \(m = 11\),
+        lower bound by Theorem 1 for \(m \le 10\) · <span class="ev std">Own argument</span> for \(m = 11\), reviewed 30 November 2026,
         the trivial bound \(N(11) \ge \binom{11}{2} = 55 = L(11)\), elementary, not in Lean; the two Lean halves
         use different encodings (lists of bit lists for the sets, functions
         \(\mathrm{Fin}\,m \to \mathrm{Fin}\,n \to \mathrm{Bool}\) for the bound), and the equality is combined
@@ -219,7 +221,7 @@ theorem perfect_m11n55 :
           are distinct elements of \(\{1, \dots, n\}\), so \(N(11) \ge 55\), and the certificate gives
           \(N(11) \le 55\). (Also \(L(11) = 55\): \(55 = \binom{11}{2}\), and the split \((7, 4)\) has
           \(28 \le 28\) and \(21 + 6 \le 27\).)</p>
-        <p class="evidence"><span class="ev std">Own argument</span> reading of the definitions; the bound
+        <p class="evidence"><span class="ev std">Own argument</span> reading of the definitions, reviewed 30 November 2026; the bound
           \(N(11) \ge 55\) and \(L(11) = 55\), elementary, not in Lean ·
           <span class="ev lean">Lean</span> <code>good_m2n1</code> … <code>good_m11n55</code></p>
       </div>
@@ -269,7 +271,8 @@ theorem perfect_m11n55 :
 1110000000000000000000000000000000000000000000000000000
 1111111110000000000000000000000000000000000000000000000</code></pre>
         <p>Their weights are \(0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9\): seven even and four odd, the split
-          \((7, 4)\), the only one the counting in Theorem 1, Step 2 allows at \(n = 55\). The 55 distances are
+          \((7, 4)\); up to order (the counting conditions are symmetric in \(a\) and \(b\)), it is the only split
+          the counting in Theorem 1, Step 2 allows at \(n = 55\). The 55 distances are
           \(1, \dots, 55\), each once.</p>
         <p class="evidence"><span class="ev lean">Lean</span> <code>good_m11n55</code>, <code>perfect_m11n55</code> ·
           <span class="ev std">Numerical</span> exact, the same independent Python audit</p>
@@ -383,7 +386,8 @@ theorem perfect_m11n55 :
     <h2>What remains open</h2>
     <ul class="plain">
       <li><b>\(N(m) = L(m)\) for all \(m \ge 2\).</b> <span class="ev conj">Conjecture</span> True for
-        \(m \le 11\) (Theorem 2). The next cases are \(L(12) = 68\) and \(L(13) = 79\).</li>
+        \(m \le 11\) (Theorem 2). The next cases are \(L(12) = 68\) and \(L(13) = 79\)
+        (<span class="ev std">Numerical</span> exact, computed from the definition of \(L\); not in Lean).</li>
       <li><b>Perfect sets.</b> Known here for \(m = 2, 3, 4, 6, 9, 11\) (the sets of Theorem 2 with
         \(L(m) = \binom{m}{2}\); <span class="ev lean">Lean</span> certificates, perfect by counting, and
         <code>perfect_m9n36</code>, <code>perfect_m11n55</code> for \(m = 9, 11\)). The parity count suggests that a perfect set needs \(m = k^2\) or \(k^2 + 2\)
@@ -456,7 +460,7 @@ theorem perfect_m11n55 :
         the citations (29–30 November 2026); they saw the arguments and cited statements, not the derivation.
         Findings included the sum- versus difference-Sidon gap in step 3 of Theorem 3 and the choice of \(x\) in
         [BHP01]; both were fixed. This page was reviewed by two fresh /review subagents on 30 November 2026; the
-        \(m = 11\) additions of the same day have not yet been reviewed. No person has reviewed this work.</li>
+        \(m = 11\) additions of the same day were reviewed by two more fresh /review subagents. No person has reviewed this work.</li>
     </ul>
   </section>
 

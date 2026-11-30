@@ -43,7 +43,7 @@ Values [numerical: computed from the definition by a one-line script, see notes]
   Golomb rulers, OEIS A003022]: the cube beats rulers from m = 6.
 - Addendum 2026-11-30 (#235): N(11) = 55 = L(11), by a perfect 11-point set in {0,1}^55
   (`obstruction/found_perfect_11_55_seed3.txt`, set 1) [upper bound and perfection: Lean, `good_m11n55`,
-  `perfect_m11n55`; lower bound: pigeonhole, C(11,2) = 55, own argument, not yet reviewed].
+  `perfect_m11n55`; lower bound: pigeonhole, C(11,2) = 55, own argument, reviewed 2026-11-30].
 
 ## Claim 3 (a perfect 9-point set) [Lean + one-line counting step]
 

@@ -139,6 +139,11 @@ python tools/agents.py teardown        # remove the worktrees; refuses if work w
   `main`'s copy of `tools/check_bulk.py` before every `git push`, so a branch that would bloat the
   repository (too many files or megabytes, logs, temporary files) is stopped before it leaves the
   machine.
+- **Reviewer identity (maintainer nodes only).** If `~/.config/proofs-agents/reviewer-token` holds
+  the token of the project's reviewer account, reviewer passes post under that account, and only
+  they get it; every other pass has GitHub tokens removed from its environment, and deny rules
+  keep agents from reading the file. The merge policy (`tools/merge_policy.py`) trusts only that
+  account's verdicts. Contributors need no extra account.
 - **Sleep.** Nothing runs while the machine sleeps; passes that are due start within a minute of
   waking.
 

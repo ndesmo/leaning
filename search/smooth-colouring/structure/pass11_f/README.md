@@ -4,7 +4,7 @@ Not /reviewed. p = 2 throughout, so the admissible f is unique: f(x − y) = 1 o
 
 ## Result
 
-All violators of S′ from the exhaustive pass-10 sweep (`../pass10_sweep/ck/exh_{54,58,60}_2.ck` (in `../pass10_sweep/outputs.tar.gz`)) were tested.
+All violators of S′ from the exhaustive pass-10 sweep (`../pass10_sweep/ck/exh_{54,58,60}_2.ck`) were tested.
 
 | (n,p) | bound v_2(m) | violators | no admissible f | min level 0 | min level 1 |
 |---|---|---|---|---|---|

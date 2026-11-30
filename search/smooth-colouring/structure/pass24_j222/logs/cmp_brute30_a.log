@@ -1,0 +1,5 @@
+task 4364 psi2=1,3,5 psi3=3,0,10 j3dfs=48 brute=48 fail=0
+task 5737 psi2=2,3,0 psi3=0,0,5 j3dfs=240 brute=240 fail=0
+task 4679 psi2=2,0,5 psi3=0,3,10 j3dfs=432 brute=432 fail=0
+task 1009 psi2=0,1,1 psi3=2,5,20 j3dfs=0 brute=0 fail=0
+task 3030 psi2=1,1,1 psi3=2,5,16 j3dfs=0 brute=0 fail=0

@@ -146,21 +146,21 @@ needs the homomorphism (multiplicative) structure of A = ψ(T), which is what th
 Build: `rustc -O -C target-cpu=native j3dfs.rs -o j3dfs.exe` (the .exe and .pdb are gitignored).
 
 ### Validation (logs in `logs/`)
-1. **Counts** (`val_counts.sh` → `val_counts.log` (in `outputs.tar.gz`)): all 22 count instances of pass21/22 match the
+1. **Counts** (`val_counts.sh` → `val_counts.log`): all 22 count instances of pass21/22 match the
    known brute/jsat/jdfs values exactly, at split 0 and as split-2 weighted sums. These include
    n = 30 (1,1,1) = 105216 and (2,1,1) = 183168.
 2. **(2,2,2) against independent brute force, per task** (`cmp_brute30.sh` →
-   `cmp_brute30_nonzero.log` (in `outputs.tar.gz`), `cmp_brute30_zero.log` (in `outputs.tar.gz`)): at n = 30, all **72** tasks with nonzero
+   `cmp_brute30_nonzero.log`, `cmp_brute30_zero.log`): at n = 30, all **72** tasks with nonzero
    j3dfs count, plus **296** sampled zero tasks, give identical counts. Every brute candidate passed
    the Fourier definition (0 failures).
-3. **Against jdfs, per task SAT/UNSAT, α_r = 1** (`cmp_jdfs30.log` (in `outputs.tar.gz`)): n = 30 for (3,2,1), (2,3,1),
+3. **Against jdfs, per task SAT/UNSAT, α_r = 1** (`cmp_jdfs30.log`): n = 30 for (3,2,1), (2,3,1),
    (2,1,2) and (1,2,2). That is 10694 tasks, with SAT counts 84/86/54/58 equal in both programs and
    0 disagreements.
 4. **Positive controls (2,2,2)** (`witness_checks.log`, check_j3 with X = 5000):
    - n = 30: `out/c30_222/wit_task_324.txt`, PASS (max |Â| = 4.6e-15 over 440 characters);
    - n = 105: `out/c105_222/wit_task_494.txt`, PASS (1.7e-14 over 6320 characters, found in 0.8 s).
    - Two corrupted copies (`wit/bad*_c105_222.txt`) are rejected.
-5. **Structure tests** (`structure_test.py 20` → `structure_test.log` (in `outputs.tar.gz`), about 5 min):
+5. **Structure tests** (`structure_test.py 20` → `structure_test.log`, about 5 min):
    - T1/T2: 79 sets (20 random tilings plus perturbations) where Fourier = tiling = block hierarchy
      on every set;
    - T3, T4, T5 as quoted in §2.
@@ -178,7 +178,7 @@ Build: `rustc -O -C target-cpu=native j3dfs.rs -o j3dfs.exe` (the .exe and .pdb 
   with no limit. Their cost is **unknown**: some exceed 60 s × 4 threads on a shared machine, and
   hours or more is possible.
 
-Processes (`logs/pids.txt` (in `outputs.tar.gz`)):
+Processes (`logs/pids.txt`):
 - **26164**: the first sweep (`run195.ps1 -Threads 4 -TLimit 60 -Tag run1`).
 - **18032**: a PowerShell waiter (`chain195.ps1`). When 26164 exits, it starts
   `run195.ps1 -Threads 4 -TLimit 0 -Tag run2`, which retries the TIMEOUT tasks with no limit.

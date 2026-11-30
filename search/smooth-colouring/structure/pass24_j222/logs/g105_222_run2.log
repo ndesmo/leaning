@@ -1,0 +1,15 @@
+j3dfs n=105 (p,ea,q,eb,r,ec)=(3,2,5,2,7,2) N=11025 brick=105 vars=15 elems=93 large=12 alllarge=false covprune=true split=2 tasks=40885 weightsum=121550625 done=40872 todo=13
+task 494 0,0,7 0,5,0 done UNSAT nodes 843819 time 907.568 weight 24  (elapsed 907.6s)
+task 501 0,0,7 0,5,7 done UNSAT nodes 846603 time 1233.416 weight 24  (elapsed 2141.0s)
+task 505 0,0,7 0,5,35 done UNSAT nodes 499533 time 296.558 weight 24  (elapsed 2437.6s)
+task 506 0,0,7 0,5,42 done UNSAT nodes 595797 time 728.192 weight 24  (elapsed 3165.8s)
+task 583 0,0,7 3,5,35 done UNSAT nodes 339332 time 421.810 weight 48  (elapsed 3587.6s)
+task 584 0,0,7 3,5,42 done UNSAT nodes 59713 time 82.076 weight 48  (elapsed 3669.7s)
+task 6968 0,5,7 0,20,0 done UNSAT nodes 302223 time 169.105 weight 24  (elapsed 3838.8s)
+task 40401 3,5,7 0,15,28 done UNSAT nodes 236563 time 227.942 weight 48  (elapsed 4066.7s)
+task 40725 3,5,7 3,5,21 done UNSAT nodes 195641 time 139.380 weight 48  (elapsed 4206.1s)
+task 40742 3,5,7 3,15,0 done UNSAT nodes 86719 time 138.296 weight 48  (elapsed 4344.4s)
+task 40775 3,5,7 6,0,7 done UNSAT nodes 76751 time 108.862 weight 48  (elapsed 4453.3s)
+task 40856 3,5,7 6,10,28 done UNSAT nodes 235696 time 251.632 weight 48  (elapsed 4704.9s)
+task 40868 3,5,7 6,15,21 done UNSAT nodes 138078 time 146.664 weight 48  (elapsed 4851.6s)
+SUMMARY: tasks this run SAT 0 UNSAT/COUNT 13 TIMEOUT 0 wall 4851.7s

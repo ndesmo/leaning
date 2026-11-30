@@ -3,13 +3,10 @@
 The n = 30 and n = 105 positive-control run directories `out/f105_*/` and `out/v30_*/` were packed
 into `out/controls_n30_n105.tar.gz` and removed (issue #180). The n = 195 checkpoints
 `out/n195_*/ck.txt` and `out/neg195_111/ck.txt` that `audit_jalpha.py` reads, and all of `logs/`,
-are kept. The kept logs record these runs: `logs/f105_*.log` (in `outputs.tar.gz`) (every task line),
+are kept. The kept logs record these runs: `logs/f105_*.log` (every task line),
 `logs/witness_checks_all.log` (790 PASS; read by `audit_jalpha.py`), `logs/val_counts.log`. Totals:
 n = 30, five alpha, 10834 tasks, 322 SAT; n = 105, four alpha, 66020 tasks, 4 x 117 SAT;
 322 + 468 = 790 witnesses.
-
-Later (issue #180, second unit) the remaining logs and outputs were packed into `outputs.tar.gz`
-and removed; the section `outputs.tar.gz` at the end lists what was packed and what stays.
 
 ### `out/f105_32537/`
 
@@ -164,32 +161,3 @@ Each archive was made with
 removed files byte for byte. Unpack it from the repository root with `tar xzf <archive>`: the paths
 inside are repository-relative, so the files return to their old places. The files are also in the
 git history (`git checkout 2e03b438 -- <path>`).
-
-### `outputs.tar.gz` (logs and outputs)
-
-- Removed: 47 files (15938786 bytes) under `search/smooth-colouring/structure/pass22_jdfs/`: `logs/` (42 files), `out/` (5 files).
-- Kept as plain files in those folders: `logs/n195_122_run3.log`, `logs/n195_122_run4.log`, `logs/n195_212_run3.log`, `logs/n195_212_run4.log`, `logs/n195_231_run3.log`, `logs/n195_231_run4.log`, `logs/n195_321_run3.log`, `logs/n195_321_run4.log`, `logs/val_counts.log`, `out/n195_122/ck.txt`, `out/n195_212/ck.txt`, `out/n195_231/ck.txt`, `out/n195_321/ck.txt`, `out/neg195_111/ck.txt` (read by the audits, code, or short summaries) and 13 witness or witness-check files `wit*`.
-- What was searched and the result: the runs these logs and outputs belong to, with their results and rerun commands, are described in `README.md`; that text still names the files by their old paths, which `tar xzf` restores.
-- Rerun: the commands in `README.md` write these paths again. Commands that read them need the archive unpacked first, from the repository root: `tar xzf search/smooth-colouring/structure/pass22_jdfs/outputs.tar.gz`.
-- Archive: `search/smooth-colouring/structure/pass22_jdfs/outputs.tar.gz` (47 files; SHA-256 of the archive `378373ace39c5d1dafe7d6926dcf870ce1ac579cd5948d0b22921a5e48aad4a5`), built from commit `92383b69`.
-- SHA-256 of the removed set (recipe below, with `C=92383b69`): `c4d2f1822dabdd6b22f394a9a37bacb954513b51c90be124114191f772ef8731`.
-- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and `audit_mixed15.py` give byte-identical output before and after.
-
-## How the hash of `outputs.tar.gz` was computed
-
-The removed set is hashed from the committed blobs at commit `92383b69` (the last commit that holds the
-files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
-From the repository root, in Git Bash:
-
-```
-C=92383b69
-tar tzf search/smooth-colouring/structure/pass22_jdfs/outputs.tar.gz | grep -v '/$' | LC_ALL=C sort \
-  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
-  | sha256sum
-```
-
-The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/structure/pass22_jdfs/outputs.tar.gz 92383b69 -- <files>`
-(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
-deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
-`tar xzf search/smooth-colouring/structure/pass22_jdfs/outputs.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
-The files are also in the git history (`git checkout 92383b69 -- <path>`).

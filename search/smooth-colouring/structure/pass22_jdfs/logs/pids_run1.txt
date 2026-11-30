@@ -1,0 +1,4 @@
+﻿321 PID 22300 : jdfs.exe 195 3 3 5 2 13 --split 2 --threads 1 --tlimit 60 --ckpt out\n195_321\ck.txt --witdir out\n195_321
+231 PID 18716 : jdfs.exe 195 3 2 5 3 13 --split 2 --threads 1 --tlimit 60 --ckpt out\n195_231\ck.txt --witdir out\n195_231
+212 PID 8792 : jdfs.exe 195 3 2 13 2 5 --split 2 --threads 1 --tlimit 60 --ckpt out\n195_212\ck.txt --witdir out\n195_212
+122 PID 36584 : jdfs.exe 195 5 2 13 2 3 --split 2 --threads 1 --tlimit 60 --ckpt out\n195_122\ck.txt --witdir out\n195_122

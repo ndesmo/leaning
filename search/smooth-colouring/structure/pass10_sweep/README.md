@@ -53,7 +53,7 @@ Counts are up to the unit symmetry on g(2). Values are histograms of log_p exp(�
 | **58** | **2** | **0** | 7192618 | 0:7192532 **1:86** | **86** |
 | 58 | 29 | 0 | 687 | 0:all | 0 |
 | **60** | **2** | **1** | 81583240 | 0:1955020 1:79628204 **2:16** | **16** |
-| 60 | 3 | 1 | — | INCOMPLETE: 345 tasks done in `ck/exh_60_3.ck` (in `outputs.tar.gz`) (no violation among them) | — |
+| 60 | 3 | 1 | — | INCOMPLETE: 345 tasks done in `ck/exh_60_3.ck` (no violation among them) | — |
 | 60 | 5 | 0 | — | not started | — |
 
 Complete: every (n, p) with 44 ≤ n ≤ 58, and (60, 2). Full lines are in `sweep_out.txt`.

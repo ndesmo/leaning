@@ -124,7 +124,7 @@ Self-tests (`python selftest.py`):
 - The enumeration counts (1, 1, 2, 3, 5, 8, 13 for sizes 1–7) match a brute force by single-point
   extension with a direct shiftedness check.
 
-Results (`out/exh_shifted.txt` (in `pass10_shifted/outputs.tar.gz`), `out/exh_shifted_b.txt`):
+Results (`out/exh_shifted.txt` (in `pass10_shifted/outputs.tar.gz`), `out/exh_shifted_b.txt` (never committed)):
 
 | p | m | \|T\| | shifted downsets | pairs (T, g) | violations |
 |---|---|---|---|---|---|

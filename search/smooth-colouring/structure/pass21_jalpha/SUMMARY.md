@@ -5,7 +5,7 @@ into `out/c105_s2_tasks.tar.gz` and removed (issue #180). The cited witnesses
 `out/c105_231s2/wit_task_46.txt`, `out/c105_212s2/wit_task_1093.txt`,
 `out/c105_122s2/wit_task_833.txt` and the `timeout_*.txt` files stay as plain files. pass22_jdfs
 compared jdfs against exactly these jsat tasks (46 + 1094 + 833;
-`../pass22_jdfs/logs/cmp_jsat_pertask.log` (in `../pass22_jdfs/outputs.tar.gz`)).
+`../pass22_jdfs/logs/cmp_jsat_pertask.log`, kept).
 
 Later (issue #180, second unit) the remaining logs and outputs were packed into `outputs.tar.gz`
 and removed; the section `outputs.tar.gz` at the end lists what was packed and what stays.

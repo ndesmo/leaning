@@ -16,7 +16,7 @@ the large-prime completion, and the symmetry argument are in the header of `c22.
   explicit coset comparison). Shares no code with c22.rs.
 - `check_colouring.py`: independent witness checker. It checks the (c) property, the tiling A (+) B = G,
   and the colouring itself for all x <= 5000 (primes > n get random values). Shares no code with c22.rs.
-- `count_controls.sh`: runs c22 `--count` against brute_c.py. Output: `out/count_controls.out` (in `outputs.tar.gz`).
+- `count_controls.sh`: runs c22 `--count` against brute_c.py. Output: `out/count_controls.out`.
 - `wit/`: witnesses. `bad_w30.txt` is a perturbed witness, which the checker must reject.
 - `out/`: logs (one `TASK id done` line per finished task).
 

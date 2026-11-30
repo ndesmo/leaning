@@ -73,7 +73,7 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
 ### PR #141, reviewer-loop on 44093ee (answered pass 23, 2026-11-29)
 
 1. Pass 22 item 4, "about 19 600 tasks": **fixed**, now "19 358 distinct tasks (n = 30: 10 834;
-   n = 105: 1 973; n = 195: 6 551)", the count the reviewer derived from `logs/cmp_jsat_*.log` (in `structure/pass22_jdfs/outputs.tar.gz`).
+   n = 105: 1 973; n = 195: 6 551)", the count the reviewer derived from `logs/cmp_jsat_*.log`.
 2. `pass20_noncyclic/README.md`, dilation step "unreviewed" and "should cite": **fixed** in both
    places. It is now "[own argument, refereed pass 22 (`../pass22_review/REFEREE_DILATION.md`); not
    Lean-checked]" and cites dilation D as SPEC §1 does.
@@ -718,7 +718,7 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
 1. **The per-partition level bound is false at (54,2)** [numerical: certificate checked by an
    independent script; the level-0 obstruction can also be checked by hand]. Files are in
    `search/smooth-colouring/structure/pass11_f/`.
-   - All 2038 S′ violators (from `pass10_sweep/ck/exh_{54,58,60}_2.ck` (in `pass10_sweep/outputs.tar.gz`)) were tested for an
+   - All 2038 S′ violators (from `pass10_sweep/ck/exh_{54,58,60}_2.ck`) were tested for an
      admissible f. For p = 2, f is forced: it is 1 on every block difference.
 
      | (n,p) | bound v_p(n/p) | violators | no admissible f | min level 0 | min level 1 |
@@ -746,7 +746,7 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
      all three mutated certificates.
    - Reproduction commands are in `pass11_f/README.md`.
 2. **Odd-p S′ sweep: still no odd-p violation** [numerical: single implementation, lems.rs].
-   Outputs are in `pass10_sweep/out_pass11/` (partly packed in `pass10_sweep/outputs.tar.gz`), with resume commands in `RESUME.txt`.
+   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt`.
    - (60,5) is complete: 137,082,380 g, all with Γ_5 = 0.
    - (62,31), (69,23) and (74,37) are complete, with 0 violations.
    - Partial runs, all with 0 violations so far:

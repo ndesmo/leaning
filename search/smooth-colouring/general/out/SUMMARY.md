@@ -4,7 +4,8 @@ Raw per-run control outputs of gtile7 were packed into one `.tar.gz` each and re
 Nothing a claim cites was lost: the summaries `g7_n195_hd243/ctl_splits.txt`,
 `g7_n195_hd243/ctl_checks.txt`, `g7_n195_hd625/ctl_splits.txt` and `m27_hd81_controls.txt` stay as
 plain files, and the archives hold the raw outputs and witnesses byte for byte. The 400 + 400
-`part_*.txt` files that `audit_finite_level.py` reads are untouched. `old_unsound_sym/` and
+`part_*.txt` files that `audit_finite_level.py` reads were packed later into one `parts.tar.gz`
+per folder (sections below); the audit reads them from the archives. `old_unsound_sym/` and
 `run2_slowleaf/` are kept because the notes say they are kept.
 
 ### `g7_n195_hd243/ctl_splits/`
@@ -56,10 +57,42 @@ timeout 500 ./gtile7.exe n=162 p=3 hd=81 mode=coset limit=5000000000
 - Archive: `search/smooth-colouring/general/out/hd81_controls.tar.gz` (SHA-256 of the archive `8415976e314f0035c6c5864bd3cd8f0df672676595bb2bbc34026e3e608c82a6`).
 - SHA-256 of the removed set (recipe at the end): `c3cb5d7323469cf041151ba7ccad6670c77fec369e7694ef26e911a487982935`.
 
+### `g7_n195_hd243/part_*.txt`
+
+- Removed: the 400 files `search/smooth-colouring/general/out/g7_n195_hd243/part_<k>.txt`, k = 0..399 (90884 bytes). The scripts `run.sh`, `run_b.sh`, `status.sh` and the logs stay.
+- What was searched: gtile7 p = 3 level 4 (hd = 243, Z243 x Z65) at n = 195, split k/400.
+- Result: 400/400 parts, every result NONE, nodes = 3.29e12, about 4.08e5 CPU-s (FINITE_LEVEL.md row p = 3, level 4).
+- Rerun:
+
+```
+# from general/ (FINITE_LEVEL.md); resumable, skips finished parts, so unpack the archive first
+sh out/g7_n195_hd243/run.sh 14 400
+```
+
+- Archive: `search/smooth-colouring/general/out/g7_n195_hd243/parts.tar.gz` (400 files; SHA-256 of the archive `73cde3d1a74c3e94fb2949f42ed989ad53e2189c2015f7ee944eb3a09f168a8d`), built from commit `5005fb30`.
+- SHA-256 of the removed set (recipe at the end, with `C=5005fb30` and filter `/part_[0-9]+\.txt$`): `abf591ee66a09c4d7da8637e5d74cc603aa1b370f16ba6aea4d54ec9175339c5`.
+- How the audit reads it: `audit_finite_level.py` opens the archive with Python's `tarfile` and reads every member in memory, so nothing needs unpacking. It checks that the archive holds only `part_<k>.txt` files (no `.tmp`), that each has exactly one `result=` line with `split=k/400`, that the ids are exactly 0..399, and that every result is NONE with the expected header. Its output is the same as when it read the plain files.
+
+### `g7_n195_hd625/part_*.txt`
+
+- Removed: the 400 files `search/smooth-colouring/general/out/g7_n195_hd625/part_<k>.txt`, k = 0..399 (88419 bytes). `run.sh`, `ctl_run.sh` and the logs stay.
+- What was searched: gtile7 p = 5 level 3 (hd = 625, Z625 x Z39) at n = 195, split k/400.
+- Result: 400/400 parts, every result NONE, nodes = 9.76e11, about 9.97e4 CPU-s (FINITE_LEVEL.md row p = 5, level 3).
+- Rerun:
+
+```
+# from general/ (FINITE_LEVEL.md); resumable, so unpack the archive first
+sh out/g7_n195_hd625/run.sh 14 400
+```
+
+- Archive: `search/smooth-colouring/general/out/g7_n195_hd625/parts.tar.gz` (400 files; SHA-256 of the archive `f01a97713e0884cbfa72ef03048818c088187fed44d02d885fa66e47921b565c`), built from commit `5005fb30`.
+- SHA-256 of the removed set (recipe at the end, with `C=5005fb30` and filter `/part_[0-9]+\.txt$`): `7747b0336b38a9308a4f15ac32e46d527bc029498d830f4d6d4dc7fdd4660b57`.
+- How the audit reads it: as for hd = 243.
+
 ## How the hashes were computed
 
 Each removed set is hashed from the committed blobs at commit `2e03b438` (the last commit that holds
-the files), so the result does not depend on `core.autocrlf`. From the repository root, in Git Bash:
+the files; `5005fb30` for the two `parts.tar.gz` sets), so the result does not depend on `core.autocrlf`. From the repository root, in Git Bash:
 
 ```
 C=2e03b438

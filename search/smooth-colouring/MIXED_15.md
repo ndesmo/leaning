@@ -141,7 +141,7 @@ Then (H) of Theorem D holds (m = 15: only 3 and 5 divide m), so (J_α) holds wit
 | check | program | result | file(s) |
 |---|---|---|---|
 | Σ_R, first program | `structure/pass16_R/rsearch.rs`, Aut(G) symmetry on ψ(2), tasks (ψ(2), ψ(3)) | NONE, 6831/6831 tasks, 635 s, 5 threads | `structure/pass16_R/out/n195_R_sym.log` |
-| Σ_R, second program | `structure/pass17_R_sat/rsat.py`, pysat (cadical195 in run 1, glucose4 later; the logs do not record the solver), orbit reps for ψ(2) then Stab(ψ(2)) for ψ(3) | **NONE: 9435/9435 UNSAT, 0 SAT**, all 18 ψ(2) groups complete; five resumable runs (task lines 1404 + 218 + 7409 + 264 + 140 = 9435); max task time 11150 s, total task time about 457 000 s | `structure/pass17_R_sat/out/n195_R/task_*.txt`, `logs/n195_R_run{1..5}.log`, `logs/n195_R_summary.txt` |
+| Σ_R, second program | `structure/pass17_R_sat/rsat.py`, pysat (cadical195 in run 1, glucose4 later; the logs do not record the solver), orbit reps for ψ(2) then Stab(ψ(2)) for ψ(3) | **NONE: 9435/9435 UNSAT, 0 SAT**, all 18 ψ(2) groups complete; five resumable runs (task lines 1404 + 218 + 7409 + 264 + 140 = 9435); max task time 11150 s, total task time about 457 000 s | `structure/pass17_R_sat/out/n195_R/task_*.txt` (in `out/n195_R.tar.gz`, read from the archive), `logs/n195_R_run{1..5}.log`, `logs/n195_R_summary.txt` |
 | (J_{2,2,1}) = Σ_R | `structure/pass20_descent/qcomp.py` | 1575 complements of Q = 1575 C/D translates, equal | `structure/pass20_descent/qcomp.out` |
 | Lemma D, d = 15, 45, 75 | `structure/pass21_lemmad75/m1_cpsat.py`, `m2_enum.py` | 135 / 11 790 / 119 430 solutions, 0 counterexamples, identical lists (hashes agree) | `structure/pass21_lemmad75/*.log`, `sols_*` (d = 75 lists deleted after `cmp`) |
 | reduction on witnesses | `structure/pass20_noncyclic/reduce20.py` | 7 valid witnesses reduce as predicted; `bad_w30` rejected | `structure/pass20_noncyclic/reduce20.log` |
@@ -152,7 +152,7 @@ The two Σ_R programs split the search differently (6831 vs 9435 tasks), so thei
 compared one by one; agreement is at the level of the final answer only.
 
 **Completion criterion for Part C (met, pass 25):** 9435/9435 checkpoints in
-`structure/pass17_R_sat/out/n195_R/`, every one UNSAT, and `audit_mixed15.py` C1 PASS.
+`structure/pass17_R_sat/out/n195_R.tar.gz` (read from the archive by C1), every one UNSAT, and `audit_mixed15.py` C1 PASS.
 
 **A further cross-check, not used by the claim.** (J_{2,2,1}) ⇒ (J_{3,2,1}) by the monotonicity of
 (J_α) (pass20_descent §3 "Properties", refereed pass 21), and (J_{3,2,1}) at n = 195 is NONE by

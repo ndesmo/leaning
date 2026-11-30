@@ -147,7 +147,7 @@ All exact and exhaustive within the stated range unless noted. Commands are run 
 
 **3c. Lemma K on real [n] witnesses** [numerical: `lemmaK_witness.py`, own Smith form
 cross-checked against sympy's `smith_normal_form`].
-- 165 witnesses: all dfs3 level-2/3 controls in `../independent/out/dfs3_w/`, the n = 162 level-3
+- 165 witnesses: all dfs3 level-2/3 controls in `../independent/out/dfs3_w/` (now packed in `dfs3_w.tar.gz`; unpack it first), the n = 162 level-3
   gtile7 witness, and this pass's n = 176 and n = 184 witnesses.
 - In every case Lemma K holds: Γ_tors is cyclic, its order divides K = n/p, and ḡ is injective on
   it. Γ is finite in 126 cases, and then Γ ≅ Z_K.

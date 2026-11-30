@@ -229,7 +229,7 @@ analogous vanishing coordinate). For m_π = 15 the only mixed member is (J_{2,2,
   - `qcomp.py` (the identification with Σ_R) and the rsat UNSAT.
 - Status (updated pass 25, 2026-11-29): Σ_R is NONE by two independent programs: `rsearch.rs`
   (6831/6831 tasks, `../pass16_R/`) and `rsat.py` (9435/9435 checkpoints in
-  `../pass17_R_sat/out/n195_R/`, all UNSAT, runs 1–5) [numerical: two independent programs,
+  `../pass17_R_sat/out/n195_R.tar.gz`, all UNSAT, runs 1–5) [numerical: two independent programs,
   unreviewed; both with symmetry breaking, no proof certificate]. For the combined chain and its
   audit see `../../MIXED_15.md` and `../../audit_mixed15.py`.
 - (c_{x,y}) is the sub-case of (J_{x,y,1}) where every fibre is a P-coset. So the (c_{3,2}) and

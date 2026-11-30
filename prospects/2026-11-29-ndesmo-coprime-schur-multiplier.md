@@ -23,7 +23,7 @@ operator norm; equivalently the factorization norm, the least value of (largest 
 [conjecture, as first dreamed] γ2(C(n)) = O((log n)^c) for some c; the small cases suggested
 growth close to 0.42 · log n.
 
-This is **false**. One pass gave the growth rate on the logarithmic scale:
+This is **false** [own argument, unreviewed]. One pass gave the growth rate on the logarithmic scale:
 
 log γ2(C(n)) = (ln 2 + o(1)) · log n / log log n. [own argument, unreviewed]
 

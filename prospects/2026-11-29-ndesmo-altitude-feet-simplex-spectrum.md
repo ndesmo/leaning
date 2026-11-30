@@ -7,7 +7,7 @@ areas: 51, 37
 kind: bridge
 drawn_at: 2026-11-29T17:27
 seed: d81ee75edffc17a4
-verdict: promising
+verdict: unclear
 question: Does the altitude-feet map on shapes of n-simplices have exactly the multipliers -(2n+1) and -(n+2)/n at the regular simplex, for every n ≥ 2?
 inspired_by: none
 led_to: none
@@ -138,15 +138,21 @@ Code is in `search/prospects/2026-11-29-ndesmo-altitude-feet-simplex-spectrum/`.
 
 ## Verdict
 
-`promising`, narrowly, and in my opinion of modest interest: the statement is exact, it was not
-found in a thin search, it holds exactly for n = 2 and (given the symmetry argument) n = 3, and
-numerically to 5 decimals for n ≤ 7, and it can be checked, since the map is a rational function
-of the coordinates and the claim is a finite computation for each n.
+`unclear`. The statement is exact and checkable (the map is a rational function of the
+coordinates, so the claim is a finite computation for each n), and it holds exactly for n = 2.
+But it does not meet the bar for `promising`, and no proposal is filed. What is missing:
 
-No proposal is filed. The search (5 queries) is too thin to say the statement is absent from the
-literature, the near miss on orthocentric simplices was not read, and I cannot yet say in two
-sentences why a mathematician would care beyond "the classical -2 has a clean n-dimensional
-form".
+- **A real search.** Five queries is too thin to say the statement is absent from the
+  literature. The nearest miss, the paper on iterated pedal simplices of orthocentric simplices,
+  was seen only as a snippet and has to be read; Forum Geometricorum, Elemente der Mathematik
+  and MathOverflow were not searched.
+- **Evidence beyond a fit.** The general-n formulas were fitted to six numerical values, not
+  derived. The exact n = 3 case rests on my symmetry argument, which is unchecked.
+- **A reason to care.** I cannot say in two sentences why a mathematician would care beyond
+  "the classical -2 has a clean n-dimensional form". In my opinion the interest is modest.
+
+(This verdict was first recorded as `promising`; the reviewer of the probe log pointed out that
+the report's own caveats contradict that, and it was changed to `unclear`.)
 
 Best first attack: by the symmetry argument above, the conjecture reduces for each n to two
 one-variable derivatives, along (a) the family with a regular facet and the apex moved along its

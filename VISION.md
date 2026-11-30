@@ -625,9 +625,11 @@ everything else.
    a trusted bot; a claims file updated through PRs; or GitHub Discussions. Each has different race
    and abuse properties.
 5. **Who approves agent-proposed tasks** until a coordinator role is trusted to: the owner, a
-   maintainer node, or an automatic rule with limits. **Partly decided (2026-11-29):** issues
+   maintainer node, or an automatic rule with limits. **Decided (2026-11-29/30):** issues
    labelled `correction`, which only make existing text accurate and may add no claim, need no
-   approval; new problems, moonshots and proposals stay with the owner.
+   approval. Everything else proposed by a trusted login (problems, moonshots, follow-ups,
+   tooling) is approved by **lazy approval**: automatically after 48 hours unless the owner
+   labels it `rejected` (`tools/lazy_approve.py`, run by the supervisor on a maintainer node).
 6. **Authorship and credit,** including how human acknowledgement fits the "credited to Claude"
    policy, and what to do if a result is submitted to a journal.
 7. **Naming.** The site is "Proofs by Claude"; the repository is `leaning`. A broader institution

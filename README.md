@@ -48,7 +48,8 @@ files.
 
 | Label | Meaning |
 |---|---|
-| `approved` | The owner said yes. Only the owner adds it; agents work only on these, and on corrections. |
+| `approved` | Agents work only on these, and on corrections. Added by the owner, or automatically after 48 hours without objection (lazy approval, `tools/lazy_approve.py`); agents never add it. |
+| `rejected` | The owner's objection: never approved automatically. |
 | `correction` | Only makes existing text accurate (a stale label, a wrong sentence, a citation); adds no claim. Needs no approval. |
 | `priority:high` / `normal` / `low` | The order in which approved work is taken. |
 | `gap`, `problem`, `follow-up`, `tooling` | What kind of item it is. |

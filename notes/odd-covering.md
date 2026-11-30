@@ -151,3 +151,51 @@ Yield: yes
 
 Yield: no
 
+
+### 2026-11-30: pass 3 (ω bound, exact core for 7 | Q, minimum modulus ≤ 7)
+
+**Imagined angles** (subagent, ten; three taken). Taken:
+
+1. **ω bound via distortion with arbitrary exponents (lateral, new).** `search/odd-covering/omega/`.
+   Restrict the DLLY distortion certificate to a finite prime support S with all exponents free.
+   - **Every odd distinct covering has ω(Q) ≥ 7**, and ω(Q) = 7 forces supp(Q) = {3,…,19}; ω = 8
+     forces supp ⊇ {3..19} or two exceptional sets [numerical: certificate checked by an
+     independent script; rests on a finite-support remark and a dominance lemma, both
+     own argument, unreviewed]. Exact bounds: B({3..17}) ≈ 0.8947, B({3..17,23}) ≈ 0.9639.
+     Both checkers rerun by the explorer: all VERIFIED.
+   - Beats BFF / Wu's ω ≥ 5; below Schroeder's claimed ω ≥ 9 (unchecked).
+   - **Obstruction: {3..19} sits at 1.0026**, robust to δ up to 1−1/p, Lemma 2.4 pure-power
+     removal and all 720 orders. Only 0.26% over 1.
+2. **Reversed order + exact 3·5 core, aimed at 7 | Q (radical, new).** `search/odd-covering/core/`.
+   Negative. Reversed order costs ~log P (unbounded). Exact core first gives ≥ 1.17 in the 7 ∤ Q
+   family (current 1.276): the core is already near-optimal; the bottleneck is the p ≥ 11 stages
+   (F ≈ 0.435 even with 3, 5 uniform). Closed form for the core game [own argument, unreviewed].
+3. **Minimum modulus ≤ 7 (conventional, new).** `search/odd-covering/minmod/`. Negative. With
+   DLLY's scalar method, H7 (no modulus 3, 5, 7) gives ≈ 1.14; H5 1.26; H3 1.40 [float]. The
+   modulus-9 class alone costs ≈ 0.118. No source found that states least modulus ≤ 7.
+
+**Imagined angles not taken:**
+- second-moment (pairwise) staging at p = 5 for 7 | Q;
+- 27 | Q / 25 | Q by enumerating 3-adic configurations with per-pattern LP first-stage measures;
+- averaging over 3- and 5-adic fibres to get a low-multiplicity covering by moduli coprime to 30;
+- F₂[t] analogue with Alon–Füredi / Jamison bounds;
+- rank-of-moduli via cluster-expansion / partial-resampling LLL ("some modulus has ω(d) ≥ 4");
+- column generation for non-product optimal measures (675675; 3⁴·5²·7·11·13 fibre);
+- record sweep pruned by 45 | Q and OC4, with PM on adaptive leaves.
+
+**Dead ends:**
+- Reversed stage order (cost grows like log P).
+- Exact 3·5 core as the lever for 7 | Q: it gains ≤ 0.1, the gap is ≥ 0.17.
+- Scalar distortion for least modulus ≤ 7: 1.14, and DLLY's own q = 11 case has 0.6% slack.
+
+**Next ideas, ranked:**
+1. **Break {3..19} (1.0026 → < 1) to get ω ≥ 8.** Only 0.26% to find. Levers: a joint
+   (non-product) initial measure on the 3- and 5-coordinates (column generation, angle above);
+   DLLY §3 joint comparison on fibres with α < δ; second-moment at p = 5. Then the k = 8 frontier
+   (two exceptional sets) and k = 9.
+2. **Check Schroeder's ω ≥ 9 claim** (Zenodo 10.5281/zenodo.22759614). If it fails or is not
+   rigorous, ω ≥ 7 (or 8) is the best checked bound and becomes a finding PR after `/review` of
+   A3/A4, with a Lean target: the exact rationals are small enough for `norm_num`/`decide`.
+3. DLLY §3 joint comparison for both the H7 minimum-modulus case (1.14) and 7 ∤ Q (1.276).
+
+Yield: yes

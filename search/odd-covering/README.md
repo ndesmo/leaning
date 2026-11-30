@@ -11,3 +11,6 @@ Bulk outputs (`*/bulk/`) and downloaded papers are gitignored; hashes and regene
 - `adaptive/`: a fiberwise adaptive (DLLY-type) measure; no asymptotic gain. See `adaptive/SUMMARY.md`.
 - `review/`: brute-force check of Lemma A by an independent reviewer (pass 2).
 - `LITERATURE-pass2.md`: the literature as of 2026-11-30. Lemma A and its 11,486,475 wall are known, and the claimed record is 1,527,701,175 (Wu & Claude Fable 5.1, Lean).
+- `omega/`: distortion certificates on finite prime support: ω(Q) ≥ 7 (unreviewed lemmas); {3..19} is stuck at 1.0026. See `omega/SUMMARY.md`.
+- `core/`: reversed stage order and exact 3·5 core for 7 | Q: negative. See `core/SUMMARY.md`.
+- `minmod/`: least modulus ≤ 7 by scalar distortion: negative (≈ 1.14). See `minmod/SUMMARY.md`.

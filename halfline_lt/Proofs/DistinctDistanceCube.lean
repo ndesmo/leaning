@@ -30,6 +30,30 @@ def Good (m n : Nat) (pts : List (List Bool)) : Prop :=
 instance (m n : Nat) (pts : List (List Bool)) : Decidable (Good m n pts) := by
   unfold Good; infer_instance
 
+/-! For `m ≤ 5` the certificates come from Golomb rulers `g`: point `i` is `1^(g i) 0^(n - g i)`
+(bitmask `2^(g i) - 1`), so the distance of points `i, j` is `|g i - g j|`. The rulers are
+`{0,1}`, `{0,1,3}`, `{0,1,4,6}` and `{0,1,4,9,11}`. -/
+
+/-- The `m2n1` certificate (ruler `{0,1}`). -/
+def m2n1 : List (List Bool) := ([0, 1]).map (toBits 1)
+
+theorem good_m2n1 : Good 2 1 m2n1 := by decide
+
+/-- The `m3n3` certificate (ruler `{0,1,3}`). -/
+def m3n3 : List (List Bool) := ([0, 1, 7]).map (toBits 3)
+
+theorem good_m3n3 : Good 3 3 m3n3 := by decide
+
+/-- The `m4n6` certificate (ruler `{0,1,4,6}`). -/
+def m4n6 : List (List Bool) := ([0, 1, 15, 63]).map (toBits 6)
+
+theorem good_m4n6 : Good 4 6 m4n6 := by decide
+
+/-- The `m5n11` certificate (ruler `{0,1,4,9,11}`). -/
+def m5n11 : List (List Bool) := ([0, 1, 15, 511, 2047]).map (toBits 11)
+
+theorem good_m5n11 : Good 5 11 m5n11 := by decide
+
 /-- The `m6n15` certificate (6 points in the 15-cube). -/
 def m6n15 : List (List Bool) := ([0, 32767, 20464, 4080, 20479, 28672]).map (toBits 15)
 

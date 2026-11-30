@@ -45,10 +45,17 @@ class Policy(unittest.TestCase):
         self.assertTrue(m.reasons_not(pr(statusCheckRollup=[{"status": "IN_PROGRESS"}]), BOT, []))
 
     def test_paths_the_owner_merges(self):
-        for path in ("docs/p/index.html", ".claude/skills/x/SKILL.md", "tools/agents.py",
+        for path in (".claude/skills/x/SKILL.md", "tools/agents.py",
                      ".github/workflows/lean.yml", "VISION.md", "README.md",
                      "halfline_lt/lakefile.lean", "halfline_lt/lean-toolchain"):
             self.assertTrue(m.reasons_not(pr(files=[{"path": path}]), BOT, []), path)
+
+    def test_pages_and_deploy(self):
+        page = pr(files=[{"path": "docs/p/index.html"}, {"path": "notes/p.md"}])
+        self.assertEqual(m.reasons_not(page, BOT, []), [])
+        self.assertTrue(m.needs_deploy(page))
+        self.assertTrue(m.needs_deploy(pr()))               # Lean changes the popups
+        self.assertFalse(m.needs_deploy(pr(files=[{"path": "notes/p.md"}])))
 
     def test_state(self):
         self.assertTrue(m.reasons_not(pr(isDraft=True), BOT, []))

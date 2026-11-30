@@ -15,7 +15,7 @@ values. A set is **perfect** if n = C(m,2) and its distances are exactly 1, …,
 is needed: constant coordinates can be added to any set).
 
 - **Trivial bound** [own argument, elementary]: N(m) ≥ C(m,2), since the distances are distinct values in {1..n}.
-- **Parity bound L(m)** [own argument, unreviewed; elementary]: split the points by weight parity
+- **Parity bound L(m)** [own argument, reviewed 2026-11-29; elementary]: split the points by weight parity
   into classes of sizes a + b = m. Cross distances are odd, within-class distances even, so
   ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. L(m) is the least n ≥ C(m,2) for which some a + b = m
   satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10.
@@ -98,11 +98,11 @@ Strategies run:
 
 **Results of the pass.**
 - N(m) ≤ L(m) for m = 6..10 [Lean: certificates]; with the parity bound
-  [own argument, unreviewed, elementary], **N(m) = L(m) for 2 ≤ m ≤ 10**:
+  [own argument, reviewed 2026-11-29, elementary], **N(m) = L(m) for 2 ≤ m ≤ 10**:
   N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10). For m ≤ 5 the upper bounds are Golomb rulers.
   N(8) = 29 < G(8) = 34, N(9) = 36 < 44, N(10) = 47 < 55.
 - **A perfect set exists for m = 9** (sub-target (a)) [Lean].
-- **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, unreviewed].
+- **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, reviewed 2026-11-29].
 - The conjecture N = L survives to m = 10. Perfect sets so far: m = 2, 3, 4, 6, 9.
 
 Imagined angles not taken (for later passes): Singer rounding with extra non-arc cuts towards
@@ -140,3 +140,56 @@ known, proved here"; prime number theorem noted as enough for the o(1) statement
 the incomplete novelty search and the error term. Lean: `perfect_m9n36` strengthened to "length 36
 and every value 1..36 occurs" (was length only; re-checked CLEAN) and its docstring matched;
 Claim 3 labelled "[Lean + one-line counting step]". Rebutted: none.
+
+### Review (2026-11-29): /review of DD1 (lower bound) and DD3 (issue #206)
+
+Scope: the parity bound N(m) ≥ L(m) with the L values (DD1; FINDINGS Claim 1) and
+N(m) = m²/2 + O(m^1.525) (DD3; `singer/ARGUMENT.txt`, FINDINGS Claim 4), as they stand on PR #210.
+Two fresh reviewers (mathematics; claims and labels) saw only a packet with the statements, the
+arguments and the cited statements; the Ruzsa statement in it was marked unverified (written from
+memory). Both re-derived every step and recomputed L(m) for m = 2..10 (witnesses (a, b) = (1,1),
+(1,2), (1,3), (2,3), (2,4), (2,5), (3,5), (3,6), (4,6)). No blocker for DD1 or DD3. Findings:
+
+1. *Distinct points (DD1)* [found by the earlier attempt]: the parity count needs the points
+   distinct, so that every distance lies in {1..n}. **Fixed**: FINDINGS Claim 1 now says that for
+   m ≥ 3 distinct distances force this, and for m = 2 the definition does.
+2. *Sum- vs difference-Sidon (DD3 Step 3; both reviewers)*: the cited Bose form is B*_2[2] (at most
+   2 ordered representations of each sum), which allows a + a ≡ b + b with a ≠ b; "sums distinct
+   up to order" hides that exception. The reduction to difference-Sidon was asserted ("away from
+   M/2 the two notions agree") but not proved. **Fixed**: the one-line reduction is added to
+   `ARGUMENT.txt` after Step 2 ("Sum form"): if a − b ≡ c − d, a ≠ b, (a,b) ≠ (c,d), then
+   a + d ≡ b + c, and at most 2 representations forces a = d, b = c, i.e. a − b = M/2.
+   The same reduction covers the Ruzsa remark.
+3. *Bose's M/2 step (DD3)*: it uses θ^{(q²−1)/2} = −1 (θ primitive, q odd), and "impossible" uses
+   that 2 is invertible in odd characteristic and θ ∉ F_q. **Accepted, recorded here**: these are
+   the implicit facts; the passage itself is being revised by PR #210 and is not edited here.
+4. *"has q elements" (DD3 Step 3)*: the quote gives only ≥ q. **Recorded here**: exactly q, since
+   for each s ∈ F_q, θ + s ≠ 0 and θ^i = θ + s has a unique solution i ∈ [0, q² − 1); in any
+   case Step 2 needs only ≥ q (delete points). Passage left to PR #210.
+5. *Step 4, m = 2 and the BHP range (DD3)*: the least prime ≥ 2 is 2, where M = 3 is odd; and
+   x = m + 2m^0.525 needs x − x^0.525 ≥ m and x > x_0. **Rebutted as non-blocking**: FINDINGS
+   Claim 4 already says m ≥ 3; (m + 2m^0.525)^0.525 = (1 + o(1)) m^0.525 < 2m^0.525 for large m;
+   finitely many m go into the O-constant. The `ARGUMENT.txt` Step 4 lines are in PR #210's
+   revision and are not edited here.
+6. *"excess over C(m,2) is only (m−1)/2"*: an upper bound, not a value. **Fixed** in
+   `ARGUMENT.txt`: "N(m) − C(m,2) is at most (m−1)/2".
+7. *Ruzsa remark N(p−1) ≤ C(p,2) unlabelled*: it rests on a Ruzsa statement not quoted from a
+   source. **Not a DD3 dependency** (Step 4 uses only Bose with prime q); the general remark is
+   supported only by the certificates p = 5..31 [numerical]. The line sits inside PR #210's
+   revision; a label "[conditional on an unquoted Ruzsa statement; certificates p = 5..31]" is
+   left for that PR or a follow-up.
+8. *arXiv:2510.10869 not named; search scope not shown*: **Rebutted**: a packet artefact. In the
+   repo, FINDINGS names it as Brukhim–Bruner–Raz and the scope of the #207 search is in these notes.
+
+Labels: DD1 (lower bound) and DD3 → [own argument, reviewed 2026-11-29] in LEDGER.md, these notes
+(Statement, Results of the pass), FINDINGS Claims 1, 2, 4 and `ARGUMENT.txt`. Not changed: the
+pass-1 journal entry (historical) and the inner "[own argument, unreviewed]" tags on the Bose and
+Ruzsa M/2 steps, which sit in passages PR #210 is revising; this review covers them (findings 2, 3),
+so they can become "reviewed 2026-11-29" when that PR lands.
+
+9. Rainbow restatement used an unstated padding step and did not say where the counting bound comes from (both reviewers; fix wording). Fixed in ARGUMENT.txt: padding with zero coordinates, inversion to sqrt(2n) - O(n^0.2625), and C(m,2) <= n for the upper bound. Other unlabelled lines the claims reviewer flagged (Ruzsa source, the p = 5..31 certificates, "Step 1 is standard") sit inside PR #210's passages; they are left to it or a follow-up.
+
+## Log
+
+- 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
+  3, 4 recorded, 5, 8 rebutted, 7 deferred to PR #210; DD1 and DD3 labelled reviewed 2026-11-29.

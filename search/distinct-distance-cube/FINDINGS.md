@@ -7,12 +7,14 @@ Prior work: such sets are the *rainbow sets* of Brukhim–Bruner–Raz, arXiv:25
 Theorem 5 gives rainbow sets of size (1/√2 − ε)√n in F_2^n [preprint: BBR25, Thm 5; transcribed
 from HTML v1, not checked against the PDF].
 
-## Claim 1 (parity bound) [own argument, unreviewed]
+## Claim 1 (parity bound) [own argument, reviewed 2026-11-29]
 
 Let L(m) be the least n ≥ C(m,2) such that some integers a, b ≥ 0 with a + b = m satisfy
 ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. Then N(m) ≥ L(m).
 
-*Proof.* Take m points in {0,1}^n with distinct distances. d(x,y) ≡ |x| + |y| (mod 2), where |x|
+*Proof.* Take m points in {0,1}^n with distinct distances. The points are distinct: for m ≥ 3
+because x = y would give d(x,z) = d(y,z) for a third point z, and for m = 2 by definition. So
+every distance lies in {1..n}. d(x,y) ≡ |x| + |y| (mod 2), where |x|
 is the weight. Let a, b be the numbers of points of even and odd weight. The ab cross pairs have
 distinct odd distances in {1..n}, of which there are ⌈n/2⌉; the C(a,2) + C(b,2) other pairs have
 distinct even distances in {1..n}, of which there are ⌊n/2⌋. Since the C(m,2) distances are
@@ -22,7 +24,7 @@ n ≥ L(m) (the condition is monotone in n, so "least" is well defined). ∎
 Values [numerical: computed from the definition by a one-line script, see notes]: L(m) = 1, 3, 6, 11, 15, 22, 29,
 36, 47, 55, 68, 79 for m = 2..13.
 
-## Claim 2 (exact values) N(m) = L(m) for 2 ≤ m ≤ 10 [upper bounds: Lean (m = 6..10); lower bound: own argument (Claim 1), unreviewed; L(m) values numerical]
+## Claim 2 (exact values) N(m) = L(m) for 2 ≤ m ≤ 10 [upper bounds: Lean (m = 6..10); lower bound: own argument (Claim 1), reviewed 2026-11-29; L(m) values numerical]
 
 - Upper bounds: explicit point sets attaining n = L(m).
   - m = 2..5: thermometer codes 1^a 0^{n−a} of Golomb rulers {0,1}, {0,1,3}, {0,1,4,6},
@@ -37,7 +39,7 @@ Values [numerical: computed from the definition by a one-line script, see notes]
     listed in `audit.py`) [numerical: certificate checked by an independent script].
 - Lower bounds: Claim 1.
 - So N = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [upper bounds: Lean for m = 6..10, numerical or by
-  inspection for m = 2..5; lower bound: own argument (Claim 1), unreviewed; L(m) values numerical]. Golomb lengths G = 1, 3, 6, 11, 17, 25, 34, 44, 55 [standard: optimal
+  inspection for m = 2..5; lower bound: own argument (Claim 1), reviewed 2026-11-29; L(m) values numerical]. Golomb lengths G = 1, 3, 6, 11, 17, 25, 34, 44, 55 [standard: optimal
   Golomb rulers, OEIS A003022]: the cube beats rulers from m = 6.
 
 ## Claim 3 (a perfect 9-point set) [Lean + one-line counting step]
@@ -50,7 +52,7 @@ checked by an independent script]. Perfect sets can exist only when m = k² or k
 [own argument, unreviewed: n = C(m,2) forces ab = ⌈n/2⌉ with a + b = m, i.e. (a−b)² = m when n is
 even and m − 2 when n is odd].
 
-## Claim 4 (asymptotics) N(m) = m²/2 + O(m^1.525) [own argument, unreviewed]
+## Claim 4 (asymptotics) N(m) = m²/2 + O(m^1.525) [own argument, reviewed 2026-11-29]
 
 1. *C_M ⊂ Q_{M/2} isometrically (M even; well known, proved here).* For x ∈ Z/M and k = 0..M/2−1 put
    b_k(x) = [(x − k) mod M ∈ {0, …, M/2 − 1}]. Between z − 1 and z, coordinate b_k changes iff

@@ -51,6 +51,7 @@ PASS_TIMEOUT = {"author": 2 * 3600, "reviewer": 2 * 3600, "explorer": 4 * 3600,
 DEFAULT_NEXT = {"author": 30, "reviewer": 20, "explorer": 30, "formalizer": 30,
                 "prospector": 180}  # minutes, if a pass doesn't say
 CHANGES_PRS = ("author", "explorer", "formalizer", "prospector")   # roles whose pull-request changes wake the reviewer
+MERGE_EVERY = 1200                  # seconds between starts of the merge-policy workflow
 WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
 CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
@@ -597,6 +598,34 @@ class Supervisor:
                 log(f"PR #{number} {reason}; waking the {role}")
                 self.wake[role].set()
             self.update_ready_prs()
+            self.lazy_approve()
+            self.dispatch_merge_bot()
+
+    def lazy_approve(self) -> None:
+        """On a maintainer node, approve proposals open WAIT_HOURS without objection
+        (tools/lazy_approve.py), under gh's own login."""
+        if not self.reviewer_login():
+            return
+        r = run([sys.executable, str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
+                env=child_env(dict(os.environ)))
+        for line in (r.stdout or "").splitlines():
+            log(f"lazy approval: {line}")
+        if r.returncode:
+            log(f"lazy approval: failed: {(r.stderr or '').strip()[-300:]}")
+
+    def dispatch_merge_bot(self) -> None:
+        """Start the merge-policy workflow every MERGE_EVERY seconds from a maintainer node.
+        GitHub's own schedule for it is unreliable; a second start is harmless (it is queued)."""
+        if not self.reviewer_login():
+            return
+        now = time.monotonic()
+        if now - getattr(self, "_last_merge_dispatch", -MERGE_EVERY) < MERGE_EVERY:
+            return
+        self._last_merge_dispatch = now
+        r = run(["gh", "workflow", "run", "merge-policy.yml", "--ref", "main"], cwd=REPO,
+                env=child_env(dict(os.environ)))
+        if r.returncode:
+            log(f"merge bot: could not start it: {(r.stderr or '').strip()[-200:]}")
 
     def update_ready_prs(self) -> None:
         """On a maintainer node, bring pull requests that are ready to merge but behind main up to

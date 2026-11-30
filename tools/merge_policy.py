@@ -14,8 +14,8 @@ A pull request is eligible only if all of these hold:
   - every check on its head commit has passed (and there is at least one);
   - the reviewer identity's latest review comment is for exactly its head commit and says
     "No blocking findings" (a comment from any other account never counts);
-  - it touches only low-risk paths (ALLOWED), and none that publish or change how the factory
-    works (anything else, including docs/, .claude/, tools/, .github/ and the vision);
+  - it touches only ALLOWED paths (results, notes, Lean and the site), and nothing that changes
+    how the factory works (.claude/, tools/, .github/, the vision and the other root files);
   - it adds nothing the bulk check refuses (tools/check_bulk.py limits).
 """
 from __future__ import annotations
@@ -27,7 +27,9 @@ import subprocess
 import sys
 import time
 
-ALLOWED = ("notes/", "search/", "prospects/", "halfline_lt/Proofs/", "halfline_lt/HalflineLt/")
+# docs/ publishes to the site; the owner allowed automatic publishing on 2026-11-29.
+ALLOWED = ("notes/", "search/", "prospects/", "docs/", "halfline_lt/Proofs/", "halfline_lt/HalflineLt/")
+DEPLOY_WORKFLOW = "pages.yml"      # started after merges that change the site or the Lean it cites
 ALLOWED_FILES = ("LEDGER.md", "PROBLEMS.md", "halfline_lt/Proofs.lean")
 MARKER_RE = re.compile(r"<!-- reviewer-loop sha=([0-9a-f]{7,40}) -->")
 CLEAN_RE = re.compile(r"(?i)\*\*Verdict:\s*no blocking findings")
@@ -80,6 +82,11 @@ def reasons_not(pr: dict, reviewer: str, bulk_problems: list[str]) -> list[str]:
     return out
 
 
+def needs_deploy(pr: dict) -> bool:
+    """A merge changes the site: its pages, or the Lean whose statements the popups show."""
+    return any(f["path"].startswith(("docs/", "halfline_lt/")) for f in pr.get("files") or [])
+
+
 def gh(*args: str) -> str:
     r = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
@@ -118,6 +125,7 @@ def main() -> int:
     args = ap.parse_args()
     prs = json.loads(gh("pr", "list", "--state", "open", "--limit", "100", "--json",
                         "number,title,isDraft,mergeable,headRefOid,statusCheckRollup,files,comments"))
+    deploy = False
     for pr in prs:
         try:
             settle_mergeable(pr)
@@ -134,6 +142,8 @@ def main() -> int:
             continue
         if args.apply:
             gh("pr", "merge", str(pr["number"]), "--merge", "--match-head-commit", head)
+            print(f"#{pr['number']}: merged" + (" (publishes to the site)" if needs_deploy(pr) else ""))
+            deploy = deploy or needs_deploy(pr)
             continue
         mark = TRIAL_MARK.format(sha=head)
         if any(mark in (c.get("body") or "") for c in pr.get("comments") or []):
@@ -141,7 +151,11 @@ def main() -> int:
         gh("pr", "comment", str(pr["number"]), "--body",
            f"{mark}\nMerge policy (trial): this pull request **would merge** without the owner: "
            f"checks passed, {args.reviewer} found no blocking findings on {head[:7]}, and it "
-           f"touches only low-risk paths. Trial mode: nothing was merged.")
+           f"touches only paths the policy allows. Trial mode: nothing was merged.")
+    if deploy:
+        # Merges made with the workflow's token start no other workflow, so deploy explicitly.
+        gh("workflow", "run", DEPLOY_WORKFLOW, "--ref", "main")
+        print(f"started {DEPLOY_WORKFLOW}")
     return 0
 
 

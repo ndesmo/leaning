@@ -247,6 +247,18 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, unreviewed] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
 | DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |
 
+### odd-covering: open (P16, #193)
+
+- Notes: [notes/odd-covering.md](notes/odd-covering.md)
+- Target: Erdős #7: is there a covering of ℤ with distinct odd moduli > 1? Certified lcm lower bounds; necessary divisibility conditions.
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| OC1 | Lemma A (product measure): V(L,k) < 1 ⇒ no covering of ℤ/L by distinct divisors > 1 | [own argument, unreviewed] | `search/odd-covering/lp/SUMMARY.md` |
+| OC2 | No odd distinct covering has lcm ≤ 11,486,474 (via OC1) | [numerical: certificate checked by an independent script], conditional on OC1 | `search/odd-covering/lp/` |
+| OC3 | Lemma P (coprime-split capacity); excludes all odd L ≤ 10⁶ except 675675 | [own argument, unreviewed] + [numerical: certificate checked by an independent script] | `search/odd-covering/fiber/` |
+| OC4 | Odd distinct covering ⇒ 7 \| Q or 3³·5²·11·13 \| Q (distortion method of DLLY) | [numerical: certificate checked by an independent script], with four [own argument, unreviewed] adaptations | `search/odd-covering/distortion/` |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

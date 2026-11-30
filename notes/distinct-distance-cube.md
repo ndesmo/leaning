@@ -184,9 +184,10 @@ Strategies run:
   (`check.ps1`: CLEAN, 6 theorems, standard axioms only, 21 s); imported in `Proofs.lean`, `lake build` succeeds.
 
 **Results of the pass.**
-- N(m) ≤ 15, 22, 29, 36, 47 for m = 6..10 [Lean: certificates]; with the parity bound
-  [Lean: `L_le_of_distinct`, values `L_values`; reviewed 2026-11-29], **N(m) = L(m) for 2 ≤ m ≤ 10**:
-  N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10). For m ≤ 5 the upper bounds are Golomb rulers.
+- N(m) ≤ 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [Lean: certificates; m ≤ 5 from Golomb
+  rulers]; with the parity bound [Lean: `L_le_of_distinct`, values `L_values`; reviewed 2026-11-29],
+  **N(m) = L(m) for 2 ≤ m ≤ 10** [both bounds Lean; combined on paper, the two Lean halves use
+  different encodings]: N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10).
   N(8) = 29 < G(8) = 34, N(9) = 36 < 44, N(10) = 47 < 55.
 - **A perfect set exists for m = 9** (sub-target (a)) [Lean].
 - **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, reviewed 2026-11-29].
@@ -318,9 +319,14 @@ reviewed 2026-11-29 too.
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
   3, 4 recorded, 5, 8 rebutted, 7 deferred to PR #210; DD1 and DD3 labelled reviewed 2026-11-29.
-- 2026-11-30: answered reviewer-loop on PR #224 (5 findings fixed; labels updated after #210 landed).
 - 2026-11-29: parity bound N(m) ≥ L(m) for all m formalized (issue #208): `L_le_of_distinct` in
   `halfline_lt/Proofs/DistinctDistanceParity.lean`, with `L` defined as the least n satisfying
   `ParityOK m n`; audit CLEAN, standard axioms only.
+- 2026-11-30: answered reviewer-loop on PR #224 (5 findings fixed; labels updated after #210 landed).
 - 2026-11-30: the values L = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10) proved in Lean
-  (`L_values`, kernel `decide`), answering the reviewer-loop on PR #219; DD1 is now [Lean] in full.
+  (`L_values`, kernel `decide`), answering the reviewer-loop on PR #219.
+- 2026-11-30: Golomb-ruler certificates for m = 2..5 (n = 1, 3, 6, 11) added to
+  `DistinctDistanceCube.lean` (`good_m2n1` … `good_m5n11`, `decide`), answering the reviewer-loop
+  on PR #219 (e80b37e). Both halves of DD1 are now in Lean for every m = 2..10; they use different
+  encodings (`List Bool` certificates, `Fin m → Fin n → Bool` for the bound), and the equality
+  N(m) = L(m) is assembled on paper from them.

@@ -242,7 +242,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) [Lean: `L_values`]; argument reviewed 2026-11-29 | notes, entry 1 |
+| DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds for every m = 2..10 [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`; m ≤ 5 from Golomb rulers]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) [Lean: `L_values`]; the equality is combined on paper (the two Lean halves use different encodings); argument reviewed 2026-11-29 | notes, entry 1 |
 | DD2 | A perfect set (distances exactly 1..36) for m = 9 | [Lean] | notes, entry 1 |
 | DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, reviewed 2026-11-29] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
 | DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |

@@ -26,6 +26,28 @@ is needed: constant coordinates can be added to any set).
 
 **[conjecture]** N(m) = L(m) for all m ≥ 2.
 
+### Significance (2026-11-30, #239)
+
+**Why it matters:** to people working on distinct-distance and Golomb-ruler problems, and on
+rainbow sets in F_2^n (BBR25, who give a lower bound on the largest rainbow set and pose no open
+question about its constant). We found no one outside this project asking for N(m) in the works
+searched (Literature); the question is the prospector's. The leading asymptotics N(m) ~ m²/2 are
+known (DD3, [own argument, reviewed 2026-11-29]), so an answer would add exact values: the size of
+the largest rainbow set in F_2^n for every n. It would also show whether parity is the only
+obstruction in the cube, unlike on the line, where perfect Golomb rulers stop at m = 4 [standard:
+no perfect Golomb ruler has more than 4 marks; see e.g. G. S. Bloom, S. W. Golomb, "Applications of
+numbered undirected graphs", Proc. IEEE 65 (1977) 562-570; not re-read for this note].
+
+**Significant result:** a proof of N(m) = L(m) for all m, or an m with N(m) > L(m) together with
+the second obstruction that explains it; or a construction of perfect sets for infinitely many m
+(DD4). Another exact value N(m) found by search, or one more perfect set (by the necessary
+condition above, [own argument, unreviewed], the next candidates are m = 16 and 18), is a special case. It is worth a unit only
+as a test of a conjectured general construction or obstruction.
+
+**Stop when:** the conjecture or DD4 is settled; or two consecutive units on the general question
+(an attack, or an explorer pass) end without a new idea beyond searching one more m. Then park the
+problem with the best next idea recorded on #170, and do not open more single-m searches.
+
 ## Literature
 
 - **[BBR25]** N. Brukhim, A. Bruner, O. E. Raz, "A note on the distinct distances problem over
@@ -471,6 +493,18 @@ All wording; no theorem statement or proof step changed, so no Lean re-check or 
 0 rebutted. The m = 11 additions are marked reviewed 2026-11-30 (page header, Theorem 2 labels,
 Provenance; notes entry 2; FINDINGS; LEDGER DD1).
 
+### PR #245, reviewer-loop on 88b2728 (answered 2026-11-30)
+
+1. "Nobody outside this project has asked for N(m)" overclaimed novelty: **fixed**, now "We found
+   no one outside this project asking for N(m) in the works searched (Literature)", and BBR25
+   "pose no open question about its constant". Same in the body of #170.
+2. "The asymptotics are already settled (DD3)" stronger than the evidence: **fixed**, now "The
+   leading asymptotics N(m) ~ m²/2 are known (DD3, [own argument, reviewed 2026-11-29])".
+3. Perfect Golomb rulers stopping at m = 4 had no label: **fixed**, labelled [standard] with a
+   reference (Bloom–Golomb 1977), marked as not re-read here.
+4. Candidates m = 16, 18 lean on an unreviewed condition: **fixed**, "[own argument, unreviewed]"
+   repeated there.
+
 ## Log
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
@@ -494,3 +528,6 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
   the page updated; novelty re-checked.
 - 2026-11-30: the m = 11 additions (#235) reviewed by /review; 4 findings, all wording, 4 fixed,
   0 rebutted (Review, "Review of the m = 11 additions"); m = 11 marked reviewed on the page.
+- 2026-11-30: significance fields written (#239, part of #165): Statement, "Significance", and the
+  body of #170.
+- 2026-11-30: answered reviewer-loop on PR #245 (4 findings, all wording, all fixed).

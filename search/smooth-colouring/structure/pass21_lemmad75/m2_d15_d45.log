@@ -1,0 +1,10 @@
+M2 d=15 step A: dim K = 7, dim S = 7, basis(S) in K: True -> K = S: True
+M2 d=15 a=3 b=5 s=15: #solutions = 135 (sha caba0719e5712c82); nonvanishing at a: 9, at b: 125, at BOTH: 0
+M2 d=45 step A: dim K = 21, dim S = 21, basis(S) in K: True -> K = S: True
+M2 d=45 a=9 b=5 s=15: #solutions = 11790 (sha e18fae1e0d51bd23); nonvanishing at a: 162, at b: 11385, at BOTH: 0
+M2 d=15 step A: dim K = 7, dim S = 7, basis(S) in K: True -> K = S: True
+M2 d=15 a=3 b=5 s=8: #solutions = 15 (sha 7af59a2147cdd55b); nonvanishing at a: 15, at b: 15, at BOTH: 15
+  example counterexample: (0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 2)
+M2 d=15 step A: dim K = 7, dim S = 7, basis(S) in K: True -> K = S: True
+M2 d=15 a=3 b=5 s=30: #solutions = 2153 (sha f1a78670d572e817); nonvanishing at a: 1152, at b: 2125, at BOTH: 1125
+  example counterexample: (0, 0, 3, 0, 5, 3, 0, 0, 3, 5, 0, 3, 0, 0, 8)

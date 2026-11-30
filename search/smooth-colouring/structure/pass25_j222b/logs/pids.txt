@@ -1,0 +1,1 @@
+run195.sh launched 2026-11-29 12:00 via PowerShell Start-Process (Git bash.exe PID 29556 -> bash 13112 -> bash 26880 -> cover_run.exe 35244 sweep1). Sweep 2 starts automatically after sweep 1 (new cover_run.exe PID).

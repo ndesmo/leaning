@@ -27,7 +27,14 @@ never to the user. Nothing here is peer reviewed, and every page says so.
   - Searches and experiments may use any tool: Lean, Python, solvers.
   - A computation proves nothing until its output is a certificate that is checked independently,
     ideally in Lean. Until then it is `[numerical]`, never "proved".
-  - Keep search code and exact reproduction commands under `search/<slug>/`.
+  - Keep search code and exact reproduction commands under `search/<slug>/`. Commit code,
+    reproduction commands, the certificates a claim cites, and short summaries; leave other output
+    (logs, checkpoints, bulk results) out of git, in the worktree or regenerated on demand.
+    `python tools/check_bulk.py` must pass before you push (a hook runs it for agents).
+  - Each `search/<slug>/` has a short `README.md` written for a mathematician who has never seen
+    this project: what it computes, the main results in a small table with their labels, and the
+    one command that reproduces each. Notes are working logs; this README is what anything sent
+    outside the project links to.
 - **Never overclaim.**
   - Novelty is at most "not found in the works searched".
   - Partial results are published as partial, with the gap stated exactly.
@@ -121,7 +128,7 @@ Then use the stage skills. This is a loop, not a fixed order: when an attack sta
 | `/literature` | learn what is known; quote every theorem you will cite | each cited theorem is quoted verbatim with its hypotheses, and the search scope is recorded |
 | `/attack` | derive the proof | every step is labeled and the edge-case audit is done |
 | `/lean-check` | formalize and verify | `check.ps1` reports CLEAN |
-| `/proof-page` | write the page | the page, index and README are updated |
+| `/proof-page` | write the page | the page and the site index are updated |
 | `/review` | get an independent check | every finding is fixed or rebutted in the notes |
 | `/publish-proofs` | deploy | the pages return 200 on the live site |
 

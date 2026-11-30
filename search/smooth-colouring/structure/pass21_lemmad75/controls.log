@@ -1,0 +1,12 @@
+M1 d=75 a=3 b=25 s=8: cubes 45, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 375 (sha 33a1355e96a86deb); nonvanishing at a: 375, at b: 375, at BOTH (Lemma D counterexamples): 375
+  example counterexample: (1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0)
+M2 d=75 step A: dim K = 35, dim S = 35, basis(S) in K: True -> K = S: True
+M2 d=75 a=3 b=25 s=8: #solutions = 375 (sha 33a1355e96a86deb); nonvanishing at a: 375, at b: 375, at BOTH: 375
+  example counterexample: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2)
+M1 d=15 a=3 b=5 s=30: cubes 496, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 2153 (sha f1a78670d572e817); nonvanishing at a: 1152, at b: 2125, at BOTH (Lemma D counterexamples): 1125
+  example counterexample: (5, 0, 3, 0, 0, 8, 0, 0, 3, 0, 5, 3, 0, 0, 3)
+M1 d=45 a=9 b=5 s=8: cubes 45, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 135 (sha f7824cc108e53669); nonvanishing at a: 135, at b: 135, at BOTH (Lemma D counterexamples): 135
+  example counterexample: (0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1)
+M2 d=45 step A: dim K = 21, dim S = 21, basis(S) in K: True -> K = S: True
+M2 d=45 a=9 b=5 s=8: #solutions = 135 (sha f7824cc108e53669); nonvanishing at a: 135, at b: 135, at BOTH: 135
+  example counterexample: (0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2)

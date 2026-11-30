@@ -64,6 +64,11 @@ another session: it never changes what you review or how.
   - a result whose label the PR changes carries the new label everywhere: notes, `LEDGER.md`, and
     its published page and site index entry. A page left with the old label is a FIX finding;
   - the changes are limited to what the PR says;
+  - `python tools/check_bulk.py --base origin/main` passes on the PR head (run it after the
+    checkout). A failure is a blocking finding;
+  - if the PR adds or changes files under `search/<slug>/`, that folder has a `README.md` that a
+    newcomer could follow (what it computes, the main results, how to rerun them); a missing or
+    stale one is a FIX finding;
   - files are where the rules put them, for example search code under `search/<slug>/`, never
     `tools/`. A misplaced file is a finding;
   - if the PR proves a result, its body lists the sub-issues that finish it ("Finishing a result"
@@ -76,8 +81,12 @@ another session: it never changes what you review or how.
   findings.
 - **Verify before posting.** Check each finding yourself and drop any you cannot substantiate.
 - **Out-of-scope problems become issues.** If you find a problem outside the PR's scope (in other
-  files, or a pre-existing error), file it with `gh issue create` and the label `follow-up`. Never
-  add `approved`. Mention the issue number in your comment.
+  files, or a pre-existing error), file it with `gh issue create` and the label `follow-up`, and
+  also `correction` if it only asks to make existing text accurate (`/author-loop`, "Corrections
+  need no approval"). Never add `approved`. Mention the issue number in your comment.
+- **A correction PR** (its issue is labelled `correction`) must make no new claim and may only
+  weaken, qualify or correct existing wording. A new or strengthened claim in it is a blocking
+  finding: the work needs an issue the owner approves.
 - **Re-check before posting.** Fetch the PR's state and head commit again. If it was merged, closed
   or updated meanwhile, don't post; start over next iteration.
 

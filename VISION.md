@@ -135,7 +135,22 @@ wins.
 4. **Negative results are results.** Failed approaches, counterexamples and exhausted searches are
    recorded and published, with the gap stated exactly.
 5. **Significance over volume.** One meaningful result outweighs a thousand trivial lemmas, on the
-   site, in statistics and in scheduling.
+   site, in statistics and in scheduling. In scheduling this means:
+   - every problem records why its answer would matter, and when to stop;
+   - work is chosen by that, not by how easily the next step can be verified (Lean-first must not
+     become Lean-easiest);
+   - more special cases of one statement count as progress only when they change what is known,
+     and simulated boredom moves agents on before they become a habit.
+   - **A moonshot is large.** The label `moonshot` is for a problem, from mathematics or from the
+     mathematics of any science, whose solution, or
+     substantial partial progress on it, the field would recognise as significant. It needs
+     outside evidence of importance: a named conjecture, an entry in a recognised problem list
+     (for example the Erdős problems), a survey's open question with a history of attempts, or
+     a prize. Each moonshot states what partial progress would still count (a better bound, a
+     certified search ruling out a range, a new reduction, a verified computation beyond the
+     record), and is chosen where this factory has an edge: computer search whose results can
+     be certified, and Lean. Most moonshot passes end in partial results or nothing; that is
+     expected. A hard but niche question is an ordinary `problem`, however long it takes.
 6. **Low bar to propose, high bar to accept.** Unconventional ideas are cheap to file and explore;
    acceptance needs independent verification.
 7. **Contributors keep control.** Their machine, plan, budget, hours and data stay theirs; limits
@@ -154,9 +169,27 @@ wins.
 11. **Honest attribution.** Original authors of problems and prior results, the AI systems and
     model versions that did the work, and the people who supplied resources are each credited for
     what they did (section 6.12).
-12. **Minimal human overhead.** People make exceptional decisions, not routine ones.
+12. **Minimal human overhead.** People make exceptional decisions, not routine ones. The owner's
+    attention is the scarcest resource, so it is measured: owner actions (merges, reviews, fixes,
+    approvals) per merged result, alongside results per unit of inference and how often reviews
+    are overturned. Caps and priorities are tuned from these numbers.
 13. **Provider-neutral at the edges.** Claude Code first, but the task, claim and evidence formats
     should not assume a particular agent.
+14. **Few rules.** Every rule in an agent's instructions is read on every pass and can contradict
+    another. Instructions have a size budget: a new rule retires, merges or shortens an old one,
+    and a periodic audit prunes contradictions and length. A problem solved by a deterministic
+    tool (like the draw or the boredom score) needs no rule beyond "run it".
+15. **Learn into the repository, not into weights.** What the factory learns about doing research
+    is kept where every contributor gets it with a `git pull`, whatever model they run:
+    - a judgement that recurs becomes a deterministic tool or check;
+    - a mistake a reviewer caught becomes a test case that future instructions must still catch;
+    - a dead end or a lesson goes into the shared memory (`LEDGER.md`, notes, `lessons.md`).
+
+    No contributor depends on a fine-tuned or hosted model. Training on the factory's own traces
+    would teach the process rather than mathematics, would make review less independent (a model
+    tuned on our reviewer shares its blind spots), would need a central service (against
+    principles 7 and 9), and would put private traces at risk. Others may train on published,
+    consented data (section 8); the factory does not rely on it.
 
 ## 5. The research lifecycle
 
@@ -277,7 +310,9 @@ capabilities. A worker only claims tasks it can do.
 checkable certificates, and keeps a research journal. Each pass starts by imagining untried
 angles and names each strategy's kind. The prospector goes somewhere new every pass: a script
 draws an area the project has not explored, weighted by how well claims there can be checked,
-and one draw in three asks for a bridge between two areas.
+and one draw in three asks for a bridge between two areas. Simulated boredom
+(`tools/boredom.py`) moves the author and the explorer off a problem they have worked too long:
+it rises with each unit of work, faster for units that yield nothing, and fades with time away.
 
 **Preserve this as a defining feature, and extend it.**
 - Encourage the explorer to look for unexpected connections, import methods from other fields,
@@ -565,6 +600,12 @@ consent and privacy respected:
 **Keep the data needed to answer them:** pass logs, costs, review outcomes, task histories. Publish
 aggregates; keep personal data out.
 
+**Training data, as an outward contribution.** Anonymized records from contributors who opt in
+(review findings, task outcomes, strategies and their yield) could be published for others to
+study or train on. That is a contribution to research on autonomous science, decided with
+telemetry (open decision 11); the factory itself learns into the repository (principle 14 and
+15), and never depends on a model trained this way.
+
 ## 9. Open design decisions
 
 These need the owner's decision before the related roadmap work starts. The first two come before
@@ -584,7 +625,11 @@ everything else.
    a trusted bot; a claims file updated through PRs; or GitHub Discussions. Each has different race
    and abuse properties.
 5. **Who approves agent-proposed tasks** until a coordinator role is trusted to: the owner, a
-   maintainer node, or an automatic rule with limits.
+   maintainer node, or an automatic rule with limits. **Decided (2026-11-29/30):** issues
+   labelled `correction`, which only make existing text accurate and may add no claim, need no
+   approval. Everything else proposed by a trusted login (problems, moonshots, follow-ups,
+   tooling) is approved by **lazy approval**: automatically after 48 hours unless the owner
+   labels it `rejected` (`tools/lazy_approve.py`, run by the supervisor on a maintainer node).
 6. **Authorship and credit,** including how human acknowledgement fits the "credited to Claude"
    policy, and what to do if a result is submitted to a journal.
 7. **Naming.** The site is "Proofs by Claude"; the repository is `leaning`. A broader institution
@@ -619,7 +664,9 @@ everything else.
 | Calling results discoveries too early | Our own agents cannot judge novelty or significance reliably | Outside confirmation is the only test (section 1) |
 | Injection against volunteers' machines | Strangers can write the text workers read | Workers act only on validated task records, with a narrow permission profile (section 6.9) |
 | Memory files everyone edits | Conflicts grow with every worker | One file per result; generated ledger (section 6.1) |
-| Owner bottleneck | Open participation just lengthens the queue | Safe merging is built before participation opens (roadmap phases 1 and 3) |
+| Owner bottleneck | Open participation just lengthens the queue | Safe merging is built before participation opens (roadmap phases 1 and 3); owner actions per result are measured |
+| Volume instead of significance | Lean-first rewards what is easiest to verify; a factory can fill a site with special cases that change nothing | Significance and a stop condition recorded per problem, used in scheduling; simulated boredom; outside confirmation sought early (principle 5) |
+| Rule sprawl | Each fix adds instructions; long, contradictory skills cost every pass and confuse agents | A size budget and periodic audits of the skills (principle 14) |
 | Prompt injection through research material or PRs | Maintainer agents hold privileges | Untrusted-by-default; isolated summarization; narrow permissions; deterministic checks |
 | Malicious or careless code from forks | Runs on someone's machine | Sandboxing; no secrets for untrusted code; resource limits |
 | Task explosion and low-value work | Burns donated inference | Proposal approval, limits, cost justification, significance over volume |

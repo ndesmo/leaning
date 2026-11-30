@@ -1,0 +1,7 @@
+d=15 a=3 b=5 s=15 nonvanishing at a and b: INFEASIBLE
+d=15 a=3 b=5 s=8 nonvanishing at a and b: OPTIMAL
+d=45 a=9 b=5 s=15 nonvanishing at a and b: INFEASIBLE
+d=45 a=9 b=5 s=8 nonvanishing at a and b: OPTIMAL
+d=75 a=3 b=25 s=15 nonvanishing at a and b: UNKNOWN
+d=75 a=3 b=25 s=8 nonvanishing at a and b: OPTIMAL
+(run stopped during d=225; --count part not reached)

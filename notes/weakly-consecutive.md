@@ -39,6 +39,7 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Reversal preserves WCS | [preprint: GSK24, Rule 3]; re-proved from Def. 1.1 [Lean] `WeaklyConsecutiveEnds.reversal` | Literature; Attack ideas, A6.0 (b) |
 | Class lemma: for a WCS and m ∈ [k], T_m is the residue class of σ^{-1}(m) mod m inside [k], of size ⌊k/m⌋ (direction WCS ⇒ classes of GSK24 Lemma 2.2) | [Lean] `WeaklyConsecutiveEnds.class_lemma`, `class_of_mem` | Attack ideas, A6.0 (a) |
 | Conjecture 5.2 holds for every k ≤ 16: every WCS σ of [k] (Def. 1.1 verbatim, m ∈ ℤ) has σ(1) = 1 or σ(k) = 1 (`conjecture_5_2_le_16`) | [Lean] (`halfline_lt/Proofs/WeaklyConsecutive.lean`; kernel `decide +kernel` on a pruned enumerator proved complete, no `native_decide`) | Log 2026-11-25 (Lean) |
+| Conjecture 5.2 holds for every k ≤ 29 (`conjecture_5_2_le_29`: k ≤ 16 from the kernel check, 17 ≤ k ≤ 29 from the structural theorems: prime powers, pq, 2·3², 4r, 8r; k = 30 = 2·3·5 is the first length not covered) | [Lean] (`halfline_lt/Proofs/WeaklyConsecutiveLe29.lean`, #59) | Log 2026-11-29 (Lean, #59) |
 | N(k) for k = 1..16 is 1, 2, 2, 4, 4, 4, 4, 4, 8, 16, 16, 4, 4, 2, 2, 8 (`wcs_count_le_16`: `Nat.card {σ // IsWeaklyConsecutive σ} = countTable.getD (k - 1) 0`) | [Lean] (`halfline_lt/Proofs/WeaklyConsecutiveCount.lean`: the enumerator is sound and duplicate-free, `sound_of_mem_level`, `toPerm_wc`, `nodup_level`, `card_eq_length`; kernel `decide +kernel` on its lengths, no `native_decide`) | Log 2026-11-28 (Lean, #58) |
 | N(k) for k = 17..23 is 8, 8, 8, 4, 12, 16, 16, and no WCS with 16 < k ≤ 23 violates Conjecture 5.2 | [numerical, exact enumeration, Python, not Lean] | Log 2026-11-25 |
 | σ^{-1}(1) is the unique position not in ⋃_{p ≤ k prime} T_p; so Conjecture 5.2 ⇔ for every WCS the prime classes T_p cover {2, …, k − 1} | [own argument, unreviewed] | Attack ideas, A1 |
@@ -199,6 +200,26 @@ which links the paper and lists the counts but does not discuss Conjecture 5.2.
 - Verdict: nothing on Conjecture 5.2 for any k. The page's Novelty line now says "for any k",
   that the searches were for the term "weakly consecutive" and not for particular k, and lists
   the 2026-11-28 searches separately.
+
+### Novelty re-check for the page revision adding A7.7 (2026-11-29, #125)
+
+- arXiv API `all:"weakly consecutive"`: only 2401.09497v1. Stack Exchange API
+  (`search/advanced`, q = "weakly consecutive"), MathOverflow and Math.SE: 0 items each.
+- Not re-run on 2026-11-29: web search (last 2026-11-28); OEIS, OpenAlex (last 2026-11-27); arXiv
+  author searches, zbMATH Open, Crossref (last 2026-11-25). Still not accessed: Semantic Scholar,
+  Google Scholar.
+- Verdict: nothing on Conjecture 5.2 for any k. The page's Novelty line now says "as of 29 November
+  2026" and lists the 2026-11-29 searches separately.
+
+### Novelty re-check for the page revision adding A7.8 (2026-11-29, #147)
+
+- arXiv API `all:"weakly consecutive"`: only 2401.09497v1 (published 2024-01-17). Stack Exchange
+  API (`search/advanced`, q = "weakly consecutive"), MathOverflow and Math.SE: 0 items each.
+- Not re-run: web search (last 2026-11-28); OEIS, OpenAlex (last 2026-11-27); arXiv author
+  searches, zbMATH Open, Crossref (last 2026-11-25). Still not accessed: Semantic Scholar, Google
+  Scholar.
+- Verdict: nothing on Conjecture 5.2 for any k, so nothing on k = 32r. The page lists this search
+  as a separate "Searched again on 29 November 2026 (for Theorem 13)" item.
 
 ## Attack ideas
 
@@ -1277,6 +1298,65 @@ that PR.
 1. MINOR: the Log entry "2026-11-28: page update for #123" sat after the 2026-11-29 entries and
    had no final period. Fixed: moved above the 2026-11-29 entries, period added.
 
+### 2026-11-29: page update for #125 (Theorem 12 = A7.7 added), `/review` (two fresh subagents)
+
+Mathematics (Theorem 12 and "What remains open"); claims and Lean (the diff of the page, index card
+and README). Reviewers saw only the page, the Literature section and the Lean files. No
+mathematical error; the Lean blocks match the source; the k-lists (added: 80, 160, 176, 320, …;
+open (b): 96, 189, 192, 224, …; open k ≤ 100: 36, 72, 96, 100) and the file counts were re-derived.
+Findings and responses:
+1. (claims) The page cited a 2026-11-29 search not recorded in the notes. Fixed: Literature,
+   "Novelty re-check for the page revision adding A7.7".
+2. (claims) Step 8's label did not say that Lean excludes the class of 0 mod 3 by a position
+   (207) rather than by parity. Fixed: "proved differently as in step 7 (position 207)".
+3. (claims) The Method line described Theorem 12 (ii) as divisibilities closed by `omega`, but Lean
+   also uses the window lemma. Fixed: "by divisibilities and the window lemma at a few positions".
+4. (claims, nit) Step 3 said n ∈ [k]; the Lean helpers need n ≥ 2. Fixed: n ∈ [2, k].
+5. (maths, nit) Open item (b)'s "k ≠ 8r, 16r" only matters for s = 2. Rebutted: accurate as
+   written, and the s = 2 description follows in the same item.
+6. (maths, nit) The open lists carry a Conjecture label though computed by a script. Rebutted: the
+   label states that the cases are open, and the same label already says the lists are computed
+   by a Python script; this convention predates this revision.
+7. (maths, nit) Step 2 could note that every use has m ≤ k. Rebutted: step 2 already assumes
+   m ∈ [k], and the reviewer confirmed every use (3r with b ≥ 2, 3, 9) satisfies it.
+
+### 2026-11-29: reviewer-loop on PR #160 (sha d7521de)
+
+1. BLOCKER: "What remains open" listed 96, 224 and 416 in (b) and said the open k ≤ 100 with two
+   distinct prime factors are 36, 72, 96 and 100, but #154 (merged, and merged into this branch)
+   proves every k = 32r, r an odd prime, in Lean (`WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul`).
+   Fixed: (b) now excludes k = 32r (k ≠ 8r, 16r, 32r; for s = 2, b ≥ 6), its examples are 189,
+   192, 351, 384, 448, …, a sentence names the Lean theorem (#154) and says its page entry is
+   pending (#147), and the k ≤ 100 list is 36, 72 and 100. The PR body's "Still open" paragraph
+   is updated.
+
+### 2026-11-29: reviewer-loop on PR #160 (sha 5752d7a)
+
+No blocking findings.
+
+1. FIX: the k = 32r sentence had no Lean evidence tag, and the evidence note said the lists come
+   from Theorems 4, 6, 8, 9, 11 and 12 only. Fixed: a `Lean` tag "k = 32r (#154)" is added, and
+   the note now ends "… and the Lean theorem for k = 32r".
+2. MINOR: "(#154)" and "(#147)" were bare text. Fixed: they link to PR #154 and issue #147, and
+   the theorem name links to `halfline_lt/Proofs/WeaklyConsecutive32R.lean`.
+
+### 2026-11-29: page update for #147 (Theorem 13 = A7.8 added), `/review` (two fresh subagents)
+
+Mathematics (Theorem 13 and "What remains open"); claims and Lean (Theorem 13, the summaries that
+mention it, the index card and README). Reviewers saw only the page, the Literature section and the
+Lean files. No mathematical error: every window, candidate list, membership, product and count of
+steps 4-8 was recomputed, the positions and rho values the page gives for Lean's count route match
+the `early` calls in `WeaklyConsecutive32R.lean`, and the pre.lean block matches the source.
+Findings and responses (all fix-wording, all fixed):
+1. (maths) "There is no uniform argument" asserted a negative nobody has shown. Fixed: "We have no
+   uniform argument".
+2. (maths) Corollary 7's k <= 100 coverage sentence left 48, 80 and 96 unassigned. Fixed: "48 and 80
+   are in Theorem 12, 96 is in Theorem 13, and 36, 72 and 100 remain open".
+3. (claims) Step 1's evidence line named only `cls` and `val_pos`; the nesting into T_3 uses
+   `mod_eq_of_val`, and for r = 3, T_3 = T_r enters through the last position. Fixed: both added.
+4. (claims, predates this revision) The meta description ended "for k at most 16", while the page
+   proves every k <= 29. Fixed: "for every k at most 29 (a direct check for k at most 16)".
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1415,6 +1495,7 @@ that PR.
 - 2026-11-29: reviewer loop on PR #153 (87ac05d): one FIX and four MINOR, all fixed.
 - 2026-11-29: reviewer loop on PR #153 (22b2fe7): one FIX (Lean-table row wording), fixed.
 - 2026-11-29: reviewer loop on PR #153 (fc440af): one MINOR (Log order and period), fixed.
+- 2026-11-29: page update for #125: Theorem 12 (A7.7 (i), (ii) and k = 16r, [Lean] `WeaklyConsecutive2BR`) added to docs/weakly-consecutive/index.html, with title, abstract, facts, open list (k ≤ 100 open: 36, 72, 96, 100), Lean table, index card and README; novelty re-check (arXiv, Stack Exchange); `check-pages.ps1` clean; `/review`: no mathematical error, four wording fixes, three nits rebutted (Review section). A7.8 not added (unreviewed).
 - 2026-11-29: Lean for A7.8 (#142): `halfline_lt/Proofs/WeaklyConsecutive32R.lean` proves
   `conjecture_5_2_32r` (k = 32r, r ∈ {3, 7, 13, 19, 31}) and the Corollary
   `conjecture_5_2_thirty_two_mul` (every k = 32r, r an odd prime); `check.ps1` CLEAN (10
@@ -1423,3 +1504,7 @@ that PR.
   the notes, and each count witness is replaced by the least point j of the intersection, which
   lies in T_M with j ≤ k mod M, against the window lemma (63 for 224; 39, 117, 15, 51, 9 for 416;
   171 for 608; 93, 279, 23 for 992; 27 for 96). A7.8 and its Corollary are now [Lean].
+- 2026-11-29: reviewer-loop on PR #160: open list (b) and the k ≤ 100 list now exclude k = 32r, proved in Lean in #154 (open k ≤ 100: 36, 72, 100).
+- 2026-11-29: reviewer-loop on PR #160 (5752d7a): Lean evidence tag and links for the k = 32r sentence.
+- 2026-11-29: Lean (#59): Conjecture 5.2 for every k ≤ 29, `WeaklyConsecutiveLe29.conjecture_5_2_le_29`, combining `conjecture_5_2_le_16` with `conjecture_5_2_prime_pow` (17, 19, 23, 25, 27, 29), `conjecture_5_2_mul_primes` (21, 22, 26), `conjecture_5_2_r_mul_s_pow` (18), `conjecture_5_2_four_mul` (20, 28) and `conjecture_5_2_eight_mul` (24). No larger enumeration was needed; k = 30 = 2·3·5 is the first length not covered in Lean.
+- 2026-11-29: page update for #147: Theorem 13 (A7.8, k = 96, 224, 416, 608, 992, and every k = 32r; [Lean] `WeaklyConsecutive32R.conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul`) added to docs/weakly-consecutive/index.html, with title, meta, h1, abstract, facts, open list (k = 32r now cites Theorem 13), Lean section and table, index card and README; novelty re-check (arXiv, Stack Exchange); `check-pages.ps1` clean; `/review`: no mathematical error, four wording fixes (Review section).

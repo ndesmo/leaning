@@ -1,0 +1,2 @@
+mixed H=[2, 6] p=5 |B|=6: lifts tried=3000 tiling B=488 factorizations=739 B_not_in_Hx0=739 D_tests=7390 ctrl_fail=14780 ctrl_tests=14780 t=k_tests=739 t=p_tests=739 noncollapsing_ctrl_tests=4128 noncollapsing_ctrl_fail=4128
+mixed H=[2, 6] p=5 |B|=6: lifts tried=6000 tiling B=1090 factorizations=1667 B_not_in_Hx0=1647 D_tests=16670 ctrl_fail=33340 ctrl_tests=33340 t=k_tests=1667 t=p_tests=1667 noncollapsing_ctrl_tests=9444 noncollapsing_ctrl_fail=9444

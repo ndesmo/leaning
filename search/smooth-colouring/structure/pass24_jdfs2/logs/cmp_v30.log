@@ -1,0 +1,20 @@
+SUMMARY tasks_run=140 sat=40 unsat_or_count=100 timeout=0 nodes=319 wall=0.0s
+mine: 140 task keys, jdfs: 140 task keys, common: 140, only mine: 0, only jdfs: 0, weight mismatches: 0
+mine status: {'UNSAT': 100, 'SAT': 40}
+agree 140  DISAGREE 0  undecided 0
+SUMMARY tasks_run=3710 sat=86 unsat_or_count=3624 timeout=0 nodes=2730 wall=0.1s
+mine: 3710 task keys, jdfs: 3710 task keys, common: 3710, only mine: 0, only jdfs: 0, weight mismatches: 0
+mine status: {'UNSAT': 3624, 'SAT': 86}
+agree 3710  DISAGREE 0  undecided 0
+SUMMARY tasks_run=1850 sat=54 unsat_or_count=1796 timeout=0 nodes=718 wall=0.0s
+mine: 1850 task keys, jdfs: 1850 task keys, common: 1850, only mine: 0, only jdfs: 0, weight mismatches: 0
+mine status: {'UNSAT': 1796, 'SAT': 54}
+agree 1850  DISAGREE 0  undecided 0
+SUMMARY tasks_run=2618 sat=84 unsat_or_count=2534 timeout=0 nodes=2100 wall=0.0s
+mine: 2618 task keys, jdfs: 2618 task keys, common: 2618, only mine: 0, only jdfs: 0, weight mismatches: 0
+mine status: {'UNSAT': 2534, 'SAT': 84}
+agree 2618  DISAGREE 0  undecided 0
+SUMMARY tasks_run=2516 sat=58 unsat_or_count=2458 timeout=0 nodes=807 wall=0.0s
+mine: 2516 task keys, jdfs: 2516 task keys, common: 2516, only mine: 0, only jdfs: 0, weight mismatches: 0
+mine status: {'UNSAT': 2458, 'SAT': 58}
+agree 2516  DISAGREE 0  undecided 0

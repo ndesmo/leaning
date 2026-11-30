@@ -61,6 +61,13 @@ class Settings(unittest.TestCase):
         self.assertIn("Bash(gh issue edit *approved*)", s["deny"])
         self.assertTrue(s["denyInsteadOfPrompting"])
         self.assertNotIn("defaultMode", s)   # nothing else is carried over
+        self.assertNotIn("hooks", agents.agent_settings(main))
+
+    def test_carries_main_hooks(self):
+        hooks = {"PreToolUse": [{"matcher": "Bash|PowerShell",
+                                 "hooks": [{"type": "command", "command": "python x"}]}]}
+        main = json.dumps({"permissions": {}, "hooks": hooks})
+        self.assertEqual(agents.agent_settings(main)["hooks"], hooks)
 
 
 class ChildEnv(unittest.TestCase):
@@ -70,6 +77,23 @@ class ChildEnv(unittest.TestCase):
         self.assertNotIn("CLAUDECODE", env)
         self.assertEqual(env["PATH"], "x")
         self.assertEqual(env["CLAUDE_CODE_FORCE_SESSION_PERSISTENCE"], "1")
+
+    def test_reviewer_token_only_for_reviewer(self):
+        base = {"PATH": "x", "GH_TOKEN": "owner", "GITHUB_TOKEN": "ci"}
+        for role in ("author", "explorer", "formalizer", "prospector"):
+            env = agents.child_env(base, role, "bot")
+            self.assertNotIn("GH_TOKEN", env, role)
+            self.assertNotIn("GITHUB_TOKEN", env, role)
+        self.assertEqual(agents.child_env(base, "reviewer", "bot")["GH_TOKEN"], "bot")
+        self.assertNotIn("GH_TOKEN", agents.child_env(base, "reviewer", None))
+
+    def test_reviewer_token_file(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "reviewer-token"
+            self.assertIsNone(agents.reviewer_token(p))
+            p.write_text("  ghp_example" + chr(10), encoding="utf-8")
+            self.assertEqual(agents.reviewer_token(p), "ghp_example")
 
 
 class Orphans(unittest.TestCase):
@@ -236,7 +260,7 @@ class Doctor(unittest.TestCase):
         self.assertEqual(self.run_checks(present=self.ALL - {"lake"})["lean"], "MISSING")
         which = lambda n: f"/bin/{n}"
         r = lambda cmd: types.SimpleNamespace(returncode=0, stdout="true")
-        old = dict((n, l) for l, n, _ in agents.doctor_checks(which, r, py=(3, 8), claude="c", slug="o/r"))
+        old = dict((n, l) for l, n, _ in agents.doctor_checks(which, r, py=(3, 9), claude="c", slug="o/r"))
         self.assertEqual(old["python"], "MISSING")
 
 
@@ -275,6 +299,34 @@ class Board(unittest.TestCase):
         self.assertEqual(agents.find_project(ps, "myrepo")["number"], 1)
         self.assertEqual(agents.find_project([{"number": 2, "title": "MyRepo board"}], "myrepo")["number"], 2)
         self.assertIsNone(agents.find_project(ps[1:2], "myrepo"))
+
+
+class ScheduledResume(unittest.TestCase):
+    def test_future_next_is_kept(self):
+        r = agents.scheduled_resume({"status": "ok", "next": "2026-11-25T15:30"}, NOW)
+        self.assertEqual(r, dt.datetime(2026, 11, 25, 15, 30))
+        r = agents.scheduled_resume({"status": "usage-limit", "resumes": "2026-11-25T16:00"}, NOW)
+        self.assertEqual(r, dt.datetime(2026, 11, 25, 16, 0))
+
+    def test_run_now(self):
+        for saved in ({}, {"status": "ok", "next": "2026-11-25T13:00"},          # already due
+                      {"status": "running", "next": "2026-11-25T15:30"},
+                      {"status": "failed", "next": "2026-11-25T15:30"},
+                      {"status": "budget-paused", "resumes": "2026-11-26T00:01"},
+                      {"status": "ok", "next": "garbage"}):
+            self.assertIsNone(agents.scheduled_resume(saved, NOW), saved)
+
+
+
+class ConsolePython(unittest.TestCase):
+    def test_pythonw_becomes_python(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "python.exe").write_text("", encoding="utf-8")
+            (Path(d) / "pythonw.exe").write_text("", encoding="utf-8")
+            self.assertEqual(Path(agents.console_python(str(Path(d) / "pythonw.exe"))).name, "python.exe")
+            self.assertEqual(agents.console_python(str(Path(d) / "python.exe")), str(Path(d) / "python.exe"))
+        self.assertEqual(agents.console_python("/usr/bin/python3"), "/usr/bin/python3")
 
 
 if __name__ == "__main__":

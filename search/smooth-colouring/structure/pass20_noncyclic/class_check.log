@@ -1,0 +1,8 @@
+H=[3, 3, 25]: #3-classes=4 #5-classes=2 -> predicted triples 8; pass-19 classes 2, orbit sum 8 (complete flag False)
+   class |B|=15: W(B) has 3 classes, orders [(1, 5), (3, 1), (3, 5)], is a (lambda, mu, lambda mu) triple: True
+   class |B|=15: W(B) has 3 classes, orders [(1, 25), (3, 1), (3, 25)], is a (lambda, mu, lambda mu) triple: True
+H=[9, 5, 5]: #3-classes=2 #5-classes=6 -> predicted triples 12; pass-19 classes 2, orbit sum 12 (complete flag False)
+   class |B|=15: W(B) has 3 classes, orders [(1, 5), (9, 1), (9, 5)], is a (lambda, mu, lambda mu) triple: True
+   class |B|=15: W(B) has 3 classes, orders [(1, 5), (3, 1), (3, 5)], is a (lambda, mu, lambda mu) triple: True
+H=[3, 3, 5, 5]: #3-classes=4 #5-classes=6 -> predicted triples 24; pass-19 classes 1, orbit sum 24 (complete flag False)
+   class |B|=15: W(B) has 3 classes, orders [(1, 5), (3, 1), (3, 5)], is a (lambda, mu, lambda mu) triple: True

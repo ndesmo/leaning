@@ -51,6 +51,7 @@ PASS_TIMEOUT = {"author": 2 * 3600, "reviewer": 2 * 3600, "explorer": 4 * 3600,
 DEFAULT_NEXT = {"author": 30, "reviewer": 20, "explorer": 30, "formalizer": 30,
                 "prospector": 180}  # minutes, if a pass doesn't say
 CHANGES_PRS = ("author", "explorer", "formalizer", "prospector")   # roles whose pull-request changes wake the reviewer
+MERGE_EVERY = 1200                  # seconds between starts of the merge-policy workflow
 WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
 CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
@@ -104,6 +105,16 @@ def _no_window_flag() -> int:
 
 
 NO_WINDOW = _no_window_flag()
+
+
+def console_python(exe: str = sys.executable) -> str:
+    """The Python to run helper scripts with. Under pythonw (the scheduled task) sys.executable is
+    pythonw.exe, which gets no console even with CREATE_NO_WINDOW, so every git or gh it starts
+    opens a visible window. python.exe next to it gets the hidden console, and so do its children."""
+    p = Path(exe)
+    if p.name.lower() == "pythonw.exe" and (p.parent / "python.exe").exists():
+        return str(p.parent / "python.exe")
+    return exe
 
 
 def run(cmd: list[str], cwd: Path | None = None, timeout: float | None = None,
@@ -179,10 +190,15 @@ def parse_result(stdout: str) -> dict:
 
 
 def agent_settings(main_settings_json: str) -> dict:
-    """The --settings payload: main's allow and deny rules, never waiting on a prompt."""
-    perms = json.loads(main_settings_json).get("permissions", {})
-    return {"permissions": {"allow": perms.get("allow", []), "deny": perms.get("deny", []),
-                            "denyInsteadOfPrompting": True}}
+    """The --settings payload: main's allow and deny rules, never waiting on a prompt, and main's
+    hooks (such as the bulk check on `git push`), so a branch cannot drop its own gates."""
+    settings = json.loads(main_settings_json)
+    perms = settings.get("permissions", {})
+    out = {"permissions": {"allow": perms.get("allow", []), "deny": perms.get("deny", []),
+                           "denyInsteadOfPrompting": True}}
+    if settings.get("hooks"):
+        out["hooks"] = settings["hooks"]
+    return out
 
 
 def load_records(logs: Path) -> list[dict]:
@@ -239,15 +255,48 @@ def parse_budgets(spec: str, base: dict) -> dict:
     return out
 
 
+def scheduled_resume(saved: dict, now: dt.datetime) -> dt.datetime | None:
+    """When a restarted supervisor should first run a role, from the state the last supervisor
+    saved: its next pass after a finished one, or the reset after a usage limit, if still to come.
+    None means run now: a role that was running (an orphan pass is waited for separately), failed,
+    was paused at its daily cap (re-checked against the caps this supervisor was started with), or
+    has no saved schedule."""
+    key = {"ok": "next", "pass-budget-hit": "next", "usage-limit": "resumes"}.get(saved.get("status"))
+    try:
+        when = dt.datetime.fromisoformat(saved[key]) if key and saved.get(key) else None
+    except ValueError:
+        return None
+    return when if when and when > now else None
+
+
 def is_orphan_pass(command_line: str, role: str) -> bool:
     """True if a process command line is a supervisor-started pass of this role."""
     return f"/{role}-loop [supervisor]" in (command_line or "")
 
 
-def child_env(base: dict) -> dict:
-    env = {k: v for k, v in base.items() if k not in STRIP_ENV}
+# The project's reviewer identity (a machine account) is held only on trusted maintainer nodes, in
+# a file outside every worktree. Only reviewer passes get it, as GH_TOKEN, so their verdicts are
+# posted under that account and a merge workflow can trust them; other roles never see it.
+REVIEWER_TOKEN_FILE = Path.home() / ".config" / "proofs-agents" / "reviewer-token"
+TOKEN_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN")
+
+
+def reviewer_token(path: Path = REVIEWER_TOKEN_FILE) -> str | None:
+    try:
+        token = path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    return token or None
+
+
+def child_env(base: dict, role: str = "", token: str | None = None) -> dict:
+    """A pass's environment: no parent-session markers and no GitHub token from the parent, so
+    each pass uses gh's own login; a reviewer pass gets the reviewer identity's token if given."""
+    env = {k: v for k, v in base.items() if k not in STRIP_ENV and k not in TOKEN_ENV}
     env["CLAUDE_CODE_FORCE_SESSION_PERSISTENCE"] = "1"   # keep transcripts for status/auditing
     env["AGENT_SUPERVISOR"] = "1"
+    if role == "reviewer" and token:
+        env["GH_TOKEN"] = token
     return env
 
 
@@ -279,8 +328,8 @@ def doctor_checks(which, runner, py: tuple = sys.version_info[:2], claude: str |
     def add(ok: bool, name: str, good: str, fix: str, hard: bool = True) -> None:
         out.append(("OK" if ok else "MISSING" if hard else "WARN", name, good if ok else fix))
 
-    add(tuple(py) >= (3, 9), "python", ".".join(map(str, py)),
-        f"Python {'.'.join(map(str, py))} is too old; install Python 3.9 or newer")
+    add(tuple(py) >= (3, 10), "python", ".".join(map(str, py)),
+        f"Python {'.'.join(map(str, py))} is too old; install Python 3.10 or newer")
     add(bool(which("git")), "git", "found", "install Git: https://git-scm.com/downloads")
     gh = bool(which("gh"))
     add(gh, "gh", "found", "install the GitHub CLI: https://cli.github.com")
@@ -434,7 +483,11 @@ class Supervisor:
         self.save_state(role, status="running", started=started.isoformat(timespec="seconds"))
         log(f"{role}: pass started")
         try:
-            r = run(cmd, cwd=wt, timeout=PASS_TIMEOUT[role], env=child_env(dict(os.environ)))
+            token = reviewer_token() if role == "reviewer" else None
+            if role == "reviewer" and not token:
+                log("reviewer: no reviewer identity token; reviewing under gh's own login")
+            r = run(cmd, cwd=wt, timeout=PASS_TIMEOUT[role],
+                    env=child_env(dict(os.environ), role, token))
             out, err, code = r.stdout, r.stderr, r.returncode
         except subprocess.TimeoutExpired as e:
             out, err, code = (e.stdout or ""), (e.stderr or ""), -1
@@ -483,6 +536,15 @@ class Supervisor:
 
     def worker(self, role: str) -> None:
         failures = 0
+        path = LOGS / "state.json"
+        try:
+            saved = json.loads(path.read_text(encoding="utf-8")).get(role, {}) if path.exists() else {}
+        except (OSError, ValueError):
+            saved = {}
+        resume = scheduled_resume(saved, dt.datetime.now())
+        if resume:   # a restart keeps the schedule rather than running every role at once
+            log(f"{role}: keeping its schedule; next pass {resume:%H:%M}")
+            self.wait_until(role, resume)
         while not self.stop.is_set():
             midnight = dt.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
             today = spent(load_records(LOGS), role, midnight)
@@ -545,6 +607,61 @@ class Supervisor:
                 seen.add(key)
                 log(f"PR #{number} {reason}; waking the {role}")
                 self.wake[role].set()
+            self.update_ready_prs()
+            self.lazy_approve()
+            self.dispatch_merge_bot()
+
+    def lazy_approve(self) -> None:
+        """On a maintainer node, approve proposals open WAIT_HOURS without objection
+        (tools/lazy_approve.py), under gh's own login."""
+        if not self.reviewer_login():
+            return
+        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
+                env=child_env(dict(os.environ)))
+        for line in (r.stdout or "").splitlines():
+            log(f"lazy approval: {line}")
+        if r.returncode:
+            log(f"lazy approval: failed: {(r.stderr or '').strip()[-300:]}")
+
+    def dispatch_merge_bot(self) -> None:
+        """Start the merge-policy workflow every MERGE_EVERY seconds from a maintainer node.
+        GitHub's own schedule for it is unreliable; a second start is harmless (it is queued)."""
+        if not self.reviewer_login():
+            return
+        now = time.monotonic()
+        if now - getattr(self, "_last_merge_dispatch", -MERGE_EVERY) < MERGE_EVERY:
+            return
+        self._last_merge_dispatch = now
+        r = run(["gh", "workflow", "run", "merge-policy.yml", "--ref", "main"], cwd=REPO,
+                env=child_env(dict(os.environ)))
+        if r.returncode:
+            log(f"merge bot: could not start it: {(r.stderr or '').strip()[-200:]}")
+
+    def update_ready_prs(self) -> None:
+        """On a maintainer node, bring pull requests that are ready to merge but behind main up to
+        date (tools/merge_policy.py --update-behind), so the merge bot can merge them. The update
+        is pushed under gh's own login, so CI runs on it; a workflow's token could not start CI."""
+        login = self.reviewer_login()
+        if not login:
+            return
+        r = run([console_python(), str(REPO / "tools" / "merge_policy.py"), "--reviewer", login,
+                 "--update-behind"], cwd=REPO, env=child_env(dict(os.environ)))
+        for line in (r.stdout or "").splitlines():
+            if "brought up to date" in line:
+                log(f"merge queue: {line}")
+        if r.returncode:
+            log(f"merge queue: update failed: {(r.stderr or '').strip()[-300:]}")
+
+    def reviewer_login(self) -> str | None:
+        """The reviewer identity's login, if this machine holds its token (cached)."""
+        if getattr(self, "_reviewer_login", None) is None:
+            token = reviewer_token()
+            login = ""
+            if token:
+                env = child_env(dict(os.environ), "reviewer", token)
+                login = run(["gh", "api", "user", "--jq", ".login"], cwd=REPO, env=env).stdout.strip()
+            self._reviewer_login = login
+        return self._reviewer_login or None
 
     def run_forever(self) -> None:
         if not self.dry_run:
@@ -616,6 +733,27 @@ def cmd_status(_args) -> None:
             print(f"  {s['summary']}")
     r = run(["gh", "pr", "list", "--state", "open"], cwd=REPO)
     print("open pull requests:\n" + (r.stdout.strip() or "  none"))
+    print_boredom()
+
+
+def print_boredom() -> None:
+    """Each role's boredom (tools/boredom.py), so a rut is visible before it costs a week."""
+    try:
+        import boredom
+        now = dt.datetime.now(dt.timezone.utc)
+        me = run(["gh", "api", "user", "--jq", ".login"], cwd=REPO).stdout.strip()
+        worked = [r for r in boredom.author_report(me, now) if r["units"]]
+        print(f"boredom (bored at {boredom.BORED:g}):")
+        print("  author: " + (", ".join(f"#{r['number']} {r['boredom']:.1f}"
+                                         f"{' BORED' if r['bored'] else ''}" for r in worked)
+                              or "no recent work"))
+        slugs = run(["git", "for-each-ref", "--format=%(refname:strip=4)",
+                     "refs/remotes/origin/explore/"], cwd=REPO).stdout.split()
+        for slug in slugs:
+            e = boredom.explorer_report(slug, now)
+            print(f"  explorer {slug}: {e['boredom']:.1f}{' BORED' if e['bored'] else ''}")
+    except (Exception, SystemExit) as e:   # status must never fail because of this summary
+        print(f"boredom: unavailable ({e})")
 
 
 def cmd_usage(args) -> None:

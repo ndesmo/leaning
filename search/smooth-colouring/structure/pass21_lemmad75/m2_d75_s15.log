@@ -1,0 +1,6 @@
+M2 d=75 step A: dim K = 35, dim S = 35, basis(S) in K: True -> K = S: True
+M2 d=75 a=3 b=25 s=15: #solutions = 119430 (sha 2655e926a4523d02); nonvanishing at a: 555, at b: 118750, at BOTH: 0
+
+real	4m49.945s
+user	0m0.046s
+sys	0m0.000s

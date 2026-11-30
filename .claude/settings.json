@@ -126,7 +126,26 @@
                                      "PowerShell(gh label edit*)",
                                      "PowerShell(gh label delete*)",
                                      "PowerShell(gh label clone*)",
-                                     "PowerShell(gh api *labels*)"
+                                     "PowerShell(gh api *labels*)",
+                                     "Read(~/.config/proofs-agents/**)",
+                                     "Edit(~/.config/proofs-agents/**)",
+                                     "Bash(*reviewer-token*)",
+                                     "PowerShell(*reviewer-token*)",
+                                     "Bash(*proofs-agents*)",
+                                     "PowerShell(*proofs-agents*)"
                                  ]
+                    },
+    "hooks":  {
+        "PreToolUse": [
+            {
+                "matcher": "Bash|PowerShell",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "python -c \"import subprocess,sys; src=subprocess.run(['git','show','origin/main:tools/check_bulk.py'],capture_output=True,text=True,encoding='utf-8').stdout; sys.argv=['check_bulk','--hook']; exec(compile(src or 'pass','check_bulk','exec'))\""
                     }
+                ]
+            }
+        ]
+    }
 }

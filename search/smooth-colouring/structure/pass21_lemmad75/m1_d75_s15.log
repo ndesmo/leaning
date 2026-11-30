@@ -1,0 +1,22 @@
+  progress 0/4011 cubes, 0 solutions so far
+  progress 250/4011 cubes, 10544 solutions so far
+  progress 500/4011 cubes, 17522 solutions so far
+  progress 750/4011 cubes, 33349 solutions so far
+  progress 1000/4011 cubes, 41109 solutions so far
+  progress 1250/4011 cubes, 42859 solutions so far
+  progress 1500/4011 cubes, 42859 solutions so far
+  progress 1750/4011 cubes, 42859 solutions so far
+  progress 2000/4011 cubes, 42859 solutions so far
+  progress 2250/4011 cubes, 53059 solutions so far
+  progress 2500/4011 cubes, 69409 solutions so far
+  progress 2750/4011 cubes, 81634 solutions so far
+  progress 3000/4011 cubes, 87152 solutions so far
+  progress 3250/4011 cubes, 88304 solutions so far
+  progress 3500/4011 cubes, 106157 solutions so far
+  progress 3750/4011 cubes, 111332 solutions so far
+  progress 4000/4011 cubes, 119355 solutions so far
+M1 d=75 a=3 b=25 s=15: cubes 4011, non-exhausted cubes none; #solutions of {sum=s, Phi_d|c} = 119430 (sha 2655e926a4523d02); nonvanishing at a: 555, at b: 118750, at BOTH (Lemma D counterexamples): 0
+
+real	31m3.314s
+user	0m0.015s
+sys	0m0.000s

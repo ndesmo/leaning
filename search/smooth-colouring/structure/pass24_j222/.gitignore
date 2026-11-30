@@ -1,0 +1,4 @@
+# rebuild with: rustc -O -C target-cpu=native j3dfs.rs -o j3dfs.exe
+*.exe
+*.pdb
+__pycache__/

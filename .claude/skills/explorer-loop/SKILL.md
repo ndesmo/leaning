@@ -1,6 +1,6 @@
 ---
 name: explorer-loop
-description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Stays on a problem only while it yields, parks it otherwise, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
+description: One long unattended pass of the explorer agent on a moonshot problem (an approved issue labelled `moonshot`). Imagines unconventional angles first, then runs several genuinely different strategies (at least one lateral or radical) in parallel subagents, including computer search for checkable certificates, keeps a research journal on a long-lived branch, and opens a PR only for a verified finding or a clean negative result. Stays on a problem until simulated boredom (tools/boredom.py) says to park it, and hands merged findings to the author and formalizer. Use only as the pass prompt of the explorer role in tools/agents.py.
 ---
 
 # /explorer-loop: one explorer pass
@@ -22,8 +22,8 @@ PRs, and that is expected.
 ## 1. Pick the moonshot
 
 - Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`.
-- **One at a time, while it yields.** If you hold a claim on a moonshot, keep working it. Depth is
-  earned pass by pass (step 5a), not owed.
+- **One at a time, while it holds your interest.** If you hold a claim on a moonshot, keep working
+  it until it is bored (step 5a). Depth is earned pass by pass, not owed, and wears off.
 - **Otherwise take** the highest priority, oldest unclaimed moonshot. Skip one parked less than
   7 days ago (step 5a) unless nothing else is open.
 - **One explorer per moonshot.** Never take one claimed by someone else; stale claims and claiming
@@ -31,6 +31,10 @@ PRs, and that is expected.
   and re-read to confirm you won.
 - Never add or remove `approved`, and never work on an unapproved issue.
 - If there is no approved moonshot, end the pass with `NEXT: 240`.
+- **Aim at the partial wins.** A moonshot (VISION.md principle 5) states what partial progress
+  would count and the records it would beat. If its issue lacks that, the first pass writes it
+  into the notes before attacking. A pass yields only if it moves one of those, or finds a
+  genuinely new route to one; more small cases do not count.
 
 ## 2. Load the journal
 
@@ -42,7 +46,7 @@ PRs, and that is expected.
   - re-check that the problem is still open (search for solutions after the scout's date);
   - create `notes/<slug>.md`, a `LEDGER.md` entry and `search/<slug>/`;
   - mark the problem `taken` in `PROBLEMS.md` (the claim itself is already on the issue).
-  - **A prospector's proposal** (title `Prospect: …`) had only a quick novelty search. Run
+  - **A prospector's proposal labelled `moonshot`** had only a quick novelty search. Run
     `/literature` on it before anything else. If it is known, record the source, set the probe's
     verdict to `known` in `prospects/<id>.md`, and open a PR that closes the issue.
   - If the problem has been solved, record it and open a PR that marks it rejected
@@ -83,9 +87,13 @@ Run each in its own `general-purpose` subagent, in one message.
   - an honest verdict.
 
 **Tools.** Searches may use any tool available: Python, Lean, or a solver if one is installed.
-Write search code under `search/<slug>/`. A search that runs longer than one pass must save
-checkpoints there, so the next pass can resume. Keep files under 50 MB; record larger output in the
-journal instead of committing it.
+Write search code under `search/<slug>/`. A search that runs longer than one pass saves
+checkpoints there, so the next pass can resume, but **checkpoints and bulk output stay out of git**:
+add them to `search/<slug>/.gitignore`. Commit code, reproduction commands, the certificates a
+claim cites, and a short summary of each run (what was searched, the result, how to rerun it).
+`python tools/check_bulk.py` must pass before you push; a hook blocks the push if it does not.
+A certificate too large to commit is described in the summary with its hash and how to regenerate
+it.
 
 **Don't spend a pass waiting on a search.** Start a long search so that it outlives the pass where
 the environment allows, and read its checkpoint at the next pass. Where it can't, give it a fixed
@@ -118,9 +126,12 @@ share of the pass and move on. Watching progress is not a strategy.
   A search that advanced, with nothing learned, is no.
 - Commit, and push `explore/<slug>`. Do this every pass, even when nothing worked.
 
-## 5a. Park a problem that has stopped yielding
+## 5a. Park a problem when bored
 
-If the last **three** journal entries on this problem all end `Yield: no`, park it:
+Run `python tools/boredom.py explorer --slug <slug>`. If it reports `BORED`, park the problem.
+It does after three recent entries in a row that end `Yield: no`, or when the score reaches its
+threshold (a few days' rest clears either): every pass adds to the score, productive ones less, and it fades with time away. So
+even productive work wears off, and a long run on one problem gives way to another. To park:
 - add a short stocktake to the journal: what was learned, and what remains;
 - comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
   searches: <where their output will land>.`;

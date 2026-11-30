@@ -74,6 +74,8 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   via σ(1), σ(k) being coprime divisors of k. Gap: k with two or more distinct prime factors; class-size
   counting alone (A3's plan) cannot work: the size-only relaxation admits an interior 1 (Python search, notes A6.5).
 - Lean 2026-11-25 (#47): Conjecture 5.2 for k ≤ 16 by `decide +kernel` (`conjecture_5_2_le_16`).
+- Lean 2026-11-29 (#59): Conjecture 5.2 for every k ≤ 29 (`WeaklyConsecutiveLe29.conjecture_5_2_le_29`),
+  from the k ≤ 16 kernel check and the structural theorems; k = 30 = 2·3·5 is the first length not covered.
 - Lean 2026-11-28 (#58): the counts N(k), k ≤ 16, by proving the enumerator sound and
   duplicate-free (`WeaklyConsecutiveCount.wcs_count_le_16`, `card_eq_length`).
 - Lean 2026-11-27 (#81): A6.0–A6.3 for all k (class lemma, reversal, window lemma, coprime ends,
@@ -136,7 +138,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
-| WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
+| WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; with the structural theorems every k ≤ 29, [Lean], `conjecture_5_2_le_29`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
 
 ### central-2adic: proved in Lean (P2, #22)
 
@@ -194,7 +196,57 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | MM1 (#23) | **Conjecture 1** for all n | open | notes, Statement |
 | MM2 (#87) | n = 8: no valid set for N < 248 (the scout wrote 252; the threshold is 248) | done by exhaustive search for all 8 ≤ N ≤ 247, valid sets exist at 248 [numerical, exact exhaustive search; Rust, not Lean; symmetry step own argument, reviewed 2026-11-28]; not a proof or Lean certificate | notes, N4 |
 | MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded. /attack 2026-11-28 gave a negative result. The barrier A1: (ℤ/2)^{n−1} carries a valid n-family, so arguments that only use "finite abelian group", including the anchor and other distinct-element families, stop at 2^{n−1}. The lifting lemma A2 and A2′: ℤ/2 × ℤ_{2^{n−1}−2^{⌊log₂(n−1)⌋}} carries a valid n-family of order below 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound (about ℤ_N) has no analogue for these non-cyclic groups. A1, A2, A2′ [own argument, reviewed 2026-11-28]; A2′ conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]. The gap (an input that fails for (ℤ/2)^{n−1} is needed, for example one using cyclicity such as |G[2]| ≤ 2) is stated in the notes [own argument, unreviewed] | notes, L3–L4, Attack on #88 |
-| MM4 (#23) | Use cyclicity / 2-torsion (\|G[2]\| ≤ 2) to beat 2^{n−1} | /attack 2026-11-28: additive gain only. T1 (differences in a valid family repeat only as reversed 2-torsion pairs) and T2: N ≥ 2^{n−1} + n − 1 for N odd, N ≥ 2^{n−1} + n − 2 for N even, \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| [own argument, reviewed 2026-11-28 (single /review reviewer; re-derived by reviewer-loop, PR #130)]; odd-N case also claimed in L3 (s66lem, not re-checked); [numerical, exact] check on all valid families in small groups. Above L4's claimed bound for 4 ≤ n ≤ 17 (and for odd N also n = 3, 18); below it from n = 19. No c·2^{n−1}, c > 1. Numerics (Python, not Lean): for n = 3, 4, 5 the least order with \|G[2]\| ≤ 2 is 6, 12, 28 and the least odd order is 7, 15, 31 = 2^n − 1; conjecture: odd \|G\| needs \|G\| ≥ 2^n − 1 [conjecture]. Refined gap (a dyadic distinct-values family of size c·2^{n−1} for odd groups; a substitute for even N) in the notes [own argument, unreviewed] | notes, Attack on #23 |
+| MM4 (#23) | Use cyclicity / 2-torsion (\|G[2]\| ≤ 2) to beat 2^{n−1} | /attack 2026-11-28: additive gain only. T1 (differences in a valid family repeat only as reversed 2-torsion pairs; [Lean] `MinModulusR1.ValidFamily.diff_eq`, with the Count's k ≥ n − \|G[2]\| + 1 in `MinModulusR1.card_le_card_two_mul_add`) and T2: N ≥ 2^{n−1} + n − 1 for N odd, N ≥ 2^{n−1} + n − 2 for N even, \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| [own argument, reviewed 2026-11-28 (single /review reviewer; re-derived by reviewer-loop, PR #130)]; odd-N case also claimed in L3 (s66lem, not re-checked); [numerical, exact] check on all valid families in small groups. Above L4's claimed bound for 4 ≤ n ≤ 17 (and for odd N also n = 3, 18); below it from n = 19. No c·2^{n−1}, c > 1. Numerics (Python, not Lean): for n = 3, 4, 5 the least order with \|G[2]\| ≤ 2 is 6, 12, 28 and the least odd order is 7, 15, 31 = 2^n − 1; conjecture: odd \|G\| needs \|G\| ≥ 2^n − 1 [conjecture]. Refined gap (a dyadic distinct-values family of size c·2^{n−1} for odd groups; a substitute for even N) in the notes [own argument, unreviewed] | notes, Attack on #23 |
+| MM5 (#129) | Refined gap after MM4: a dyadic family of size c·2^{n−1}, c > 1, for odd \|G\|; a substitute for even N | /attack 2026-11-29: additive gain doubled, no constant factor. R1 (reflect the doubles y_i through x_all): for n ≥ 4 and any finite abelian G, \|G\| ≥ 2^{n−1} + 2(k − 1), so N ≥ 2^{n−1} + 2n − 2 (N odd), N ≥ 2^{n−1} + 2n − 4 (N even), and Conjecture 1 for n = 4 by hand (already known) [own argument, reviewed 2026-11-29 (single /review reviewer)]; the \|G\| bound and the N odd / N even bounds [Lean] `MinModulusR1.r1_card`, `MinModulusR1.min_modulus_r1`; equality checked on all valid families in small groups, n = 4, 5 [numerical, exact; Python]. Above L4's claimed bound for 4 ≤ n ≤ 19, below from n = 20. Numerics (Python, not Lean): dyadic families containing a whole anchor set stop at 2^{n−1} + 2(n − 1) (R2, boxes, n = 4, 5, 6); the n = 5 dyadic clique number is 25 < 31 in all boxes tried (R3), so the clique method probably cannot reach the odd-order conjecture. Remaining gap (odd: an input beyond F − F ⊆ S ∪ {0}, e.g. the least index of an odd-index sublattice of L missing D; even: control of Σ d_i g_i = N/2) in the notes [own argument, unreviewed] | notes, Attack on #129 |
+| MM6 (#171) | Gap after R1: c·2^{n−1}, c > 1, for odd \|G\| (or \|G\| ≥ 2^n − 1); control of Σ d_i g_i = N/2 for even N | /attack 2026-11-29: no general bound; sharper gap. New input U1: Cauchy–Schwarz over the cosets of K = ker φ, using that K is a lattice, so K ∩ supp R_f is a symmetric set whose differences avoid S (odd) or D plus a 2-torsion condition (\|G[2]\| ≤ 2) [own argument, reviewed 2026-11-30]; the coset bound and the constraints on K [Lean: `collision_bound`, `kernel_disjoint_S`, `kernel_disjoint_D`, `kernel_two_torsion`], the step to max-weight W on paper. On T_n = L ∩ {−1,0,1}^n with weights λ^{nz} it gives odd \|G\| ≥ 28 (n = 5; clique method 25) and ≥ 54 (n = 6; R1 42), and 23, 44 for \|G[2]\| ≤ 2 (R1 22, 40) [numerical; solver optimum except n = 6 odd, where CP-SAT gave a proven upper bound at a 400 s limit, not an optimum; CP-SAT/networkx, not an independently checked certificate; script not committed]. These are c ≈ 1.7 (odd) and 1.4 (even) for n = 5, 6 only, where the minima are known (except n = 6 with \|G[2]\| ≤ 2: non-cyclic orders 50, 54 not searched). Odd-order conjecture checked by exhaustive search for all odd-order groups for n ≤ 7 (n ≤ 5 by T4) and for cyclic groups at n = 8 (least odd order 63, 127; cyclic 255) [numerical, exact exhaustive search; cyclic: search.rs (Rust), run output not committed; non-cyclic: uncommitted DFS script; not Lean]. Failed: chromatic number of the S-graph (χ = 23 on T_5, below U1); Blichfeldt volume (< 2^{n−1}); even {1,2}-dyadic families (fibres ≤ 2, capped by the clique number 24 < 28 at n = 5). Remaining gap: an analytic bound on U1's max-weight W for general n [own argument, unreviewed] | notes, Attack on #171 |
+
+### sumfree-periodic: open (P4, #24)
+
+- Notes: [notes/sumfree-periodic.md](notes/sumfree-periodic.md)
+- Target: van Berkel–Bosma Conjecture 4 (arXiv:2609.16843 **v2**, 11 Nov 2026; not in v1): for
+  d ≥ 3, S_{1,d−1,2d−1} is ultimately periodic, and except for d = 3, 5 has preperiod length d + 3
+  and period length d modulo 8d − 1. [conjecture]
+- Literature + setup 2026-11-29: no proof or disproof found in the works searched (notes, Search
+  scope). Closest proved results: Theorems 17, 19, 20, 24 of the paper (block induction), and its
+  Lemma 7, which certifies ultimate periodicity of a fixed sequence by a finite computation.
+- Numerics (Python, not Lean, `search/sumfree-periodic/`): the generator reproduces all 84 rows of
+  the paper's Table 1. **The conjecture as stated fails numerically (Lemma 7 certificate)**: for 6 ≤ d ≤ 400 the modulus is
+  8d − 3, not 8d − 1, and d = 4 is a further exception. Most likely a misprint.
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (SP4) | notes, N2–N3, Proof of Conjecture 4′ |
+| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | proved for all d ≥ 6 [own argument, reviewed 2026-11-29] (/attack 2026-11-29, #174); the description of S (S = Σ) [Lean] `SumfreePeriodic.greedySet_eq_sig` (#182), (k, p, m) not in Lean; also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Proof of Conjecture 4′, N3 |
+| SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2 |
+| SP4 (#174) | Proof of SP2 for all d ≥ 6 (residue bound for survival, one-summand covers for exclusion; planned as block induction) | done 2026-11-29 [own argument, reviewed 2026-11-29]. Survival: every 3-sum of the conjectured set has residue sum in [3d − 2, 10d − 6], so it is never ≡ [2d − 2, 3d − 3] mod 8d − 3. Exclusion: one summand in the surviving interval of the same block plus a pair from the first block; d ≥ 6 is used only in the first block. Consequence: Conjecture 4 as stated (8d − 1) is false for every d ≥ 6 [own argument, reviewed 2026-11-29]. Lean: S = Σ done (#182). Next: page in PR (#183, docs/sumfree-periodic/) | notes, Proof of Conjecture 4′ |
+
+### smooth-colouring: open (P11, #31, moonshot)
+
+- Notes: [notes/smooth-colouring.md](notes/smooth-colouring.md) (exploration journal); search code
+  in [search/smooth-colouring/](search/smooth-colouring/README.md).
+- Target: does an n-satisfactory colouring exist for n = 195 (Caicedo–Chartier–Pach, EJC 28 (2021)
+  P1.34)? The first open case is still open as of 2026-11-25. Wang–Wang, arXiv:2609.15081, settle
+  n = 205 (no colouring) and state that 195 is open.
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| SC1 (#31) | Existence of a 195-satisfactory colouring | open | notes |
+| SC2 | No multiplicative colouring for n = 195 (known; our exhaustive search agrees) | numerical | search/…/multiplicative |
+| SC3 | Early search (pass 1–2): no periodic colouring in kper's index-p class for n = 195, p ∈ {3, 5, 13} (kper and gtile agree for p = 3). Superseded by SC5, which covers these cases with two program families for every p | numerical, superseded by SC5 | search/…/periodic |
+| SC4 | Early existence search: periodic tilings with |G| = 585, |B| = 3 (m_π = 3). Stopped at 310/776 classes NONE, 4 TIMEOUT; superseded by SC5, which excludes m_π = 3 (via (b_1^3) and Theorem 1) | superseded by SC5 | search/…/general |
+| SC5 (#31, PR #141) | Finite levels: every periodic tiling T_195 ⊕ L = Z^44 with [Z^44 : Per(L)] = 195·m has m_π ∉ {1, 3, 9, 27, 81, 5, 25, 125, 13}, π = {3, 5, 13}. Does not settle whether 195 is satisfactory | [numerical: two independent program families], conditional on the reduction [own argument, refereed in passes 6, 12 and 19; not Lean-checked] | search/smooth-colouring/FINITE_LEVEL.md |
+
+### distinct-distance-cube: open (P15, #170)
+
+- Notes: [notes/distinct-distance-cube.md](notes/distinct-distance-cube.md)
+- Target: N(m) = least n with m points of {0,1}^n at pairwise distinct Hamming distances; [conjecture] N(m) = L(m), the parity bound. Object studied as "rainbow sets" in [preprint: BBR25, arXiv:2510.10869, Thm 5].
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds for every m = 2..10 [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`; m ≤ 5 from Golomb rulers]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) [Lean: `L_values`]; the equality is combined on paper (the two Lean halves use different encodings); argument reviewed 2026-11-29 | notes, entry 1 |
+| DD2 | A perfect set (distances exactly 1..36) for m = 9 | [Lean] | notes, entry 1 |
+| DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, reviewed 2026-11-29] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
+| DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |
 
 ## Approaches that failed
 
@@ -228,5 +280,10 @@ Don't repeat these without a new ingredient.
   +O(n) (notes T2). Higher multiples 3(g_j − g_i), the doubled anchor set 2X, and the dyadic safe set
   2^a D for even N (where 2D is not collision-free) all fail (notes, Attack on #23). Open lead: a
   dyadic family of size c·2^{n−1} for odd groups (notes T3).
+- **min-modulus MM5: extending the anchor set, products, anchor-step recursion (#129).** Reflecting the doubles
+  through x_all doubles T2's additive term (notes R1), but a dyadic family containing a whole anchor set
+  stops at 2^{n−1} + 2(n − 1) (R2, numerical, boxes). Products on disjoint coordinates, the recursion
+  F ∪ (F + e_j − e_n) and sign-split star sets all fail (notes, Attack on #129). For n = 5 the dyadic clique
+  number is 25 < 31 in every box tried (R3), so a new input beyond F − F ⊆ S ∪ {0} is likely needed.
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test
   claims, not as a proof strategy.

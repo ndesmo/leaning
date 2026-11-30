@@ -1,0 +1,32 @@
+name: Merge policy
+
+# Every 20 minutes, decide for each open pull request whether it can merge without the owner
+# (tools/merge_policy.py, roadmap 1.4), and merge the eligible ones; then redeploy the site if needed.
+# It runs main's code only and never checks out or runs a pull request's code.
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: merge-policy
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge eligible pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/merge_policy.py --reviewer leaning-reviewer --apply

@@ -1,0 +1,18 @@
+N<=2: 0 factorizations checked
+N<=3: 0 factorizations checked
+N<=4: 4 factorizations checked
+N<=5: 4 factorizations checked
+N<=6: 16 factorizations checked
+N<=7: 16 factorizations checked
+N<=8: 48 factorizations checked
+N<=9: 66 factorizations checked
+N<=10: 106 factorizations checked
+N<=11: 106 factorizations checked
+N<=12: 298 factorizations checked
+N<=13: 298 factorizations checked
+N<=14: 438 factorizations checked
+N<=15: 648 factorizations checked
+N<=16: 1224 factorizations checked
+explicit pairs OK; Lemma M holds on all 1224 factorizations + 4 explicit pairs
+negative control (u=2 in Z4) fails as expected
+exit 0

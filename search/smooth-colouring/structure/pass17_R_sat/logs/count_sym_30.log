@@ -1,0 +1,16 @@
+n=30 (p,q,r)=(2,3,5) alllarge=True onlyC=False onlyD=False split=2 tasks=1190 todo=1190
+WEIGHTED TOTAL COUNT (this run's tasks) = 329088
+n=30 (p,q,r)=(2,3,5) alllarge=True onlyC=True onlyD=False split=2 tasks=1190 todo=1190
+WEIGHTED TOTAL COUNT (this run's tasks) = 256896
+n=30 (p,q,r)=(2,3,5) alllarge=True onlyC=False onlyD=True split=2 tasks=1190 todo=1190
+WEIGHTED TOTAL COUNT (this run's tasks) = 222720
+n=30 (p,q,r)=(2,3,5) alllarge=True onlyC=True onlyD=True split=2 tasks=1190 todo=1190
+WEIGHTED TOTAL COUNT (this run's tasks) = 151296
+n=30 (p,q,r)=(3,5,2) alllarge=True onlyC=False onlyD=False split=2 tasks=2516 todo=2516
+WEIGHTED TOTAL COUNT (this run's tasks) = 196608
+n=30 (p,q,r)=(3,5,2) alllarge=True onlyC=True onlyD=False split=2 tasks=2516 todo=2516
+WEIGHTED TOTAL COUNT (this run's tasks) = 181248
+n=30 (p,q,r)=(3,5,2) alllarge=True onlyC=False onlyD=True split=2 tasks=2516 todo=2516
+WEIGHTED TOTAL COUNT (this run's tasks) = 120576
+n=30 (p,q,r)=(3,5,2) alllarge=True onlyC=True onlyD=True split=2 tasks=2516 todo=2516
+WEIGHTED TOTAL COUNT (this run's tasks) = 105216

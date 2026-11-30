@@ -1,0 +1,3 @@
+CP-SAT seeded runs (were run9.log / run10.log; outcome lines verbatim):
+m 9 seed n 40 L 36 UNKNOWN best 2415446206080 bound 36.0
+m 10 seed n 55 L 47 UNKNOWN best 40729174877441 bound 47.0

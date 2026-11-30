@@ -80,7 +80,7 @@ That is the whole iteration. Go to step 5.
 
 ## 3. Otherwise, start one unit of new work
 
-- **If 2 or more of your PRs are open, do nothing.** The user merges at their own pace. Go to
+- **If 4 or more of your PRs are open, do nothing.** The user merges at their own pace. Go to
   step 5.
 - **Pick the target from the issue queue.** List
   `gh issue list --state open --label approved --json number,title,labels`. Add the open
@@ -96,8 +96,30 @@ That is the whole iteration. Go to step 5.
   3. a new problem.
 
   Within each group, take the oldest first.
-  Only issues the owner labelled `approved` are eligible. You never add or remove `approved`, and
-  you never work on an unapproved issue.
+- **Boredom.** One problem must not take all the work while other approved problems wait. Run
+  `python tools/boredom.py author --worker <me>`. It scores how tired you are of each approved
+  problem from your own recent PRs (each unit adds to it, a unit that yielded nothing adds more,
+  and it fades with time away). A problem is `BORED` when the score reaches the threshold, or when
+  your last three PRs on it yielded nothing; a few days' rest clears either. Within a priority:
+  1. group 1 units (finishing a proved result) come first, bored or not;
+  2. then group 2 and 3 units of problems that are not `BORED`, in the order above;
+  3. then `BORED` problems, least bored first.
+
+  When you pass over a bored problem, say so in the PR body. Never argue with the score: it is
+  there because a model cannot see its own rut.
+- **Attack units must yield.** An open-ended attack unit (one whose target is "more cases" rather
+  than one stated gap) gets another PR only while it yields. If your last two PRs on it proved
+  nothing new, stop: comment on the issue with what was learned and the best next idea, close it as
+  not planned, and take another target. A later unit may reopen the line with a new idea.
+  Only issues the owner labelled `approved` are eligible, and `correction` issues (below). You
+  never add or remove `approved`, and you never work on any other unapproved issue.
+- **Corrections need no approval** (owner's decision, VISION.md open decision 5). An issue
+  labelled `correction` asks only to make existing text of a merged result accurate: a stale
+  label, a wrong or outdated sentence on a page, a missing or wrong citation, notes that
+  contradict each other. It is eligible without `approved`. Its PR may make no new claim and
+  may only weaken, qualify or correct wording; anything more is a new issue for the owner.
+  A correction is a finishing unit (group 1). File one yourself when you find such an error
+  outside your current unit: labels `follow-up` and `correction`.
 - **Claim it** as "Claims" says, and re-read to make sure you won. If you lost, pick the next one.
 - **One unit only.** An issue may need several PRs. Each PR does one small, checkable unit: a
   citation to verify, one Lean lemma, one literature pass, one attack on a precisely stated gap.
@@ -156,6 +178,8 @@ That is the whole iteration. Go to step 5.
   - what is still open;
   - `/review` status;
   - the sub-issues filed to finish the result, if it proves one;
+  - a line `Yield: yes` if this unit proved or found something new (a new case, a correction, a
+    citation checked), otherwise `Yield: no`. `tools/boredom.py` reads it;
   - "Merging publishes to the live site" if `docs/` changed.
 - Add a dated line to the notes' Log.
 - **Notify the reviewer.** After opening a PR, or pushing to one in step 2, find the reviewer

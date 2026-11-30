@@ -74,7 +74,7 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | R2: in boxes (n = 4, 5, B = 4; n = 6, B = 3) the points compatible with a whole anchor set are exactly Y ∪ Z, so dyadic families containing it stop at 2^{n−1} + 2(n − 1) | [numerical, exact within each box; Python] | Attack on #129 |
 | R3: largest dyadic family for n = 5 is 25 in boxes B = 4, 5, 6, 8 (scales up to 16) | [numerical, exact within each box; Python] | Attack on #129 |
 | No c·2^{n−1} (c > 1) bound found for odd \|G\| or even N (negative result); gap after #129 as stated | [own argument, unreviewed] | Attack on #129 |
-| U1: for a valid family, \|G\| ≥ (Σf)²/(R_f(0) + M), M a max-weight symmetric W (W − W missing S for odd \|G\|; missing D plus a 2-torsion condition for \|G[2]\| ≤ 2) | [own argument, reviewed 2026-11-30] | Attack on #171 |
+| U1: for a valid family, \|G\| ≥ (Σf)²/(R_f(0) + M), M a max-weight symmetric W (W − W missing S for odd \|G\|; missing D plus a 2-torsion condition for \|G[2]\| ≤ 2) | [own argument, reviewed 2026-11-30]; the coset bound \|G\| Σ_{w∈K} R_f(w) ≥ (Σf)² and the constraints on K [Lean: `collision_bound`, `kernel_disjoint_S`, `kernel_disjoint_D`, `kernel_two_torsion`]; the step to max-weight W is on paper | Attack on #171 |
 | U2: U1 on T_n gives odd \|G\| ≥ 28 (n = 5), ≥ 54 (n = 6); \|G\| ≥ 23, ≥ 44 (n = 5, 6) for \|G[2]\| ≤ 2 | [numerical; solver optimum except n = 6 odd (CP-SAT proven upper bound at 400 s, not optimal); CP-SAT/networkx, not an independently checked certificate; script not committed] | Attack on #171 |
 | U3: odd-order conjecture holds for n ≤ 7 (all odd-order groups; n ≤ 5 by T4) and for cyclic groups at n = 8 | [numerical, exact exhaustive search; cyclic: search.rs (Rust), output not committed; non-cyclic: uncommitted DFS script; not Lean]; small orders excluded by R1 [Lean] with k = n [own argument, reviewed 2026-11-28] | Attack on #171 |
 | No c·2^{n−1} (c > 1) bound for all n (negative result); gap after #171 as stated | [own argument, unreviewed] | Attack on #171 |
@@ -566,7 +566,9 @@ once W meets the constraints. Odd |G|: for d ∈ D and a ≥ 0, φ(2^a d) = 2^a 
 φ(d) ≠ 0 (validity) and doubling is injective on G. So K ∩ S = ∅. |G[2]| ≤ 2: K ∩ D = ∅ by
 validity. If 2d, 2d′ ∈ K with d, d′ ∈ D, then φ(d), φ(d′) are nonzero elements of G[2], so both equal
 the unique t ≠ 0 there. Hence φ(d − d′) = 0 and φ(d + d′) = 2t = 0. So d ∓ d′ ∈ K ∖ {0} (for d ≠ ±d′)
-lies outside D. ∎ [own argument, reviewed 2026-11-30]
+lies outside D. ∎ [own argument, reviewed 2026-11-30]; the coset bound and the constraints on K are
+[Lean: `MinModulusU1.collision_bound`, `kernel_disjoint_S`, `kernel_disjoint_D`, `kernel_two_torsion`],
+the choice of W and the bound by M are on paper
 The maximum M exists: the constraints pass to subsets and the weight of W depends only on
 W ∩ supp R_f, so one may take W ⊆ {0} ∪ supp R_f, a finite set (supp R_f ⊆ supp f − supp f).
 For odd |G| and f = 1_F with F − F ⊆ S ∪ {0} (a T3 family), supp R_f ⊆ S ∪ {0}, so every admissible
@@ -861,3 +863,4 @@ W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. 
 - **2026-11-29.** Formalizer (#172): `halfline_lt/Proofs/MinModulusR1.lean` proves T1 (difference lemma, and the Count's bound k ≥ n − |G[2]| + 1), R1 (|G| ≥ 2^{n−1} + 2(k − 1) for n ≥ 4, any finite abelian G) and R1's cyclic corollary (`min_modulus_r1`, with the Statement's definition of valid). R1's rows are labelled [Lean].
 - **2026-11-29.** /attack on #171 (gap after R1), branch `agent/ndesmo/min-modulus-gap-r1`. New input U1 (Cauchy–Schwarz over the cosets of the kernel lattice; unreviewed). It beats the dyadic-clique cap: odd |G| ≥ 28 (n = 5) and ≥ 54 (n = 6), and 23, 44 for |G[2]| ≤ 2 (U2, solver numerics). Odd-order conjecture checked for all odd groups for n ≤ 7 and for cyclic groups at n = 8 (U3). No general c·2^{n−1}. Gap restated as an analytic bound on U1's max-weight W.
 - **2026-11-30.** /review of Attack on #171 (two reviewers): no mathematical error in U1; 11 findings (labels for uncommitted scripts and the n = 6 solver bound, U3's range and attribution, the unsearched n = 6 non-cyclic groups with |G[2]| = 2), 10 fixed, 1 rebutted. U1 promoted to reviewed.
+- **2026-11-30.** Formalizer (#229): `halfline_lt/Proofs/MinModulusU1.lean` proves U1's coset Cauchy–Schwarz bound (Σ f)² ≤ |G| Σ_{w∈K} R_f(w) for f ≥ 0 finitely supported on L (`collision_bound`), K ∩ S = ∅ for odd |G| (`kernel_disjoint_S`), K ∩ D = ∅ (`kernel_disjoint_D`), and d ± d′ ∈ K for d, d′ ∈ D with 2d, 2d′ ∈ K when |G[2]| ≤ 2 (`kernel_two_torsion`). The passage to the max-weight W stays on paper. U1's row is labelled accordingly.

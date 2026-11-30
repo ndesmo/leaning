@@ -37,5 +37,30 @@ class Due(unittest.TestCase):
         self.assertFalse(la.due(issue(), NOW, TRUSTED, True))
 
 
+
+class RelayLabels(unittest.TestCase):
+    def filed(self, body, author="leaning-reviewer", labels=()):
+        return {"author": {"login": author}, "body": body, "labels": [{"name": l} for l in labels]}
+
+    def test_relays_requested_labels(self):
+        body = "Text.\n<!-- labels: follow-up, correction -->\n"
+        self.assertEqual(la.relay_labels(self.filed(body), "leaning-reviewer"),
+                         ["correction", "follow-up"])
+
+    def test_never_approved_moonshot_or_priority(self):
+        body = "<!-- labels: approved, moonshot, priority:high, correction -->"
+        self.assertEqual(la.relay_labels(self.filed(body), "Leaning-Reviewer"), ["correction"])
+
+    def test_only_the_reviewer_account(self):
+        body = "<!-- labels: correction -->"
+        self.assertEqual(la.relay_labels(self.filed(body, author="stranger"), "leaning-reviewer"), [])
+        self.assertEqual(la.relay_labels(self.filed(body), ""), [])
+
+    def test_skips_labels_already_there(self):
+        body = "<!-- labels: follow-up, correction -->"
+        self.assertEqual(la.relay_labels(self.filed(body, labels=("follow-up",)), "leaning-reviewer"),
+                         ["correction"])
+        self.assertEqual(la.relay_labels(self.filed("no marker"), "leaning-reviewer"), [])
+
 if __name__ == "__main__":
     unittest.main()

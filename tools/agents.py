@@ -612,11 +612,12 @@ class Supervisor:
             self.dispatch_merge_bot()
 
     def lazy_approve(self) -> None:
-        """On a maintainer node, approve proposals open WAIT_HOURS without objection
-        (tools/lazy_approve.py), under gh's own login."""
+        """On a maintainer node, approve proposals open WAIT_HOURS without objection, and add the
+        labels the reviewer's issues ask for (tools/lazy_approve.py), under gh's own login."""
         if not self.reviewer_login():
             return
-        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
+        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py"),
+                 "--reviewer", self.reviewer_login()], cwd=REPO,
                 env=child_env(dict(os.environ)))
         for line in (r.stdout or "").splitlines():
             log(f"lazy approval: {line}")

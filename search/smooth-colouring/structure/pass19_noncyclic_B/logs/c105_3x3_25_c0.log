@@ -1,8 +1,0 @@
-M=(3, 3, 25, 7) n=105 cls=0 |Z|=11 |W|=3 tasks=18
-task 0 fix2=((0, 0, 0), 0) -> UNSAT 5.8s
-task 1 fix2=((0, 0, 1), 0) -> UNKNOWN 124.8s
-task 2 fix2=((0, 0, 5), 0) -> UNSAT 4.0s
-task 3 fix2=((0, 1, 0), 0) -> UNSAT 4.5s
-task 4 fix2=((0, 1, 1), 0) -> UNKNOWN 123.6s
-M=(3, 3, 25, 7) n=105 cls=0 |Z|=11 |W|=3 tasks=18
-task 9 fix2=((0, 0, 0), 1) -> UNKNOWN 304.3s

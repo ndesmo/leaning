@@ -1,2 +1,0 @@
-built n=105 m=(27, 25, 7) B=(9, 5, 1) vars=33900 clauses=1061770 large=12 elems=93 in 1.7s; 467 tasks to do
-task 38 0,0,1 0,5,0 UNKNOWN time 410.64 conflicts_le 40000

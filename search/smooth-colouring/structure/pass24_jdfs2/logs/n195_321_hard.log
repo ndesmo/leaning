@@ -1,4 +1,0 @@
-n=195 G=Z27xZ25xZ13 |G|=8775 branched primes=25 large=19 tasks=29415 weight sum=77000625 |G|^2=77000625 OK
---keys: 300 tasks selected (of 300 keys)
-pending tasks: 0 (skipped 300 done)
-SUMMARY tasks_run=0 sat=0 unsat_or_count=0 timeout=0 nodes=0 wall=0.0s

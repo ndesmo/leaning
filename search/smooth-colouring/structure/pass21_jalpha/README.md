@@ -92,7 +92,7 @@ completed witness.
 
 **Counts against an independent brute force** [numerical: brute_j.py vs jsat.py `--alllarge
 --count --split 0`]. These are two-prime cases (r = 1), counting all prime assignments. Logs:
-`logs/brute_vs_jsat_tiny.log` and `logs/brute_vs_jsat_small2.log`.
+`logs/brute_vs_jsat_tiny.log` (in `outputs.tar.gz`) and `logs/brute_vs_jsat_small2.log` (in `outputs.tar.gz`).
 
 | n | α | brute | jsat |
 |---|---|---|---|
@@ -123,7 +123,7 @@ compared.
 
 - Caveat: by monotonicity, (J_α) ⇐ (J_β) for β ≤ α. So a control witness may be a lift of a
   lower-level solution. I did not test whether any of them is "genuine".
-- With split 1 at n = 105, (2,3,1) did not finish task 1 within 600 s (`logs/ctl_c105_231.log`).
+- With split 1 at n = 105, (2,3,1) did not finish task 1 within 600 s (`logs/ctl_c105_231.log` (in `outputs.tar.gz`)).
   Split 2 with a 60 s per-task limit found a witness in 146 s.
 
 **Checker negative control.** Two corrupted copies of a valid witness are both rejected by
@@ -141,7 +141,7 @@ known NONE (FINITE_LEVEL §2.2 step 5).
 
 Final status after pass 21 (about 23 min wall-clock per α, 1 process each). Full output is in
 `logs/n195_summary_pass21.txt`. Run logs: `logs/n195_<α>_run1.log` and
-`logs/n195_321_probe.log` (an earlier 1-process probe without a time limit).
+`logs/n195_321_probe.log` (in `outputs.tar.gz`) (an earlier 1-process probe without a time limit).
 
 | α | tasks | done (all UNSAT) | timed out (to retry) | complete ψ(2) groups |
 |---|---|---|---|---|

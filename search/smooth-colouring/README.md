@@ -44,7 +44,7 @@ whenever (−A) ⊕ B = G, and the checker tests that directly.
     (TIMEOUT).
   - `check_general.py n dims B "<solution line>"` is the independent checker; use the `Bused=`
     printed on the solution line.
-  - Results: `general/out/m3_{cyc,nc}_*.txt`, one line per B class. `out/old_unsound_sym/` is a
+  - Results: `general/out/m3_{cyc,nc}_*.txt`, one line per B class. `out/old_unsound_sym/` (in `general/out/old_unsound_sym.tar.gz`) is a
     superseded run with a symmetry bug; do not use it.
 - `general/gtile5.rs` (pass 2): an exact search for |B| = 3 after reducing to B ⊂ the 3-Sylow
   subgroup. Run it with `run5.sh <Hdims> <B> <threads> <limit>`. `st1.rs` is a fibre-only test.

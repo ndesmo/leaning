@@ -47,10 +47,10 @@ General / restricted downset classes, every g exhaustively for each sampled T
 
 Commands: `python ds_highdim.py p m k trials seed`, `python ds_convex.py …`,
 `python ds_threshold.py …`, `python ds_shifted.py …` (arguments as in the table; seeds in
-`out/shifted_more.txt` and the journal). The shifted runs include p | m cases (m = 4, 6, 8, 3),
+`out/shifted_more.txt` (in `pass9_lemmaS/outputs.tar.gz`) and the journal). The shifted runs include p | m cases (m = 4, 6, 8, 3),
 where the bound v_p(m) was also never exceeded.
 
-**T_n exhaustive** (`lemS.py exh n p`, sweep output `out/exh_Tn_sweep.txt`): every g with all
+**T_n exhaustive** (`lemS.py exh n p`, sweep output `out/exh_Tn_sweep.txt` (in `pass9_lemmaS/outputs.tar.gz`)): every g with all
 fibres of size p on T_n (g(2) restricted to divisors of m — unit symmetry, which preserves M),
 for **every n ≤ 42 and every prime p | n with p < n** (n = 44 was not finished): 0 violations. Largest: n = 42, p = 2:
 371 699 maps g, all with Γ_2 = 0; n = 40, p = 2 (m = 20): 185 360 maps, max level 2 = v_2(20).
@@ -67,7 +67,7 @@ the 25 primes q ≤ 97 matter; the 19 primes 101…193 occur in exactly one numb
 - **Targeted search** (`python lemS_target.py rand 195 p 40 seed 100000`): every violation has a
   nonzero block-constant h: Z^k → F_p (Lemma E, §3), so this DFS assigns (h(q), g(q)) jointly
   and requires every g-class to have one h-value. Hits (g, h) do occur, but in every hit h lifts
-  (Γ_p = 0). Earlier short runs (5 restarts, cap 2·10^5) gave 4 hits at p = 3 and 5 at p = 13, all with Γ_p = 0. The 40-restart run (`out/target195.txt`) was killed at the time limit before it printed anything, so it does not count.
+  (Γ_p = 0). Earlier short runs (5 restarts, cap 2·10^5) gave 4 hits at p = 3 and 5 at p = 13, all with Γ_p = 0. The 40-restart run (`out/target195.txt` (in `pass9_lemmaS/outputs.tar.gz`)) was killed at the time limit before it printed anything, so it does not count.
 - **Exhausted: nothing** at n = 195. The searched space is a biased sample. The DFS with
   increasing-prime order and random value order is not uniform over the solution set.
 - **Cross-check:** `check_indep.py` (sympy `factorint` + `smith_normal_form`, full M from all

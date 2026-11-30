@@ -29,7 +29,8 @@ is needed: constant coordinates can be added to any set).
 
 - **[BBR25]** N. Brukhim, A. Bruner, O. E. Raz, "A note on the distinct distances problem over
   finite fields", arXiv:2510.10869 (v1, 13 Oct 2025). Read: abstract and HTML v1 (by a fetch
-  subagent; quotes are WebFetch transcriptions, not checked against the PDF). They call
+  subagent; quotes are WebFetch transcriptions; checked against the PDF on 2026-11-29, see
+  "Citation check" below). They call
   R ⊆ F_q^n *rainbow* "if all (|R| choose 2) Hamming distances spanned by pairs of points from R
   are distinct". Theorem 5: "There exists a rainbow set R⊂𝔽2n with |R|≥(1/√2 − ϵ)√n", via
   Erdős–Turán Sidon sets and thermometer codes, i.e. N(m) ≲ 2m². No exact values, no parity
@@ -42,6 +43,88 @@ is needed: constant coordinates can be added to any set).
   Google Scholar, zbMATH/MathSciNet, Gallian's graceful survey.
 - Verdict: the object is known (BBR25); exact values, the parity bound, perfect sets and the
   constant 1/2 were not found in the works searched.
+
+### Citation check (2026-11-29, #207)
+
+The PDFs were fetched, then their text was extracted locally (pypdf). Math glyphs (brackets,
+minus signs, sub- and superscripts) are partly lost in extraction. Inside the quotes, `[...]`
+marks a glyph restored by hand.
+
+- **[BBR25]** arXiv:2510.10869v1 (only version; abs page: submitted 13 Oct 2025),
+  https://arxiv.org/pdf/2510.10869. Checked against the PDF this time, not the HTML.
+  - Definition (Sec. 1): "a set R ⊆ F_q^n is called rainbow if all (|R| choose 2) Hamming
+    distances spanned by pairs of points from R are distinct. For a set S ⊂ F_q^n, let ρ(S)
+    denote the size |R| of its largest rainbow subset R ⊂ S."
+  - Theorem 5 (Sec. 1, proved in Sec. 4.2): "Let ϵ > 0 and integer n > n_0(ϵ). There exists a
+    rainbow set R ⊂ F_2^n with |R| ≥ (1/√2 − ϵ)√n."
+  - Proof (Sec. 4.2): Theorem 10 is attributed to "Erdős and Turán (1941)": "Let ϵ > 0 and integer
+    n > n_0(ϵ). Then, there exists B ⊆ {1, ..., n} of size at least (1/√2 − ϵ)√n elements such
+    that all of their pairwise sums are distinct." Then "Let x_i ∈ F_2^n be the vector with prefix
+    of i ones followed by n − i consecutive zeros", "d_H(x_i, x_j) = |w(x_i) − w(x_j)| = |i − j|",
+    "R := {x_i | i ∈ B}".
+  - Other rainbow statements: Theorem 4 (an explicit set with many distances but ρ(A) = 2) and
+    Theorem 6: "Let 0 ≤ α ≤ 1 and let S ⊆ F_2^n such that |S| ≥ α2^n. Then ρ(S) = Ω(α^{1/2}n^{1/2})."
+    There is no upper bound on rainbow sets and no open question about the constant. Cycles, modular
+    Sidon sets (Singer, Bose, Ruzsa) and parity are not mentioned.
+  - **Verdict: matches** the notes' description. One precision: the 1/√2 comes from the Sidon
+    set they quote, not from the method. Their thermometer construction used with a Sidon set of
+    size (1 − o(1))√n in [n] (Singer's sets, which are standard) would give (1 − o(1))√n, that
+    is N(m) ≤ (1 + o(1))m² [own argument, unreviewed; Singer's theorem, standard]. Since a Sidon set
+    in [n] has at most √n + O(n^{1/4}) elements (Erdős–Turán), √n is the ceiling of their method. So our √2 improves BBR25's stated constant by a factor of 2. It
+    improves on their method by a factor of √2.
+- **Bose 1942.** The original was not accessed. Secondary source: K. O'Bryant, "A complete
+  annotated bibliography of work related to Sidon sequences", Electron. J. Combin. DS11
+  (2004), arXiv:math/0407117v1, https://arxiv.org/pdf/math/0407117. Annotated entry [6]
+  (bibliography): "[6] R. C. Bose, An affine analogue of Singer's theorem, J. Indian Math. Soc.
+  (N.S.) 6 (1942), 1–15. MR 4,33c. Using finite affine geometry, Bose demonstrates that for p a
+  prime power, C_2(2, p^2 − 1) ≥ p. […] His argument, in algebraic form, is as follows. Let
+  θ ∈ F_{p^2} be a primitive element. For each a ∈ Z, there is a unique m_a, n_a ∈ F_p such that
+  θ^a = m_a θ + n_a. The set {a ∈ [0, p^2 − 1) : m_a = 1} witnesses C_2(2, p^2 − 1) ≥ p."
+  Here (Def. 2) "C_h(g, n) is the largest cardinality of a B*_h[g] (mod n) sequence", and
+  B*_2[2] (mod n) means that the coefficients of (Σ_{a∈A} z^a)^2 mod z^n − 1 (ordered pairs)
+  are at most 2, that is, sums a + b distinct mod n up to order. Sec. 3.3 gives the same set as Bose_2(q, θ, 1) =
+  {a : θ^a − θ ∈ F_q}, "a B_h (mod q^h − 1) set".
+  - **Verdict: matches, with one gap closed here.** m_a = 1 is the same as θ^a − θ ∈ F_q. The
+    cited statement gives *sum*-Sidon mod n = q² − 1. For even n this is weaker than what step 3
+    asserts (ordered differences a − a′ distinct): sum-Sidon allows a pair with a − a′ ≡ n/2,
+    since then 2a ≡ 2a′ and a − a′ ≡ a′ − a. (Found by /review, 2026-11-29.) For Bose sets with
+    q odd no such pair exists: θ^{n/2} = −1, so a − a′ ≡ n/2 gives θ + s = −(θ + t) with
+    s, t ∈ F_q, i.e. 2θ ∈ F_q, impossible since θ ∉ F_q and the characteristic is odd. Away from
+    n/2, sum-Sidon and difference-Sidon agree (a + b ≡ c + d iff a − c ≡ d − b). So step 3 holds
+    as stated [own argument, unreviewed, for the n/2 case]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
+    (same label in FINDINGS step 3). The certificates q = 3..49 check Hamming distances directly
+    and are unaffected.
+- **Baker–Harman–Pintz 2001.** R. C. Baker, G. Harman, J. Pintz, "The difference between
+  consecutive primes, II", Proc. London Math. Soc. (3) 83 (2001) 532–562. Read from a copy hosted
+  by a third party, https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf (the publisher
+  page returned 403). Sec. 1, p. 532: "Theorem 1. For all x > x_0, the interval [x − x^{0.525}, x]
+  contains prime numbers. With enough effort, the value of x_0 could be determined effectively."
+  - **Verdict: matches.** Take x = m + 2m^{0.525} (> x_0 for m large). For large m,
+    x ≤ 3m, so x^{0.525} ≤ (3m)^{0.525} < 1.8·m^{0.525} < 2m^{0.525}, hence x − x^{0.525} ≥ m.
+    So there is a prime in [m, m + 2m^{0.525}], and the least prime q ≥ m satisfies
+    q ≤ m + O(m^{0.525}). (An earlier draft of this line took x = 2m, which only gives q ≤ 2m;
+    corrected after /review.) This is the use in Step 4 (FINDINGS item 4). Label:
+    [paper: BHP01, Thm 1; read from a third-party copy].
+- **Wider novelty search (2026-11-29, #207).**
+  - Searched: OEIS for 1,3,6,11,15,22,29,36,47; for 1,3,6,11,15,22,29,36,47,55; and for
+    3,6,11,15,22,29,36. All three: "Sorry, but the terms do not match anything in the table."
+  - Searched: Semantic Scholar citations of arXiv:2510.10869: 0 citations listed on 2026-11-29
+    (could also be an indexing lag).
+  - Searched, by web search: "binary vectors all pairwise Hamming distances distinct minimum
+    length"; and "rainbow set" OR "distinct Hamming distances" hypercube Sidon set binary code
+    pairwise distances all distinct.
+  - Found: only BBR25 is on point. The near misses are about other problems: the distinct-vectors
+    / column-deletion problem, 3-distance binary codes (arXiv 2611.09675), Sidon sets in F_2^t
+    (a + b + c + d ≠ 0, a different notion), packing colourings of hypercubes, and Euclidean
+    distinct distances. BBR25's Hamming-distance references (Yazici arXiv:1910.05557; Xu–Ge,
+    SIAM J. Discrete Math. 34 (2020)) are about how many distances occur, not about all distances
+    being distinct. They were not opened.
+  - Not checked: Google Scholar "cited by", zbMATH/MathSciNet, the Deza–Laurent book body, and
+    older coding-theory work on codes with distinct distances.
+  - **Verdict:** none of (i) N(m) ~ m²/2, or rainbow sets of size (√2 − o(1))√n; (ii) the parity
+    bound; (iii) exact values of N(m); (iv) perfect sets was found in the sources above. Novelty is "not found in"
+    those sources only. The labels stay as they are. The asymptotic is a short combination of
+    standard facts, so it may be folklore.
 
 ## Exploration journal
 
@@ -73,9 +156,11 @@ Strategies run:
   power, M = q² − 1) gives N(q) ≤ (q² − 1)/2 = C(q,2) + (q − 1)/2, and with prime gaps
   (Baker–Harman–Pintz) **N(m) = m²/2 + O(m^1.525)**, so N(m) = (1/2 + o(1)) m² (sub-target (c)).
   Equivalently rainbow sets of size (√2 − o(1))√n exist in F_2^n, matching the counting bound and
-  improving BBR25's 1/√2 constant by a factor 2. [own argument, unreviewed]; certificates for
+  improving BBR25's stated 1/√2 constant by a factor 2 (by √2 over their thermometer method
+  with the best Sidon sets in [n]; see "Citation check"). [own argument, unreviewed]; certificates for
   Bose q = 3..49, Ruzsa p = 5..31 checked. The method never reaches C(m,2) (it needs
-  n ≥ C(m,2) + 1). Both ingredients are classical, so this may be folklore; no wider search yet.
+  n ≥ C(m,2) + 1). Both ingredients are classical, so this may be folklore; no wider search yet (later done:
+  see "Citation check", #207).
   Seeded CP-SAT from these sets towards L(m) failed in 150 s on a loaded machine (untested, not
   refuted).
 - **C. Radical: k-cut / weighted-Sidon ansatz for perfect sets** (`design/`). A perfect set with
@@ -140,6 +225,32 @@ known, proved here"; prime number theorem noted as enough for the o(1) statement
 the incomplete novelty search and the error term. Lean: `perfect_m9n36` strengthened to "length 36
 and every value 1..36 occurs" (was length only; re-checked CLEAN) and its docstring matched;
 Claim 3 labelled "[Lean + one-line counting step]". Rebutted: none.
+
+### Review (2026-11-29): citation check for #207
+
+Two fresh reviewers saw the diff, the cited statements and the arguments, not the derivation.
+- FIX (both): "sums distinct mod n is the same as differences distinct mod n" is false for even
+  n (the pair at difference n/2). Fixed: the cited statement is now given as sum-Sidon, and the
+  n/2 case for Bose sets with q odd is closed by a one-line argument (2θ ∈ F_q), labelled
+  [own argument, unreviewed], in the notes, FINDINGS step 3 and ARGUMENT step 3.
+- FIX (both): Baker–Harman–Pintz with x = 2m only gives q ≤ 2m. Fixed: x = m + 2m^0.525.
+- BLOCKER (one): Bose labelled [paper] although the original was not seen. Fixed: one label
+  everywhere, [standard: Bose 1942, as stated in O'Bryant DS11 …; original not seen].
+- FIX: stale "not checked against the PDF" / "no wider search" in FINDINGS and ARGUMENT. Fixed.
+- NIT: comparative claim about BBR's method unlabelled. Fixed (label, and Erdős–Turán ceiling).
+- NIT: BHP labelled [standard]. Fixed: [paper: BHP01, Thm 1; read from a third-party copy].
+- NIT: novelty verdict dropped perfect sets; Semantic Scholar wording. Fixed.
+- NIT: the pass-1 journal line "no wider search yet" is dated; a pointer was added.
+
+### PR #210, reviewer-loop on 5dc0366 (answered 2026-11-30)
+
+1. No README in `search/distinct-distance-cube/`: **fixed**, README added (what each file computes,
+   rerun commands; results point to FINDINGS). `audit.py` (ALL OK 115 sets) and `singer/verify.py`
+   on `certs_algebraic.txt` (ALL OK) rerun.
+2. `singer/cyc.py` docstring said "Bose-Chowla": **fixed**, now "Bose (1942)".
+3. Ruzsa remark had the same sum- vs difference-Sidon question: **fixed**, ARGUMENT step 3 now
+   notes the cited form is sum-Sidon and closes the M/2 case (x_i − x_j ≡ 0 mod p forces i = j),
+   [own argument, unreviewed]; certificates for p = 5..31 check the sets directly.
 
 ### Review (2026-11-29): /review of DD1 (lower bound) and DD3 (issue #206)
 

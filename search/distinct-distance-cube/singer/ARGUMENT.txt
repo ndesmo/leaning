@@ -26,14 +26,20 @@ Sidon mod M: if a-b = c-d with a != b and (a,b) != (c,d), then a+d = b+c, and th
 (a,d), (d,a), (b,c), (c,b) give at most 2 representations only if a = b or (a,b) = (c,d)
 (both excluded) or a = d and b = c, which gives 2(a-b) = 0, i.e. a-b = M/2 (excluded).
 
-Step 3 (Bose-Chowla, cited: Bose 1942).  For a prime power q, A = {a in [0,q^2-1) : g^a - g in GF(q)}
-(g a primitive element of GF(q^2)) has q elements and is Sidon mod q^2-1.  For q odd, M = q^2-1
+Step 3 (Bose, cited: Bose 1942, as stated in O'Bryant DS11 [6]; original not seen).  For a prime power q, A = {a in [0,q^2-1) : g^a - g in GF(q)}
+(g a primitive element of GF(q^2)) has q elements and is sum-Sidon mod q^2-1 (the cited form).  For q odd it is also
+difference-Sidon, as Step 2 needs: a-a' = (q^2-1)/2 would give g+s = -(g+t), s,t in GF(q), so
+2g in GF(q), impossible.  [own argument, unreviewed; notes, "Citation check"]  For q odd, M = q^2-1
 is even, giving
      N(q) <= (q^2-1)/2 = C(q,2) + (q-1)/2      (q odd prime power).
 (Ruzsa's set mod p(p-1), p prime, p-1 elements, gives N(p-1) <= C(p,2) = C(m,2)+m.)
+(Ruzsa's set is usually stated as sum-Sidon mod M = p(p-1); as for Bose, away from M/2 this is
+the same as difference-Sidon, and M/2 is not a difference: x_i - x_j = M/2 = p(p-1)/2 is
+0 mod p, so g^i = g^j mod p and i = j.  [own argument, unreviewed]  The certificates for
+p = 5..31 in certs_algebraic.txt check the resulting sets directly.)
 
 Step 4 (all m).  N is non-decreasing in m (delete a point).  For any m take the least prime
-q >= m; by Baker-Harman-Pintz q <= m + O(m^0.525), so
+q >= m; by Baker-Harman-Pintz (Thm 1 with x = m + 2m^0.525) q <= m + O(m^0.525), so
      N(m) <= (q^2-1)/2 = m^2/2 + O(m^1.525).
 With the trivial N(m) >= C(m,2):  N(m) = (1/2 + o(1)) m^2.  Equivalently the largest set in
 {0,1}^n with all pairwise Hamming distances distinct ("rainbow set", Brukhim-Bruner-Raz) has size
@@ -42,7 +48,7 @@ stays one in every n >= N(m) by padding with zero coordinates, so inverting the 
 size sqrt(2n) - O(n^0.2625) for every n.  BBR Theorem 5 gives
 (1/sqrt2 - eps) sqrt n.  [For m odd prime power the excess N(m) - C(m,2) is at most (m-1)/2.]
 
-Literature status: Step 1 is standard (C_{2k} is an isometric subgraph of Q_k); Bose-Chowla and
+Literature status: Step 1 is standard (C_{2k} is an isometric subgraph of Q_k); Bose and
 Ruzsa sets are standard; the combination is short enough that it may well be known/folklore, but
-it is not in arXiv:2510.10869 (checked: no cycles, no modular Sidon sets there; this rests on a
-WebFetch reading of the HTML v1, not checked against the PDF).  No wider search done.
+it is not in arXiv:2510.10869 (checked against the PDF, 2026-11-29: no cycles, no modular Sidon
+sets there).  Wider search 2026-11-29 (#207, scope in the notes): not found.

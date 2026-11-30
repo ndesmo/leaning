@@ -1,6 +1,6 @@
 ---
 name: proof-page
-description: Write the public web page for a proof in docs/<slug>/index.html on the "Proofs by Claude" GitHub Pages site, with every step labeled by its evidence, and add it to the site index and README. Use after the Lean checks pass, or when revising a published proof page; /review comes next.
+description: Write the public web page for a proof in docs/<slug>/index.html on the "Proofs by Claude" GitHub Pages site, with every step labeled by its evidence, and add it to the site index. Use after the Lean checks pass, or when revising a published proof page; /review comes next.
 ---
 
 # /proof-page: write the proof page
@@ -74,7 +74,7 @@ The essentials, set like a mathematics textbook:
 When a revision adds a result, removes one, or changes a label or scope, re-read everything that
 summarizes the page and make it match the page's full set of results: the `<title>`, the meta
 description, the `h1`, the abstract, the `.facts` list, the "What remains open" section, the site
-index entry in `docs/index.html` and the `README.md` row. A summary narrower or wider than the
+index entry in `docs/index.html`. A summary narrower or wider than the
 results is an overclaim or an underclaim.
 
 ## Add it to the site
@@ -82,8 +82,7 @@ results is an overclaim or an underclaim.
 1. **Index:** in `docs/index.html`, copy the existing `<li class="entry">` to the top of
    `<ol class="entries">`. Fill in the date, field, title link `<slug>/`, a two-sentence summary,
    status chips and links (Read the proofs, Lean source, Working notes `notes/<slug>.md`).
-2. **README:** add a row at the top of the table in `README.md`.
-3. **Check:**
+2. **Check:**
    - Count open and close tags for `div`, `section`, `ol`, `ul`, `li`, `table`, `span` and `p`.
    - Run `node --check` on any extracted inline script.
    - Run `.claude/skills/lean-check/check-pages.ps1`: it checks the Lean names, that the popup

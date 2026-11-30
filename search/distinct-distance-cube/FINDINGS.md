@@ -4,8 +4,8 @@ N(m) := the least n such that {0,1}^n contains m points whose C(m,2) pairwise Ha
 are all distinct. A set is *perfect* if n = C(m,2) and its distances are exactly 1, …, C(m,2)
 (the condition on n matters: constant coordinates can be added to any set).
 Prior work: such sets are the *rainbow sets* of Brukhim–Bruner–Raz, arXiv:2510.10869, whose
-Theorem 5 gives rainbow sets of size (1/√2 − ε)√n in F_2^n [preprint: BBR25, Thm 5; transcribed
-from HTML v1, not checked against the PDF].
+Theorem 5 gives rainbow sets of size (1/√2 − ε)√n in F_2^n [preprint: BBR25, Thm 5; checked
+against the PDF on 2026-11-29, notes "Citation check"].
 
 ## Claim 1 (parity bound) [own argument, reviewed 2026-11-29]
 
@@ -63,26 +63,28 @@ even and m − 2 when n is odd].
 2. *Sidon mod M gives distinct distances.* A ⊆ Z/M is Sidon if the ordered differences a − b
    (a ≠ b ∈ A) are distinct residues. If |a − b|_M = |c − d|_M then a − b ≡ ±(c − d), so
    (a,b) = (c,d) or (d,c). Hence N(|A|) ≤ M/2.
-3. *Bose (1942)* [standard: R. C. Bose, "An affine analogue of Singer's theorem", J. Indian Math.
-   Soc. 6 (1942)]: for a prime power q and θ primitive in F_{q²}, A = {i : θ^i − θ ∈ F_q} has q
-   elements and all differences a − a′ (a ≠ a′ ∈ A) are distinct mod q² − 1. For q odd,
+3. *Bose (1942)* [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]: for a prime power q and θ primitive in F_{q²}, A = {i : θ^i − θ ∈ F_q} has q
+   elements and its sums a + a′ are distinct mod q² − 1 up to order. For q odd this gives
+   distinct ordered differences, as step 2 needs: away from (q² − 1)/2 the two notions agree, and
+   a − a′ ≡ (q² − 1)/2 would give θ + s = −(θ + t), s, t ∈ F_q, so 2θ ∈ F_q, impossible
+   [own argument, unreviewed; see notes, "Citation check"]. For q odd,
    q² − 1 is even, so N(q) ≤ (q² − 1)/2 = C(q,2) + (q − 1)/2.
    Certificates for q = 3..49 (odd prime powers) in `singer/certs_algebraic.txt`, checked by
    `audit.py`.
 4. N is non-decreasing (delete a point). For any m ≥ 3 let q be the least prime ≥ m; by
-   Baker–Harman–Pintz [standard: "The difference between consecutive primes II", Proc. LMS 83
-   (2001)], q ≤ m + O(m^0.525) for large m. So N(m) ≤ (q² − 1)/2 = m²/2 + O(m^1.525).
+   Baker–Harman–Pintz [paper: BHP01, Thm 1, "The difference between consecutive primes II",
+   Proc. LMS 83 (2001); read from a third-party copy; take x = m + 2m^0.525], q ≤ m + O(m^0.525) for large m. So N(m) ≤ (q² − 1)/2 = m²/2 + O(m^1.525).
    With N(m) ≥ C(m,2): N(m) = (1/2 + o(1)) m². (For the o(1) statement alone q = m + o(m), from
    the prime number theorem, suffices; Baker–Harman–Pintz is only used for the error term.) Equivalently, F_2^n has rainbow sets of size
    (√2 − o(1))√n, which matches the counting bound C(|R|,2) ≤ n; BBR's Theorem 5 has 1/√2.
 
 Remarks: both ingredients are classical and the combination may be folklore; a wider literature
-search has not been done. The method gives n ≥ C(m,2) + 1 always (a Sidon set mod M avoids the
+search (2026-11-29, #207; scope in the notes) did not find it. The method gives n ≥ C(m,2) + 1 always (a Sidon set mod M avoids the
 difference M/2), so it never attains n = C(m,2).
 
 ## Open
 
 - The conjecture N(m) = L(m) for all m; perfect sets for m = 11 (n = 55) and for infinitely many m.
-- Novelty of the constant 1/2 (Claim 4): the literature search is incomplete (scope in the notes),
-  and the BBR25 quotes were not checked against the PDF.
+- Novelty of the constant 1/2 (Claim 4): not found in a wider search (2026-11-29, #207), but
+  zbMATH/MathSciNet and older coding-theory work were not searched (scope in the notes).
 - Whether the error term O(m^1.525) can be improved, e.g. to C(m,2) + O(m) for all m.

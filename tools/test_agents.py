@@ -317,6 +317,18 @@ class ScheduledResume(unittest.TestCase):
             self.assertIsNone(agents.scheduled_resume(saved, NOW), saved)
 
 
+
+class ConsolePython(unittest.TestCase):
+    def test_pythonw_becomes_python(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "python.exe").write_text("", encoding="utf-8")
+            (Path(d) / "pythonw.exe").write_text("", encoding="utf-8")
+            self.assertEqual(Path(agents.console_python(str(Path(d) / "pythonw.exe"))).name, "python.exe")
+            self.assertEqual(agents.console_python(str(Path(d) / "python.exe")), str(Path(d) / "python.exe"))
+        self.assertEqual(agents.console_python("/usr/bin/python3"), "/usr/bin/python3")
+
+
 if __name__ == "__main__":
     unittest.main()
 

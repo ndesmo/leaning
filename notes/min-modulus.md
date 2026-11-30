@@ -65,7 +65,7 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | T2 exceeds L4's claimed bound for 4 ≤ n ≤ 17 (all N) and is below it from n = 19 | [own argument, unreviewed], L4 not re-checked | Attack on #23 |
 | T3: for odd \|G\|, any F ⊆ L with F − F ⊆ {0} ∪ ⋃ 2^a D gives \|G\| ≥ \|F\|; largest such F in the boxes searched: 7, 15, 25 for n = 3, 4, 5 | [own argument, unreviewed]; [numerical, exact within each box] | Attack on #23 |
 | T4: for n = 3, 4, 5 no group with \|G[2]\| ≤ 2 of order below 6, 12, 28 has a valid n-family; least odd orders 7, 15, 31 | [numerical, exact exhaustive search; Python, not Lean] | Attack on #23 |
-| Odd-order G with a valid n-family has \|G\| ≥ 2^n − 1 | [conjecture], numerical evidence n ≤ 5 only | Attack on #23, T4 |
+| Odd-order G with a valid n-family has \|G\| ≥ 2^n − 1 | [conjecture], numerical evidence n ≤ 7 (all odd groups) and cyclic n = 8 (U3; partly uncommitted scripts) | Attack on #23, T4 |
 | No c·2^{n−1} (c > 1) bound for cyclic or \|G[2]\| ≤ 2 groups found (negative result); refined gap as stated | [own argument, unreviewed] | Attack on #23 |
 | R0: c ∈ S iff c/2^ν ∈ D (2^ν the 2-part of gcd c); class structure of dyadic families mod 2L; at most one point per class mod 3L, so \|F\| ≤ 3^{n−1} | [own argument, reviewed 2026-11-29 (single /review reviewer)] | Attack on #129 |
 | R1: for n ≥ 4 and any finite abelian G, \|G\| ≥ 2^{n−1} + 2(k − 1), so \|G\| ≥ 2^{n−1} + 2·max(n − \|G[2]\|, ⌈n/\|G[2]\|⌉ − 1); N ≥ 2^{n−1} + 2n − 2 (N odd), N ≥ 2^{n−1} + 2n − 4 (N even) | [own argument, reviewed 2026-11-29 (single /review reviewer)]; [Lean] for \|G\| ≥ 2^{n−1} + 2(k − 1) (`MinModulusR1.r1_card`) and the N odd / N even bounds (`MinModulusR1.min_modulus_r1`); the max(…) form is not Lean (its ⌈n/\|G[2]\|⌉ − 1 part needs the Count's second bound); equality \|val(X ∪ Y ∪ Z)\| = 2^{n−1} + 2(k − 1) checked on all valid families in the groups listed, n = 4, 5 [numerical, exact; Python] | Attack on #129 |
@@ -74,9 +74,9 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | R2: in boxes (n = 4, 5, B = 4; n = 6, B = 3) the points compatible with a whole anchor set are exactly Y ∪ Z, so dyadic families containing it stop at 2^{n−1} + 2(n − 1) | [numerical, exact within each box; Python] | Attack on #129 |
 | R3: largest dyadic family for n = 5 is 25 in boxes B = 4, 5, 6, 8 (scales up to 16) | [numerical, exact within each box; Python] | Attack on #129 |
 | No c·2^{n−1} (c > 1) bound found for odd \|G\| or even N (negative result); gap after #129 as stated | [own argument, unreviewed] | Attack on #129 |
-| U1: for a valid family, \|G\| ≥ (Σf)²/(R_f(0) + M), M a max-weight symmetric W (W − W missing S for odd \|G\|; missing D plus a 2-torsion condition for \|G[2]\| ≤ 2) | [own argument, unreviewed] | Attack on #171 |
-| U2: U1 on T_n gives odd \|G\| ≥ 28 (n = 5), ≥ 54 (n = 6); \|G\| ≥ 23, ≥ 44 (n = 5, 6) for \|G[2]\| ≤ 2 | [numerical, exact solver optimum or bound; CP-SAT/networkx, not an independently checked certificate] | Attack on #171 |
-| U3: odd-order conjecture holds for n ≤ 7 (all odd-order groups) and for cyclic groups at n = 8 | [numerical, exact exhaustive search; Rust, not Lean]; small orders excluded by R1 [Lean] | Attack on #171 |
+| U1: for a valid family, \|G\| ≥ (Σf)²/(R_f(0) + M), M a max-weight symmetric W (W − W missing S for odd \|G\|; missing D plus a 2-torsion condition for \|G[2]\| ≤ 2) | [own argument, reviewed 2026-11-30] | Attack on #171 |
+| U2: U1 on T_n gives odd \|G\| ≥ 28 (n = 5), ≥ 54 (n = 6); \|G\| ≥ 23, ≥ 44 (n = 5, 6) for \|G[2]\| ≤ 2 | [numerical; solver optimum except n = 6 odd (CP-SAT proven upper bound at 400 s, not optimal); CP-SAT/networkx, not an independently checked certificate; script not committed] | Attack on #171 |
+| U3: odd-order conjecture holds for n ≤ 7 (all odd-order groups; n ≤ 5 by T4) and for cyclic groups at n = 8 | [numerical, exact exhaustive search; cyclic: search.rs (Rust), output not committed; non-cyclic: uncommitted DFS script; not Lean]; small orders excluded by R1 [Lean] with k = n [own argument, reviewed 2026-11-28] | Attack on #171 |
 | No c·2^{n−1} (c > 1) bound for all n (negative result); gap after #171 as stated | [own argument, unreviewed] | Attack on #171 |
 
 ## Literature (2026-11-27)
@@ -429,7 +429,7 @@ first odd hit, even groups up to the first cyclic hit). n = 3: least order 6 (�
 |G[2]| ≤ 2, cyclic or not, has a valid n-family of order below the conjectured cyclic minimum, and
 the least odd order is 2^n − 1. [numerical, exact; Python, not Lean]
 This suggests: *for n ≥ 2, an odd-order abelian group with a valid n-family has |G| ≥ 2^n − 1*
-(ℤ3 for n = 2). [conjecture; numerical evidence n ≤ 5 only] It would imply Conjecture 1 for odd N,
+(ℤ3 for n = 2). [conjecture; numerical evidence n ≤ 5 here, extended to n ≤ 7 and cyclic n = 8 in U3] It would imply Conjecture 1 for odd N,
 since 2^n − 1 > 2^n − 2^⌊log₂ n⌋.
 
 **Failed approaches (#23, cyclicity).**
@@ -566,54 +566,65 @@ once W meets the constraints. Odd |G|: for d ∈ D and a ≥ 0, φ(2^a d) = 2^a 
 φ(d) ≠ 0 (validity) and doubling is injective on G. So K ∩ S = ∅. |G[2]| ≤ 2: K ∩ D = ∅ by
 validity. If 2d, 2d′ ∈ K with d, d′ ∈ D, then φ(d), φ(d′) are nonzero elements of G[2], so both equal
 the unique t ≠ 0 there. Hence φ(d − d′) = 0 and φ(d + d′) = 2t = 0. So d ∓ d′ ∈ K ∖ {0} (for d ≠ ±d′)
-lies outside D. ∎ [own argument, unreviewed]
-For f = 1_F with F − F ⊆ S ∪ {0} (a T3 family) we get W = {0} and the bound |F|, so U1 contains the
-clique method of T3/R3. The constraints on W are pairwise only, so the maximisation over W is a
+lies outside D. ∎ [own argument, reviewed 2026-11-30]
+The maximum M exists: the constraints pass to subsets and the weight of W depends only on
+W ∩ supp R_f, so one may take W ⊆ {0} ∪ supp R_f, a finite set (supp R_f ⊆ supp f − supp f).
+For odd |G| and f = 1_F with F − F ⊆ S ∪ {0} (a T3 family), supp R_f ⊆ S ∪ {0}, so every admissible
+W has weight 0, M = 0, and the bound is |F|²/|F| = |F|. So U1 contains the clique method of T3/R3. The constraints on W are pairwise only, so the maximisation over W is a
 max-weight clique problem.
 
 **U2 (numerics).** f(c) = λ^{#{i : c_i ≠ 0}} on T_n := L ∩ {−1, 0, 1}^n (19, 51, 141 points for
 n = 4, 5, 6), with integer weights (λ = p/q, f = p^{nz} q^{n−nz}). M is computed by OR-Tools CP-SAT,
 and the bound reported uses CP-SAT's proven upper bound on M. For n = 5, networkx's exact
-max_weight_clique gives the same optimum. [numerical, exact solver optimum or bound; CP-SAT and
-networkx, not an independently checked certificate; script not committed]
+max_weight_clique gives the same optimum. [numerical; solver optimum for n = 5 (both cases) and
+n = 6 (|G[2]| ≤ 2); for n = 6 odd only CP-SAT's proven upper bound at a 400 s limit, not an optimum;
+CP-SAT and networkx output, not an independently checked certificate; script not committed]
 
-| n | case | λ | M | bound | so | R1 | truth (T4, U3) |
+| n | case | λ | M | bound | so | R1 | least order (T4, U3, N4) |
 |---|---|---|---|---|---|---|---|
 | 5 | odd | 3/4 | optimal | 27.80 | \|G\| ≥ 28 | 24 | 31 |
 | 6 | odd | 3/4 | upper bound (400 s, not optimal) | 53.28 | \|G\| ≥ 54 | 42 | 63 |
 | 5 | \|G[2]\| ≤ 2 | 7/10 | optimal | 22.29 | \|G\| ≥ 23 | 22 | 28 |
-| 6 | \|G[2]\| ≤ 2 | 7/10 | optimal | 43.94 | \|G\| ≥ 44 | 40 | 60 |
+| 6 | \|G[2]\| ≤ 2 | 7/10 | optimal | 43.94 | \|G\| ≥ 44 | 40 | ≤ 60 (cyclic: 60, N4; non-cyclic orders 50, 54 not searched) |
 
 The best W found for n = 6 (odd) would give 58.26 if it were optimal. For n = 4 the box T_4 gives only
 12.36 < 15 (T3's clique gives 15). The λ were not tuned beyond a small sweep (n = 5: λ ∈ [0.5, 1.5]).
 Check: for the valid family {0, 1, 3, 7, 15} in ℤ31, Σ_{w∈K} R_f(w) is below R_f(0) + M for
-λ = 0.8, 1, 1.2, 1.5. [numerical, exact]
+λ = 0.8, 1, 1.2, 1.5. [numerical, exact; script not committed]
 As multiples of 2^{n−1}, the odd bounds are 1.74 (n = 5) and ≥ 1.66 (n = 6), and the even bounds
 1.39 and 1.37. These are the first c > 1 multiples obtained here, but only for n = 5, 6, where the
-exact minima are known anyway (T4, U3, N4). They are evidence about the method, not new facts about
+exact minima are known anyway (T4, U3, N4), except n = 6 with |G[2]| ≤ 2, where the non-cyclic
+groups ℤ5×ℤ10, ℤ3×ℤ18, ℤ3²×ℤ6 (orders 50, 54) were not searched. They are evidence about the method, not new facts about
 those n.
 
 **U3 (odd-order conjecture, numerics).** The conjecture is: odd |G| with a valid n-family has
-|G| ≥ 2^n − 1. Orders below 2^{n−1} + 2(n − 1) are excluded by R1 [Lean] (k = n for odd |G|).
+|G| ≥ 2^n − 1. For n = 6, 7, orders below 2^{n−1} + 2(n − 1) are excluded by R1 [Lean: `r1_card`]
+with k = n, which holds for odd |G| since doubling is injective (T1's Count with |G[2]| = 1;
+[own argument, reviewed 2026-11-28], not in Lean for general G). n = 2 is trivial (|G| ≥ 3) and
+n = 3, 4, 5 are T4.
 - Cyclic: `search/min-modulus/search.rs` (`search n Nlo Nhi`), run for n = 6 (N = 32..64), n = 7
   (64..128) and n = 8 (128..256). There is no valid set mod any odd N < 2^n − 1, and a valid set
   exists mod 2^n − 1 = 63, 127, 255 ({2^k − 1} for 63 and 127). (For n = 8, N4 already covered
-  N ≤ 247. The new part is N = 249, 251, 253.)
+  N ≤ 247. The new part is N = 249, 251, 253.) The output of these runs is not committed
+  (`n8_results.txt` holds only the earlier N4 runs), and the valid set found mod 255 is not recorded.
 - Non-cyclic: a separate DFS over ℤ_{m_1} × … (the DP of N4 run on group tables, g_0 = 0, no
   further symmetry reduction; script not committed). It found no valid family in ℤ3×ℤ15 and ℤ7² (n = 6),
-  or in ℤ3×ℤ27, ℤ9², ℤ3²×ℤ9, ℤ3⁴, ℤ3×ℤ33, ℤ3×ℤ39, ℤ11², ℤ5×ℤ25, ℤ5³ (and ℤ5×ℤ15) (n = 7). These are
-  all the non-cyclic odd orders in [43, 61] and [76, 125]. Validation: it reproduces T4 (no valid
+  or in ℤ3×ℤ27, ℤ9², ℤ3²×ℤ9, ℤ3⁴, ℤ3×ℤ33, ℤ3×ℤ39, ℤ11², ℤ5×ℤ25, ℤ5³ (n = 7). These are
+  all the non-cyclic abelian groups of odd order in [43, 61] and [77, 125] (enumeration rechecked at
+  review). It also found none in ℤ5×ℤ15 (order 75, already excluded by R1). Validation: it reproduces T4 (no valid
   5-family in ℤ29, ℤ3×ℤ9, ℤ5², ℤ3³; valid in ℤ31; no 4-family in ℤ3²) and agrees with search.rs on ℤ59,
   ℤ61, ℤ63, ℤ125, ℤ127.
 
-So **the odd-order conjecture holds for n ≤ 7 (all odd-order abelian groups) and for cyclic groups
-at n = 8.** [numerical, exact exhaustive search; Rust, not Lean] Non-cyclic odd orders for n = 8
+So **the odd-order conjecture holds for n ≤ 7 (all odd-order abelian groups: n = 3..5 by T4,
+n = 6, 7 here) and for cyclic groups at n = 8.** [numerical, exact exhaustive search; cyclic:
+`search.rs` (Rust), run output not committed; non-cyclic: uncommitted DFS script; not Lean] Non-cyclic odd orders for n = 8
 (143 ≤ |G| ≤ 253) were not searched.
 
 **Failed approaches (#171).**
 - *Chromatic number without the lattice.* val colours the S-difference graph Γ_F on any F ⊆ L
   properly (odd |G|), so |G| ≥ χ(Γ_F) ≥ |F|/α(Γ_F). On T_5, χ = 23 (SAT, pysat) and ω = 21, both
-  below U1's 28 on the same set. On L ∩ {−2..2}^4, χ = 15. Proper colourings ignore the fact that
+  below U1's 28 on the same set. On L ∩ {−2..2}^4, χ = 15 (SAT solver output, no independent
+  certificate; script not committed). Proper colourings ignore the fact that
   colour classes are cosets of one lattice, and U1 shows that this structure is worth more.
   [own argument, unreviewed]; [numerical, exact]
 - *Volume (Blichfeldt).* The lattice points of H ∩ (−2, 2)^n are {−1, 0, 1}-vectors, all in D ∪ {0}.
@@ -779,6 +790,37 @@ W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. 
   re-checked); (7) R3 wording "halves u of the even points"; (8) added that R1 is new beyond N4 and L4
   for 9 ≤ n ≤ 19. R0, R1 and corollaries promoted to reviewed (single reviewer).
 
+- **2026-11-30. /review of Attack on #171** (two fresh reviewers: mathematics; claims and labels).
+  The mathematics reviewer re-derived U1 (coset Cauchy–Schwarz, K ∩ S = ∅ for odd |G|, the 2-torsion
+  pairwise constraint, finiteness of W, M bounding Σ_{w∈K∖0} R_f(w) since R_f ≥ 0, the clique
+  formulation including the pair w, −w), the Blichfeldt and {1, 2}-dyadic arguments and the gap
+  paragraph, and found no mathematical error. The claims reviewer re-enumerated the non-cyclic
+  odd-order abelian groups in U3's ranges (the list is complete). Findings:
+  - W1 ("f = 1_F gives W = {0}" holds only in the odd case, and W need not be {0}): fixed; now "for
+    odd |G| … every admissible W has weight 0, M = 0".
+  - W2 (existence of the maximum M not stated): fixed; one may take W ⊆ {0} ∪ supp R_f, finite.
+  - W3 (U1 is bounded by the least index of any K with K ∩ S = ∅, not only odd ones): rebutted, no
+    change; an even-index such K projects to its odd part, so the minimum is at an odd index anyway.
+  - C1 (U2 table "truth 60" for n = 6, |G[2]| ≤ 2 is shown only for cyclic groups; ℤ5×ℤ10, ℤ3×ℤ18,
+    ℤ3²×ℤ6 not searched): fixed; column renamed, entry now "≤ 60 (cyclic: 60, N4; non-cyclic orders
+    50, 54 not searched)", and the "exact minima are known" sentence qualified. Checked: these are the
+    only non-cyclic groups with |G[2]| = 2 of order in [40, 59].
+  - C2 (U2 label "exact solver optimum or bound" too strong for the n = 6 odd 400 s bound; script
+    status missing in the table row and LEDGER): fixed in the section, table row and MM6.
+  - C3 (Check line and chromatic numbers come from uncommitted scripts): fixed; labels say so.
+  - C4 (the cyclic runs for U3, including the new n = 8 values N = 249, 251, 253, 255, have no
+    committed output): fixed by saying so in the text, table row and MM6; the valid set mod 255 is
+    stated as not recorded. Committing the outputs is left to a later stage.
+  - C5 (U3 label hides that the non-cyclic DFS is uncommitted): fixed in the section, table row and
+    MM6 ("verified" → "checked by exhaustive search").
+  - C6 ("n ≤ 7" uses T4 for n ≤ 5; k = n for a general odd-order G is not in Lean): fixed;
+    attribution and the label of k = n added.
+  - C7 (ℤ5×ℤ15 has order 75, outside the range; the odd range starts at 77, not 76): fixed.
+  - C8 (claims-table row and Attack on #23 text "numerical evidence n ≤ 5 only" are stale): fixed.
+  No finding was a mathematical error. U1 promoted to [own argument, reviewed 2026-11-30]. The
+  failed approaches and the gap paragraph keep [own argument, unreviewed]: the mathematics reviewer
+  checked them without finding an error, but they are left unpromoted as written.
+
 ## Log
 
 - **2026-11-27.** Literature + setup stage (issue #86, part of #23, branch
@@ -818,3 +860,4 @@ W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. 
 - **2026-11-29.** /review of Attack on #129: R1 correct, 8 findings fixed (one overclaim on R2's scope); R0, R1 promoted to reviewed.
 - **2026-11-29.** Formalizer (#172): `halfline_lt/Proofs/MinModulusR1.lean` proves T1 (difference lemma, and the Count's bound k ≥ n − |G[2]| + 1), R1 (|G| ≥ 2^{n−1} + 2(k − 1) for n ≥ 4, any finite abelian G) and R1's cyclic corollary (`min_modulus_r1`, with the Statement's definition of valid). R1's rows are labelled [Lean].
 - **2026-11-29.** /attack on #171 (gap after R1), branch `agent/ndesmo/min-modulus-gap-r1`. New input U1 (Cauchy–Schwarz over the cosets of the kernel lattice; unreviewed). It beats the dyadic-clique cap: odd |G| ≥ 28 (n = 5) and ≥ 54 (n = 6), and 23, 44 for |G[2]| ≤ 2 (U2, solver numerics). Odd-order conjecture checked for all odd groups for n ≤ 7 and for cyclic groups at n = 8 (U3). No general c·2^{n−1}. Gap restated as an analytic bound on U1's max-weight W.
+- **2026-11-30.** /review of Attack on #171 (two reviewers): no mathematical error in U1; 11 findings (labels for uncommitted scripts and the n = 6 solver bound, U3's range and attribution, the unsearched n = 6 non-cyclic groups with |G[2]| = 2), 10 fixed, 1 rebutted. U1 promoted to reviewed.

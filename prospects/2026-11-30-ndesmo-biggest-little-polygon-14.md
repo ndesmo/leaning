@@ -11,7 +11,7 @@ seed: 1859fe974586487a
 verdict: promising
 question: What is the largest area of a convex polygon with 14 sides and diameter 1 (the biggest little polygon problem, open for even n ≥ 14)?
 inspired_by: none
-led_to: none
+led_to: #227
 ---
 
 ## Question

@@ -79,7 +79,8 @@ This mirrors the form of [vBB26] Theorem 19 (L4).
 | Implementation reproduces all 84 rows of Table 1 and Examples 18, 21, 22, 25 | [numerical, exact] | N1 |
 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N2 |
 | 6 ≤ d ≤ 400: (k, p, m) = (d + 3, d, 8d − 3), minimal preperiod of C is K = 4d − 1, and the explicit description of Conjecture 4′ | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N3 |
-| Conjecture 4′ for all d ≥ 6 (S = Σ), and (k, p, m) = (d + 3, d, 8d − 3) for all d ≥ 6 | [own argument, reviewed 2026-11-29] | Proof of Conjecture 4′ |
+| Conjecture 4′ for all d ≥ 6 (S = Σ) | [Lean] `SumfreePeriodic.greedySet_eq_sig` (`halfline_lt/Proofs/SumfreePeriodic.lean`, #182) | Proof of Conjecture 4′ |
+| (k, p, m) = (d + 3, d, 8d − 3) for all d ≥ 6 (Corollary) | [own argument, reviewed 2026-11-29] | Proof of Conjecture 4′ |
 | No proof or disproof of Conjecture 4 found in the works searched | literature search, scope as recorded | Search scope |
 | No neighbouring family ((1,d,2d+1), (1,d−1,2d), (1,d,2d), (1,d−2,2d−2), (2,d−1,2d−1), (1,d,2d−1)) has modulus 8d − 1 for 6 ≤ d ≤ 9 | [numerical, exact] | N4 |
 
@@ -289,6 +290,8 @@ With P4 and P5: z ∉ Σ, z ≥ 2d ⟹ z ∈ 3^∧Σ.
 B_j = [1 + (j − 1)m, jm]: S ∩ B1 = {1, d − 1} ∪ [2d − 1, 3d − 2] ∪ {4d − 1}, S ∩ B2 =
 [10d − 5, 11d − 6], and S ∩ B_{j+1} = [2d − 2 + jm, 3d − 3 + jm] for all j ≥ 1 (j = 1 is B2).
 Proof: P2, P3, P5, P7 give (Σ0); apply P0. [own argument, reviewed 2026-11-29]
+[Lean] `SumfreePeriodic.greedySet_eq_sig` for S = Σ (P0: `greedySet_eq`; P1–P3:
+`not_isSum3_of_mem`; P4–P7: `isSum3_of_not_mem`); the block-by-block restatement is not in Lean.
 
 **Corollary ((k, p, m)).** For d ≥ 6, C is ultimately periodic with minimal preperiod K = 4d − 1
 and minimal period length 8d − 3, so (k, p, m) = (d + 3, d, 8d − 3); hence Conjecture 4 as stated
@@ -374,3 +377,6 @@ command outputs against these notes and the scripts; 3 wording findings, none bl
   labels now [own argument, reviewed 2026-11-29] (Review).
 - 2026-11-29: README for `search/sumfree-periodic/` for outside readers (#187); claims review,
   3 wording findings fixed (Review).
+- 2026-11-29: Lean (issue #182): the Theorem S = Σ for all d ≥ 6 is [Lean]
+  `SumfreePeriodic.greedySet_eq_sig`, with the greedy sequence defined from the quoted definition;
+  the Corollary is not formalized.

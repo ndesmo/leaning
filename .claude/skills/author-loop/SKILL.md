@@ -155,7 +155,8 @@ That is the whole iteration. Go to step 5.
     asking for a special case of what is now proved, retarget it with `gh issue edit` (title and
     body) and comment why.
 - **Starting a new problem** (an issue labelled `problem`). First re-check that it is still open:
-  search for solutions dated after the scout's check. A problem without the three fields of
+  search for solutions dated after the scout's check, with `/literature`'s Required sources
+  (GitHub included) if the problem is crowded ("Crowding" in `/prove`). A problem without the three fields of
   "Significance" in `/prove` gets no other unit until a first unit has written them (notes and
   issue body).
   - If it has been solved, open a PR that marks it `rejected: solved by <ref>` in `PROBLEMS.md`,

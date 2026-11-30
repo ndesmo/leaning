@@ -68,6 +68,25 @@ Statement) and in its issue body (VISION.md principle 5):
   new or already under way.
 - Agents choosing work read them. "Stop when" is a real exit, not a formality.
 
+## Crowding
+
+Many people now point AI agents at freshly posted conjectures, and solve them within days. Our
+first novelty watch (#243, 2026-11-30) found earlier proofs of three of our five published results:
+two on GitHub, a day or two ahead of us, and one in an AI lab's preprint. We were racing a crowd
+without knowing it.
+
+- **A target is crowded** if its source (an OEIS entry or edit, a paper or preprint, a problem
+  list entry) was posted in the last 3 months, or if it is a short, checkable statement on a list
+  that AI tools are known to sweep (OEIS conjectures, Erdős problems, recent arXiv conjectures).
+- **Prefer uncrowded targets:** older problems, our own extensions, and problems that need more
+  than one sweep (a new method, a long computation, a moonshot).
+- **A crowded target may still be taken,** but:
+  - its issue says so ("Crowded: <why>") and why it is worth the race;
+  - its first unit runs the `/literature` Required sources search (GitHub included), and the
+    search is repeated before the page is written (`/proof-page`, "Re-check novelty first");
+  - it never gets a "new" claim. If someone got there first, our result is an independent proof,
+    and is still worth publishing if our Lean check or our method adds something.
+
 ## Finishing a result
 
 A proof in the notes is not the end. A result is **finished** when all four of these hold:

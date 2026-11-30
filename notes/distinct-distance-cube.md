@@ -8,17 +8,17 @@ Labels: [Lean], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref], [numer
 
 ## Statement
 
-For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m points whose C(m,2) pairwise
+For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m distinct points whose C(m,2) pairwise
 Hamming distances are all distinct. Equivalently (for m ≥ 3; for m = 2 add "nonzero"), the least total weight n = Σ c_S of nonnegative
 integer weights c_S on the cuts S | S^c of [m] whose cut semimetric Σ c_S δ_S has C(m,2) distinct
 values. A set is **perfect** if n = C(m,2) and its distances are exactly 1, …, C(m,2) (the condition on n
 is needed: constant coordinates can be added to any set).
 
 - **Trivial bound** [own argument, elementary]: N(m) ≥ C(m,2), since the distances are distinct values in {1..n}.
-- **Parity bound L(m)** [Lean: `DistinctDistanceParity.L_le_of_distinct`, `Proofs/DistinctDistanceParity.lean`; elementary]: split the points by weight parity
+- **Parity bound L(m)** [Lean: `DistinctDistanceParity.L_le_of_distinct`, `Proofs/DistinctDistanceParity.lean`; reviewed 2026-11-29; elementary]: split the points by weight parity
   into classes of sizes a + b = m. Cross distances are odd, within-class distances even, so
   ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. L(m) is the least n ≥ C(m,2) for which some a + b = m
-  satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10.
+  satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [Lean: `L_values`].
 - **Golomb bound** [own argument, elementary]: N(m) ≤ G(m) (thermometer codes of an optimal Golomb ruler).
 - **Perfect sets need m = k² or k² + 2** [own argument, unreviewed]: n = C(m,2) forces
   ab = ⌈n/2⌉ with a + b = m, i.e. (a − b)² = m (n even) or m − 2 (n odd).
@@ -90,8 +90,10 @@ marks a glyph restored by hand.
     since then 2a ≡ 2a′ and a − a′ ≡ a′ − a. (Found by /review, 2026-11-29.) For Bose sets with
     q odd no such pair exists: θ^{n/2} = −1, so a − a′ ≡ n/2 gives θ + s = −(θ + t) with
     s, t ∈ F_q, i.e. 2θ ∈ F_q, impossible since θ ∉ F_q and the characteristic is odd. Away from
-    n/2, sum-Sidon and difference-Sidon agree (a + b ≡ c + d iff a − c ≡ d − b). So step 3 holds
-    as stated [own argument, unreviewed, for the n/2 case]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
+    n/2, sum-Sidon implies difference-Sidon: if a − b ≡ c − d with a ≠ b and (a,b) ≠ (c,d), then
+    a + d ≡ b + c, and at most 2 ordered representations forces a = d, b = c, i.e. a − b ≡ n/2
+    (`singer/ARGUMENT.txt`, "Sum form"). So step 3 holds as stated [own argument, reviewed
+    2026-11-29]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
     (same label in FINDINGS step 3). The certificates q = 3..49 check Hamming distances directly
     and are unaffected.
 - **Baker–Harman–Pintz 2001.** R. C. Baker, G. Harman, J. Pintz, "The difference between
@@ -182,12 +184,12 @@ Strategies run:
   (`check.ps1`: CLEAN, 6 theorems, standard axioms only, 21 s); imported in `Proofs.lean`, `lake build` succeeds.
 
 **Results of the pass.**
-- N(m) ≤ L(m) for m = 6..10 [Lean: certificates]; with the parity bound
-  [Lean: `L_le_of_distinct`, added 2026-11-29], **N(m) = L(m) for 2 ≤ m ≤ 10**:
+- N(m) ≤ 15, 22, 29, 36, 47 for m = 6..10 [Lean: certificates]; with the parity bound
+  [Lean: `L_le_of_distinct`, values `L_values`; reviewed 2026-11-29], **N(m) = L(m) for 2 ≤ m ≤ 10**:
   N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10). For m ≤ 5 the upper bounds are Golomb rulers.
   N(8) = 29 < G(8) = 34, N(9) = 36 < 44, N(10) = 47 < 55.
 - **A perfect set exists for m = 9** (sub-target (a)) [Lean].
-- **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, unreviewed].
+- **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, reviewed 2026-11-29].
 - The conjecture N = L survives to m = 10. Perfect sets so far: m = 2, 3, 4, 6, 9.
 
 Imagined angles not taken (for later passes): Singer rounding with extra non-arc cuts towards
@@ -252,8 +254,73 @@ Two fresh reviewers saw the diff, the cited statements and the arguments, not th
    notes the cited form is sum-Sidon and closes the M/2 case (x_i − x_j ≡ 0 mod p forces i = j),
    [own argument, unreviewed]; certificates for p = 5..31 check the sets directly.
 
+### Review (2026-11-29): /review of DD1 (lower bound) and DD3 (issue #206)
+
+Scope: the parity bound N(m) ≥ L(m) with the L values (DD1; FINDINGS Claim 1) and
+N(m) = m²/2 + O(m^1.525) (DD3; `singer/ARGUMENT.txt`, FINDINGS Claim 4), as they stand on PR #210.
+Two fresh reviewers (mathematics; claims and labels) saw only a packet with the statements, the
+arguments and the cited statements; the Ruzsa statement in it was marked unverified (written from
+memory). Both re-derived every step and recomputed L(m) for m = 2..10 (witnesses (a, b) = (1,1),
+(1,2), (1,3), (2,3), (2,4), (2,5), (3,5), (3,6), (4,6)). No blocker for DD1 or DD3. Findings:
+
+1. *Distinct points (DD1)* [found by the earlier attempt]: the parity count needs the points
+   distinct, so that every distance lies in {1..n}. **Fixed**: FINDINGS Claim 1 now says that for
+   m ≥ 3 distinct distances force this, and for m = 2 the definition does.
+2. *Sum- vs difference-Sidon (DD3 Step 3; both reviewers)*: the cited Bose form is B*_2[2] (at most
+   2 ordered representations of each sum), which allows a + a ≡ b + b with a ≠ b; "sums distinct
+   up to order" hides that exception. The reduction to difference-Sidon was asserted ("away from
+   M/2 the two notions agree") but not proved. **Fixed**: the one-line reduction is added to
+   `ARGUMENT.txt` after Step 2 ("Sum form"): if a − b ≡ c − d, a ≠ b, (a,b) ≠ (c,d), then
+   a + d ≡ b + c, and at most 2 representations forces a = d, b = c, i.e. a − b = M/2.
+   The same reduction covers the Ruzsa remark.
+3. *Bose's M/2 step (DD3)*: it uses θ^{(q²−1)/2} = −1 (θ primitive, q odd), and "impossible" uses
+   that 2 is invertible in odd characteristic and θ ∉ F_q. **Accepted, recorded here**: these are
+   the implicit facts. The step is now labelled reviewed 2026-11-29 (ARGUMENT Step 3, FINDINGS
+   step 3, notes "Citation check").
+4. *"has q elements" (DD3 Step 3)*: the quote gives only ≥ q. **Recorded here**: exactly q, since
+   for each s ∈ F_q, θ + s ≠ 0 and θ^i = θ + s has a unique solution i ∈ [0, q² − 1); in any
+   case Step 2 needs only ≥ q (delete points).
+5. *Step 4, m = 2 and the BHP range (DD3)*: the least prime ≥ 2 is 2, where M = 3 is odd; and
+   x = m + 2m^0.525 needs x − x^0.525 ≥ m and x > x_0. **Rebutted as non-blocking**: FINDINGS
+   Claim 4 already says m ≥ 3; (m + 2m^0.525)^0.525 = (1 + o(1)) m^0.525 < 2m^0.525 for large m;
+   finitely many m go into the O-constant.
+6. *"excess over C(m,2) is only (m−1)/2"*: an upper bound, not a value. **Fixed** in
+   `ARGUMENT.txt`: "N(m) − C(m,2) is at most (m−1)/2".
+7. *Ruzsa remark N(p−1) ≤ C(p,2) unlabelled*: it rests on a Ruzsa statement not quoted from a
+   source. **Not a DD3 dependency** (Step 4 uses only Bose with prime q); the general remark is
+   supported only by the certificates p = 5..31 [numerical]. **Fixed** (after PR #210 landed):
+   `ARGUMENT.txt` now labels the remark "[conditional on an unquoted Ruzsa statement; numerical
+   for p = 5..31, certs_algebraic.txt]" and says Step 4 does not use it.
+8. *arXiv:2510.10869 not named; search scope not shown*: **Rebutted**: a packet artefact. In the
+   repo, FINDINGS names it as Brukhim–Bruner–Raz and the scope of the #207 search is in these notes.
+9. *Rainbow restatement (both reviewers)*: it used an unstated padding step and did not say where
+   the counting bound comes from. **Fixed** in `ARGUMENT.txt`: padding with zero coordinates, the
+   inversion to √(2n) − O(n^0.2625), and C(m,2) ≤ n for the upper bound. "Step 1 is standard"
+   (C_{2k} an isometric subgraph of Q_k) is a standard fact proved in full in Step 1.
+
+Labels: DD1 (lower bound) and DD3 → [own argument, reviewed 2026-11-29] in LEDGER.md, these notes
+(Statement, Results of the pass), FINDINGS Claims 1, 2, 4 and `ARGUMENT.txt`. Not changed: the
+pass-1 journal entry (historical). The Bose and Ruzsa M/2 steps (findings 2, 3) are labelled
+reviewed 2026-11-29 too.
+
+### PR #224, reviewer-loop on d97acc5 (answered 2026-11-30)
+
+1. Ruzsa remark unlabelled under a "reviewed" header (BLOCKER): **fixed**, labelled
+   [conditional on an unquoted Ruzsa statement; numerical for p = 5..31] and marked as unused by Step 4.
+2. Inner "unreviewed" tags on the Bose and Ruzsa M/2 steps after #210 landed: **fixed**, relabelled
+   reviewed 2026-11-29 (ARGUMENT, FINDINGS, notes); stale "left to PR #210" wording removed.
+3. Notes "sum-Sidon and difference-Sidon agree": **fixed**, the reduction is restated with a
+   pointer to ARGUMENT "Sum form".
+4. Finding 9 out of the list: **fixed**, moved into the numbered list and wrapped.
+5. "m points": **fixed**, "m distinct points" in the definitions (notes, FINDINGS).
+
 ## Log
 
+- 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
+  3, 4 recorded, 5, 8 rebutted, 7 deferred to PR #210; DD1 and DD3 labelled reviewed 2026-11-29.
+- 2026-11-30: answered reviewer-loop on PR #224 (5 findings fixed; labels updated after #210 landed).
 - 2026-11-29: parity bound N(m) ≥ L(m) for all m formalized (issue #208): `L_le_of_distinct` in
   `halfline_lt/Proofs/DistinctDistanceParity.lean`, with `L` defined as the least n satisfying
-  `ParityOK m n`; audit CLEAN, standard axioms only. The L(m) values themselves stay [numerical].
+  `ParityOK m n`; audit CLEAN, standard axioms only.
+- 2026-11-30: the values L = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10) proved in Lean
+  (`L_values`, kernel `decide`), answering the reviewer-loop on PR #219; DD1 is now [Lean] in full.

@@ -14,6 +14,19 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
 
 ## Literature (checked 2026-11-30)
 
+- **Update, pass 2 (full quotes in `search/odd-covering/LITERATURE-pass2.md`):**
+  - Lemma A and its wall at 11,486,475 are already public: Öztürk, erdosproblems.com #7 forum,
+    18 Aug 2026.
+  - The method is also in Hackmon, Zenodo 10.5281/zenodo.19495464 (Apr 2026). Its squarefree
+    limit is the Berger–Felzenbaum–Fraenkel condition (quoted in Guo–Sun, math/0412217).
+  - **Claimed record:** Wu & Claude Fable 5.1, GitHub rw762-sketch/Open-Math-problem (Nov 2026),
+    lcm ≥ 1,527,701,175, Lean, kernel only, via a "distorted tower". Not rebuilt by us.
+  - Schroeder, Zenodo 10.5281/zenodo.22759614 (Sep 2026), claims lcm ≥ 9,704,539,845 and
+    ω ≥ 9. Unchecked.
+  - McNew–Setty, Table 2: every primitive covering number < 10⁶ is even, which implicitly
+    gives odd lcm ≥ 10⁶ (uncertified).
+  - The problem is still open.
+
 - [preprint: Mian–Siddique, arXiv:2607.25628, abstract and §1] Lean 4 kernel-checked: "any
   covering of ℤ by finitely many congruence classes with distinct odd moduli > 1 has lcm of the
   moduli exceeding 10000". Their "capacity certificates" are Thm 4.4: for a pairwise-coprime
@@ -85,3 +98,56 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
    on the 3- and 5-coordinates.
 
 Yield: yes
+
+### 2026-11-30: pass 2 (novelty, review, block independence, adaptive measure)
+
+**Strategies:**
+
+1. **Literature (retrospective).** *Lemma A is not new, and the record has moved far past us*
+   (see Literature, update). OC2 (lcm > 11,486,474) is an independent re-derivation of Öztürk's
+   bound, not a finding, so no finding PR for it.
+2. **Adversarial review of Lemma A (conventional).** No error found. The reviewer's fresh brute
+   force is `search/odd-covering/review/bf.py`. Lemma A holds, and the 11,486,474 certificate
+   reverifies (sha256 matches).
+3. **Block independence + measure-valued Lemma P (lateral: probability).** This is
+   `search/odd-covering/block/`.
+   - Lemma PM: μ(U_{A⊔N}) ≥ ν_Aν_N − G_A(ν_A)G_N(ν_N), with caps min(t, m(d)), applied along a
+     binary split tree [own argument, unreviewed].
+   - Result: no odd covering with lcm ≤ 34,459,424 [numerical: certificate checked by an
+     independent script, conditional on PM]. First survivor: 3⁴·5²·7·11·13·17.
+   - Survivors: 4 ≤ 10⁸, 65 ≤ 10⁹.
+   - Below the claimed record (1.5·10⁹), so not a finding. The flat block-independence lemma alone
+     is weak (10 of 33).
+4. **Fiberwise adaptive measure (radical).** This is `search/odd-covering/adaptive/`.
+   - It is DLLY distortion in another shape: a per-level cap tree instead of a single threshold.
+   - It certifies 11,486,475 (V = 0.56) and all 33 Lemma-A failures ≤ 10⁸ (≤ 0.66; no
+     independent verifier yet).
+   - V_adapt > 1 by L ≈ 10¹⁵–10²⁸, so it has no asymptotic gain.
+
+**Imagined angles not taken** (pass-2 list):
+- optimal joint block profiles for 3³·5² by a game LP;
+- Sherali–Adams level 2 with affine symmetry;
+- a divisor-closed antichain of certificates, which would compress the Lean enumeration;
+- near-cover anatomy by annealing at 675675;
+- Fourier balancing |f̂(ξ)| ≤ δ;
+- a Shearer local lemma on the prime-support graph.
+
+**Dead ends:**
+- Finite lcm bounds by first-order measures. The record (1.5·10⁹ in Lean, 9.7·10⁹ claimed) is
+  2–3 orders above what our methods reach this pass, and every method here hits V > 1 by
+  10¹⁵–10²⁸.
+- The flat block lemma: its independence gain is about s_1·s_2 but is eaten by the cross terms.
+
+**Next ideas, ranked:**
+1. **Re-aim the partial wins.** Records to beat: lcm 1.53·10⁹ (Lean), and 9.7·10⁹ / ω ≥ 9
+   (Schroeder, unchecked). Check Schroeder's claim independently: a refutation or confirmation
+   of a published Lean claim is itself useful.
+2. Combine PM with the hybrid DLLY+tree stage measure (PM's caps on top of adaptive leaves).
+   Sweep the 65 survivors ≤ 10⁹ and then push to 10¹⁰ with an independent verifier. Only worth it
+   if it plausibly passes 9.7·10⁹.
+3. Structural rather than finite: a new divisibility condition beyond 45 | Q (e.g. 7 | Q or
+   27 | Q) using the hybrid stage measure. `distortion/` already has 7 | Q or 3³5²11·13 | Q.
+4. If neither moves within a pass, park: the bound race is crowded and moving fast.
+
+Yield: no
+

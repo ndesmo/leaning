@@ -29,13 +29,15 @@ Sidon mod M: if a-b = c-d with a != b and (a,b) != (c,d), then a+d = b+c, and th
 Step 3 (Bose, cited: Bose 1942, as stated in O'Bryant DS11 [6]; original not seen).  For a prime power q, A = {a in [0,q^2-1) : g^a - g in GF(q)}
 (g a primitive element of GF(q^2)) has q elements and is sum-Sidon mod q^2-1 (the cited form).  For q odd it is also
 difference-Sidon, as Step 2 needs: a-a' = (q^2-1)/2 would give g+s = -(g+t), s,t in GF(q), so
-2g in GF(q), impossible.  [own argument, unreviewed; notes, "Citation check"]  For q odd, M = q^2-1
+2g in GF(q), impossible.  [own argument, reviewed 2026-11-29; notes, "Citation check"]  For q odd, M = q^2-1
 is even, giving
      N(q) <= (q^2-1)/2 = C(q,2) + (q-1)/2      (q odd prime power).
-(Ruzsa's set mod p(p-1), p prime, p-1 elements, gives N(p-1) <= C(p,2) = C(m,2)+m.)
+(Ruzsa's set mod p(p-1), p prime, p-1 elements, gives N(p-1) <= C(p,2) = C(m,2)+m.
+ [conditional on an unquoted Ruzsa statement; numerical for p = 5..31, certs_algebraic.txt]
+ Not used by Step 4.)
 (Ruzsa's set is usually stated as sum-Sidon mod M = p(p-1); as for Bose, away from M/2 this is
 the same as difference-Sidon, and M/2 is not a difference: x_i - x_j = M/2 = p(p-1)/2 is
-0 mod p, so g^i = g^j mod p and i = j.  [own argument, unreviewed]  The certificates for
+0 mod p, so g^i = g^j mod p and i = j.  [own argument, reviewed 2026-11-29]  The certificates for
 p = 5..31 in certs_algebraic.txt check the resulting sets directly.)
 
 Step 4 (all m).  N is non-decreasing in m (delete a point).  For any m take the least prime

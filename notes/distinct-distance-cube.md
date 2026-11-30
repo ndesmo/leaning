@@ -8,7 +8,7 @@ Labels: [Lean], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref], [numer
 
 ## Statement
 
-For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m points whose C(m,2) pairwise
+For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m distinct points whose C(m,2) pairwise
 Hamming distances are all distinct. Equivalently (for m ≥ 3; for m = 2 add "nonzero"), the least total weight n = Σ c_S of nonnegative
 integer weights c_S on the cuts S | S^c of [m] whose cut semimetric Σ c_S δ_S has C(m,2) distinct
 values. A set is **perfect** if n = C(m,2) and its distances are exactly 1, …, C(m,2) (the condition on n
@@ -90,8 +90,10 @@ marks a glyph restored by hand.
     since then 2a ≡ 2a′ and a − a′ ≡ a′ − a. (Found by /review, 2026-11-29.) For Bose sets with
     q odd no such pair exists: θ^{n/2} = −1, so a − a′ ≡ n/2 gives θ + s = −(θ + t) with
     s, t ∈ F_q, i.e. 2θ ∈ F_q, impossible since θ ∉ F_q and the characteristic is odd. Away from
-    n/2, sum-Sidon and difference-Sidon agree (a + b ≡ c + d iff a − c ≡ d − b). So step 3 holds
-    as stated [own argument, unreviewed, for the n/2 case]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
+    n/2, sum-Sidon implies difference-Sidon: if a − b ≡ c − d with a ≠ b and (a,b) ≠ (c,d), then
+    a + d ≡ b + c, and at most 2 ordered representations forces a = d, b = c, i.e. a − b ≡ n/2
+    (`singer/ARGUMENT.txt`, "Sum form"). So step 3 holds as stated [own argument, reviewed
+    2026-11-29]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
     (same label in FINDINGS step 3). The certificates q = 3..49 check Hamming distances directly
     and are unaffected.
 - **Baker–Harman–Pintz 2001.** R. C. Baker, G. Harman, J. Pintz, "The difference between
@@ -273,34 +275,47 @@ memory). Both re-derived every step and recomputed L(m) for m = 2..10 (witnesses
    The same reduction covers the Ruzsa remark.
 3. *Bose's M/2 step (DD3)*: it uses θ^{(q²−1)/2} = −1 (θ primitive, q odd), and "impossible" uses
    that 2 is invertible in odd characteristic and θ ∉ F_q. **Accepted, recorded here**: these are
-   the implicit facts; the passage itself is being revised by PR #210 and is not edited here.
+   the implicit facts. The step is now labelled reviewed 2026-11-29 (ARGUMENT Step 3, FINDINGS
+   step 3, notes "Citation check").
 4. *"has q elements" (DD3 Step 3)*: the quote gives only ≥ q. **Recorded here**: exactly q, since
    for each s ∈ F_q, θ + s ≠ 0 and θ^i = θ + s has a unique solution i ∈ [0, q² − 1); in any
-   case Step 2 needs only ≥ q (delete points). Passage left to PR #210.
+   case Step 2 needs only ≥ q (delete points).
 5. *Step 4, m = 2 and the BHP range (DD3)*: the least prime ≥ 2 is 2, where M = 3 is odd; and
    x = m + 2m^0.525 needs x − x^0.525 ≥ m and x > x_0. **Rebutted as non-blocking**: FINDINGS
    Claim 4 already says m ≥ 3; (m + 2m^0.525)^0.525 = (1 + o(1)) m^0.525 < 2m^0.525 for large m;
-   finitely many m go into the O-constant. The `ARGUMENT.txt` Step 4 lines are in PR #210's
-   revision and are not edited here.
+   finitely many m go into the O-constant.
 6. *"excess over C(m,2) is only (m−1)/2"*: an upper bound, not a value. **Fixed** in
    `ARGUMENT.txt`: "N(m) − C(m,2) is at most (m−1)/2".
 7. *Ruzsa remark N(p−1) ≤ C(p,2) unlabelled*: it rests on a Ruzsa statement not quoted from a
    source. **Not a DD3 dependency** (Step 4 uses only Bose with prime q); the general remark is
-   supported only by the certificates p = 5..31 [numerical]. The line sits inside PR #210's
-   revision; a label "[conditional on an unquoted Ruzsa statement; certificates p = 5..31]" is
-   left for that PR or a follow-up.
+   supported only by the certificates p = 5..31 [numerical]. **Fixed** (after PR #210 landed):
+   `ARGUMENT.txt` now labels the remark "[conditional on an unquoted Ruzsa statement; numerical
+   for p = 5..31, certs_algebraic.txt]" and says Step 4 does not use it.
 8. *arXiv:2510.10869 not named; search scope not shown*: **Rebutted**: a packet artefact. In the
    repo, FINDINGS names it as Brukhim–Bruner–Raz and the scope of the #207 search is in these notes.
+9. *Rainbow restatement (both reviewers)*: it used an unstated padding step and did not say where
+   the counting bound comes from. **Fixed** in `ARGUMENT.txt`: padding with zero coordinates, the
+   inversion to √(2n) − O(n^0.2625), and C(m,2) ≤ n for the upper bound. "Step 1 is standard"
+   (C_{2k} an isometric subgraph of Q_k) is a standard fact proved in full in Step 1.
 
 Labels: DD1 (lower bound) and DD3 → [own argument, reviewed 2026-11-29] in LEDGER.md, these notes
 (Statement, Results of the pass), FINDINGS Claims 1, 2, 4 and `ARGUMENT.txt`. Not changed: the
-pass-1 journal entry (historical) and the inner "[own argument, unreviewed]" tags on the Bose and
-Ruzsa M/2 steps, which sit in passages PR #210 is revising; this review covers them (findings 2, 3),
-so they can become "reviewed 2026-11-29" when that PR lands.
+pass-1 journal entry (historical). The Bose and Ruzsa M/2 steps (findings 2, 3) are labelled
+reviewed 2026-11-29 too.
 
-9. Rainbow restatement used an unstated padding step and did not say where the counting bound comes from (both reviewers; fix wording). Fixed in ARGUMENT.txt: padding with zero coordinates, inversion to sqrt(2n) - O(n^0.2625), and C(m,2) <= n for the upper bound. Other unlabelled lines the claims reviewer flagged (Ruzsa source, the p = 5..31 certificates, "Step 1 is standard") sit inside PR #210's passages; they are left to it or a follow-up.
+### PR #224, reviewer-loop on d97acc5 (answered 2026-11-30)
+
+1. Ruzsa remark unlabelled under a "reviewed" header (BLOCKER): **fixed**, labelled
+   [conditional on an unquoted Ruzsa statement; numerical for p = 5..31] and marked as unused by Step 4.
+2. Inner "unreviewed" tags on the Bose and Ruzsa M/2 steps after #210 landed: **fixed**, relabelled
+   reviewed 2026-11-29 (ARGUMENT, FINDINGS, notes); stale "left to PR #210" wording removed.
+3. Notes "sum-Sidon and difference-Sidon agree": **fixed**, the reduction is restated with a
+   pointer to ARGUMENT "Sum form".
+4. Finding 9 out of the list: **fixed**, moved into the numbered list and wrapped.
+5. "m points": **fixed**, "m distinct points" in the definitions (notes, FINDINGS).
 
 ## Log
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
   3, 4 recorded, 5, 8 rebutted, 7 deferred to PR #210; DD1 and DD3 labelled reviewed 2026-11-29.
+- 2026-11-30: answered reviewer-loop on PR #224 (5 findings fixed; labels updated after #210 landed).

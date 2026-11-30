@@ -1,6 +1,6 @@
 # Distinct Hamming distances in the cube: findings of pass 1 (issue #170)
 
-N(m) := the least n such that {0,1}^n contains m points whose C(m,2) pairwise Hamming distances
+N(m) := the least n such that {0,1}^n contains m distinct points whose C(m,2) pairwise Hamming distances
 are all distinct. A set is *perfect* if n = C(m,2) and its distances are exactly 1, …, C(m,2)
 (the condition on n matters: constant coordinates can be added to any set).
 Prior work: such sets are the *rainbow sets* of Brukhim–Bruner–Raz, arXiv:2510.10869, whose
@@ -65,9 +65,10 @@ even and m − 2 when n is odd].
    (a,b) = (c,d) or (d,c). Hence N(|A|) ≤ M/2.
 3. *Bose (1942)* [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]: for a prime power q and θ primitive in F_{q²}, A = {i : θ^i − θ ∈ F_q} has q
    elements and its sums a + a′ are distinct mod q² − 1 up to order. For q odd this gives
-   distinct ordered differences, as step 2 needs: away from (q² − 1)/2 the two notions agree, and
+   distinct ordered differences, as step 2 needs: away from (q² − 1)/2 the two notions agree
+   (proved in `singer/ARGUMENT.txt`, "Sum form"), and
    a − a′ ≡ (q² − 1)/2 would give θ + s = −(θ + t), s, t ∈ F_q, so 2θ ∈ F_q, impossible
-   [own argument, unreviewed; see notes, "Citation check"]. For q odd,
+   [own argument, reviewed 2026-11-29; see notes, "Citation check"]. For q odd,
    q² − 1 is even, so N(q) ≤ (q² − 1)/2 = C(q,2) + (q − 1)/2.
    Certificates for q = 3..49 (odd prime powers) in `singer/certs_algebraic.txt`, checked by
    `audit.py`.

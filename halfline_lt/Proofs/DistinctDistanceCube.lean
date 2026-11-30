@@ -84,4 +84,15 @@ theorem good_m10n47 : Good 10 47 m10n47 := by decide
 theorem perfect_m9n36 :
     (dists m9n36).length = 36 ∧ ∀ k ∈ List.range' 1 36, k ∈ dists m9n36 := by decide
 
+/-- The `m11n55` certificate (11 points in the 55-cube; explorer pass 2, set 1 of
+`search/distinct-distance-cube/obstruction/found_perfect_11_55_seed3.txt`). -/
+def m11n55 : List (List Bool) := ([0, 36028797018963967, 11188630324280928, 36028797018963465, 70385924046833, 70437463654385, 8972014882651649, 70368744177171, 36028797018963464, 7, 511]).map (toBits 55)
+
+theorem good_m11n55 : Good 11 55 m11n55 := by decide
+
+/-- The m = 11 certificate is perfect: `dists m11n55` has length 55 and contains every value
+in 1..55 (so, by counting, each exactly once). -/
+theorem perfect_m11n55 :
+    (dists m11n55).length = 55 ∧ ∀ k ∈ List.range' 1 55, k ∈ dists m11n55 := by decide
+
 end DistinctDistanceCube

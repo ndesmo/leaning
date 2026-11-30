@@ -117,7 +117,7 @@ File a proposal only for a `promising` probe that meets **every** point of this 
 5. you can say in two sentences why a mathematician would care.
 
 **The queue limit.** File none while three of your proposals are open and unapproved
-(`gh issue list --state open --author @me --label moonshot --search "Prospect in:title -label:approved"`):
+(`gh issue list --state open --author @me --search "Prospect in:title -label:approved"`):
 that keeps the owner's queue short however good a day is.
 
 **Below the limit, propose the best you have,** not only this pass's probe. Your earlier probes
@@ -125,11 +125,13 @@ with verdict `promising` and `led_to: none` are candidates too: `python tools/re
 graph` lists every merged probe with its verdict, and your unmerged ones are on your day branches. Take the one that meets the bar most clearly, re-run its novelty search
 if the probe is more than a week old, and propose it. One proposal per pass.
 
-To propose: `gh issue create --label follow-up --label moonshot --title "Prospect: <question>"`,
+To propose: `gh issue create --label follow-up --label problem --title "Prospect: <question>"`,
+an ordinary problem for the author. Add `moonshot` only if it meets the moonshot bar in VISION.md
+principle 5 (outside evidence of importance, which an invented question rarely has),
 with a body that gives the objective, motivation, evidence, the novelty search and its scope, a
 proposed method, the capabilities and resources it needs, success and failure criteria, the
 verification it will need, and the probe id. Then set `led_to: #<n>` in the probe file. The owner
-decides; an approved proposal is the explorer's to build up.
+decides; an approved proposal is worked by the author, or by the explorer if it is a moonshot.
 
 ## 9. End the pass
 

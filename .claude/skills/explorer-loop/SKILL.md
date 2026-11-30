@@ -31,6 +31,10 @@ PRs, and that is expected.
   and re-read to confirm you won.
 - Never add or remove `approved`, and never work on an unapproved issue.
 - If there is no approved moonshot, end the pass with `NEXT: 240`.
+- **Aim at the partial wins.** A moonshot (VISION.md principle 5) states what partial progress
+  would count and the records it would beat. If its issue lacks that, the first pass writes it
+  into the notes before attacking. A pass yields only if it moves one of those, or finds a
+  genuinely new route to one; more small cases do not count.
 
 ## 2. Load the journal
 
@@ -42,7 +46,7 @@ PRs, and that is expected.
   - re-check that the problem is still open (search for solutions after the scout's date);
   - create `notes/<slug>.md`, a `LEDGER.md` entry and `search/<slug>/`;
   - mark the problem `taken` in `PROBLEMS.md` (the claim itself is already on the issue).
-  - **A prospector's proposal** (title `Prospect: …`) had only a quick novelty search. Run
+  - **A prospector's proposal labelled `moonshot`** had only a quick novelty search. Run
     `/literature` on it before anything else. If it is known, record the source, set the probe's
     verdict to `known` in `prospects/<id>.md`, and open a PR that closes the issue.
   - If the problem has been solved, record it and open a PR that marks it rejected

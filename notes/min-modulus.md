@@ -74,6 +74,10 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 | R2: in boxes (n = 4, 5, B = 4; n = 6, B = 3) the points compatible with a whole anchor set are exactly Y ∪ Z, so dyadic families containing it stop at 2^{n−1} + 2(n − 1) | [numerical, exact within each box; Python] | Attack on #129 |
 | R3: largest dyadic family for n = 5 is 25 in boxes B = 4, 5, 6, 8 (scales up to 16) | [numerical, exact within each box; Python] | Attack on #129 |
 | No c·2^{n−1} (c > 1) bound found for odd \|G\| or even N (negative result); gap after #129 as stated | [own argument, unreviewed] | Attack on #129 |
+| U1: for a valid family, \|G\| ≥ (Σf)²/(R_f(0) + M), M a max-weight symmetric W (W − W missing S for odd \|G\|; missing D plus a 2-torsion condition for \|G[2]\| ≤ 2) | [own argument, unreviewed] | Attack on #171 |
+| U2: U1 on T_n gives odd \|G\| ≥ 28 (n = 5), ≥ 54 (n = 6); \|G\| ≥ 23, ≥ 44 (n = 5, 6) for \|G[2]\| ≤ 2 | [numerical, exact solver optimum or bound; CP-SAT/networkx, not an independently checked certificate] | Attack on #171 |
+| U3: odd-order conjecture holds for n ≤ 7 (all odd-order groups) and for cyclic groups at n = 8 | [numerical, exact exhaustive search; Rust, not Lean]; small orders excluded by R1 [Lean] | Attack on #171 |
+| No c·2^{n−1} (c > 1) bound for all n (negative result); gap after #171 as stated | [own argument, unreviewed] | Attack on #171 |
 
 ## Literature (2026-11-27)
 
@@ -537,6 +541,103 @@ odd order with a valid n-family. (ii) Even N. R1 is the substitute found here, a
 +2n − 4. A constant factor still needs control of the collisions Σ d_i g_i = N/2, d ∈ D.
 [own argument, unreviewed]
 
+## Attack on #171 (gap after R1), 2026-11-29
+
+**Outcome: a new input that breaks the dyadic-clique cap for n = 5, 6, and the odd-order
+conjecture checked further; no general c·2^{n−1} bound.** The new input is the lattice structure of
+the kernel K: collisions between values form cosets of K, and K is closed under subtraction. A
+Cauchy–Schwarz count over the cosets (U1) then gives, for odd |G|, |G| ≥ 28 at n = 5 (clique method:
+25, R3) and |G| ≥ 54 at n = 6 (R1: 42). Its even variant gives 23 (n = 5) and 44 (n = 6) for
+|G[2]| ≤ 2, against R1's 22 and 40 (U2). All of this is for small n only. The odd-order conjecture
+of T4 now holds for every odd-order group for n ≤ 7, and for cyclic groups for n = 8 (U3). Notation
+as in Attack on #129 (L, D, S, val; φ: L → G, c ↦ Σ c_i g_i; K := ker φ).
+
+**U1 (collision bound).** Let g be a valid n-family in a finite abelian group G, let f ≥ 0 be finitely
+supported on L, and put R_f(w) := Σ_c f(c) f(c + w). Then
+|G| ≥ (Σ f)² / (R_f(0) + M), where M is the largest value of Σ_{w∈W∖{0}} R_f(w) over finite W ⊆ L
+with 0 ∈ W = −W and every difference of two distinct elements of W outside the set E. Here E := S
+if |G| is odd. If |G[2]| ≤ 2, E := D, and in addition two elements w = 2d, w′ = 2d′ of W with
+d, d′ ∈ D and d ≠ ±d′ must have d − d′ ∉ D and d + d′ ∉ D.
+*Proof.* Put F_x := Σ_{c∈x} f(c) for a coset x of K. At most |L/K| = |φ(L)| ≤ |G| of them are
+nonzero, so by Cauchy–Schwarz (Σ f)² = (Σ_x F_x)² ≤ |G| Σ_x F_x². And
+Σ_x F_x² = Σ_{c − c′ ∈ K} f(c) f(c′) = Σ_{w∈K} R_f(w). Take W := {0} ∪ (K ∩ supp R_f). It is finite
+and symmetric, and differences of distinct elements are in K ∖ {0}. Then Σ_{w∈K} R_f(w) ≤ R_f(0) + M
+once W meets the constraints. Odd |G|: for d ∈ D and a ≥ 0, φ(2^a d) = 2^a φ(d) ≠ 0, since
+φ(d) ≠ 0 (validity) and doubling is injective on G. So K ∩ S = ∅. |G[2]| ≤ 2: K ∩ D = ∅ by
+validity. If 2d, 2d′ ∈ K with d, d′ ∈ D, then φ(d), φ(d′) are nonzero elements of G[2], so both equal
+the unique t ≠ 0 there. Hence φ(d − d′) = 0 and φ(d + d′) = 2t = 0. So d ∓ d′ ∈ K ∖ {0} (for d ≠ ±d′)
+lies outside D. ∎ [own argument, unreviewed]
+For f = 1_F with F − F ⊆ S ∪ {0} (a T3 family) we get W = {0} and the bound |F|, so U1 contains the
+clique method of T3/R3. The constraints on W are pairwise only, so the maximisation over W is a
+max-weight clique problem.
+
+**U2 (numerics).** f(c) = λ^{#{i : c_i ≠ 0}} on T_n := L ∩ {−1, 0, 1}^n (19, 51, 141 points for
+n = 4, 5, 6), with integer weights (λ = p/q, f = p^{nz} q^{n−nz}). M is computed by OR-Tools CP-SAT,
+and the bound reported uses CP-SAT's proven upper bound on M. For n = 5, networkx's exact
+max_weight_clique gives the same optimum. [numerical, exact solver optimum or bound; CP-SAT and
+networkx, not an independently checked certificate; script not committed]
+
+| n | case | λ | M | bound | so | R1 | truth (T4, U3) |
+|---|---|---|---|---|---|---|---|
+| 5 | odd | 3/4 | optimal | 27.80 | \|G\| ≥ 28 | 24 | 31 |
+| 6 | odd | 3/4 | upper bound (400 s, not optimal) | 53.28 | \|G\| ≥ 54 | 42 | 63 |
+| 5 | \|G[2]\| ≤ 2 | 7/10 | optimal | 22.29 | \|G\| ≥ 23 | 22 | 28 |
+| 6 | \|G[2]\| ≤ 2 | 7/10 | optimal | 43.94 | \|G\| ≥ 44 | 40 | 60 |
+
+The best W found for n = 6 (odd) would give 58.26 if it were optimal. For n = 4 the box T_4 gives only
+12.36 < 15 (T3's clique gives 15). The λ were not tuned beyond a small sweep (n = 5: λ ∈ [0.5, 1.5]).
+Check: for the valid family {0, 1, 3, 7, 15} in ℤ31, Σ_{w∈K} R_f(w) is below R_f(0) + M for
+λ = 0.8, 1, 1.2, 1.5. [numerical, exact]
+As multiples of 2^{n−1}, the odd bounds are 1.74 (n = 5) and ≥ 1.66 (n = 6), and the even bounds
+1.39 and 1.37. These are the first c > 1 multiples obtained here, but only for n = 5, 6, where the
+exact minima are known anyway (T4, U3, N4). They are evidence about the method, not new facts about
+those n.
+
+**U3 (odd-order conjecture, numerics).** The conjecture is: odd |G| with a valid n-family has
+|G| ≥ 2^n − 1. Orders below 2^{n−1} + 2(n − 1) are excluded by R1 [Lean] (k = n for odd |G|).
+- Cyclic: `search/min-modulus/search.rs` (`search n Nlo Nhi`), run for n = 6 (N = 32..64), n = 7
+  (64..128) and n = 8 (128..256). There is no valid set mod any odd N < 2^n − 1, and a valid set
+  exists mod 2^n − 1 = 63, 127, 255 ({2^k − 1} for 63 and 127). (For n = 8, N4 already covered
+  N ≤ 247. The new part is N = 249, 251, 253.)
+- Non-cyclic: a separate DFS over ℤ_{m_1} × … (the DP of N4 run on group tables, g_0 = 0, no
+  further symmetry reduction; script not committed). It found no valid family in ℤ3×ℤ15 and ℤ7² (n = 6),
+  or in ℤ3×ℤ27, ℤ9², ℤ3²×ℤ9, ℤ3⁴, ℤ3×ℤ33, ℤ3×ℤ39, ℤ11², ℤ5×ℤ25, ℤ5³ (and ℤ5×ℤ15) (n = 7). These are
+  all the non-cyclic odd orders in [43, 61] and [76, 125]. Validation: it reproduces T4 (no valid
+  5-family in ℤ29, ℤ3×ℤ9, ℤ5², ℤ3³; valid in ℤ31; no 4-family in ℤ3²) and agrees with search.rs on ℤ59,
+  ℤ61, ℤ63, ℤ125, ℤ127.
+
+So **the odd-order conjecture holds for n ≤ 7 (all odd-order abelian groups) and for cyclic groups
+at n = 8.** [numerical, exact exhaustive search; Rust, not Lean] Non-cyclic odd orders for n = 8
+(143 ≤ |G| ≤ 253) were not searched.
+
+**Failed approaches (#171).**
+- *Chromatic number without the lattice.* val colours the S-difference graph Γ_F on any F ⊆ L
+  properly (odd |G|), so |G| ≥ χ(Γ_F) ≥ |F|/α(Γ_F). On T_5, χ = 23 (SAT, pysat) and ω = 21, both
+  below U1's 28 on the same set. On L ∩ {−2..2}^4, χ = 15. Proper colourings ignore the fact that
+  colour classes are cosets of one lattice, and U1 shows that this structure is worth more.
+  [own argument, unreviewed]; [numerical, exact]
+- *Volume (Blichfeldt).* The lattice points of H ∩ (−2, 2)^n are {−1, 0, 1}-vectors, all in D ∪ {0}.
+  So the translates of C = H ∩ (−1, 1)^n by K are disjoint, which gives [L : K] ≥ vol(C)/√n
+  = 2^{n−1}σ_n/√n. Here σ_n → √(6/π) is the central-section volume of the unit cube, so this is
+  below 2^{n−1}. The box cannot be enlarged to (−3, 3)^n, since (2, −2, 1, −1) ∉ S.
+  [own argument, unreviewed]
+- *Even N via {1, 2}-dyadic families.* If F − F ⊆ {0} ∪ D ∪ 2D and |G[2]| = 2, then val(c) = val(c′)
+  forces c − c′ = 2d with φ(d) = t. Three points in one fibre would give a difference 2(d′ − d) with
+  d′ − d ∈ D ∩ K, which is impossible. So fibres have size ≤ 2 and |val(F)| ≥ |F| − ν (ν the size of a
+  matching of colliding pairs). This is at most |F|, and |F| ≤ 24 < 28 for n = 5 in the boxes of T3
+  (scales {1, 2}), so it cannot reach the even minimum. [own argument, unreviewed]; [numerical, exact
+  within each box]
+
+**The gap (after #171).** (i) Odd |G|. A c·2^{n−1} bound (c > 1) for all n would follow from U1 with
+f = λ^{nz} on T_n (or another explicit f) and an *analytic* upper bound
+M ≤ (Σ f)²/(c·2^{n−1}) − R_f(0) on the max-weight W. Data: c ≈ 1.74 (n = 5), ≥ 1.66 (n = 6). Here
+(Σ f)²/R_f(0) grows like ((1 + 2λ)²/(1 + 2λ²))^n, at most 3^n. So everything rests on how much
+collision mass a symmetric S-difference-free set W of vectors with entries in [−2, 2] can carry. No
+such bound was found. U1 can never exceed the least odd index of a sublattice K ⊆ L with K ∩ S = ∅,
+which is the least odd order (U3: 2^n − 1 for n ≤ 7). (ii) |G[2]| ≤ 2 (even N). The same with U1's
+even constraints. Data 1.39, 1.37 (n = 5, 6). The 2-torsion constraint used is only pairwise on
+W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. [own argument, unreviewed]
+
 ## Review
 
 - **2026-11-27.** Two independent reviewers (mathematics; claims and citations).
@@ -716,3 +817,4 @@ odd order with a valid n-family. (ii) Even N. R1 is the substitute found here, a
 - **2026-11-29.** /attack on #129 (refined gap), branch `agent/ndesmo/min-modulus-refined-gap`. Proved (unreviewed) R1: |G| ≥ 2^{n−1} + 2(k − 1) for n ≥ 4, so N ≥ 2^{n−1} + 2n − 2 (odd), 2^{n−1} + 2n − 4 (even), and Conjecture 1 for n = 4 by hand. No constant factor. Numerics R2 (anchor sets are rigid) and R3 (n = 5 dyadic clique number 25 in all boxes tried), script `search/min-modulus/dyadic.py`. Gap restated.
 - **2026-11-29.** /review of Attack on #129: R1 correct, 8 findings fixed (one overclaim on R2's scope); R0, R1 promoted to reviewed.
 - **2026-11-29.** Formalizer (#172): `halfline_lt/Proofs/MinModulusR1.lean` proves T1 (difference lemma, and the Count's bound k ≥ n − |G[2]| + 1), R1 (|G| ≥ 2^{n−1} + 2(k − 1) for n ≥ 4, any finite abelian G) and R1's cyclic corollary (`min_modulus_r1`, with the Statement's definition of valid). R1's rows are labelled [Lean].
+- **2026-11-29.** /attack on #171 (gap after R1), branch `agent/ndesmo/min-modulus-gap-r1`. New input U1 (Cauchy–Schwarz over the cosets of the kernel lattice; unreviewed). It beats the dyadic-clique cap: odd |G| ≥ 28 (n = 5) and ≥ 54 (n = 6), and 23, 44 for |G[2]| ≤ 2 (U2, solver numerics). Odd-order conjecture checked for all odd groups for n ≤ 7 and for cyclic groups at n = 8 (U3). No general c·2^{n−1}. Gap restated as an analytic bound on U1's max-weight W.

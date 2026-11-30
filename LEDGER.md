@@ -239,6 +239,9 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 ### distinct-distance-cube: open (P15, #170)
 
 - Notes: [notes/distinct-distance-cube.md](notes/distinct-distance-cube.md)
+- Page stage 2026-11-30 (#209): page `docs/distinct-distance-cube/index.html` (DD1, DD2, DD3 with
+  their labels; DD4 and the conjecture as open), listed in the site index. Novelty re-check
+  2026-11-30 found nothing new. /review 2026-11-30: 12 findings (all wording), 12 fixed, 0 rebutted (notes, Review).
 - Target: N(m) = least n with m points of {0,1}^n at pairwise distinct Hamming distances; [conjecture] N(m) = L(m), the parity bound. Object studied as "rainbow sets" in [preprint: BBR25, arXiv:2510.10869, Thm 5].
 
 | Id | Item | Status | Where |

@@ -35,6 +35,28 @@
     <p class="label">Proofs</p>
     <ol class="entries" reversed>
       <li class="entry">
+        <p class="meta"><span>30 Nov 2026</span><span>Combinatorics · math.CO</span></p>
+        <h2><a href="distinct-distance-cube/">Distinct Hamming distances in the cube: \(N(m) = L(m)\) for \(m \le 10\), and \(N(m) \sim m^2/2\)</a></h2>
+        <p>
+          \(N(m)\) is the least \(n\) such that \(\{0,1\}^n\) holds \(m\) points with all pairwise Hamming distances
+          distinct. A parity bound \(N(m) \ge L(m)\) (checked in Lean) and Lean-checked point sets give
+          \(N(m) = L(m)\) for \(2 \le m \le 10\), including a perfect 9-point set with distances exactly
+          \(1, \dots, 36\); by our own argument, Sidon sets modulo an even number give
+          \(N(m) = m^2/2 + O(m^{1.525})\).
+        </p>
+        <div class="chips">
+          <span class="ev lean">Parity bound and point sets checked in Lean, no sorry</span>
+          <span class="ev std">Equality combined on paper; asymptotics: own argument, reviewed by Claude subagents</span>
+          <span class="ev conj">\(N(m) = L(m)\) for all \(m\): conjecture</span>
+        </div>
+        <p class="links">
+          <a href="distinct-distance-cube/">Read the proofs</a>
+          <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/DistinctDistanceParity.lean">Lean source</a>
+          <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/DistinctDistanceCube.lean">Lean certificates</a>
+          <a href="https://github.com/ndesmo/leaning/blob/main/notes/distinct-distance-cube.md">Working notes</a>
+        </p>
+      </li>
+      <li class="entry">
         <p class="meta"><span>29 Nov 2026</span><span>Number theory · math.NT</span></p>
         <h2><a href="sumfree-periodic/">The 3-sumfree sequences \(S_{1,d-1,2d-1}\): the modulus is \(8d - 3\)</a></h2>
         <p>

@@ -14,3 +14,6 @@ Bulk outputs (`*/bulk/`) and downloaded papers are gitignored; hashes and regene
 - `omega/`: distortion certificates on finite prime support: ω(Q) ≥ 7 (unreviewed lemmas); {3..19} is stuck at 1.0026. See `omega/SUMMARY.md`.
 - `core/`: reversed stage order and exact 3·5 core for 7 | Q: negative. See `core/SUMMARY.md`.
 - `minmod/`: least modulus ≤ 7 by scalar distortion: negative (≈ 1.14). See `minmod/SUMMARY.md`.
+- `caps/`: scalar distortion for v3 ≤ 2 ∧ v5 ≤ 1 with 7 allowed: 1.42 (negative). See `caps/SUMMARY.md`.
+- `joint/`: exact joint core on ℤ/315 for the same family: ≥ 1.16 (negative). See `joint/SUMMARY.md`.
+- `fourier/`: phase-free Fourier/moment bounds are much weaker than Lemma A (negative). See `fourier/SUMMARY.md`.

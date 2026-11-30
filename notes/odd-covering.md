@@ -236,3 +236,57 @@ the pass-4 imagine step proposed is not known.
 2. Lean-check the {3..19} DP rationals as a warm-up for a formal pipeline.
 
 Yield: yes
+
+### 2026-11-30: pass 5 (aimed at "27 | Q or 25 | Q"; three negatives)
+
+**Target.** The family F1 = {v3(Q) ≤ 2, v5(Q) ≤ 1, 7 allowed}. Excluding it, together with the
+pass-1 exclusion (7∤Q ∧ v3 ≤ 2), gives "27 | Q or 25 | Q". This is new: Gokalp's
+315 | Q ∨ 2025 | Q ∨ 3375 | Q does not imply it. With Schroeder's ω ≥ 9 it would give
+Q ≥ 9P ≈ 2.9·10¹⁰.
+
+**Strategies:**
+
+1. **Scalar distortion with caps (conventional/computational).** `search/odd-covering/caps/`.
+   - F1 verified bound 1.4215: NOT excluded.
+   - Lemma C1, the optimal ℤ/9 start under v3 ≤ 2 [own argument, unreviewed], brings it to 1.391.
+   - F2 (v3 ≤ 2) is 1.72; F3 (v5 ≤ 1) is 1.87.
+   - Cost: stage 5 is 0.198, stage 7 is 0.246; all p ≤ 50 together ≈ 0.99.
+   - Allowing 7 costs about 0.49 relative to the 7∤Q family (0.936).
+2. **Exact joint core on ℤ/9 × ℤ/5 × ℤ/7 (radical; revisits the pass-3 core with v3 and v5
+   capped and 7 absorbed).** `search/odd-covering/joint/`.
+   - One adversary configuration (241/315 cells covered) forces ≥ 1.204 for the best μ [float LP
+     lower bound]. The method's gain over scalar is at most about 0.22.
+   - The p ≥ 11 tail alone costs 0.50, even with a free core.
+3. **Phase-free Fourier / Delsarte / moment LP (radical, from coding theory).**
+   `search/odd-covering/fourier/`. Dead.
+   - A fixed test function reduces to Σ1/d (convexity + translation averaging).
+   - The moment LP excludes only B₁ ≲ 1.04 (first failure 1575), with exact two-point witnesses
+     at every degree.
+   - It cannot see the per-prime residue tree, so it can give no divisibility results.
+
+**Imagined angles not taken** (pass-5 list):
+- read Gokalp's extra lemmas for the (7∤Q ∧ 25∤Q) case;
+- orbit-split certificates over 3-adic configurations (Schroeder's 28 rooted-tree orbits);
+- anneal real adversaries to find which DLLY inequality loses most (true sums ≈ 0.15 vs bound 0.68);
+- Shearer/lopsided LLL on the moduli graph;
+- Sherali–Adams level 2 on the ℤ/315 core.
+
+**Dead ends:**
+- "27 | Q or 25 | Q" by any first-order stage method. The p = 7 and p ≥ 11 stages already exceed
+  the budget once 7 is allowed.
+- Phase-free bounds of any degree.
+
+**Stocktake, and why this is near parking.**
+- Everything finite we reach is known: Lemma A = Öztürk; ω ≥ 7, 8 = Schroeder.
+- The records are 1–3 orders past our methods.
+- Every structural target with 7 allowed sits ≥ 0.2–0.4 above 1 under all the stage measures tried.
+- What remains needs a genuinely stronger comparison than DLLY Thm 2.6: one that keeps the
+  correlation of overlaps across primes (the tail-convexity loss in `joint/`), or the slack
+  measured by angle "anneal real adversaries".
+
+**Next ideas, ranked:**
+1. Anneal real adversaries on 9·5·7·11·13 to locate the lost slack (true sum ≈ 0.15 vs 0.68).
+2. Read Gokalp's method for any lemma beyond DLLY §2.
+3. Otherwise park and take the next moonshot.
+
+Yield: no

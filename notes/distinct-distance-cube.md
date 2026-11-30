@@ -280,9 +280,9 @@ So a perfect set exists for m = 11, and **N(11) = 55 = L(11)**.
 1111111110000000000000000000000000000000000000000000000
 ```
 
-Weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9: seven even and four odd, the split (7, 4) that
-the parity count forces at n = 55 ((a − b)² = 9; the only splits with ab ≤ 28 and
-C(a,2) + C(b,2) ≤ 27).
+Weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9: seven even and four odd, the split (7, 4), which
+the parity count forces at n = 55 up to order ((a − b)² = 9; the only splits with ab ≤ 28 and
+C(a,2) + C(b,2) ≤ 27 are (7, 4) and (4, 7)).
 
 **Certificate.** `m11n55` in `halfline_lt/Proofs/DistinctDistanceCube.lean` (the bitmasks
 0, 36028797018963967, 11188630324280928, 36028797018963465, 70385924046833, 70437463654385,
@@ -531,3 +531,6 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
 - 2026-11-30: significance fields written (#239, part of #165): Statement, "Significance", and the
   body of #170.
 - 2026-11-30: answered reviewer-loop on PR #245 (4 findings, all wording, all fixed).
+- 2026-11-30: correction #236: the page's m = 9 split (Theorem 1 table, Theorem 2 Steps 3 and 5)
+  and the notes' m = 11 split now say "up to order" (at n = 36, ab = 18 forces {3, 6}; at n = 55,
+  ab = 28 forces {4, 7}). Wording only; no claim changed.

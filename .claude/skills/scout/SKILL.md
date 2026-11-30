@@ -51,7 +51,8 @@ whose terms allow it, or ask the user to paste what they want considered.
 ## 2. Screen every candidate
 
 **Still open.** Search for a solution after the source's date: arXiv, Google Scholar, the list's
-own status page.
+own status page, and the **Required sources** in `/literature`, where AI labs' solutions appear
+first.
 - Record what was searched.
 - Any credible sign it is solved means reject. Rejection is cheap; claiming a known result as new
   is not.

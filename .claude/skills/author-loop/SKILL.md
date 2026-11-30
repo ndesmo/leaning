@@ -88,7 +88,8 @@ That is the whole iteration. Go to step 5.
   carry no `approved` label of their own, and prefer them to their parent. Skip issues that are
   claimed (see "Claims" in `/prove`) or labelled `blocked`, `moonshot` or `lean`. The explorer
   works the moonshots and the formalizer works the Lean units. Skip the issue whose title starts
-  with `Prospecting:` too: it is the prospector's standing approval, not a task. Take the highest priority
+  with `Prospecting:` too: it is the prospector's standing approval, not a task. Skip the issue
+  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are). Take the highest priority
   (`priority:high`, then normal, then low). Within a priority, **finish before you start**, in
   this order:
   1. units that finish a proved result (citations, page; "Finishing a result" in `/prove`);

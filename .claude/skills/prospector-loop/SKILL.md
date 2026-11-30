@@ -89,7 +89,8 @@ Rules:
 ## 4. Triage the best three
 
 For each, in a subagent that returns only its findings:
-- **Is it known?** Search for the statement, its special cases and its obvious generalizations.
+- **Is it known?** Search for the statement, its special cases and its obvious generalizations,
+  including the **Required sources** in `/literature` (AI results are often outside journals).
   Record what you searched (engines, terms, papers opened).
 - **Is it trivial, or false?** Try small cases by computer, and five minutes of proof.
 

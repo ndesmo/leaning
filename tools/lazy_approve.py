@@ -11,6 +11,11 @@ agents never add `approved` themselves; it is a deterministic rule the owner cho
   python tools/lazy_approve.py --dry-run          # print only
   python tools/lazy_approve.py --trusted a,b      # trusted authors (default: the repository owner)
 
+Labels for the reviewer: the reviewer account has read access only (so it can never add
+`approved`), and GitHub silently drops labels it asks for. It writes `<!-- labels: a, b -->` in an
+issue's body instead, and this script adds those labels, from RELAYABLE only (--reviewer <login>).
+An issue labelled `correction` needs no approval; the reviewer's other issues wait for the owner.
+
 Never approved automatically:
   - issues opened before START (the backlog stays the owner's to decide);
   - issues by anyone not trusted (anyone can open an issue on a public repository);
@@ -22,6 +27,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
 
@@ -46,6 +52,24 @@ def due(issue: dict, now: dt.datetime, trusted: set, has_parent: bool) -> bool:
             and created >= START and now - created >= dt.timedelta(hours=WAIT_HOURS))
 
 
+RELAYABLE = {"follow-up", "correction", "gap", "tooling", "lean"}
+LABELS_MARKER = re.compile(r"<!--\s*labels:\s*([^>]*?)\s*-->")
+
+
+def relay_labels(issue: dict, reviewer: str) -> list:
+    """Labels to add to an issue the reviewer account filed. That account has read access only,
+    so GitHub drops the labels it asks for; it writes them in a `<!-- labels: a, b -->` line of
+    the body instead, and this relays them under the owner's login. Only labels in RELAYABLE:
+    never `approved`, `moonshot` or a priority."""
+    author = ((issue.get("author") or {}).get("login") or "").lower()
+    if not reviewer or author != reviewer.lower():
+        return []
+    have = {l["name"] if isinstance(l, dict) else l for l in issue.get("labels", [])}
+    m = LABELS_MARKER.search(issue.get("body") or "")
+    wanted = [w.strip().lower() for w in (m.group(1).split(",") if m else [])]
+    return sorted({w for w in wanted if w in RELAYABLE} - have)
+
+
 def gh(*args: str) -> str:
     r = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
@@ -65,14 +89,21 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--trusted", default="", help="comma-separated logins (default: the repo owner)")
+    ap.add_argument("--reviewer", default="",
+                    help="the reviewer account's login: relay the labels its issues ask for")
     args = ap.parse_args()
     trusted = {t.strip().lower() for t in args.trusted.split(",") if t.strip()}
     if not trusted:
         trusted = {gh("repo", "view", "--json", "owner", "--jq", ".owner.login").strip().lower()}
     now = dt.datetime.now(dt.timezone.utc)
     issues = json.loads(gh("issue", "list", "--state", "open", "--limit", "300", "--json",
-                           "number,title,author,createdAt,labels"))
+                           "number,title,author,createdAt,labels,body"))
     for issue in issues:
+        add = relay_labels(issue, args.reviewer)
+        if add:
+            print(f"#{issue['number']}: adding {', '.join(add)} for the reviewer")
+            if not args.dry_run:
+                gh("issue", "edit", str(issue["number"]), *[x for l in add for x in ("--add-label", l)])
         if not due(issue, now, trusted, False):
             continue                                   # cheap checks first
         if has_parent(issue["number"]):

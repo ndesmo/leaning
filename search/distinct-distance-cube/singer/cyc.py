@@ -1,5 +1,5 @@
 """Cycle construction: Sidon set A mod even M  ->  m=|A| points in {0,1}^(M/2), all distances distinct.
-Bose-Chowla (q prime power, odd q -> even M=q^2-1), Ruzsa (p prime, M=p(p-1)), plus exhaustive min even M.
+Bose (1942) (q prime power, odd q -> even M=q^2-1), Ruzsa (p prime, M=p(p-1)), plus exhaustive min even M.
 """
 import sys, itertools
 from math import comb

@@ -5,7 +5,8 @@ import Mathlib
 
 Issue #208 (part of #170), notes `notes/distinct-distance-cube.md`, LEDGER row DD1.
 
-Progress note: complete. `L_le_of_distinct` proves N(m) ≥ L(m) for every m; nothing is left.
+Progress note: complete. `L_le_of_distinct` proves N(m) ≥ L(m) for every m, and `L_values`
+proves L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 (kernel `decide`); nothing is left.
 
 From the notes (Statement):
 
@@ -199,5 +200,21 @@ theorem L_le_of_distinct {m n : ℕ} (p : Fin m → Fin n → Bool) (hinj : Func
     L m ≤ n := by
   classical
   exact Nat.find_min' (exists_parityOK m) (parityOK_of_distinct p hinj hd)
+
+/-- `L(m) = v` follows from `ParityOK m v` and `¬ ParityOK m k` for every `k < v`. -/
+theorem L_eq_of {m v : ℕ} (h : ParityOK m v) (hmin : ∀ k < v, ¬ ParityOK m k) : L m = v := by
+  classical
+  exact (Nat.find_eq_iff (exists_parityOK m)).2 ⟨h, hmin⟩
+
+instance (m n : ℕ) : Decidable (ParityOK m n) :=
+  inferInstanceAs (Decidable (m.choose 2 ≤ n ∧
+    ∃ a ≤ m, a * (m - a) ≤ (n + 1) / 2 ∧ a.choose 2 + (m - a).choose 2 ≤ n / 2))
+
+/-- **The values of L** (notes, "Parity bound L(m)": "L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for
+m = 2..10"). Each value is checked by kernel evaluation (`decide +kernel`). -/
+theorem L_values : L 2 = 1 ∧ L 3 = 3 ∧ L 4 = 6 ∧ L 5 = 11 ∧ L 6 = 15 ∧ L 7 = 22 ∧ L 8 = 29 ∧
+    L 9 = 36 ∧ L 10 = 47 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    exact L_eq_of (by decide +kernel) (by decide +kernel)
 
 end DistinctDistanceParity

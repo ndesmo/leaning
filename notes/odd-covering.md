@@ -199,3 +199,40 @@ Yield: no
 3. DLLY §3 joint comparison for both the H7 minimum-modulus case (1.14) and 7 ∤ Q (1.276).
 
 Yield: yes
+
+### 2026-11-30: pass 4 (density-dependent distortion; literature pass 4)
+
+Recorded retrospectively at the start of pass 5: the pass-4 session ended before writing its
+journal entry. Its files were left uncommitted and are committed with this entry. Which angles
+the pass-4 imagine step proposed is not known.
+
+1. **Literature pass 4 (retrospective).** `search/odd-covering/LITERATURE-pass4.md`.
+   - **ω(Q) ≥ 7 and ≥ 8 are not new.** Schroeder (Zenodo, Sep 2026) claims ω ≥ 7, 8 and 9 with Lean.
+     The ω ≥ 9 top-level Lean statement is faithful and has no sorry, axiom or native_decide in a
+     source scan. It has not been rebuilt by us or by anyone we found. Rating: probably correct,
+     unverified by us.
+   - New source: Gokalp (Zenodo 24587641, 27 Nov 2026) proves "315 | Q or 2025 | Q or 3375 | Q".
+     It is computer-assisted and conditional on DLLY lemmas. It also lists the 11 possible Q < 10⁸.
+   - Shimada (Zenodo, 30 Nov 2026): the largest modulus is ≥ 167.
+   - **27 | Q, 25 | Q or 7 | Q, each on its own, would be new.** These are now the live partial
+     wins, together with the lcm records in the table there.
+2. **Density-dependent distortion (lateral).** `search/odd-covering/omega/DENSITY.md`.
+   - For a fixed fibre cap, the DLLY hinge is pointwise optimal, so no multi-threshold stage map
+     helps [own argument, unreviewed].
+   - DLLY Lemma 3.2 (small-fibre multiplier κ(a) passed to the next stage) collapses, on a finite
+     support, to a DP over x = τ(R_<p) [own argument, unreviewed].
+   - U({3..19}) = 0.998418661… < 1 (plain: 1.0026) [numerical: exact rationals, two programs
+     sharing no code]. Conditionally, this gives ω ≥ 8. **Superseded by Schroeder**, but the DP is
+     a reusable tool: it is a strict improvement over the scalar method.
+   - The exceptional 8-sets still fail: 1.0124 and 1.0047.
+3. **DLLY-Table-2-shaped δ families (computational).** `distortion/pass4_make.py`, `pass4_tab.py`.
+   Generators only; no result was recorded.
+
+**Dead ends:** multi-threshold or concave stage maps under a fixed cap (pointwise optimality).
+
+**Next ideas, ranked:**
+1. Aim the density DP (and a joint 3·5 or 3·7 start) at **7 ∤ Q** (scalar 1.276, core ≥ 1.17),
+   27 ∤ Q, or 25 ∤ Q.
+2. Lean-check the {3..19} DP rationals as a warm-up for a formal pipeline.
+
+Yield: yes

@@ -49,3 +49,31 @@ python opt.py; python optB.py; python cd_search.py 7 0.5   # float delta optimis
 ```
 Float exploration scripts (not rigorous): explore.py, opt.py, optB.py, optC.py, cd_search.py,
 downset.py, downset8r.py, perm19.py. Exact outputs land in `bulk/*.cert.json` (gitignored).
+
+## Pass 4 (2026-11-30): density-dependent distortion (DLLY §3.2) breaks {3..19}
+
+Details, the admissibility argument and the scalar-state reduction: `DENSITY.md`.
+
+- **Admissibility.** Per stage, with a fixed fibre cap c the hinge c(α − δ)_+ is the pointwise
+  minimum covered mass, so multi-threshold / concave stage maps gain nothing inside the pass-3
+  product comparison [own argument, unreviewed]. What *is* admissible is DLLY Lemma 3.2 (preprint):
+  fibres with α ≤ a < δ pass the smaller multiplier κ(a) = 1/(1 − a) to the next stage, through
+  a backward recursion. On a finite support with all admissible moduli added it collapses to a
+  DP over x = τ(R_<p) (finite table for x ≤ 9, affine above) [own argument, unreviewed].
+- **Numbers** [numerical: exact rationals, two programs sharing no code]: U({3..19}) =
+  0.998418661… < 1 (pass 3: 1.002604), same δ = (1/4, 1/3, 2/5, 1/2, 1/2, 1/2); ϑ never binds.
+  {3..17}: 0.893644, {3..17,23}: 0.961410. Still ≥ 1: {3..17,23,29} 1.0124, {3..17,23,31} 1.0047,
+  {3..19,23} 1.0860.
+- **Consequence**, conditional on DLLY Lemma 3.2, the DENSITY.md §2 reduction and A1–A4 (all
+  unreviewed): **ω(Q) ≥ 8** for every odd distinct covering. R3's two exceptional 8-sets remain.
+  Still below Schroeder's claimed ω ≥ 9 (unchecked).
+
+Reproduce (from this directory, each < 2 s):
+```
+python dens.py params/k7_19_density.json            # 0.998418661127924 <1
+python dens.py params/k7_19_density.json --plain    # 1.0026044578952191 (= gen.py)
+python check_dens.py params/k7_19_density.json params/k6_plain.json params/k7_23.json   # VERIFIED
+python opt_dens2.py 3,5,7,11,13,17,19               # float/exact grid search of deltas
+python opt_dens2.py 3,5,7,11,13,17,23,31            # 1.0047 (exceptional set still fails)
+python sanity_dens.py 30                            # true measure sum <= U on greedy families
+```

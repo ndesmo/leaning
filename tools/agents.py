@@ -107,6 +107,16 @@ def _no_window_flag() -> int:
 NO_WINDOW = _no_window_flag()
 
 
+def console_python(exe: str = sys.executable) -> str:
+    """The Python to run helper scripts with. Under pythonw (the scheduled task) sys.executable is
+    pythonw.exe, which gets no console even with CREATE_NO_WINDOW, so every git or gh it starts
+    opens a visible window. python.exe next to it gets the hidden console, and so do its children."""
+    p = Path(exe)
+    if p.name.lower() == "pythonw.exe" and (p.parent / "python.exe").exists():
+        return str(p.parent / "python.exe")
+    return exe
+
+
 def run(cmd: list[str], cwd: Path | None = None, timeout: float | None = None,
         env: dict | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
@@ -606,7 +616,7 @@ class Supervisor:
         (tools/lazy_approve.py), under gh's own login."""
         if not self.reviewer_login():
             return
-        r = run([sys.executable, str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
+        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
                 env=child_env(dict(os.environ)))
         for line in (r.stdout or "").splitlines():
             log(f"lazy approval: {line}")
@@ -634,7 +644,7 @@ class Supervisor:
         login = self.reviewer_login()
         if not login:
             return
-        r = run([sys.executable, str(REPO / "tools" / "merge_policy.py"), "--reviewer", login,
+        r = run([console_python(), str(REPO / "tools" / "merge_policy.py"), "--reviewer", login,
                  "--update-behind"], cwd=REPO, env=child_env(dict(os.environ)))
         for line in (r.stdout or "").splitlines():
             if "brought up to date" in line:

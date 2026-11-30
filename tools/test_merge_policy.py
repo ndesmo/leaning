@@ -55,6 +55,21 @@ class Policy(unittest.TestCase):
         self.assertTrue(m.reasons_not(pr(mergeable="CONFLICTING"), BOT, []))
         self.assertTrue(m.reasons_not(pr(), BOT, ["adds 400 files"]))
 
+    def test_settle_mergeable(self):
+        calls = []
+        real = m.gh
+        m.gh = lambda *a: calls.append(a) or '{"mergeable": "MERGEABLE"}'
+        try:
+            p = pr(mergeable="UNKNOWN")
+            m.settle_mergeable(p, wait=0)
+            self.assertEqual(p["mergeable"], "MERGEABLE")
+            self.assertEqual(len(calls), 1)
+            q = pr()
+            m.settle_mergeable(q, wait=0)
+            self.assertEqual(len(calls), 1)               # already known: no call
+        finally:
+            m.gh = real
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,6 +25,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 
 ALLOWED = ("notes/", "search/", "prospects/", "halfline_lt/Proofs/", "halfline_lt/HalflineLt/")
 ALLOWED_FILES = ("LEDGER.md", "PROBLEMS.md", "halfline_lt/Proofs.lean")
@@ -86,6 +87,17 @@ def gh(*args: str) -> str:
     return r.stdout
 
 
+def settle_mergeable(pr: dict, tries: int = 4, wait: float = 5.0) -> None:
+    """GitHub computes a pull request's mergeable state lazily: a list query often says UNKNOWN.
+    Asking for the one pull request starts the computation; ask again until it settles."""
+    for _ in range(tries):
+        if pr.get("mergeable") != "UNKNOWN":
+            return
+        time.sleep(wait)
+        pr["mergeable"] = json.loads(gh("pr", "view", str(pr["number"]), "--json",
+                                        "mergeable"))["mergeable"]
+
+
 def bulk_problems(number: int) -> list[str]:
     """tools/check_bulk.py on the pull request's head, run from main's copy (git data only)."""
     ref = f"refs/remotes/origin/pr/{number}"
@@ -107,6 +119,10 @@ def main() -> int:
     prs = json.loads(gh("pr", "list", "--state", "open", "--limit", "100", "--json",
                         "number,title,isDraft,mergeable,headRefOid,statusCheckRollup,files,comments"))
     for pr in prs:
+        try:
+            settle_mergeable(pr)
+        except RuntimeError:
+            pass                                       # stays UNKNOWN: not eligible this run
         try:
             bulk = bulk_problems(pr["number"])
         except (subprocess.CalledProcessError, RuntimeError, ImportError) as e:

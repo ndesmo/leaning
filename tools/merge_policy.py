@@ -8,14 +8,23 @@ pull requests through `gh` and never checks out or runs their code.
   python tools/merge_policy.py --reviewer <login>            # trial: comment "would merge"
   python tools/merge_policy.py --reviewer <login> --dry-run  # print only
   python tools/merge_policy.py --reviewer <login> --apply    # merge (only when the owner enables it)
+  python tools/merge_policy.py --reviewer <login> --update-behind   # bring ready PRs up to date
+
+A merge queue for a personal repository: GitHub's own needs an organization. A pull request merges
+only when it already contains the current main, so its checks ran on what main will become, and two
+pull requests that pass apart cannot break main together. A ready pull request that is behind main
+is brought up to date (--update-behind, run by the supervisor on a maintainer node with a token
+whose pushes start CI); its review still counts if its own changes did not change.
 
 A pull request is eligible only if all of these hold:
   - it is open, not a draft, and GitHub reports it mergeable;
   - every check on its head commit has passed (and there is at least one);
-  - the reviewer identity's latest review comment is for exactly its head commit and says
-    "No blocking findings" (a comment from any other account never counts);
-  - it touches only low-risk paths (ALLOWED), and none that publish or change how the factory
-    works (anything else, including docs/, .claude/, tools/, .github/ and the vision);
+  - it contains the current main (otherwise it waits for --update-behind);
+  - the reviewer identity's latest review comment says "No blocking findings", for its head commit
+    or for an earlier commit with exactly the same changes against main (a merge of main into the
+    branch keeps a review); a comment from any other account never counts;
+  - it touches only ALLOWED paths (results, notes, Lean and the site), and nothing that changes
+    how the factory works (.claude/, tools/, .github/, the vision and the other root files);
   - it adds nothing the bulk check refuses (tools/check_bulk.py limits).
 """
 from __future__ import annotations
@@ -25,8 +34,11 @@ import json
 import re
 import subprocess
 import sys
+import time
 
-ALLOWED = ("notes/", "search/", "prospects/", "halfline_lt/Proofs/", "halfline_lt/HalflineLt/")
+# docs/ publishes to the site; the owner allowed automatic publishing on 2026-11-29.
+ALLOWED = ("notes/", "search/", "prospects/", "docs/", "halfline_lt/Proofs/", "halfline_lt/HalflineLt/")
+DEPLOY_WORKFLOW = "pages.yml"      # started after merges that change the site or the Lean it cites
 ALLOWED_FILES = ("LEDGER.md", "PROBLEMS.md", "halfline_lt/Proofs.lean")
 MARKER_RE = re.compile(r"<!-- reviewer-loop sha=([0-9a-f]{7,40}) -->")
 CLEAN_RE = re.compile(r"(?i)\*\*Verdict:\s*no blocking findings")
@@ -46,8 +58,10 @@ def latest_review(comments: list[dict], reviewer: str) -> dict | None:
     return max(mine, key=lambda c: c.get("createdAt") or "", default=None)
 
 
-def reasons_not(pr: dict, reviewer: str, bulk_problems: list[str]) -> list[str]:
-    """Why a pull request may not be merged without the owner; empty if it may."""
+def reasons_not(pr: dict, reviewer: str, bulk_problems: list[str], behind: bool = False,
+                same_change=lambda reviewed, head: False) -> list[str]:
+    """Why a pull request may not be merged without the owner; empty if it may. `behind` says it
+    lacks the current main; same_change(reviewed, head) says two commits make the same changes."""
     out = []
     if pr.get("isDraft"):
         out.append("draft")
@@ -65,7 +79,7 @@ def reasons_not(pr: dict, reviewer: str, bulk_problems: list[str]) -> list[str]:
         out.append(f"no review from {reviewer}")
     else:
         sha = MARKER_RE.search(review["body"]).group(1)
-        if not head.startswith(sha):
+        if not head.startswith(sha) and not same_change(sha, head):
             out.append("the latest review is for an older commit")
         elif not CLEAN_RE.search(review["body"]):
             out.append("the latest review has blocking findings")
@@ -76,7 +90,43 @@ def reasons_not(pr: dict, reviewer: str, bulk_problems: list[str]) -> list[str]:
     if not pr.get("files"):
         out.append("no files")
     out += [f"bulk: {p}" for p in bulk_problems]
+    if behind:
+        out.append(BEHIND)
     return out
+
+
+BEHIND = "behind main"
+
+
+def git(*args: str) -> str:
+    r = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8")
+    if r.returncode:
+        raise RuntimeError(f"git {' '.join(args[:2])}: {r.stderr.strip()[:200]}")
+    return r.stdout
+
+
+def own_change(commit: str) -> str:
+    """The changes a commit makes against main (from where it left main): what a review saw."""
+    base = git("merge-base", "origin/main", commit).strip()
+    return git("diff", "--no-color", "--no-ext-diff", base, commit)
+
+
+def make_same_change():
+    def same(reviewed: str, head: str) -> bool:
+        try:
+            return own_change(reviewed) == own_change(head)
+        except RuntimeError:
+            return False               # the reviewed commit is unknown here: not the same
+    return same
+
+
+def is_behind(ref: str) -> bool:
+    return subprocess.run(["git", "merge-base", "--is-ancestor", "origin/main", ref]).returncode != 0
+
+
+def needs_deploy(pr: dict) -> bool:
+    """A merge changes the site: its pages, or the Lean whose statements the popups show."""
+    return any(f["path"].startswith(("docs/", "halfline_lt/")) for f in pr.get("files") or [])
 
 
 def gh(*args: str) -> str:
@@ -84,6 +134,17 @@ def gh(*args: str) -> str:
     if r.returncode:
         raise RuntimeError(f"gh {' '.join(args[:2])}: {r.stderr.strip()[:300]}")
     return r.stdout
+
+
+def settle_mergeable(pr: dict, tries: int = 4, wait: float = 5.0) -> None:
+    """GitHub computes a pull request's mergeable state lazily: a list query often says UNKNOWN.
+    Asking for the one pull request starts the computation; ask again until it settles."""
+    for _ in range(tries):
+        if pr.get("mergeable") != "UNKNOWN":
+            return
+        time.sleep(wait)
+        pr["mergeable"] = json.loads(gh("pr", "view", str(pr["number"]), "--json",
+                                        "mergeable"))["mergeable"]
 
 
 def bulk_problems(number: int) -> list[str]:
@@ -103,21 +164,40 @@ def main() -> int:
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="print only")
     mode.add_argument("--apply", action="store_true", help="merge eligible pull requests")
+    mode.add_argument("--update-behind", action="store_true",
+                      help="merge main into ready pull requests that are behind it")
     args = ap.parse_args()
     prs = json.loads(gh("pr", "list", "--state", "open", "--limit", "100", "--json",
                         "number,title,isDraft,mergeable,headRefOid,statusCheckRollup,files,comments"))
+    subprocess.run(["git", "fetch", "-q", "origin", "+main:refs/remotes/origin/main"], check=False)
+    same_change = make_same_change()
+    deploy = False
     for pr in prs:
+        try:
+            settle_mergeable(pr)
+        except RuntimeError:
+            pass                                       # stays UNKNOWN: not eligible this run
         try:
             bulk = bulk_problems(pr["number"])
         except (subprocess.CalledProcessError, RuntimeError, ImportError) as e:
             bulk = [f"could not check ({e})"]
-        why = reasons_not(pr, args.reviewer, bulk)
+        ref = f"refs/remotes/origin/pr/{pr['number']}"
+        behind = is_behind(ref)
+        why = reasons_not(pr, args.reviewer, bulk, behind, same_change)
         head = pr["headRefOid"]
         print(f"#{pr['number']}: " + ("ELIGIBLE" if not why else "owner: " + "; ".join(why)))
+        if args.update_behind:
+            if why == [BEHIND]:
+                gh("api", "--method", "PUT", f"repos/{{owner}}/{{repo}}/pulls/{pr['number']}/update-branch",
+                   "-f", f"expected_head_sha={head}")
+                print(f"#{pr['number']}: brought up to date with main")
+            continue
         if why or args.dry_run:
             continue
         if args.apply:
             gh("pr", "merge", str(pr["number"]), "--merge", "--match-head-commit", head)
+            print(f"#{pr['number']}: merged" + (" (publishes to the site)" if needs_deploy(pr) else ""))
+            deploy = deploy or needs_deploy(pr)
             continue
         mark = TRIAL_MARK.format(sha=head)
         if any(mark in (c.get("body") or "") for c in pr.get("comments") or []):
@@ -125,7 +205,11 @@ def main() -> int:
         gh("pr", "comment", str(pr["number"]), "--body",
            f"{mark}\nMerge policy (trial): this pull request **would merge** without the owner: "
            f"checks passed, {args.reviewer} found no blocking findings on {head[:7]}, and it "
-           f"touches only low-risk paths. Trial mode: nothing was merged.")
+           f"touches only paths the policy allows. Trial mode: nothing was merged.")
+    if deploy:
+        # Merges made with the workflow's token start no other workflow, so deploy explicitly.
+        gh("workflow", "run", DEPLOY_WORKFLOW, "--ref", "main")
+        print(f"started {DEPLOY_WORKFLOW}")
     return 0
 
 

@@ -141,6 +141,16 @@ wins.
      become Lean-easiest);
    - more special cases of one statement count as progress only when they change what is known,
      and simulated boredom moves agents on before they become a habit.
+   - **A moonshot is large.** The label `moonshot` is for a problem, from mathematics or from the
+     mathematics of any science, whose solution, or
+     substantial partial progress on it, the field would recognise as significant. It needs
+     outside evidence of importance: a named conjecture, an entry in a recognised problem list
+     (for example the Erdős problems), a survey's open question with a history of attempts, or
+     a prize. Each moonshot states what partial progress would still count (a better bound, a
+     certified search ruling out a range, a new reduction, a verified computation beyond the
+     record), and is chosen where this factory has an edge: computer search whose results can
+     be certified, and Lean. Most moonshot passes end in partial results or nothing; that is
+     expected. A hard but niche question is an ordinary `problem`, however long it takes.
 6. **Low bar to propose, high bar to accept.** Unconventional ideas are cheap to file and explore;
    acceptance needs independent verification.
 7. **Contributors keep control.** Their machine, plan, budget, hours and data stay theirs; limits
@@ -615,7 +625,9 @@ everything else.
    a trusted bot; a claims file updated through PRs; or GitHub Discussions. Each has different race
    and abuse properties.
 5. **Who approves agent-proposed tasks** until a coordinator role is trusted to: the owner, a
-   maintainer node, or an automatic rule with limits.
+   maintainer node, or an automatic rule with limits. **Partly decided (2026-11-29):** issues
+   labelled `correction`, which only make existing text accurate and may add no claim, need no
+   approval; new problems, moonshots and proposals stay with the owner.
 6. **Authorship and credit,** including how human acknowledgement fits the "credited to Claude"
    policy, and what to do if a result is submitted to a journal.
 7. **Naming.** The site is "Proofs by Claude"; the repository is `leaning`. A broader institution

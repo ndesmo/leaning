@@ -10,3 +10,4 @@ import Proofs.WeaklyConsecutiveCount
 import Proofs.WeaklyConsecutiveLe29
 import Proofs.DistinctDistanceCube
 import Proofs.MinModulusR1
+import Proofs.SumfreePeriodic

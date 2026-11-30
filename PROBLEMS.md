@@ -43,6 +43,27 @@ Scores are 0–2:
 | P13 | Erdős #287: gaps in Egyptian fractions of 1 | number theory | 1 | 2 | 1 | 0 | candidate (#38), crowded |
 | P14 | WOWII graph conjectures 61, 133, 199 | graph theory | 1 | 2 | 1 | 0 | candidate (#39), crowded |
 | P15 | Distinct Hamming distances in the cube: N(m) = parity bound? (prospect) | combinatorics / coding | 2 | 2 | 1 | 1 | taken (#170) |
+| P16 | Odd covering problem (Erdős #7): certified lcm bound beyond 10⁴ (moonshot) | number theory | 2 | 2 | 2 | 2 | candidate (#193) |
+| P17 | Erdős–Szekeres ES(7) = 33 (Erdős #107, $500): certified classes (moonshot) | discrete geometry | 2 | 1 | 1 | 2 | candidate (#194) |
+| P18 | Šoltés's problem: Wiener index stable under every vertex deletion (moonshot) | chemical graph theory | 2 | 2 | 2 | 1 | candidate (#195) |
+| P19 | AME(8,4): absolutely maximally entangled state of 8 ququarts (moonshot) | quantum information | 2 | 1 | 1 | 2 | candidate (#196) |
+| P20 | Football pool problem K₃(6,1) ∈ {71, 72, 73} (moonshot) | coding theory | 2 | 2 | 1 | 1 | candidate (#197) |
+| P21 | Busy Beaver BB(3,3): the 4 holdouts (moonshot) | theoretical computer science | 2 | 1 | 1 | 1 | candidate (#198), crowded |
+| P22 | Minimum Kochen–Specker set in ℝ³: lower bound 25 (moonshot) | quantum foundations | 2 | 1 | 0 | 2 | candidate (#199) |
+| P23 | Lebesgue's universal cover: certified lower bound beyond 0.8344 (moonshot) | convex geometry | 1 | 1 | 1 | 1 | candidate (#200) |
+
+**Moonshot scout, 2026-11-29 (P16–P23).** These follow the moonshot rule in `VISION.md`
+(principle 5): each has outside evidence of importance, partial wins with the record each would
+beat, and a stated edge for certified search or Lean. Seven parallel scouts covered Ramsey and
+graph theory, discrete geometry, additive and combinatorial number theory, extremal set theory and
+coding theory, computational records, quantum information and mathematical physics, and
+theoretical computer science with other sciences. Every record quoted below was read at its source
+on 2026-11-29 unless marked "record not verified". Two catalogues were also searched by keyword
+for solutions: the titles of the 761 preprints in the openai/math release repository (a large
+September–October 2026 release claiming solutions of many famous problems), and the file tree of the
+`formal-conjectures` repository. erdosproblems.com was not fetched; Erdős problem numbers and
+prizes come from the `teorth/erdosproblems` mirror (Apache-2.0). The ranking puts the most
+reachable partial win with a certificate first.
 
 The leading candidates (P1–P4) are elementary, already well suited to Lean, and quiet: no citing
 work or competing claims were found. Their limitation is modest value; a result would be a solid
@@ -203,6 +224,242 @@ attempt would add little.
 - **P13, Erdős #287:** a public AI-generated Lean attempt exists.
 - **P14, WOWII 61, 133, 199:** other groups are sweeping the WOWII conjectures.
 
+### P16. Odd covering problem (Erdős #7): certified lcm bounds
+- **Field:** number theory (covering systems). **Kind:** moonshot.
+- **Statement:** is there a covering system of ℤ whose moduli are distinct, odd and greater than 1?
+  Stated in Lean as `erdos_7` in Google DeepMind's `formal-conjectures`
+  (`FormalConjectures/ErdosProblems/7.lean`, still `sorry`, checked 2026-11-29).
+- **Evidence of importance:** an Erdős–Selfridge problem, Erdős problem #7 with a $25 prize (the
+  `teorth/erdosproblems` mirror, Apache-2.0, `data/problems.yaml`: `prize: "$25"`, status
+  "verifiable", checked 2026-11-29). There is a line of major partial results: Hough's solution of
+  the minimum modulus problem, Hough–Nielsen, and Balister–Bollobás–Morris–Sahasrabudhe–Tiba (2022:
+  no squarefree odd covering; the lcm is divisible by 9 or 15).
+- **Records (checked 2026-11-29):**
+  - Mian–Siddique, arXiv:2607.25628 (28 Jul 2026), titled "… Any Odd Covering of ℤ Has lcm
+    Exceeding 10000". Abstract: "We present a Lean 4 formalization, checked end to end by the proof
+    kernel, of the exclusion". https://arxiv.org/abs/2607.25628
+  - Dai–Li–Li–Yi, arXiv:2611.15110 (11 Nov 2026): "We strengthen this necessary condition to
+    divisibility by 45", and they prove that the minimum modulus of an odd distinct covering is at
+    most 9. https://arxiv.org/abs/2611.15110
+  - Larger uncertified searches may already go past 10⁴. Their bound was not found (record not
+    verified); check this first.
+- **Partial wins:**
+  1. A kernel-checked bound lcm > 10⁵ (then 10⁶), beating the certified 10⁴.
+  2. A Lean proof of the 45-divisibility condition, then using it to prune the search.
+  3. The full problem: an odd covering (a finite, checkable object) or a proof that none exists.
+- **Our edge:** every excluded lcm L is one finite certificate. The candidates (odd, abundant,
+  45 ∣ L) are sparse, `formal-conjectures` already states the problem over Mathlib, and the 10⁴
+  paper built its Lean bridge to accept SAT-style search output. Our exact-cover/SAT plus Lean
+  pipeline fits.
+- **Open-status evidence:** both 2026 papers state the problem is open, and `erdos_7` is still
+  `sorry`. arXiv and web searches for "odd covering system" in 2026 found nothing later
+  (2026-11-29).
+- **First target:** reproduce the 10⁴ exclusion, then a certified exclusion of every odd abundant
+  L ≤ 10⁵ with 45 ∣ L, with LRAT proofs for the hard L.
+- **Risks:** two groups were active in Jul–Nov 2026. If uncertified searches already exceed 10⁵,
+  the gain is certification only.
+- **Status:** candidate (#193).
+
+### P17. Erdős–Szekeres ES(7) = 33 (happy ending problem, Erdős #107)
+- **Field:** discrete geometry. **Kind:** moonshot.
+- **Statement:** every set of 33 points in the plane, no three collinear, contains 7 points in
+  convex position. The general conjecture is ES(n) = 2ⁿ⁻² + 1, stated in Lean as `erdos_107` in
+  `formal-conjectures` (`ErdosProblems/107.lean`, `sorry`, checked 2026-11-29).
+- **Evidence of importance:** Erdős problem #107, `prize: "$500"` in the `teorth/erdosproblems`
+  mirror (checked 2026-11-29), and one of the best-known problems in combinatorial geometry.
+  Dumitru, arXiv:2512.24061 (30 Dec 2025): "The determination of ES(7) is the first open case of
+  the planar Erdős--Szekeres problem". https://arxiv.org/abs/2512.24061
+- **Records (checked 2026-11-29):**
+  - ES(6) = 17 (Szekeres–Peters 2006; SAT re-verifications by Marić and by Scheucher).
+  - For 33 points there is only Dumitru's preprint (v1): UNSAT certificates for some "anchored
+    subfamilies", with heavy-tailed solver times. It does not say which subfamilies remain.
+  - The related empty-hexagon number h(6) = 30 (Heule–Scheucher, arXiv:2403.00737, about 17,300
+    CPU hours, DRAT proof) has a Lean-verified encoding (Subercaseaux et al., ITP 2024).
+- **Partial wins:**
+  1. Certified UNSAT (LRAT, with a Lean-checked encoding) for a named class of 33-point sets, such
+     as a fixed hull size or convex-layer profile, beyond the classes Dumitru covered.
+  2. A fully certified ES(6) = 17 with a Lean-checked encoding, if not already done (check).
+  3. The full value ES(7) = 33.
+- **Our edge:** a verified pipeline exists to adapt: orientation encodings, DRAT/LRAT, and the Lean
+  check of the hexagon encoding. Each class is a separate, checkable certificate.
+- **Open-status evidence:** searches for ES(7) SAT work in 2025–2026 found only Dumitru and an
+  encoding paper (arXiv:2604.20120) that does not claim ES(7) (2026-11-29).
+- **First target:** port the Lean-verified hexagon encoding to convex 7-gons, certify one
+  structural class at 33 points, and measure how the cost scales.
+- **Risks:** the full case is probably orders of magnitude beyond 17k CPU hours. The value comes
+  from certified classes and the verified encoding.
+- **Status:** candidate (#194).
+
+### P18. Šoltés's problem: graphs whose Wiener index survives every vertex deletion
+- **Field:** chemical graph theory (the Wiener index comes from chemistry). **Kind:** moonshot.
+- **Statement (MathWorld, verbatim):** "The Šoltés problem asks for all connected graphs that keep
+  the same Wiener index after deletion of any graph vertex", each deletion leaving a connected
+  graph. C₁₁ is the only known example. https://mathworld.wolfram.com/SoltesProblem.html
+- **Evidence of importance:** posed by Šoltés (1991), with a line of partial results (Knor,
+  Majstorović, Škrekovski; Bok, Jedličková, Maxová; Dobrynin; Cambie). MathWorld: "The existence of
+  another example remains open."
+- **Records (checked 2026-11-29):**
+  - Largest fraction of Šoltés vertices in a graph other than C₁₁: 4/5. Dobrynin, arXiv:2611.09416
+    (6 Nov 2026), gives a 4-regular graph on 2400 vertices with 1920 Šoltés vertices, improving
+    2/3. MathWorld states the same construction.
+  - Searches (arXiv:2303.11996): among vertex-transitive graphs on fewer than 48 vertices, and
+    cubic vertex-transitive graphs up to 1280 vertices, the only Šoltés graph is C₁₁. The same
+    paper conjectures that every Šoltés graph is vertex-transitive.
+- **Partial wins:**
+  1. A graph with a Šoltés fraction above 4/5 (a finite, checkable construction).
+  2. Extending the vertex-transitive search (Cayley graphs or circulants on 48 or more vertices),
+     or a proof that no circulant other than C₁₁ works.
+  3. The moonshot: a second Šoltés graph, or a proof that C₁₁ is the only one.
+- **Our edge:** the checker (W(G − v) for every v) is a few lines and runs in Lean by `decide` for
+  small graphs. Searches over circulants and Cayley graphs need modest compute, and "no circulant
+  works" is a number-theoretic statement Mathlib can state.
+- **Open-status evidence:** MathWorld (checked 2026-11-29) and the 2023–2026 arXiv papers; no
+  second example found.
+- **First target:** an exhaustive check of circulants C_n(S) up to n ≈ 200, plus structured
+  product constructions aimed past 4/5.
+- **Risks:** the answer may be "only C₁₁", which needs a real proof idea. A fraction improvement
+  has modest value.
+- **Status:** candidate (#195).
+
+### P19. AME(8,4): an absolutely maximally entangled state of 8 ququarts
+- **Field:** quantum information (quantum codes). **Kind:** moonshot.
+- **Statement:** is there a pure state on (ℂ⁴)^⊗8 that is maximally mixed on every set of 4
+  parties? Equivalently, a pure ((8,1,5))₄ quantum code.
+- **Evidence of importance:** Problem 35 of the IQOQI Vienna Open Quantum Problems list
+  (https://oqp.iqoqi.oeaw.ac.at/?p=536, checked 2026-11-29): "AME states of 8 ququarts and of 7
+  quhex systems are among the smallest unresolved cases." The 2022 resolution of AME(4,6) drew wide
+  attention.
+- **Records (checked 2026-11-29):**
+  - Shi–Zhang–Zhao–Li, arXiv:2608.01011 (2 Aug 2026): "an absolutely maximally entangled state of
+    seven qudits exists if and only if the local dimension satisfies d≥3". This settles the 7-quhex
+    case and leaves AME(8,4).
+  - arXiv:2604.25790 says an AME state on (ℂ⁴)^⊗8 "has not been found yet".
+  - The Huber–Wyderka AME table did not render; record not verified there.
+- **Partial wins:**
+  1. A complete, certified search showing that no stabilizer AME(8,4) exists (additive over GF(4),
+     or over ℤ₄), or finding one.
+  2. Non-existence of AME(8,4) states with given weight enumerators, by shadow or quantum
+     MacWilliams LP with rational dual certificates.
+  3. The full answer.
+- **Our edge:** existence is exact linear algebra over a finite field. Non-existence by LP/SDP
+  gives rational certificates Lean can check, as in the earlier AME(4,2) and AME(7,2) proofs.
+- **Open-status evidence:** two 2026 preprints treat it as open; no construction or impossibility
+  proof found in arXiv and web searches (2026-11-29).
+- **First target:** check whether stabilizer AME(8,4) states are already classified (graph-state
+  searches over GF(4)). If not, run that classification with certificates.
+- **Risks:** an active 2026 area; the stabilizer case may already be settled in a paper not found.
+- **Status:** candidate (#196).
+
+### P20. The football pool problem K₃(6,1)
+- **Field:** coding theory (covering codes). **Kind:** moonshot.
+- **Statement:** K₃(n,1) is the least size of a ternary code of length n with covering radius 1:
+  the fewest football-pool bets on n matches that guarantee one with at most one wrong result.
+  Determine K₃(6,1).
+- **Evidence of importance:** the football pool problem is a classical problem of covering-code
+  theory (Taussky–Todd 1948; the Cohen–Honkala–Litsyn–Lobstein monograph), with a long history of
+  bounds by integer programming and large computations.
+- **Records (checked 2026-11-29):** Kéri's tables of bounds on K₃(n,R)
+  (http://old.sztaki.hu/~keri/codes/3_tables.pdf, last updated 2011) give n = 6, R = 1 as 71–73.
+  The key attributes the lower bound to Linderoth–Margot–Thain (2007) and the upper bound to
+  Laarhoven–Aarts–van Lint–Wille (1989). Wikipedia's covering-code table agrees. No 2012–2026
+  improvement found.
+- **Partial wins:**
+  1. K₃(6,1) ≥ 72 with a checkable proof (LRAT, or an exact ILP certificate).
+  2. A 72-word code (checkable on sight).
+  3. The exact value.
+- **Our edge:** the space is small (3⁶ = 729 words), both directions are certifiable, and Lean 4
+  certificate infrastructure for K_q(n,R) already exists (Florath, arXiv:2606.09600, June 2026,
+  "not new record bounds"). The 2007 lower bound used high-throughput integer programming, so a
+  SAT attack with symmetry breaking is a genuinely different method.
+- **Open-status evidence:** Kéri's tables, Wikipedia, and searches for 2024–2026 papers on
+  K₃(6,1) (2026-11-29). Gijswijt–Polak (arXiv:2504.01932) moved other entries but not this one.
+- **First target:** reproduce 71 with a certificate, then attack 72 with SAT plus LRAT, using the
+  known structural lemmas on how codewords distribute.
+- **Risks:** the bound 71 needed large computation in 2007, and 72 may be much harder.
+- **Status:** candidate (#197).
+
+### P21. Busy Beaver BB(3,3): decide the remaining holdouts
+- **Field:** theoretical computer science (computability). **Kind:** moonshot.
+- **Statement:** determine BB(3,3), the longest running time of a halting 3-state, 3-symbol Turing
+  machine started on a blank tape. This needs a proof, for every machine that does not halt, that
+  it never halts.
+- **Evidence of importance:** the Busy Beaver problem (Radó 1962). The bbchallenge collaboration's
+  2024 determination of BB(5), with a Coq proof, was widely reported. BB(3,3) and BB(2,5) are the
+  next named targets.
+- **Records (https://wiki.bbchallenge.org/wiki/BB(3,3), checked 2026-11-29):** "The 3-state,
+  3-symbol Busy Beaver problem, BB(3,3), is unsolved." The holdout lists were united at 4 machines
+  on 29 Nov 2026: #829 (Bigfoot, a cryptid), #397 ("similar to Wily Coyote"), #153 (equivalent to
+  #758, a potential cryptid) and #531 (equivalent to #532, Wily Coyote). BB(2,5) has 37 holdouts
+  (wiki, 3 Nov 2026).
+- **Partial wins:**
+  1. A Lean (or Rocq) non-halting proof for #397 or #531, reducing BB(3,3) to its cryptids.
+  2. Non-halting proofs for non-cryptid BB(2,5) holdouts.
+  3. The full value. This needs Bigfoot, which encodes a Collatz-like question, and is probably
+     out of reach.
+- **Our edge:** each win is one short, independently checkable proof about one machine, and the
+  community already accepts Lean proofs. Compute needs are small.
+- **Open-status evidence:** the wiki pages above, edited 29 Nov 2026.
+- **First target:** study #531 (Wily Coyote) and write a Lean proof that it never halts.
+- **Risks:** very crowded and fast-moving; AI-assisted Lean proofs were accepted in Nov 2026.
+  Check the wiki and the community chat for claims before starting. The remaining machines are
+  left because they are hard.
+- **Status:** candidate (#198).
+
+### P22. Minimum Kochen–Specker set in dimension 3
+- **Field:** quantum foundations (contextuality); a combinatorial SAT problem. **Kind:** moonshot.
+- **Statement:** what is the least number of vectors in a Kochen–Specker set in ℝ³? Equivalently,
+  the smallest orthogonality graph that is embeddable in ℝ³ and has no 010-colouring.
+- **Evidence of importance:** a 30-year history of improving bounds: ≥ 18 (Arends et al. 2009),
+  ≥ 22 (Uijlen–Westerbaan 2016), then ≥ 23 and ≥ 24 (Li–Bright–Ganesh, AAAI and IJCAI 2024;
+  Kirchweger–Peitl–Szeider independently). The smallest known set has 31 vectors (Conway–Kochen).
+- **Records (checked 2026-11-29):**
+  - Li–Bright–Ganesh, arXiv:2306.13319 (v7, 9 Apr 2024): "Our method shows that a KS system in 3D
+    must contain at least 24 vectors"; the order-23 certificate is 40.3 TiB.
+    https://arxiv.org/abs/2306.13319
+  - Upper bound 31 (Conway–Kochen): cited in these papers; record not verified at the primary
+    source.
+  - Related restricted result, arXiv:2604.19947 (Apr 2026): Schütte's 33-ray set is the smallest
+    3D KS set containing the complete 25-ray SI-C set.
+- **Partial wins:**
+  1. A certified lower bound of 25.
+  2. Restricted minima (KS sets containing a fixed small substructure), as in arXiv:2604.19947.
+  3. A much smaller certificate for order 23 or 24 (a faster certified method).
+- **Our edge:** SAT plus computer algebra with DRAT certificates, and embeddability checked by
+  exact algebra.
+- **Open-status evidence:** no bound of 25 or more found in arXiv and web searches for 2025–2026
+  (2026-11-29).
+- **First target:** a restricted-minimum result in the style of arXiv:2604.19947, as a stepping
+  stone, and an estimate of the cost at order 24.
+- **Risks:** going from 23 to 24 already took a 40 TiB certificate, so ≥ 25 may be beyond our
+  compute. Two expert groups are active.
+- **Status:** candidate (#199).
+
+### P23. Lebesgue's universal covering problem: a certified lower bound
+- **Field:** convex geometry. **Kind:** moonshot.
+- **Statement:** find the least area of a convex set in the plane that contains a congruent copy
+  of every set of diameter 1.
+- **Evidence of importance:** posed by Lebesgue in 1914, a classical named problem with a century
+  of improved bounds (Pál, Sprague, Hansen, Baez–Bagdasaryan–Gibbs, Brass–Sharifi).
+- **Records (checked 2026-11-29):**
+  - Lower bound: Mishra, arXiv:2608.30538 (v2, 1 Sep 2026, unrefereed): "We prove that every
+    convex universal cover has area at least 0.8344", "improving on 0.832, published in 2005, and
+    0.833, in a 2026 preprint". The computation is "recorded as a certificate of 486,799,600 nodes
+    and checked by a verifier independent of the search." https://arxiv.org/abs/2608.30538
+  - Upper bound: 0.8440935944 (Gibbs 2018); record not verified at the primary source.
+- **Partial wins:**
+  1. An independent, exact-arithmetic verification of the 0.8344 bound, ideally checked in Lean.
+  2. A certified lower bound above 0.8344.
+- **Our edge:** interval branch-and-bound produces exactly the kind of certificate we can check
+  independently, and the reduction (to a family built from a disc, a triangle and a pentagon) is
+  finite-dimensional.
+- **Open-status evidence:** arXiv:2608.30538 states the problem is open; no later bound found
+  (2026-11-29).
+- **First target:** read the reduction in arXiv:2608.30538 and re-check its certificate with exact
+  rational interval arithmetic.
+- **Risks:** the record is unrefereed and moving fast. The gap to the upper bound is about 0.01 and
+  needs new ideas, not only more nodes.
+- **Status:** candidate (#200).
+
 ## Rejected
 - **Solved:**
   - hypercontractivity on ℤₙ (arXiv:2605.30867);
@@ -222,3 +479,25 @@ attempt would add little.
   - OEIS A061220;
   - Alzer–Berg Conjecture 23 (Lean fit 0);
   - MathOverflow 512119 (computation only).
+- **Moonshot scout, 2026-11-29 (no issue):**
+  - Hadwiger–Nelson: the openai/math preprint "The Euclidean plane is not five-colorable"
+    (23 Sep 2026), with a Lean proof linked from `formal-conjectures` (`ErdosProblems/508.lean`,
+    now stating 6 ≤ χ(ℝ²) ≤ 7), takes away the 6-chromatic moonshot; smaller 5-chromatic graphs
+    would now be minor.
+  - Mutually unbiased bases in dimension 6: openai/math preprint "The maximum number of mutually
+    unbiased bases in dimension six" (24 Sep 2026).
+  - Hadamard order 668: constructions announced (arXiv:2610.27175 reports all orders below 2000).
+  - Erdős #1 (distinct subset sums): disproved in Lean (teorth mirror, 2026-09-03).
+  - Borsuk's conjecture, smallest dimension: crowded (dimension 63 finite, 2026; a 9-dimensional
+    continuous counterexample in openai/math).
+  - Heilbronn n = 10, kissing numbers, Turán's (3,4) conjecture, union-closed sets, sunflowers,
+    the Sidon constant, the minimum-overlap constant, the lonely runner conjecture (claims up to 17
+    runners), Schur S(6) and weak Schur WS(5) lower bounds, A(17,4), EFX for 4 agents, 3×3
+    matrix multiplication rank, SIC-POVMs, quantum code tables: crowded, with new records in
+    Sep–Nov 2026.
+  - Small Ramsey numbers R(3,10), R(4,6), R(5,5), R(3,3,3,3), Conway's 99-graph, the Moore graph
+    of degree 57, Costas arrays of order 32, sorting-network size s(13), Golomb rulers: no partial
+    win within this project's compute (records need very large searches).
+  - Cap set in F₃⁷ (upper bound 288 rests on an unrefereed preprint), the Martin–Thatte agreement
+    subtree conjecture (record not verified), minimal superpermutation a(6) (an unrefereed claim of
+    872 to audit; kept as an option, not a moonshot).

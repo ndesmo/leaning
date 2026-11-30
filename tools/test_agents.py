@@ -260,7 +260,7 @@ class Doctor(unittest.TestCase):
         self.assertEqual(self.run_checks(present=self.ALL - {"lake"})["lean"], "MISSING")
         which = lambda n: f"/bin/{n}"
         r = lambda cmd: types.SimpleNamespace(returncode=0, stdout="true")
-        old = dict((n, l) for l, n, _ in agents.doctor_checks(which, r, py=(3, 8), claude="c", slug="o/r"))
+        old = dict((n, l) for l, n, _ in agents.doctor_checks(which, r, py=(3, 9), claude="c", slug="o/r"))
         self.assertEqual(old["python"], "MISSING")
 
 

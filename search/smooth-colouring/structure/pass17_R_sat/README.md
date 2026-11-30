@@ -6,7 +6,7 @@ system Sigma_R of `../pass16_R/SPEC.md`. It was written from SPEC.md only. `rsea
 
 **Result in one line: COMPLETE, NONE.** At n = 195 all 9435/9435 tasks are UNSAT, no SAT task,
 no witness file (runs 1–5, `logs/n195_R_run{1..5}.log`; the run-log task lines 1404 + 218 + 7409 +
-264 + 140 = 9435 are exactly the checkpoint ids; `python summarize.py out/n195_R 195 3 5 13` →
+264 + 140 = 9435 are exactly the checkpoint ids; `python summarize.py out/n195_R 195 3 5 13` (after unpacking `out/n195_R.tar.gz`) →
 `logs/n195_R_summary.txt`, all 18 ψ(2) groups COMPLETE; max task time 11150 s, total task time
 457 097 s). Status updated pass 25 (2026-11-29). [numerical: second program, independent of
 `rsearch.rs` (written from SPEC.md only), symmetry breaking, no proof certificate; unreviewed.] This
@@ -123,7 +123,8 @@ NONE by two programs; `../../audit_mixed15.py` C1 re-reads every checkpoint and 
 ## n = 195
 
 ```
-# from this directory; resumable (finished tasks have out/n195_R/task_<id>.txt and are skipped)
+# from this directory; resumable (finished tasks have out/n195_R/task_<id>.txt and are skipped;
+# unpack out/n195_R.tar.gz from the repository root first, or every task is rerun)
 python rsat.py 195 3 5 13 --split 2 --procs 6 --solver glucose4 --outdir out/n195_R > logs/n195_R_runN.log 2>&1
 python summarize.py out/n195_R 195 3 5 13
 ```

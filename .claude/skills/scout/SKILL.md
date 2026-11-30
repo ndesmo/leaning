@@ -5,7 +5,9 @@ description: Search all of mathematics for open problems this harness can make r
 
 # /scout: find new problems worth working on
 
-Follow the shared rules in `/prove`. The scout proposes; the user chooses. Each candidate gets a
+Follow the shared rules in `/prove`. The scout proposes; the user chooses. The prospector runs
+steps 1 and 2 of this skill in its scout mode (`/prospector-loop` step 2a), area by area; run the
+whole skill by hand for a broad sweep. Each candidate gets a
 GitHub issue labelled `problem`, and nothing is worked on until the owner adds the label
 `approved` to it.
 
@@ -22,6 +24,11 @@ candidates.
 - Recent papers (the last 2–3 years) that state explicit open questions: "we leave open",
   "it would be interesting", "Problem n", "Conjecture n".
 - MathOverflow questions with no accepted answer and real expert interest, and OEIS conjectures.
+- **The mathematics of any science:** open-problem lists and surveys in quantum information and
+  quantum computing, mathematical physics, theoretical computer science, and the mathematical
+  parts of chemistry, biology, economics and other fields. A candidate from a science must be a
+  precise mathematical statement settled by proof or by a certified computation; claims about
+  experiments or the physical world stay out until VISION.md section 7 opens that field.
 
 **Each candidate must come back with:**
 - the statement, verbatim, with its source link and date;
@@ -64,9 +71,21 @@ own status page.
 **Value, 0–2:** who asked, how much the answer matters, and whether a partial result is
 publishable.
 
+**Moonshot or problem.** A candidate is a **moonshot** only if the field would recognise its
+solution, or substantial partial progress, as significant (vision principle 5): a named
+conjecture, an entry in a recognised problem list, a survey's open question with a history of
+attempts, or a prize. Record that evidence, with links. A moonshot also needs:
+- **partial wins:** what would still count short of a solution (a better bound, a certified
+  search ruling out a range, a new reduction, a verified computation beyond the record), each
+  with the current record it would beat;
+- **our edge:** why computer search with certificates, or Lean, gives this factory a real
+  chance at a partial win.
+
+Everything else that passes the screen is an ordinary `problem`, however hard.
+
 **Reject:**
-- famous hard problems with no concrete partial target, such as the Riemann hypothesis or
-  twin primes;
+- famous hard problems with no partial win this factory could plausibly reach, such as the
+  Riemann hypothesis or twin primes;
 - anything whose statement is ambiguous.
 
 ## 3. Write `PROBLEMS.md`
@@ -75,7 +94,9 @@ publishable.
 - A ranked table: id, short name, area, scores (open-evidence / Lean / tractability / value),
   status.
 - One section per candidate: verbatim statement, source, open-status evidence with what was
-  searched and the date, known partial results, first target, risks.
+  searched and the date, known partial results, first target, risks. For a moonshot also: the
+  evidence of importance, the partial wins with the records they would beat, and our edge.
+- Moonshot candidates get issues labelled `problem` and `moonshot`; the owner approves.
 
 **Status** is one of:
 - `candidate (#<issue>)`: an open issue labelled `problem` and a priority, never `approved`.

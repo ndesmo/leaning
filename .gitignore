@@ -15,12 +15,15 @@ search/smooth-colouring/local/out/
 search/smooth-colouring/general/out/hd81_controls/
 search/smooth-colouring/general/out/g7_n195_hd243/ctl_splits/
 search/smooth-colouring/general/out/g7_n195_hd625/ctl_splits/
+search/smooth-colouring/general/out/g7_n195_hd243/part_*.txt
+search/smooth-colouring/general/out/g7_n195_hd625/part_*.txt
 search/smooth-colouring/independent/out/dfs2_w/
 search/smooth-colouring/independent/out/dfs3_w/
 search/smooth-colouring/independent/out/p13/w/
 search/smooth-colouring/independent/out/p8/w/
 search/smooth-colouring/structure/pass12_pern/w/
 search/smooth-colouring/structure/pass17_R_sat/out/t30/
+search/smooth-colouring/structure/pass17_R_sat/out/n195_R/
 search/smooth-colouring/structure/pass18_noncyclic/out/n195_3x3_5x5/
 search/smooth-colouring/structure/pass21_jalpha/out/c105_*s2/task_*.txt
 search/smooth-colouring/structure/pass22_jdfs/out/f105_*/

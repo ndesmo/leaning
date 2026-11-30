@@ -18,15 +18,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      # The Lean build, the axiom audit and the page check run only when something they check
+      # changed: the Lean project, the pages, or the checks themselves. Otherwise they are skipped
+      # and the job still succeeds.
+      - name: What changed
+        id: changes
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            files=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
+          else
+            files=$(git diff --name-only HEAD~1 HEAD || echo halfline_lt/)
+          fi
+          if echo "$files" | grep -qE '^(halfline_lt/|docs/|\.claude/skills/lean-check/|\.github/workflows/lean\.yml$)'; then
+            echo "lean=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lean=false" >> "$GITHUB_OUTPUT"
+            echo "No Lean, page or check changes: skipping the Lean build, the axiom audit and the page check."
+          fi
+      - name: No bulk (files, megabytes, logs) added to the repository
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          git show "origin/${{ github.base_ref }}:tools/check_bulk.py" > /tmp/check_bulk.py
+          python3 /tmp/check_bulk.py --base "origin/${{ github.base_ref }}"
       - name: Build (lake build, with the Mathlib cache)
+        if: steps.changes.outputs.lean == 'true'
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           lake-package-directory: halfline_lt
           test: false
           lint: false
       - name: Axiom audit, every proof file (no sorry, standard axioms only)
+        if: steps.changes.outputs.lean == 'true'
         shell: pwsh
         run: ./.claude/skills/lean-check/check-all.ps1
       - name: Pages cite only Lean theorems that exist
+        if: steps.changes.outputs.lean == 'true'
         shell: pwsh
         run: ./.claude/skills/lean-check/check-pages.ps1

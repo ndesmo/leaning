@@ -48,11 +48,12 @@ files.
 
 | Label | Meaning |
 |---|---|
-| `approved` | The owner said yes. Only the owner adds it; agents work only on these. |
+| `approved` | The owner said yes. Only the owner adds it; agents work only on these, and on corrections. |
+| `correction` | Only makes existing text accurate (a stale label, a wrong sentence, a citation); adds no claim. Needs no approval. |
 | `priority:high` / `normal` / `low` | The order in which approved work is taken. |
 | `gap`, `problem`, `follow-up`, `tooling` | What kind of item it is. |
 | `in-progress`, `blocked` | Its current state. |
-| `moonshot`, `lean` | Which agent takes it: the explorer, or the formalizer. |
+| `moonshot`, `lean` | Which agent takes it: the explorer, or the formalizer. A moonshot is a problem the field would recognise as significant (VISION.md principle 5), not just a hard one. |
 
 The prospector works under one standing approved issue whose title starts with `Prospecting:`.
 
@@ -85,10 +86,14 @@ Five agents work in separate git worktrees, and only the owner merges. To run th
 
 - **Author:** works approved issues in small, reviewed units, one pull request each.
 - **Reviewer:** independently reviews every pull request.
-- **Prospector:** invents new questions and probes each one once. A script draws an area of
+- **Prospector:** supplies problems, in a mode a script chooses each pass. In scout mode (while
+  fewer than two approved moonshots are open, and at least weekly) it finds recognised open
+  problems, from mathematics or the mathematics of any science, and screens them as possible
+  moonshots. Otherwise it invents new questions and probes each one once. A script draws an area of
   mathematics the project has not explored, or two areas to bridge; the prospector dreams up
   questions there, checks the best for novelty, probes one, and records a report in `prospects/`.
-  Only a promising question becomes a proposal, for the owner to approve as a moonshot.
+  Only a promising question becomes a proposal, for the owner to approve, usually as an ordinary
+  problem for the author.
 - **Explorer:** builds up approved `moonshot` issues in long passes. Each pass starts by imagining
   untried angles, then runs several different strategies in parallel, including computer searches
   for certificates. It keeps a research journal on a branch `explore/<slug>`, stays on a problem
@@ -108,7 +113,7 @@ else. A model cannot see its own rut, so the number comes from code; `agents.py 
 
 ### Supervisor (Windows, macOS, Linux)
 
-`tools/agents.py` (Python 3.9+, standard library only) runs each agent pass as a fresh,
+`tools/agents.py` (Python 3.10+, standard library only) runs each agent pass as a fresh,
 non-interactive `claude -p` session. It schedules the next pass, waits out usage limits, retries
 after failures, and starts a reviewer pass as soon as the author changes a pull request.
 

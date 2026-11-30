@@ -1,5 +1,6 @@
 """Tests for tools/research_graph.py.  Run: python -m unittest tools/test_research_graph.py"""
 import collections
+import datetime as dt
 import json
 import sys
 import unittest
@@ -177,6 +178,27 @@ class Draw(unittest.TestCase):
         first = collections.Counter(rg.draw(probes, AREAS, rg.make_seed("ada", str(i)))["areas"][0]
                                     for i in range(2000))
         self.assertGreater(first["20"], 10 * first["11"])
+
+
+
+class Mode(unittest.TestCase):
+    def test_mode_field(self):
+        self.assertEqual(errors(mode="scout"), [])
+        self.assertEqual(errors(), [])                       # optional; defaults to invent
+        self.assertTrue(errors(mode="dream"))
+        probes, _ = rg.build(dict([probe()]), AREAS)
+        self.assertEqual(probes[0]["mode"], "invent")
+
+    def test_choose_mode(self):
+        today = dt.date(2026, 11, 29)
+        scouted, _ = rg.build(dict([probe(mode="scout")]), AREAS)      # dated 2026-11-29
+        self.assertEqual(rg.choose_mode([], "ada", 1, today)[0], "scout")          # too few moonshots
+        self.assertEqual(rg.choose_mode([], "ada", 3, today)[0], "scout")          # never scouted
+        self.assertEqual(rg.choose_mode(scouted, "ada", 3, today)[0], "invent")
+        self.assertEqual(rg.choose_mode(scouted, "bob", 3, today)[0], "scout")     # per worker
+        later = today + dt.timedelta(days=rg.SCOUT_EVERY_DAYS)
+        self.assertEqual(rg.choose_mode(scouted, "ada", 3, later)[0], "scout")
+        self.assertEqual(rg.choose_mode(scouted, "ada", None, today)[0], "invent")  # gh unreadable
 
 
 if __name__ == "__main__":

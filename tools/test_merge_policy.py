@@ -45,15 +45,46 @@ class Policy(unittest.TestCase):
         self.assertTrue(m.reasons_not(pr(statusCheckRollup=[{"status": "IN_PROGRESS"}]), BOT, []))
 
     def test_paths_the_owner_merges(self):
-        for path in ("docs/p/index.html", ".claude/skills/x/SKILL.md", "tools/agents.py",
+        for path in (".claude/skills/x/SKILL.md", "tools/agents.py",
                      ".github/workflows/lean.yml", "VISION.md", "README.md",
                      "halfline_lt/lakefile.lean", "halfline_lt/lean-toolchain"):
             self.assertTrue(m.reasons_not(pr(files=[{"path": path}]), BOT, []), path)
+
+    def test_pages_and_deploy(self):
+        page = pr(files=[{"path": "docs/p/index.html"}, {"path": "notes/p.md"}])
+        self.assertEqual(m.reasons_not(page, BOT, []), [])
+        self.assertTrue(m.needs_deploy(page))
+        self.assertTrue(m.needs_deploy(pr()))               # Lean changes the popups
+        self.assertFalse(m.needs_deploy(pr(files=[{"path": "notes/p.md"}])))
 
     def test_state(self):
         self.assertTrue(m.reasons_not(pr(isDraft=True), BOT, []))
         self.assertTrue(m.reasons_not(pr(mergeable="CONFLICTING"), BOT, []))
         self.assertTrue(m.reasons_not(pr(), BOT, ["adds 400 files"]))
+
+    def test_up_to_date_required(self):
+        self.assertEqual(m.reasons_not(pr(), BOT, [], behind=True), [m.BEHIND])
+
+    def test_review_survives_a_merge_of_main(self):
+        older = pr(comments=[review(sha="b" * 7)])
+        self.assertTrue(m.reasons_not(older, BOT, []))
+        self.assertEqual(m.reasons_not(older, BOT, [], same_change=lambda r, h: True), [])
+        self.assertTrue(m.reasons_not(older, BOT, [], same_change=lambda r, h: False))
+
+    def test_settle_mergeable(self):
+        calls = []
+        real = m.gh
+        m.gh = lambda *a: calls.append(a) or '{"mergeable": "MERGEABLE"}'
+        try:
+            p = pr(mergeable="UNKNOWN")
+            m.settle_mergeable(p, wait=0)
+            self.assertEqual(p["mergeable"], "MERGEABLE")
+            self.assertEqual(len(calls), 1)
+            q = pr()
+            m.settle_mergeable(q, wait=0)
+            self.assertEqual(len(calls), 1)               # already known: no call
+        finally:
+            m.gh = real
 
 
 if __name__ == "__main__":

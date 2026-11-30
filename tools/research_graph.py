@@ -36,6 +36,10 @@ MAX_BYTES = 20_000                  # one probe file
 BRIDGE_ONE_IN = 3                   # one draw in three asks for a bridge between two areas
 VERDICTS = ("promising", "dead", "known", "unclear")
 KINDS = ("single", "bridge")
+MODES = ("invent", "scout")        # invent a question, or find a recognised open one (default invent)
+OPTIONAL = {"mode": "invent"}      # header fields that may be left out, with their default
+MIN_MOONSHOTS = 2                  # scout while fewer approved moonshots than this are open
+SCOUT_EVERY_DAYS = 7               # and at least this often
 FIELDS = ("id", "date", "worker", "model", "areas", "kind", "drawn_at", "seed", "verdict", "question",
           "inspired_by", "led_to")
 SECTIONS = ("## Question", "## Triage", "## Evidence", "## Verdict")
@@ -115,7 +119,7 @@ def validate(name: str, text: str, areas: dict) -> list[str]:
         f, body = parse(text)
     except ValueError as e:
         return [str(e)]
-    errs = [f"unknown header field: {k}" for k in f if k not in FIELDS]
+    errs = [f"unknown header field: {k}" for k in f if k not in FIELDS and k not in OPTIONAL]
     errs += [f"missing header field: {k}" for k in FIELDS if k not in f]
     if errs:
         return errs
@@ -143,6 +147,7 @@ def validate(name: str, text: str, areas: dict) -> list[str]:
         elif areas[c]["excluded"]:
             errs.append(f"areas: code {c} is excluded from prospecting")
     need(f["kind"] in KINDS, f"kind: one of {', '.join(KINDS)}")
+    need(f.get("mode", OPTIONAL["mode"]) in MODES, f"mode: one of {', '.join(MODES)}")
     need((f["kind"] == "bridge") == (len(codes) == 2), "kind: `bridge` means exactly two areas")
     need(bool(DRAWN_RE.fullmatch(f["drawn_at"])) and f["drawn_at"][:10] == f["date"],
          "drawn_at: the UTC minute `draw` printed, on the probe's date")
@@ -180,7 +185,7 @@ def build(files: dict, areas: dict) -> tuple[list[dict], dict]:
             bad[name] = errs
             continue
         f, _ = parse(files[name])
-        probes.append({**f, "areas": split_list(f["areas"]),
+        probes.append({**OPTIONAL, **f, "areas": split_list(f["areas"]),
                        "inspired_by": [] if f["inspired_by"] == "none" else split_list(f["inspired_by"])})
     return probes, bad
 
@@ -229,13 +234,42 @@ def graph_json(probes: list[dict], areas: dict) -> dict:
              for c, a in sorted(areas.items()) if not a["excluded"]]
     edges = []
     for p in probes:
-        nodes.append({"id": p["id"], "type": "probe", "verdict": p["verdict"], "date": p["date"],
+        nodes.append({"id": p["id"], "type": "probe", "mode": p["mode"], "verdict": p["verdict"],
+                      "date": p["date"],
                       "worker": p["worker"], "model": p["model"], "question": p["question"]})
         edges += [{"from": p["id"], "to": f"area:{c}", "type": "in_area"} for c in p["areas"]]
         edges += [{"from": p["id"], "to": r, "type": "inspired_by"} for r in p["inspired_by"]]
         if p["led_to"] != "none":
             edges.append({"from": p["id"], "to": f"issue:{p['led_to'][1:]}", "type": "led_to"})
     return {"nodes": nodes, "edges": edges}
+
+
+def choose_mode(probes: list[dict], worker: str, open_moonshots: int | None,
+                today: dt.date) -> tuple[str, str]:
+    """(mode, reason) for a worker's next pass: scout while fewer than MIN_MOONSHOTS approved
+    moonshots are open, or if the worker has not scouted for SCOUT_EVERY_DAYS; otherwise invent.
+    open_moonshots None means the count could not be read: invent, and say so."""
+    if open_moonshots is None:
+        return "invent", "could not count the approved moonshots"
+    if open_moonshots < MIN_MOONSHOTS:
+        return "scout", f"{open_moonshots} approved moonshot(s) open, fewer than {MIN_MOONSHOTS}"
+    last = max((dt.date.fromisoformat(p["date"]) for p in probes
+                if p["mode"] == "scout" and p["worker"].lower() == worker.lower()), default=None)
+    if last is None or (today - last).days >= SCOUT_EVERY_DAYS:
+        return "scout", ("no scouting yet" if last is None
+                         else f"last scouted {last}, {SCOUT_EVERY_DAYS} or more days ago")
+    return "invent", f"{open_moonshots} approved moonshots open; scouted on {last}"
+
+
+def count_open_moonshots() -> int | None:
+    """Open, approved moonshots on GitHub, or None if gh cannot say."""
+    try:
+        r = subprocess.run(["gh", "issue", "list", "--state", "open", "--label", "approved",
+                            "--label", "moonshot", "--limit", "200", "--json", "number"],
+                           cwd=REPO, capture_output=True, text=True, encoding="utf-8")
+        return len(json.loads(r.stdout)) if r.returncode == 0 else None
+    except (OSError, ValueError):
+        return None
 
 
 def map_markdown(probes: list[dict], areas: dict) -> str:
@@ -353,12 +387,15 @@ def cmd_draw(args) -> int:
     drawn_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
     d = draw(probes, areas, make_seed(args.worker, drawn_at))
     n = area_counts(probes, areas)
+    mode, why = choose_mode(probes, args.worker, count_open_moonshots(),
+                            dt.datetime.now(dt.timezone.utc).date())
     print(f"drawn_at: {drawn_at}\nseed: {d['seed']}\nkind: {d['kind']}\nareas: {', '.join(d['areas'])}")
+    print(f"mode: {mode} ({why})")
     for c in d["areas"]:
         print(f"\n{c} {areas[c]['name']}: {n[c]} earlier (checkability {areas[c]['check']})")
         for p in probes:
             if c in p["areas"]:
-                print(f"  {p['id']} [{p['verdict']}] {p['question']}")
+                print(f"  {p['id']} [{p['mode']}, {p['verdict']}] {p['question']}")
     if bad:
         print(f"\n({len(bad)} invalid probe files were ignored)")
     return 0

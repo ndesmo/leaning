@@ -1,0 +1,31 @@
+name: Merge policy (trial)
+
+# Every 20 minutes, say on each open pull request whether it could merge without the owner
+# (tools/merge_policy.py, roadmap 1.4). Trial mode: it comments "would merge" and merges nothing.
+# It runs main's code only and never checks out or runs a pull request's code.
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: merge-policy
+  cancel-in-progress: false
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Say which pull requests would merge without the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/merge_policy.py --reviewer leaning-reviewer

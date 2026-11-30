@@ -1,3 +1,0 @@
-n=105 (p,ea,q,eb,r)=(3,2,5,3,7) alllarge=False onlyC=False onlyD=False split=1 tasks=24 todo=24
-built: vars=32961 build 2.5s
-[1/24] task 0 ((0, 0, 0),) UNSAT  0.0s (elapsed 3s)

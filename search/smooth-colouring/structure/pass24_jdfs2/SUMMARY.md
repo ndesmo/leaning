@@ -7,6 +7,9 @@ were packed into `out/controls_n30_n105.tar.gz` and removed (issue #180). Everyt
 The kept logs `logs/cmp_v30.log`, `logs/cmp_f105.log` and `logs/cmp_o30.log` give the task-by-task
 comparison with jdfs (0 disagreements), and `logs/witness_checks.log` the 790 PASS.
 
+Later (issue #180, second unit) the remaining logs and outputs were packed into `outputs.tar.gz`
+and removed; the section `outputs.tar.gz` at the end lists what was packed and what stays.
+
 ### `out/f105_32537/`
 
 - Removed: `search/smooth-colouring/structure/pass24_jdfs2/out/f105_32537` (118 files, 1903383 bytes).
@@ -235,3 +238,32 @@ Each archive was made with
 removed files byte for byte. Unpack it from the repository root with `tar xzf <archive>`: the paths
 inside are repository-relative, so the files return to their old places. The files are also in the
 git history (`git checkout 2e03b438 -- <path>`).
+
+### `outputs.tar.gz` (logs and outputs)
+
+- Removed: 29 files (5013755 bytes) under `search/smooth-colouring/structure/pass24_jdfs2/`: `logs/` (21 files), `out/` (8 files).
+- Kept as plain files in those folders: `logs/cmp_f105.log`, `logs/cmp_o30.log`, `logs/cmp_v30.log`, `logs/val_counts.log`, `out/n195_122/ck.txt`, `out/n195_212/ck.txt`, `out/n195_231/ck.txt`, `out/n195_321/ck.txt`, `out/neg195_111/ck.txt`, `out/o195_212/ck.txt`, `out/timeout_122.txt`, `out/timeout_212.txt`, `out/timeout_231.txt`, `out/timeout_321.txt` (read by the audits, code, or short summaries) and 1 witness or witness-check files `wit*`.
+- What was searched and the result: the runs these logs and outputs belong to, with their results and rerun commands, are described in `README.md`; that text still names the files by their old paths, which `tar xzf` restores.
+- Rerun: the commands in `README.md` write these paths again. Commands that read them need the archive unpacked first, from the repository root: `tar xzf search/smooth-colouring/structure/pass24_jdfs2/outputs.tar.gz`.
+- Archive: `search/smooth-colouring/structure/pass24_jdfs2/outputs.tar.gz` (29 files; SHA-256 of the archive `85c8d1777dda6a334b5cfa4e27127246c9bb22bb3a8b801bad292f0b994f5f75`), built from commit `92383b69`.
+- SHA-256 of the removed set (recipe below, with `C=92383b69`): `01130b4cc021b4fc54a08f08e30a76e79d97e9e09891d104639ac9cedc3e6de6`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and `audit_mixed15.py` give byte-identical output before and after.
+
+## How the hash of `outputs.tar.gz` was computed
+
+The removed set is hashed from the committed blobs at commit `92383b69` (the last commit that holds the
+files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash:
+
+```
+C=92383b69
+tar tzf search/smooth-colouring/structure/pass24_jdfs2/outputs.tar.gz | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/structure/pass24_jdfs2/outputs.tar.gz 92383b69 -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
+`tar xzf search/smooth-colouring/structure/pass24_jdfs2/outputs.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
+The files are also in the git history (`git checkout 92383b69 -- <path>`).

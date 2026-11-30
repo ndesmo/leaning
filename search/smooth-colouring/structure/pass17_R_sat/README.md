@@ -109,7 +109,7 @@ NONE by two programs; `../../audit_mixed15.py` C1 re-reads every checkpoint and 
 | n=30 (2,3,5), need CD, weighted | `... --split 2 --need CD` | 768 | 768 |
 | n=30 (3,5,2), weighted: all / onlyC / onlyD / P | `python rsat.py 30 3 5 2 --alllarge --count --split 2 --procs 3 [...]` | 196608 / 181248 / 120576 / 105216 | same |
 | n=30 split 1 | `python rsat.py 30 2 3 5 --split 1 --outdir out/t30` | 10 SAT / 8 UNSAT ψ(2) orbits | (SAT expected) |
-| n=105 any | `python rsat.py 105 3 5 7 --split 1 --first` | SAT in 1.6 s (`out/n105_any_wit.txt`) | SAT |
+| n=105 any | `python rsat.py 105 3 5 7 --split 1 --first` | SAT in 1.6 s (`out/n105_any_wit.txt` (in `outputs.tar.gz`)) | SAT |
 | n=105 genuine C | `python rsat.py 105 3 5 7 --split 1 --alllarge --need C --first --outdir out/n105_needC` | SAT, fibre types CPPPPPP (`out/n105_needC/wit_task_1.txt`) | SAT (genuine-C witness exists) |
 
 - **Witness checks.** All 12 witnesses pass both `check_own.py` and `../pass16_R/check_r.py`, with

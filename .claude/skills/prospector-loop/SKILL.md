@@ -157,7 +157,8 @@ an ordinary problem for the author. Add `moonshot` only if it meets the moonshot
 principle 5 (outside evidence of importance, which an invented question rarely has),
 with a body that gives the objective, motivation, evidence, the novelty search and its scope, a
 proposed method, the capabilities and resources it needs, success and failure criteria, the
-verification it will need, and the probe id. Then set `led_to: #<n>` in the probe file. The owner
+verification it will need, the probe id, and the three fields of "Significance" in `/prove`
+(why it matters, significant result, stop when). Then set `led_to: #<n>` in the probe file. The owner
 decides; an approved proposal is worked by the author, or by the explorer if it is a moonshot.
 
 ## 9. End the pass

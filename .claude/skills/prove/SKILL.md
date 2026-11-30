@@ -51,6 +51,23 @@ never to the user. Nothing here is peer reviewed, and every page says so.
 - **Privacy:** nothing that names the user, no machine paths (`C:\Users\…`), no email addresses,
   in anything committed.
 
+## Significance
+
+Before any result exists, every approved problem states three fields, in its notes (under the
+Statement) and in its issue body (VISION.md principle 5):
+
+```markdown
+**Why it matters:** <to whom, and what an answer would change for them>
+**Significant result:** <what would count, as opposed to more special cases>
+**Stop when:** <a concrete condition for parking or closing the problem>
+```
+
+- These are judgement, not claims: they need no label, but must not overstate. Name who asked and
+  what changes; never "would revolutionise".
+- A problem without them gets no other unit until a first unit has written them, whether it is
+  new or already under way.
+- Agents choosing work read them. "Stop when" is a real exit, not a formality.
+
 ## Finishing a result
 
 A proof in the notes is not the end. A result is **finished** when all four of these hold:

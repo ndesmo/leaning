@@ -91,7 +91,7 @@ unit mod m/g. Units lift from Z_{m/g} to Z_m, so v is in the orbit of g mod m.
 - `mycheck.py`: a short witness checker, my own. It recomputes ψ on T by trial division and checks
   injectivity and that every fibre equals u + P as a set.
 - `count_controls.sh`: CP-SAT counts against `../pass14_c22/brute_c.py`. Output in
-  `out/count_controls.out`.
+  `out/count_controls.out` (in `outputs.tar.gz`).
 - `wit/`: witnesses in the c22 witness format, so `../pass14_c22/check_colouring.py` reads them.
 - `out/`: logs.
 
@@ -134,7 +134,7 @@ Results: see the report in the pass-16 journal entry and the logs in `out/`.
 - **Negative control.** Genuine (S-variant) (2,2) at n = 105 is **INFEASIBLE** in all 18 ψ(2)
   splits. This agrees with c22. 17 splits took under 5 s. The split ψ(2) = (3,5,0) took 587 s
   (669k conflicts).
-- **Count controls** (`out/count_controls.out`). CP-SAT and `brute_c.py` agree on every case that
+- **Count controls** (`out/count_controls.out` (in `outputs.tar.gz`)). CP-SAT and `brute_c.py` agree on every case that
   finished: n = 6 (1,1) and (2,2); n = 30 with (p,x,q,y,r) = (2,1,3,1,5), (3,1,5,1,2), (2,2,3,1,5),
   (2,1,3,2,5) and (3,2,5,1,2). The two n = 30 (2,2) cases were still running when this was
   written. They are the last lines of `count_controls.sh`.

@@ -1,9 +1,0 @@
-built n=195 m=(25, 169, 3) B=(5, 13, 1) vars=89641 clauses=9673882 large=19 elems=176 in 189.0s; 100 tasks to do
-task 922 0,1,0 5,100,1 UNSAT time 0.03 conflicts_le 20000
-task 1119 0,1,1 0,20,0 UNSAT time 0.00 conflicts_le 20000
-task 1283 0,1,1 0,74,2 UNSAT time 0.00 conflicts_le 20000
-task 1531 0,1,1 0,157,1 UNSAT time 0.00 conflicts_le 20000
-task 1623 0,1,1 1,19,0 UNSAT time 0.00 conflicts_le 20000
-task 2213 0,1,1 5,46,2 UNSAT time 0.00 conflicts_le 20000
-task 2314 0,1,1 5,80,1 UNSAT time 0.00 conflicts_le 20000
-task 2551 0,1,1 5,159,1 UNSAT time 0.00 conflicts_le 20000

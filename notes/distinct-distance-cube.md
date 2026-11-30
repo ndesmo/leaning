@@ -128,6 +128,20 @@ marks a glyph restored by hand.
     those sources only. The labels stay as they are. The asymptotic is a short combination of
     standard facts, so it may be folklore.
 
+### Novelty re-check before the page (2026-11-30, #209)
+
+- arXiv:2510.10869 abs page: only v1 listed ("Submitted Monday, 13 October 2025").
+- OEIS for 1,3,6,11,15,22,29,36,47: "Sorry, but the terms do not match anything in the table."
+- Web search "binary vectors pairwise Hamming distances all distinct "rainbow" OR "distinct
+  distances" hypercube minimum dimension": near misses only (distinct-vectors / column selection
+  arXiv:1512.01150, prescribed-distance families arXiv:1812.05989, Gutin–Jones arXiv:1202.6260,
+  average distance arXiv:2610.40486). Verdict: different problems.
+- Web search "\"rainbow set\" Hamming distances F_2^n Sidon 2026": only BBR25 on point; the other hits
+  are Sidon sets in F_2^n (a different notion) and rainbow subdivisions in graphs.
+- Not checked this round: the sources listed as not checked above (Google Scholar, zbMATH/MathSciNet,
+  Deza–Laurent body, older coding theory, Yazici, Xu–Ge, Bose's original).
+- **Verdict:** nothing new; the page's Novelty line is "not found in the works searched".
+
 ## Exploration journal
 
 ### 2026-11-29: pass 1 (claim, literature, four strategies)
@@ -315,6 +329,38 @@ reviewed 2026-11-29 too.
 4. Finding 9 out of the list: **fixed**, moved into the numbered list and wrapped.
 5. "m points": **fixed**, "m distinct points" in the definitions (notes, FINDINGS).
 
+### Page review 2026-11-30 (#209)
+
+/review of `docs/distinct-distance-cube/index.html`: two fresh subagents (mathematics; claims,
+labels and Lean statements) saw only the page, the Literature section and the two Lean files.
+Both confirmed the L values, splits, certificates, bit strings, quotations and Theorem 3 steps.
+
+1. (Math) Theorem 3 remark "above L(m) in general" shown only when L(m) = C(m,2): **fixed**,
+   now "cannot reach L(m) when L(m) = C(m,2) (for example m = 2, 3, 4, 6, 9)".
+2. (Claims) Header and Provenance say the page was reviewed before a record existed: **fixed**,
+   this entry is the record; the sentence is true once it lands with the page.
+3. (Claims) "Perfect sets" open item: known list and k² / k² + 2 step unlabelled: **fixed**, Lean
+   label (certificates plus counting, `perfect_m9n36`) and "Own argument unreviewed" added.
+4. (Claims) "Preprint" label not in the legend: **fixed**, now "Paper [BBR25, Theorem 5] (arXiv preprint)".
+5. (Claims) Gallian's graceful survey missing from "Not checked": **fixed**, added.
+6. (Claims) Novelty dated only 30 November: **fixed**, "29–30 November 2026".
+7. (Claims) Split (3, 6) attributed to Theorem 1's statement: **fixed**, "as the counting in
+   Theorem 1, Step 2 forces".
+8. (Claims) Provenance of the m = 6, 7 sets unstated: **fixed**, Step 4 names the exact
+   cut-model CP-SAT search (`nmin.py`).
+
+All wording; no mathematics or claim strengthened, so no re-review was needed. 8 fixed, 0 rebutted.
+
+Late reports from two earlier reviewers (an interrupted first run of the same review): every
+point they raised is either one of the 8 findings above or fixed here:
+- Meta description stated N(m) = L(m) and the O(m^1.525) bound without qualifiers: fixed ("combined
+  on paper"; "by our own argument (not in Lean)").
+- "(√2 − o(1))√n" for the largest rainbow set reads as a one-sided bound in the wrong direction (Step 5
+  gives √(2n) + 1/2 + o(1) above): fixed to (√2 + o(1))√n (Theorem 3 statement and Novelty).
+- Implied constants come from BHP's uncomputed x₀ and the page did not say so: fixed (error-term item
+  under "What remains open").
+- Site index linked only DistinctDistanceParity.lean: fixed (added a link to DistinctDistanceCube.lean).
+
 ## Log
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
@@ -330,3 +376,5 @@ reviewed 2026-11-29 too.
   on PR #219 (e80b37e). Both halves of DD1 are now in Lean for every m = 2..10; they use different
   encodings (`List Bool` certificates, `Fin m → Fin n → Bool` for the bound), and the equality
   N(m) = L(m) is assembled on paper from them.
+- 2026-11-30: proof page `docs/distinct-distance-cube/index.html` (#209) reviewed by /review;
+  12 findings, all wording, all fixed (Review, "Page review 2026-11-30").

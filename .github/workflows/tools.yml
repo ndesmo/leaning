@@ -1,4 +1,4 @@
-name: Tools
+﻿name: Tools
 
 # The supervisor and the tools every contributor runs must work on Windows, macOS and Linux
 # (vision principle 8; roadmap 0.8). Run their tests on all three, with the oldest supported
@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.9", "3.12"]
+        python: ["3.10", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

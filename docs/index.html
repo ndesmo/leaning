@@ -36,12 +36,13 @@
     <ol class="entries" reversed>
       <li class="entry">
         <p class="meta"><span>30 Nov 2026</span><span>Combinatorics · math.CO</span></p>
-        <h2><a href="distinct-distance-cube/">Distinct Hamming distances in the cube: \(N(m) = L(m)\) for \(m \le 10\), and \(N(m) \sim m^2/2\)</a></h2>
+        <h2><a href="distinct-distance-cube/">Distinct Hamming distances in the cube: \(N(m) = L(m)\) for \(m \le 11\), and \(N(m) \sim m^2/2\)</a></h2>
         <p>
           \(N(m)\) is the least \(n\) such that \(\{0,1\}^n\) holds \(m\) points with all pairwise Hamming distances
           distinct. A parity bound \(N(m) \ge L(m)\) (checked in Lean) and Lean-checked point sets give
-          \(N(m) = L(m)\) for \(2 \le m \le 10\), including a perfect 9-point set with distances exactly
-          \(1, \dots, 36\); by our own argument, Sidon sets modulo an even number give
+          \(N(m) = L(m)\) for \(2 \le m \le 11\), including perfect 9- and 11-point sets with distances exactly
+          \(1, \dots, 36\) and \(1, \dots, 55\) (for \(m = 11\) the lower bound is the trivial \(N \ge \binom{m}{2}\));
+          by our own argument, Sidon sets modulo an even number give
           \(N(m) = m^2/2 + O(m^{1.525})\).
         </p>
         <div class="chips">

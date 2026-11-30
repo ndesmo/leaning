@@ -18,7 +18,8 @@ is needed: constant coordinates can be added to any set).
 - **Parity bound L(m)** [Lean: `DistinctDistanceParity.L_le_of_distinct`, `Proofs/DistinctDistanceParity.lean`; reviewed 2026-11-29; elementary]: split the points by weight parity
   into classes of sizes a + b = m. Cross distances are odd, within-class distances even, so
   ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. L(m) is the least n ≥ C(m,2) for which some a + b = m
-  satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [Lean: `L_values`].
+  satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [Lean: `L_values`];
+  L(11) = 55 [own argument, elementary; not in Lean].
 - **Golomb bound** [own argument, elementary]: N(m) ≤ G(m) (thermometer codes of an optimal Golomb ruler).
 - **Perfect sets need m = k² or k² + 2** [own argument, unreviewed]: n = C(m,2) forces
   ab = ⌈n/2⌉ with a + b = m, i.e. (a − b)² = m (n even) or m − 2 (n odd).
@@ -142,6 +143,16 @@ marks a glyph restored by hand.
   Deza–Laurent body, older coding theory, Yazici, Xu–Ge, Bose's original).
 - **Verdict:** nothing new; the page's Novelty line is "not found in the works searched".
 
+### Novelty re-check for m = 11 (2026-11-30, #235)
+
+- OEIS for 1,3,6,11,15,22,29,36,47,55: "Sorry, but the terms do not match anything in the table."
+- Web search "11 binary vectors pairwise Hamming distances exactly 1 to 55 "distinct" perfect set
+  hypercube": near misses only (prescribed-distance families arXiv:1812.05989, Gutin–Jones
+  arXiv:1202.6260, average distance arXiv:2610.40486, packing colourings arXiv:2312.14576), all
+  already judged different problems above.
+- Not checked this round: the sources listed as not checked above.
+- **Verdict:** nothing new; a perfect 11-set was not found in the works searched.
+
 ## Exploration journal
 
 ### 2026-11-29: pass 1 (claim, literature, four strategies)
@@ -205,7 +216,8 @@ Strategies run:
   N(8) = 29 < G(8) = 34, N(9) = 36 < 44, N(10) = 47 < 55.
 - **A perfect set exists for m = 9** (sub-target (a)) [Lean].
 - **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, reviewed 2026-11-29].
-- The conjecture N = L survives to m = 10. Perfect sets so far: m = 2, 3, 4, 6, 9.
+- The conjecture N = L survives to m = 10. Perfect sets so far: m = 2, 3, 4, 6, 9 (later extended to
+  m = 11 and N = L to m ≤ 11: entry 2, 2026-11-30).
 
 Imagined angles not taken (for later passes): Singer rounding with extra non-arc cuts towards
 L(m) + O(1); annealing on collision profiles; second obstruction from hypermetric / cut-cone
@@ -223,6 +235,75 @@ Next ideas, ranked:
 3. A general construction with N(m) ≤ C(m,2) + O(m) or L(m) + O(1): Bose gives + (m − 1)/2 for
    odd prime powers m; try local repair of Bose sets with a few extra cuts.
 4. m = 11..13 at n = L(m) by strategy A, to push the N = L evidence.
+
+Yield: yes
+
+### 2026-11-30: entry 2, a perfect 11-point set (N(11) = 55), brought to main (#235)
+
+**Statement.** The 11 points of {0,1}^55 below (coordinates 1..55 left to right; bit i − 1 of the
+Lean bitmask is coordinate i) have pairwise Hamming distances exactly 1, 2, …, 55, each once.
+So a perfect set exists for m = 11, and **N(11) = 55 = L(11)**.
+
+```
+0000000000000000000000000000000000000000000000000000000
+1111111111111111111111111111111111111111111111111111111
+0000011001111110000000000000000000000000000000111110010
+1001000001111111111111111111111111111111111111111111111
+1000111111111111111111111111111111000000000000100000000
+1000111111111111111111111111111111110000000000100000000
+1000000001111111111111111111111111111111111110111111100
+1100100001111111111111111111111111111111111111000000000
+0001000001111111111111111111111111111111111111111111111
+1110000000000000000000000000000000000000000000000000000
+1111111110000000000000000000000000000000000000000000000
+```
+
+Weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9: seven even and four odd, the split (7, 4) that
+the parity count forces at n = 55 ((a − b)² = 9; the only splits with ab ≤ 28 and
+C(a,2) + C(b,2) ≤ 27).
+
+**Certificate.** `m11n55` in `halfline_lt/Proofs/DistinctDistanceCube.lean` (the bitmasks
+0, 36028797018963967, 11188630324280928, 36028797018963465, 70385924046833, 70437463654385,
+8972014882651649, 70368744177171, 36028797018963464, 7, 511, length 55). Lean names:
+- `good_m11n55 : Good 11 55 m11n55` (11 points of length 55, the 55 distances pairwise distinct
+  and in 1..55), by `decide` [Lean];
+- `perfect_m11n55 : (dists m11n55).length = 55 ∧ ∀ k ∈ List.range' 1 55, k ∈ dists m11n55`,
+  by `decide` [Lean].
+Independently, `search/distinct-distance-cube/audit.py` (written from the definition) checks all
+four 11-sets of `search/distinct-distance-cube/obstruction/found_perfect_11_55_seed3.txt`
+(set 1 is `m11n55`): `python search/distinct-distance-cube/audit.py` → `ALL OK 119 sets`; a
+separate inline Python check on 2026-11-30 confirmed that the decoded `m11n55` equals set 1 of
+that file and that its sorted distances are 1..55.
+
+**Provenance.** Found by Claude in the explorer's pass 2 on #170 (2026-11-29; commit 906c1feb on
+`explore/distinct-distance-cube`, journal entry "pass 2" in that branch's copy of these notes and
+`obstruction/RESULTS.txt` there). Strategy S2 ("metric relaxation + cut-cone LP duality") aimed at
+an obstruction to perfect 11-sets and found sets instead: CP-SAT samples a distance map on 11
+points with the forced parity split (7, 4), all values distinct in 1..55, triangle and perimeter
+inequalities, an antipodal pair at distance 55 with d(0, z) + d(1, z) = 55; an LP (HiGHS), then
+an ILP (scipy `milp`), then decides whether the map is a nonnegative integer combination of the
+2^9 cuts separating the antipodal pair. 4 of 29 samples were realisable, giving four perfect
+11-sets (`python sample_lp.py 11 30 3` in `obstruction/` on that branch; the search code is not
+on main, only the certificate file). The search narrows where to look and proves nothing; the set
+stands on the Lean check. PR #185 merged before that commit, so this entry brings the result to
+main.
+
+**What it implies.**
+- N(11) ≤ 55 [Lean: `good_m11n55`] and N(11) ≥ C(11,2) = 55 (55 distinct values in 1..n)
+  [own argument, elementary, reviewed 2026-11-30; not in Lean], so N(11) = 55. `L_values` covers only m = 2..10; that
+  L(11) = 55 follows from the definition (55 = C(11,2), and the split (7, 4) satisfies
+  28 ≤ 28 and 6 + 21 ≤ 27) [own argument, elementary, reviewed 2026-11-30; also computed, Python, 2026-11-30]. Hence
+  **N(m) = L(m) for 2 ≤ m ≤ 11** (DD1), N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55. The m = 11 case
+  combines a Lean upper bound with a paper lower bound.
+- Perfect sets are known for m = 2, 3, 4, 6, 9, 11 (DD2) [Lean: `perfect_m9n36`,
+  `perfect_m11n55`; m = 2, 3, 4, 6 by the certificates plus counting]. These are exactly the
+  m ≤ 11 allowed by the k² / k² + 2 condition (m = 2, 3, 4, 6, 9, 11) [own argument, unreviewed],
+  so the first m whose perfect set is open is 16 (n = 120), then 18 (n = 153).
+- The conjecture N = L now survives to m = 11 (where L(11) = C(11,2), so it asked for a perfect
+  set). Open: N(m) = L(m) for m ≥ 12 (L(12) = 68, L(13) = 79), and perfect sets for
+  infinitely many m (DD4).
+
+Novelty: the re-check for this entry is under Literature, "Novelty re-check for m = 11".
 
 Yield: yes
 
@@ -361,6 +442,35 @@ point they raised is either one of the 8 findings above or fixed here:
   under "What remains open").
 - Site index linked only DistinctDistanceParity.lean: fixed (added a link to DistinctDistanceCube.lean).
 
+### Review of the m = 11 additions (2026-11-30, #235)
+
+/review of what commit 2de169e9 changed (page, site index, `good_m11n55`, `perfect_m11n55`): two
+fresh subagents (mathematics; claims, labels and Lean statements) saw only the page, the Literature
+section and the two Lean files. Both independently recomputed the certificate (bitmasks < 2^55,
+distances exactly 1..55, weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9, bit strings on the page
+match the Lean bitmasks and set 1 of the certificate file; the other three sets are also perfect),
+confirmed that the two Lean statements say what the page claims, that N(11) ≥ C(11,2) is valid
+(distinct distances in 1..n) and that L(11) = 55 follows from `ParityOK` (which contains
+C(m,2) ≤ n); L(12) = 68, L(13) = 79, L(16) = 120, L(18) = 153 recomputed. Nothing blocking.
+
+1. (Both) Step 4 of Theorem 2 called (7, 4) "the only" split the counting allows at n = 55, but
+   (4, 7) passes too: **fixed**, "up to order (the counting conditions are symmetric in a and b),
+   it is the only split". The same "forced" wording for m = 9 (Steps 3, 5, and the table's (3, 6)
+   for a 6-even/3-odd set) predates this commit and is read the same way, as an unordered split;
+   left as is (out of scope).
+2. (Both) Theorem 1's table stopped at m = 10 while the page claims N = L for m ≤ 11: **fixed**,
+   m = 11 column added (C = 55, L = 55, split (4, 7)) marked as not in `L_values`, own argument,
+   pointing to Theorem 2, Step 1.
+3. (Math) "L(12) = 68 and L(13) = 79" under What remains open had no label: **fixed**, labelled
+   Numerical, exact, from the definition of L, not in Lean (recomputed again 2026-11-30).
+4. (Claims) Meta description read as if the Lean-checked set alone gave N(11) = 55 = L(11):
+   **fixed**, now "gives N(11) ≤ 55; with the trivial bound N(11) ≥ C(11,2) = 55 (on paper),
+   N(11) = 55 = L(11)".
+
+All wording; no theorem statement or proof step changed, so no Lean re-check or re-review. 4 fixed,
+0 rebutted. The m = 11 additions are marked reviewed 2026-11-30 (page header, Theorem 2 labels,
+Provenance; notes entry 2; FINDINGS; LEDGER DD1).
+
 ## Log
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
@@ -378,3 +488,9 @@ point they raised is either one of the 8 findings above or fixed here:
   N(m) = L(m) is assembled on paper from them.
 - 2026-11-30: proof page `docs/distinct-distance-cube/index.html` (#209) reviewed by /review;
   12 findings, all wording, all fixed (Review, "Page review 2026-11-30").
+- 2026-11-30: the perfect 11-point set of the explorer's pass 2 (commit 906c1feb) brought to main
+  (#235): `m11n55`, `good_m11n55`, `perfect_m11n55` in `DistinctDistanceCube.lean`; N(11) = 55, so
+  N = L for m ≤ 11 and perfect sets for m = 2, 3, 4, 6, 9, 11 (entry 2); LEDGER DD1, DD2, DD4 and
+  the page updated; novelty re-checked.
+- 2026-11-30: the m = 11 additions (#235) reviewed by /review; 4 findings, all wording, 4 fixed,
+  0 rebutted (Review, "Review of the m = 11 additions"); m = 11 marked reviewed on the page.

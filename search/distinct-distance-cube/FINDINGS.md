@@ -41,6 +41,9 @@ Values [numerical: computed from the definition by a one-line script, see notes]
 - So N = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [upper bounds: Lean for m = 6..10, numerical or by
   inspection for m = 2..5; lower bound: own argument (Claim 1), reviewed 2026-11-29; L(m) values numerical]. Golomb lengths G = 1, 3, 6, 11, 17, 25, 34, 44, 55 [standard: optimal
   Golomb rulers, OEIS A003022]: the cube beats rulers from m = 6.
+- Addendum 2026-11-30 (#235): N(11) = 55 = L(11), by a perfect 11-point set in {0,1}^55
+  (`obstruction/found_perfect_11_55_seed3.txt`, set 1) [upper bound and perfection: Lean, `good_m11n55`,
+  `perfect_m11n55`; lower bound: pigeonhole, C(11,2) = 55, own argument, reviewed 2026-11-30].
 
 ## Claim 3 (a perfect 9-point set) [Lean + one-line counting step]
 
@@ -85,7 +88,7 @@ difference M/2), so it never attains n = C(m,2).
 
 ## Open
 
-- The conjecture N(m) = L(m) for all m; perfect sets for m = 11 (n = 55) and for infinitely many m.
+- The conjecture N(m) = L(m) for all m; perfect sets for infinitely many m (a perfect set for m = 11, n = 55, was found 2026-11-30: Claim 2 addendum).
 - Novelty of the constant 1/2 (Claim 4): not found in a wider search (2026-11-29, #207), but
   zbMATH/MathSciNet and older coding-theory work were not searched (scope in the notes).
 - Whether the error term O(m^1.525) can be improved, e.g. to C(m,2) + O(m) for all m.

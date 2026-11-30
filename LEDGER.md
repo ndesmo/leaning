@@ -242,14 +242,16 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 - Page stage 2026-11-30 (#209): page `docs/distinct-distance-cube/index.html` (DD1, DD2, DD3 with
   their labels; DD4 and the conjecture as open), listed in the site index. Novelty re-check
   2026-11-30 found nothing new. /review 2026-11-30: 12 findings (all wording), 12 fixed, 0 rebutted (notes, Review).
+- 2026-11-30 (#235): the perfect 11-set of the explorer's pass 2 (commit 906c1feb) brought to main
+  (`good_m11n55`, `perfect_m11n55`); DD1 extended to m ≤ 11, DD2 to m = 11, DD4 narrowed; page updated. /review 2026-11-30 of the m = 11 additions: 4 findings (all wording), 4 fixed, 0 rebutted (notes, Review).
 - Target: N(m) = least n with m points of {0,1}^n at pairwise distinct Hamming distances; [conjecture] N(m) = L(m), the parity bound. Object studied as "rainbow sets" in [preprint: BBR25, arXiv:2510.10869, Thm 5].
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds for every m = 2..10 [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`; m ≤ 5 from Golomb rulers]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) [Lean: `L_values`]; the equality is combined on paper (the two Lean halves use different encodings); argument reviewed 2026-11-29 | notes, entry 1 |
-| DD2 | A perfect set (distances exactly 1..36) for m = 9 | [Lean] | notes, entry 1 |
+| DD1 | N(m) = L(m) for 2 ≤ m ≤ 11 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55) | upper bounds for every m = 2..11 [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`; m ≤ 5 from Golomb rulers; m = 11: `good_m11n55`]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) for m = 2..10 [Lean: `L_values`]; for m = 11 the lower bound is the trivial bound N(11) ≥ C(11,2) = 55 (55 distinct values in 1..n) [own argument, elementary, reviewed 2026-11-30; not in Lean]; the equality is combined on paper (the two Lean halves use different encodings); argument reviewed 2026-11-29 (m ≤ 10) | notes, entry 1; m = 11: notes, entry 2 (2026-11-30) |
+| DD2 | Perfect sets (n = C(m,2), distances exactly 1..C(m,2)) for m = 2, 3, 4, 6, 9, 11 | m = 9, 11: [Lean: `perfect_m9n36`, `perfect_m11n55`]; m = 2, 3, 4, 6: [Lean + one-line counting step] (the certificates `good_m2n1`, `good_m3n3`, `good_m4n6`, `good_m6n15` have n = C(m,2), and C(m,2) distinct values in 1..C(m,2) are all of them). The m = 11 set was found by the explorer's pass 2 (commit 906c1feb) | notes, entries 1, 2 |
 | DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, reviewed 2026-11-29] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
-| DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |
+| DD4 | Perfect sets for infinitely many m | open | notes |
 
 ## Approaches that failed
 

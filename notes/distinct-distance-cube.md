@@ -241,3 +241,13 @@ Two fresh reviewers saw the diff, the cited statements and the arguments, not th
 - NIT: BHP labelled [standard]. Fixed: [paper: BHP01, Thm 1; read from a third-party copy].
 - NIT: novelty verdict dropped perfect sets; Semantic Scholar wording. Fixed.
 - NIT: the pass-1 journal line "no wider search yet" is dated; a pointer was added.
+
+### PR #210, reviewer-loop on 5dc0366 (answered 2026-11-30)
+
+1. No README in `search/distinct-distance-cube/`: **fixed**, README added (what each file computes,
+   rerun commands; results point to FINDINGS). `audit.py` (ALL OK 115 sets) and `singer/verify.py`
+   on `certs_algebraic.txt` (ALL OK) rerun.
+2. `singer/cyc.py` docstring said "Bose-Chowla": **fixed**, now "Bose (1942)".
+3. Ruzsa remark had the same sum- vs difference-Sidon question: **fixed**, ARGUMENT step 3 now
+   notes the cited form is sum-Sidon and closes the M/2 case (x_i − x_j ≡ 0 mod p forces i = j),
+   [own argument, unreviewed]; certificates for p = 5..31 check the sets directly.

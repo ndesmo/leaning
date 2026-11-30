@@ -27,6 +27,10 @@ difference-Sidon, as Step 2 needs: a-a' = (q^2-1)/2 would give g+s = -(g+t), s,t
 is even, giving
      N(q) <= (q^2-1)/2 = C(q,2) + (q-1)/2      (q odd prime power).
 (Ruzsa's set mod p(p-1), p prime, p-1 elements, gives N(p-1) <= C(p,2) = C(m,2)+m.)
+(Ruzsa's set is usually stated as sum-Sidon mod M = p(p-1); as for Bose, away from M/2 this is
+the same as difference-Sidon, and M/2 is not a difference: x_i - x_j = M/2 = p(p-1)/2 is
+0 mod p, so g^i = g^j mod p and i = j.  [own argument, unreviewed]  The certificates for
+p = 5..31 in certs_algebraic.txt check the resulting sets directly.)
 
 Step 4 (all m).  N is non-decreasing in m (delete a point).  For any m take the least prime
 q >= m; by Baker-Harman-Pintz (Thm 1 with x = m + 2m^0.525) q <= m + O(m^0.525), so

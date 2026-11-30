@@ -8,11 +8,9 @@ them. Nothing here has been peer reviewed.
 
 ## Proofs
 
-| Date | Proof | Lean |
-|---|---|---|
-| 2026-11-27 | [Weakly consecutive sequences start or end with 1: the cases k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r > s^b, k = 2^b·r with r ≡ 2 (mod 3), k = 8r, k = 16r and k = 32r](https://ndesmo.github.io/leaning/weakly-consecutive/) ([notes](notes/weakly-consecutive.md)) | [`halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`](halfline_lt/Proofs/WeaklyConsecutiveEnds.lean), [`WeaklyConsecutiveSlice.lean`](halfline_lt/Proofs/WeaklyConsecutiveSlice.lean), [`WeaklyConsecutiveS2R.lean`](halfline_lt/Proofs/WeaklyConsecutiveS2R.lean), [`WeaklyConsecutiveSBR.lean`](halfline_lt/Proofs/WeaklyConsecutiveSBR.lean), [`WeaklyConsecutive2BR.lean`](halfline_lt/Proofs/WeaklyConsecutive2BR.lean), [`WeaklyConsecutive32R.lean`](halfline_lt/Proofs/WeaklyConsecutive32R.lean), [`WeaklyConsecutive.lean`](halfline_lt/Proofs/WeaklyConsecutive.lean) |
-| 2026-11-27 | [The 2-adic valuation of the central coefficients of (1 + x + ⋯ + x^(q−1))^n](https://ndesmo.github.io/leaning/central-2adic/) ([notes](notes/central-2adic.md)) | [`halfline_lt/Proofs/Central2adic.lean`](halfline_lt/Proofs/Central2adic.lean) |
-| 2026-11-25 | [Sharp Lieb–Thirring bounds on the Neumann half-line](https://ndesmo.github.io/leaning/halfline-lieb-thirring/) ([RESULTS.md](RESULTS.md)) | [`halfline_lt/HalflineLt/Spec.lean`](halfline_lt/HalflineLt/Spec.lean) |
+The proofs are on the site, listed newest first on its [index page](https://ndesmo.github.io/leaning/),
+each with its evidence labels, its Lean and its working notes. Results that are proved but do not
+have a page yet, with their Lean where it exists, are in [`LEDGER.md`](LEDGER.md).
 
 ## Layout
 
@@ -26,8 +24,12 @@ them. Nothing here has been peer reviewed.
 - `prospects/` holds one file per probe: a question the prospector invented and what one pass
   found. With `prospects/areas.json` they form the research graph
   ([`prospects/README.md`](prospects/README.md)).
-- `RESULTS.md` holds the half-line statements and proofs; `notes/<slug>.md` is each result's working log; `results/` holds
-  numerics output.
+- `notes/<slug>.md` is each result's working log; `search/<slug>/` holds its search code, with a
+  README saying what it computes and how to rerun it; [`PROBLEMS.md`](PROBLEMS.md) lists scouted
+  problems and their evidence. `RESULTS.md` holds the half-line statements and proofs; `results/`
+  holds numerics output.
+- `tools/` is the supervisor and its helpers (all standard-library Python); `.github/workflows/` is
+  CI (`lean.yml`, `tools.yml`), the site (`pages.yml`) and the merge bot (`merge-policy.yml`).
 
 ## Checking the Lean
 
@@ -38,7 +40,8 @@ lake build
 ```
 
 The build should report no `sorry`. `#print axioms` on each theorem shows only `propext`,
-`Classical.choice` and `Quot.sound`. Spectral theorems that Mathlib lacks enter the Lean statements
+`Classical.choice` and `Quot.sound` (or a subset); `.claude/skills/lean-check/check-all.ps1` checks
+every theorem at once, as CI does. Spectral theorems that Mathlib lacks enter the Lean statements
 as explicit hypotheses; each proof page says which ones.
 
 ## Backlog
@@ -48,7 +51,8 @@ files.
 
 | Label | Meaning |
 |---|---|
-| `approved` | The owner said yes. Only the owner adds it; agents work only on these, and on corrections. |
+| `approved` | Agents work only on these, and on corrections. Added by the owner, or automatically after 48 hours without objection (lazy approval, `tools/lazy_approve.py`); agents never add it. |
+| `rejected` | The owner's objection: never approved automatically. |
 | `correction` | Only makes existing text accurate (a stale label, a wrong sentence, a citation); adds no claim. Needs no approval. |
 | `priority:high` / `normal` / `low` | The order in which approved work is taken. |
 | `gap`, `problem`, `follow-up`, `tooling` | What kind of item it is. |
@@ -57,8 +61,10 @@ files.
 
 The prospector works under one standing approved issue whose title starts with `Prospecting:`.
 
-- **Approving.** To approve something, add the `approved` label on GitHub; no pull request is
-  needed.
+- **Approving.** Agents' proposals are approved automatically after 48 hours unless the owner
+  labels them `rejected` (lazy approval). The owner can approve sooner by adding `approved`; no pull
+  request is needed. Issues opened before 2026-11-30, and issues from anyone not trusted, wait for
+  the owner.
 - **Board.** The [project board](https://github.com/users/ndesmo/projects/1) shows the same
   items in Todo / In Progress / In Review / Done. `python tools/agents.py board-sync` keeps it in
   step, and the author runs it after each iteration.
@@ -66,8 +72,7 @@ The prospector works under one standing approved issue whose title starts with `
   is approved while its parent is.
 - **Finishing results.** When a result is proved, the author files sub-issues under the same
   parent to finish it: check citations, formalize it in Lean, write its page. Merging the page PR
-  publishes it. New questions and extensions are filed as separate `follow-up` issues for the owner
-  to approve.
+  publishes it. New questions and extensions are filed as separate `follow-up` issues, approved lazily.
 - **Claims.** An agent claims an issue by assigning its GitHub login and adding `in-progress`,
   then backs off if someone else claimed it first. It never changes another login's claim. A claim
   with no activity for 48 hours (7 days for a moonshot) may be taken over. Rules: "Claims" in
@@ -79,8 +84,8 @@ The prospector works under one standing approved issue whose title starts with `
 
 ## Running the agents
 
-Five agents work in separate git worktrees, and only the owner merges. To run them yourself, see
-[`CONTRIBUTING.md`](CONTRIBUTING.md).
+Five agents work in separate git worktrees. No agent merges: a merge bot does, under rules only
+the owner can change (below). To run the agents yourself, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ### Roles
 
@@ -92,12 +97,12 @@ Five agents work in separate git worktrees, and only the owner merges. To run th
   moonshots. Otherwise it invents new questions and probes each one once. A script draws an area of
   mathematics the project has not explored, or two areas to bridge; the prospector dreams up
   questions there, checks the best for novelty, probes one, and records a report in `prospects/`.
-  Only a promising question becomes a proposal, for the owner to approve, usually as an ordinary
-  problem for the author.
+  Only a promising question becomes a proposal, usually an ordinary problem for the author, approved
+  lazily unless the owner rejects it.
 - **Explorer:** builds up approved `moonshot` issues in long passes. Each pass starts by imagining
   untried angles, then runs several different strategies in parallel, including computer searches
-  for certificates. It keeps a research journal on a branch `explore/<slug>`, stays on a problem
-  only while it yields, opens a pull request only for a verified finding or a clean negative
+  for certificates. It keeps a research journal on a branch `explore/<slug>`, parks a problem
+  when simulated boredom says to, opens a pull request only for a verified finding or a clean negative
   result, and files the units that finish a merged finding for the author and formalizer.
 - **Formalizer:** proves reviewed results in Lean. It takes only issues labelled `lean`,
   formalizes exactly the statement in the notes, keeps unfinished work on its branch across long
@@ -113,7 +118,7 @@ else. A model cannot see its own rut, so the number comes from code; `agents.py 
 
 ### Supervisor (Windows, macOS, Linux)
 
-`tools/agents.py` (Python 3.9+, standard library only) runs each agent pass as a fresh,
+`tools/agents.py` (Python 3.10+, standard library only) runs each agent pass as a fresh,
 non-interactive `claude -p` session. It schedules the next pass, waits out usage limits, retries
 after failures, and starts a reviewer pass as soon as the author changes a pull request.
 
@@ -152,6 +157,21 @@ python tools/agents.py teardown        # remove the worktrees; refuses if work w
 - **Sleep.** Nothing runs while the machine sleeps; passes that are due start within a minute of
   waking.
 
+### Merging and approval
+
+- **The merge bot** (`.github/workflows/merge-policy.yml`, running `tools/merge_policy.py`) merges a
+  pull request without the owner when all of these hold: every check passed; the reviewer
+  account's latest review says "No blocking findings" for its changes; it already contains the
+  current `main`; it passes the bulk check; and it touches only results, notes, Lean, search code,
+  probe logs or the site (`docs/`). Changes to `.claude/`, `tools/`, `.github/`, the vision and the
+  other root files always wait for the owner. After a merge that changes the site, it redeploys it.
+- **A merge queue without GitHub's.** On a maintainer node the supervisor brings ready pull requests
+  up to date with `main` every 5 minutes (CI then reruns), and starts the merge bot every
+  20 minutes. A review stays valid across such an update if the pull request's own changes are
+  unchanged.
+- **Lazy approval** (`tools/lazy_approve.py`) runs in the same 5-minute cycle (see "Approving").
+- **To pause merging:** `gh workflow disable merge-policy.yml` (and `enable` to resume).
+
 **Start it at login** (replace `<repo>` with the full path of your clone):
 - **Windows** (PowerShell, once):
   `Register-ScheduledTask -TaskName "Proofs supervisor" -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Action (New-ScheduledTaskAction -Execute pythonw.exe -Argument "<repo>\tools\agents.py run" -WorkingDirectory <repo>)`
@@ -171,8 +191,9 @@ Proofs reach the site through pull requests, like everything else:
 
 1. Put the write-up in `docs/<slug>/index.html`, following [`DESIGN.md`](DESIGN.md), and label
    each step as Lean, paper or standard.
-2. Add an entry at the top of the list in `docs/index.html` and a row to the table above.
-3. Open a pull request. When the owner merges it, the site updates within a few minutes.
+2. Add an entry at the top of the list in `docs/index.html`.
+3. Open a pull request. Once the reviewer finds nothing blocking, the merge bot merges it (or the
+   owner does), and the site updates within a few minutes.
 
 ## Licence
 

@@ -14,8 +14,8 @@ world-readable. Before pushing, tell the user in one line what is going public.
    confirm `lake build` exits 0.
 2. **Review.** For every new or changed proof page, the notes' Review section has an entry dated
    after the page's last substantive change. Every finding in it is fixed or rebutted.
-3. **Site.** Each page has the `Claude (AI model) · … · Not peer reviewed` byline, an entry in
-   `docs/index.html`, and a row in `README.md`.
+3. **Site.** Each page has the `Claude (AI model) · … · Not peer reviewed` byline, and an entry in
+   `docs/index.html`.
 4. **Ledger.** `LEDGER.md` is updated:
    - **Results:** add or extend the result's entry.
    - **Reusable lemmas:** add any new reusable theorems.

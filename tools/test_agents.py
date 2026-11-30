@@ -260,7 +260,7 @@ class Doctor(unittest.TestCase):
         self.assertEqual(self.run_checks(present=self.ALL - {"lake"})["lean"], "MISSING")
         which = lambda n: f"/bin/{n}"
         r = lambda cmd: types.SimpleNamespace(returncode=0, stdout="true")
-        old = dict((n, l) for l, n, _ in agents.doctor_checks(which, r, py=(3, 8), claude="c", slug="o/r"))
+        old = dict((n, l) for l, n, _ in agents.doctor_checks(which, r, py=(3, 9), claude="c", slug="o/r"))
         self.assertEqual(old["python"], "MISSING")
 
 
@@ -315,6 +315,18 @@ class ScheduledResume(unittest.TestCase):
                       {"status": "budget-paused", "resumes": "2026-11-26T00:01"},
                       {"status": "ok", "next": "garbage"}):
             self.assertIsNone(agents.scheduled_resume(saved, NOW), saved)
+
+
+
+class ConsolePython(unittest.TestCase):
+    def test_pythonw_becomes_python(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "python.exe").write_text("", encoding="utf-8")
+            (Path(d) / "pythonw.exe").write_text("", encoding="utf-8")
+            self.assertEqual(Path(agents.console_python(str(Path(d) / "pythonw.exe"))).name, "python.exe")
+            self.assertEqual(agents.console_python(str(Path(d) / "python.exe")), str(Path(d) / "python.exe"))
+        self.assertEqual(agents.console_python("/usr/bin/python3"), "/usr/bin/python3")
 
 
 if __name__ == "__main__":

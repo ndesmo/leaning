@@ -4,7 +4,8 @@ PASS / FAIL / PENDING line per check, then a final line. Run from anywhere:
 Standard library only. Paths are relative to this file's directory.
 
 Checks (numbering as in MIXED_15.md §6):
-  C1  rsat (Sigma_R, second program): every checkpoint out/n195_R/task_<id>.txt parses, its id is
+  C1  rsat (Sigma_R, second program): every checkpoint out/n195_R/task_<id>.txt (read from the
+      archive out/n195_R.tar.gz, issue #180) parses, its id is
       in 0..T-1 and unique, its "vals" equal the task list recomputed HERE (own orbit code, written
       without reusing rsat.py or summarize.py), every result is UNSAT, there is no SAT checkpoint
       and no witness file. The split itself is checked by orbit-stabiliser weights: the weighted
@@ -32,7 +33,7 @@ Checks (numbering as in MIXED_15.md §6):
   C9  Theorem-4 route only (not needed by MIXED_15's claim): pass20_z225 outputs, 30 cube files
       UNSAT, two CP-SAT runs INFEASIBLE.
 """
-import glob, hashlib, itertools, json, os, re, subprocess, sys
+import glob, hashlib, itertools, json, os, re, subprocess, sys, tarfile
 from math import gcd
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -97,8 +98,20 @@ def check_rsat():
     if wsum != 2925 ** 2:
         probs.append(f"weighted count {wsum} != 2925^2")
     d = S + "pass17_R_sat/out/n195_R"
+    # The checkpoints are packed in out/n195_R.tar.gz (issue #180), with repository-relative paths;
+    # every member is read from the archive, so nothing needs unpacking.
     seen, res, tmax = {}, {}, 0.0
-    files = [f for f in os.listdir(d)]
+    pre = "search/smooth-colouring/" + d + "/"
+    tf = tarfile.open(d + ".tar.gz")
+    members, files = {}, []
+    for mem in tf.getmembers():
+        if mem.isdir() and pre.startswith(mem.name.rstrip("/") + "/"):
+            continue  # the parent directories of d, and d itself
+        f = mem.name[len(pre):] if mem.name.startswith(pre) else mem.name
+        if not mem.isfile() or "/" in f:
+            f = mem.name  # anything that is not a plain file directly in d counts as unexpected
+        members[f] = mem
+        files.append(f)
     other = [f for f in files if not re.fullmatch(r"task_\d+\.txt", f)]
     if other:
         probs.append(f"unexpected files in {d}: {other[:5]}")
@@ -106,7 +119,7 @@ def check_rsat():
         m = re.fullmatch(r"task_(\d+)\.txt", f)
         if not m:
             continue
-        txt = open(os.path.join(d, f)).read()
+        txt = tf.extractfile(members[f]).read().decode()
         try:
             o = json.loads(txt)
         except ValueError:
@@ -130,7 +143,9 @@ def check_rsat():
         tmax = max(tmax, float(o.get("time", 0)))
     if set(res) - {"UNSAT"}:
         probs.append(f"non-UNSAT results: {res}")
+    tf.close()
     wits = glob.glob(S + "pass17_R_sat/out/n195_R*/wit_*") + glob.glob(S + "pass17_R_sat/out/n195_R/wit*")
+    wits += [f for f in files if os.path.basename(f).startswith("wit")]  # inside the archive
     if wits:
         probs.append(f"witness files present: {wits[:3]}")
     # pass 25: cross-check against the run logs (runs 1..5). Every "[k/N] task <id> (...) <RES>"

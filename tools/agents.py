@@ -51,6 +51,7 @@ PASS_TIMEOUT = {"author": 2 * 3600, "reviewer": 2 * 3600, "explorer": 4 * 3600,
 DEFAULT_NEXT = {"author": 30, "reviewer": 20, "explorer": 30, "formalizer": 30,
                 "prospector": 180}  # minutes, if a pass doesn't say
 CHANGES_PRS = ("author", "explorer", "formalizer", "prospector")   # roles whose pull-request changes wake the reviewer
+MERGE_EVERY = 1200                  # seconds between starts of the merge-policy workflow
 WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
 CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
@@ -104,6 +105,16 @@ def _no_window_flag() -> int:
 
 
 NO_WINDOW = _no_window_flag()
+
+
+def console_python(exe: str = sys.executable) -> str:
+    """The Python to run helper scripts with. Under pythonw (the scheduled task) sys.executable is
+    pythonw.exe, which gets no console even with CREATE_NO_WINDOW, so every git or gh it starts
+    opens a visible window. python.exe next to it gets the hidden console, and so do its children."""
+    p = Path(exe)
+    if p.name.lower() == "pythonw.exe" and (p.parent / "python.exe").exists():
+        return str(p.parent / "python.exe")
+    return exe
 
 
 def run(cmd: list[str], cwd: Path | None = None, timeout: float | None = None,
@@ -317,8 +328,8 @@ def doctor_checks(which, runner, py: tuple = sys.version_info[:2], claude: str |
     def add(ok: bool, name: str, good: str, fix: str, hard: bool = True) -> None:
         out.append(("OK" if ok else "MISSING" if hard else "WARN", name, good if ok else fix))
 
-    add(tuple(py) >= (3, 9), "python", ".".join(map(str, py)),
-        f"Python {'.'.join(map(str, py))} is too old; install Python 3.9 or newer")
+    add(tuple(py) >= (3, 10), "python", ".".join(map(str, py)),
+        f"Python {'.'.join(map(str, py))} is too old; install Python 3.10 or newer")
     add(bool(which("git")), "git", "found", "install Git: https://git-scm.com/downloads")
     gh = bool(which("gh"))
     add(gh, "gh", "found", "install the GitHub CLI: https://cli.github.com")
@@ -596,6 +607,61 @@ class Supervisor:
                 seen.add(key)
                 log(f"PR #{number} {reason}; waking the {role}")
                 self.wake[role].set()
+            self.update_ready_prs()
+            self.lazy_approve()
+            self.dispatch_merge_bot()
+
+    def lazy_approve(self) -> None:
+        """On a maintainer node, approve proposals open WAIT_HOURS without objection
+        (tools/lazy_approve.py), under gh's own login."""
+        if not self.reviewer_login():
+            return
+        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
+                env=child_env(dict(os.environ)))
+        for line in (r.stdout or "").splitlines():
+            log(f"lazy approval: {line}")
+        if r.returncode:
+            log(f"lazy approval: failed: {(r.stderr or '').strip()[-300:]}")
+
+    def dispatch_merge_bot(self) -> None:
+        """Start the merge-policy workflow every MERGE_EVERY seconds from a maintainer node.
+        GitHub's own schedule for it is unreliable; a second start is harmless (it is queued)."""
+        if not self.reviewer_login():
+            return
+        now = time.monotonic()
+        if now - getattr(self, "_last_merge_dispatch", -MERGE_EVERY) < MERGE_EVERY:
+            return
+        self._last_merge_dispatch = now
+        r = run(["gh", "workflow", "run", "merge-policy.yml", "--ref", "main"], cwd=REPO,
+                env=child_env(dict(os.environ)))
+        if r.returncode:
+            log(f"merge bot: could not start it: {(r.stderr or '').strip()[-200:]}")
+
+    def update_ready_prs(self) -> None:
+        """On a maintainer node, bring pull requests that are ready to merge but behind main up to
+        date (tools/merge_policy.py --update-behind), so the merge bot can merge them. The update
+        is pushed under gh's own login, so CI runs on it; a workflow's token could not start CI."""
+        login = self.reviewer_login()
+        if not login:
+            return
+        r = run([console_python(), str(REPO / "tools" / "merge_policy.py"), "--reviewer", login,
+                 "--update-behind"], cwd=REPO, env=child_env(dict(os.environ)))
+        for line in (r.stdout or "").splitlines():
+            if "brought up to date" in line:
+                log(f"merge queue: {line}")
+        if r.returncode:
+            log(f"merge queue: update failed: {(r.stderr or '').strip()[-300:]}")
+
+    def reviewer_login(self) -> str | None:
+        """The reviewer identity's login, if this machine holds its token (cached)."""
+        if getattr(self, "_reviewer_login", None) is None:
+            token = reviewer_token()
+            login = ""
+            if token:
+                env = child_env(dict(os.environ), "reviewer", token)
+                login = run(["gh", "api", "user", "--jq", ".login"], cwd=REPO, env=env).stdout.strip()
+            self._reviewer_login = login
+        return self._reviewer_login or None
 
     def run_forever(self) -> None:
         if not self.dry_run:

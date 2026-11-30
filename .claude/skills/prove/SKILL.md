@@ -128,7 +128,7 @@ Then use the stage skills. This is a loop, not a fixed order: when an attack sta
 | `/literature` | learn what is known; quote every theorem you will cite | each cited theorem is quoted verbatim with its hypotheses, and the search scope is recorded |
 | `/attack` | derive the proof | every step is labeled and the edge-case audit is done |
 | `/lean-check` | formalize and verify | `check.ps1` reports CLEAN |
-| `/proof-page` | write the page | the page, index and README are updated |
+| `/proof-page` | write the page | the page and the site index are updated |
 | `/review` | get an independent check | every finding is fixed or rebutted in the notes |
 | `/publish-proofs` | deploy | the pages return 200 on the live site |
 

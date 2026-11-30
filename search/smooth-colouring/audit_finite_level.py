@@ -7,7 +7,7 @@ is NONE (gtile prints TIMEOUT if its node limit is hit and EXISTS on a solution)
 For dfs2/dfs3 logs: every task id 0..T-1 occurs, no duplicates, every task line says stopped=false
 (stopped=true would mean a solution or an abort), and the final summary line says result=NONE with
 tasks_done=T/T."""
-import glob, gzip, os, re, sys
+import glob, gzip, io, os, re, sys, tarfile
 os.chdir(os.path.dirname(os.path.abspath(__file__)))  # paths below are relative to this file
 
 ok_all = True
@@ -31,15 +31,24 @@ def gtile_file(path, prog, n, p, H, B, N):
     print(f"{path}: {prog} {len(L)}/{N} parts, results {res}, nodes={nodes:.3e}, cpu_s={secs:.0f}")
 
 def gtile_dir(d, n, p, H, B, N):
-    files = glob.glob(d + "/part_*.txt")
+    # The part_*.txt files are packed in d/parts.tar.gz (issue #180). Every member is read from the
+    # archive (paths inside are repository-relative), so nothing needs unpacking.
+    arc, pre = d + "/parts.tar.gz", "search/smooth-colouring/" + d + "/"
     L, ids = [], []
-    for f in files:
-        ls = [l for l in open(f) if "result=" in l]
+    tf = tarfile.open(arc)
+    for mem in tf.getmembers():
+        if mem.isdir(): continue
+        if mem.name.endswith(".tmp"): bad(f"{arc}: leftover .tmp part {mem.name}"); continue
+        if not (mem.isfile() and re.fullmatch(re.escape(pre) + r"part_\d+\.txt", mem.name)):
+            bad(f"{arc}: unexpected member {mem.name}"); continue
+        f = d + "/" + mem.name[len(pre):]
+        ls = [l for l in io.TextIOWrapper(tf.extractfile(mem)) if "result=" in l]
         if len(ls) != 1: bad(f"{f}: {len(ls)} result lines")
         k = int(re.search(r"part_(\d+)\.txt", f).group(1))
         for l in ls:
             if f"split={k}/{N} " not in l: bad(f"{f}: split field {l[:40]}")
         L += ls; ids.append(k)
+    tf.close()
     if sorted(ids) != list(range(N)): bad(f"{d}: part ids not exactly 0..{N-1}")
     if glob.glob(d + "/*.tmp"): bad(f"{d}: leftover .tmp parts")
     res = {}

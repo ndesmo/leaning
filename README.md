@@ -113,7 +113,7 @@ else. A model cannot see its own rut, so the number comes from code; `agents.py 
 
 ### Supervisor (Windows, macOS, Linux)
 
-`tools/agents.py` (Python 3.9+, standard library only) runs each agent pass as a fresh,
+`tools/agents.py` (Python 3.10+, standard library only) runs each agent pass as a fresh,
 non-interactive `claude -p` session. It schedules the next pass, waits out usage limits, retries
 after failures, and starts a reviewer pass as soon as the author changes a pull request.
 

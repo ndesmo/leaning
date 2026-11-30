@@ -287,7 +287,7 @@ theorem isSum3_first (hd : 6 ≤ d) {z : ℕ} (h1 : 3 * d - 1 ≤ z) (h2 : z ≤
 
 /-- **P6** (pair sums of `A`): for `r ∈ [3d − 2, 10d − 6]` there are `a < b` in
 `A = {1, d − 1} ∪ I0 ∪ {4d − 1}` with `a + b ∈ W_r = [r − 3d + 3, r − 2d + 2]`. -/
-lemma window (hd : 6 ≤ d) {r : ℕ} (h1 : 3 * d - 2 ≤ r) (h2 : r ≤ 10 * d - 6) :
+lemma conj4_window (hd : 6 ≤ d) {r : ℕ} (h1 : 3 * d - 2 ≤ r) (h2 : r ≤ 10 * d - 6) :
     ∃ a b, a ∈ Sig d ∧ b ∈ Sig d ∧ a < b ∧ b ≤ 4 * d - 1 ∧
       r + 3 ≤ a + b + 3 * d ∧ a + b + 2 * d ≤ r + 2 := by
   have hI0 : ∀ x, 2 * d - 1 ≤ x → x ≤ 3 * d - 2 → x ∈ Sig d := fun x hx1 hx2 =>
@@ -315,7 +315,7 @@ lemma window (hd : 6 ≤ d) {r : ℕ} (h1 : 3 * d - 2 ≤ r) (h2 : r ≤ 10 * d 
 `jm + r` is a 3-sum of `Σ`. -/
 theorem isSum3_later (hd : 6 ≤ d) {j r : ℕ} (hj : 1 ≤ j) (h1 : 3 * d - 2 ≤ r)
     (h2 : r ≤ 10 * d - 6) : IsSum3 (Sig d) (r + (8 * d - 3) * j) := by
-  obtain ⟨a, b, ha, hb, hab, hb4, hw1, hw2⟩ := window hd h1 h2
+  obtain ⟨a, b, ha, hb, hab, hb4, hw1, hw2⟩ := conj4_window hd h1 h2
   have hmj : 8 * d - 3 ≤ (8 * d - 3) * j := Nat.le_mul_of_pos_right _ hj
   refine ⟨a, b, (r - (a + b)) + (8 * d - 3) * j, ha, hb,
     mem_T (by omega) hj (by omega) (by omega), hab, by omega, by omega⟩

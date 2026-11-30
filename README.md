@@ -85,7 +85,10 @@ Five agents work in separate git worktrees, and only the owner merges. To run th
 
 - **Author:** works approved issues in small, reviewed units, one pull request each.
 - **Reviewer:** independently reviews every pull request.
-- **Prospector:** invents new questions and probes each one once. A script draws an area of
+- **Prospector:** supplies problems, in a mode a script chooses each pass. In scout mode (while
+  fewer than two approved moonshots are open, and at least weekly) it finds recognised open
+  problems, from mathematics or the mathematics of any science, and screens them as possible
+  moonshots. Otherwise it invents new questions and probes each one once. A script draws an area of
   mathematics the project has not explored, or two areas to bridge; the prospector dreams up
   questions there, checks the best for novelty, probes one, and records a report in `prospects/`.
   Only a promising question becomes a proposal, for the owner to approve, usually as an ordinary

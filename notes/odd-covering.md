@@ -29,7 +29,7 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
 
 ## Exploration journal
 
-### Entry 1 (2026-11-30): first pass
+### 2026-11-30: pass 1 (claim, literature, three strategies)
 
 **Imagined angles** (subagent; the ones not taken are listed below). Taken:
 

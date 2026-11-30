@@ -79,6 +79,13 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
    Lean-checked]" and cites dilation D as SPEC §1 does.
 3. Scope: **noted.** The planned mixed m_π = 15 PR will be opened from its own branch.
 
+### PR #204, reviewer-loop on 960ff85 (answered 2026-11-30)
+
+1. MIXED_15.md Part C completion criterion pointed at the untracked `out/n195_R/`: **fixed**, now
+   names `structure/pass17_R_sat/out/n195_R.tar.gz` (read from the archive by C1).
+2. pass17_R_sat/README.md one-line result ran `summarize.py` on `out/n195_R`: **fixed**, adds
+   "(after unpacking `out/n195_R.tar.gz`)".
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)

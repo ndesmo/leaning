@@ -152,7 +152,7 @@ The two Σ_R programs split the search differently (6831 vs 9435 tasks), so thei
 compared one by one; agreement is at the level of the final answer only.
 
 **Completion criterion for Part C (met, pass 25):** 9435/9435 checkpoints in
-`structure/pass17_R_sat/out/n195_R/`, every one UNSAT, and `audit_mixed15.py` C1 PASS.
+`structure/pass17_R_sat/out/n195_R.tar.gz` (read from the archive by C1), every one UNSAT, and `audit_mixed15.py` C1 PASS.
 
 **A further cross-check, not used by the claim.** (J_{2,2,1}) ⇒ (J_{3,2,1}) by the monotonicity of
 (J_α) (pass20_descent §3 "Properties", refereed pass 21), and (J_{3,2,1}) at n = 195 is NONE by

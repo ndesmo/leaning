@@ -1,0 +1,60 @@
+"""Tests for tools/merge_policy.py.  Run: python -m unittest tools/test_merge_policy.py"""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import merge_policy as m  # noqa: E402
+
+HEAD = "a" * 40
+BOT = "leaning-reviewer"
+
+
+def review(login=BOT, sha=HEAD[:7], verdict="No blocking findings.", at="2026-11-29T10:00:00Z"):
+    return {"author": {"login": login}, "createdAt": at,
+            "body": f"<!-- reviewer-loop sha={sha} -->\n**Verdict: {verdict}**\n..."}
+
+
+def pr(**over):
+    p = {"number": 1, "isDraft": False, "mergeable": "MERGEABLE", "headRefOid": HEAD,
+         "statusCheckRollup": [{"name": "lean", "conclusion": "SUCCESS"}],
+         "files": [{"path": "notes/p.md"}, {"path": "LEDGER.md"},
+                   {"path": "halfline_lt/Proofs/X.lean"}],
+         "comments": [review()]}
+    p.update(over)
+    return p
+
+
+class Policy(unittest.TestCase):
+    def test_eligible(self):
+        self.assertEqual(m.reasons_not(pr(), BOT, []), [])
+
+    def test_only_the_reviewer_identity_counts(self):
+        self.assertTrue(m.reasons_not(pr(comments=[review(login="ndesmo")]), BOT, []))
+        self.assertTrue(m.reasons_not(pr(comments=[]), BOT, []))
+
+    def test_review_must_be_for_the_head_and_clean(self):
+        self.assertTrue(m.reasons_not(pr(comments=[review(sha="b" * 7)]), BOT, []))
+        self.assertTrue(m.reasons_not(pr(comments=[review(verdict="1 blocking finding")]), BOT, []))
+        newer_bad = [review(), review(verdict="2 blocking findings", at="2026-11-29T11:00:00Z")]
+        self.assertTrue(m.reasons_not(pr(comments=newer_bad), BOT, []))
+
+    def test_checks(self):
+        self.assertTrue(m.reasons_not(pr(statusCheckRollup=[]), BOT, []))
+        self.assertTrue(m.reasons_not(pr(statusCheckRollup=[{"conclusion": "FAILURE"}]), BOT, []))
+        self.assertTrue(m.reasons_not(pr(statusCheckRollup=[{"status": "IN_PROGRESS"}]), BOT, []))
+
+    def test_paths_the_owner_merges(self):
+        for path in ("docs/p/index.html", ".claude/skills/x/SKILL.md", "tools/agents.py",
+                     ".github/workflows/lean.yml", "VISION.md", "README.md",
+                     "halfline_lt/lakefile.lean", "halfline_lt/lean-toolchain"):
+            self.assertTrue(m.reasons_not(pr(files=[{"path": path}]), BOT, []), path)
+
+    def test_state(self):
+        self.assertTrue(m.reasons_not(pr(isDraft=True), BOT, []))
+        self.assertTrue(m.reasons_not(pr(mergeable="CONFLICTING"), BOT, []))
+        self.assertTrue(m.reasons_not(pr(), BOT, ["adds 400 files"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

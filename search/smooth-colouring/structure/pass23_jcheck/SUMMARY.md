@@ -17,6 +17,8 @@ results in `out/v30/`, `out/c105/`, `out/n195/` and all of `logs/` are kept.
 X=1000 ./checkwits.sh out/v30w
 ```
 
+- `./checkwits.sh out/v30w` needs the archive unpacked first (`tar xzf` from the repository root).
+
 - Archive: `search/smooth-colouring/structure/pass23_jcheck/out/v30w.tar.gz` (SHA-256 of the archive `ef75d46a47adc027a71d3029067f5610696b314811c9c80350a9ae44d11d3f2a`).
 - SHA-256 of the removed set (recipe at the end): `3a2cd499278f12a9401cc4f50e15ec183543488b6e2d5de667d777b2985db120`.
 

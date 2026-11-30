@@ -810,7 +810,7 @@ are single-implementation with no genuine controls (item 2).
 3. **Per-n level conjecture: no counterexample in range** [numerical: dfs3, single
    implementation; every FOUND witness passes direct_check3.py]. Files are in
    `search/smooth-colouring/structure/pass12_pern/` (driver `pern.py`, raw results `phaseA.txt` and
-   `phaseB.txt`, commands in `COMMANDS.txt`, 295 witnesses in `w/`).
+   `phaseB.txt`, commands in `COMMANDS.txt`, 295 witnesses in `w.tar.gz`, which must be unpacked to give `w/`).
    - Numbering: Lk is `dfs3 --level k`, and L0 is the multiplicative case (a). `--level 0` is a
      new use of dfs3 that the controls do not cover. It agrees with CCP at 54, 162 and 205.
    - Every (n,p) with n ≤ 194 was run, 298 pairs:

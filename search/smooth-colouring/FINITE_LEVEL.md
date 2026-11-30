@@ -133,13 +133,13 @@ final line says `result=NONE tasks_done=T/T`. **All checks pass.** No TIMEOUT, E
 | 3 | 2 | Z27×Z65 | dfs3 `--nosym --first` (D) | orbit reps for prime 2 only | 586589/586589 | NONE | 9.09e6 | `independent/out/p8/nosymF_n195_p3_L2.log.gz` |
 | 3 | 3 | Z81×Z65 | gtile7 (G) | as above | 20/20 | NONE | 1.65e11 | `general/out/m27_Z81_coset_n195.txt` |
 | 3 | 3 | Z81×Z65 | dfs3 (D) | lex-leader | 353378/353378 | NONE | 5.19e6 | `independent/out/dfs3_n195_p3_L3.log.gz` |
-| **3** | **4** | **Z243×Z65** | **gtile7 (G)** | as above | **400/400** | **NONE** | 3.29e12 (4.08e5 CPU-s) | `general/out/g7_n195_hd243/part_*.txt` |
+| **3** | **4** | **Z243×Z65** | **gtile7 (G)** | as above | **400/400** | **NONE** | 3.29e12 (4.08e5 CPU-s) | `general/out/g7_n195_hd243/part_*.txt`, in `parts.tar.gz` (read from the archive) |
 | **3** | **4** | **Z243×Z65** | **dfs3 (D)** | lex-leader | **22703/22703** | **NONE** | 2.05e7 | `independent/out/p9/dfs3_n195_p3_L4_s2.log.gz` |
 | 5 | 1 | Z25×Z39 | gtile6 coset mode (G) | yes | 20/20 | NONE | 3.03e9 | `general/out/m5_Z25_coset_n195.txt` |
 | 5 | 1 | Z25×Z39 | dfs2 (D) | lex-leader | 45978/45978 | NONE | 1.17e6 | `independent/out/dfs2_n195_p5.txt` |
 | 5 | 2 | Z125×Z39 | gtile7 (G) | as above | 20/20 | NONE | 3.39e10 | `general/out/m25_Z125_coset_n195.txt` |
 | 5 | 2 | Z125×Z39 | dfs3 (D) | lex-leader | 118630/118630 | NONE | 1.98e6 | `independent/out/dfs3_n195_p5_L2.log.gz` |
-| **5** | **3** | **Z625×Z39** | **gtile7 (G)** | as above | **400/400** | **NONE** | 9.76e11 (9.97e4 CPU-s) | `general/out/g7_n195_hd625/part_*.txt` |
+| **5** | **3** | **Z625×Z39** | **gtile7 (G)** | as above | **400/400** | **NONE** | 9.76e11 (9.97e4 CPU-s) | `general/out/g7_n195_hd625/part_*.txt`, in `parts.tar.gz` (read from the archive) |
 | **5** | **3** | **Z625×Z39** | **dfs3 (D)** | lex-leader | **11149/11149** (passes 8 and 9, one resumed log) | **NONE** | 7.89e6 | `independent/out/p9/dfs3_n195_p5_L3_s2.log.gz` |
 | **13** | **1** | **Z169×Z15** | **gtile6 coset mode (G)** | yes | **20/20** | **NONE** | 1.11e10 | `general/out/m13_Z169_coset_n195.txt` |
 | **13** | **1** | **Z169×Z15** | **dfs2 (D)** | lex-leader | **28886/28886** | **NONE** | 9.9e5 | `independent/out/dfs2_n195_p13.txt` |

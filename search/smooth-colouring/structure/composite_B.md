@@ -230,7 +230,7 @@ here, not cited as verified*) unions of five 3-gons or three 5-gons, again with 
   - (b_3^3) Z81 × Z65: `out/m27_Z81_coset_n195.txt`, 20/20 NONE, about 1.7·10¹¹ nodes (see the
     update at the end).
     Positive controls hd=81, p=3 (pass 7, `out/m27_hd81_controls.txt`, raw runs in
-    `out/hd81_controls/`): EXISTS on all 20 splits for n = 30, 60, 99, 120, 150, and on 7 of 20
+    `out/hd81_controls.tar.gz`, unpack to get `out/hd81_controls/`): EXISTS on all 20 splits for n = 30, 60, 99, 120, 150, and on 7 of 20
     for n = 180 (the other 13 hit a 60 s wall limit, no result). Most witnesses have all H-values
     in 27Z81 (images of level-1 solutions), but 19 use H-values outside 27Z81, including units
     (for example n = 30, split 2, h(2) = 1); all 19 such witnesses checked (n = 30, 60, 99, 180)

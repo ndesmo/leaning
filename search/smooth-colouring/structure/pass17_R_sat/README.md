@@ -123,7 +123,8 @@ NONE by two programs; `../../audit_mixed15.py` C1 re-reads every checkpoint and 
 ## n = 195
 
 ```
-# from this directory; resumable (finished tasks have out/n195_R/task_<id>.txt and are skipped)
+# from this directory; resumable (finished tasks have out/n195_R/task_<id>.txt and are skipped;
+# unpack out/n195_R.tar.gz from the repository root first, or every task is rerun)
 python rsat.py 195 3 5 13 --split 2 --procs 6 --solver glucose4 --outdir out/n195_R > logs/n195_R_runN.log 2>&1
 python summarize.py out/n195_R 195 3 5 13
 ```

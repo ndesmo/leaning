@@ -5,7 +5,7 @@
 #     timeout 60 ./gtile7.exe n=$n p=3 hd=81 mode=coset split=$i/20 limit=2000000000
 #   timeout 500 ./gtile7.exe n=162 p=3 hd=81 mode=coset limit=5000000000
 #   sh run7.sh x162_hd27_g7 20 "n=162 p=3 hd=27 mode=coset limit=3000000000"   (level-2 comparison)
-# Raw per-run outputs: out/hd81_controls/ ; level-2 comparison: out/x162_hd27_g7.txt
+# Raw per-run outputs: out/hd81_controls.tar.gz (unpack to get out/hd81_controls/) ; level-2 comparison: out/x162_hd27_g7.txt
 # Checker (independent, no shared code): python check_general.py n 81,n/3 "0/0,1/0,...,26/0" "<solution line>" XMAX
 # "min v3" = least 3-adic valuation of a nonzero H-coordinate of a prime; v3 = 3 means all H-values in
 # 27Z81, i.e. the witness is the image of a level-1 solution under x -> 9x; v3 < 3 witnesses are not

@@ -166,7 +166,7 @@ cross-checked against sympy's `smith_normal_form`].
 **3d. New [n] level data** [numerical: dfs3, single implementation, with symmetry breaking].
 - Commands, from `../independent`:
   `./dfs3.exe N 2 --level L --threads 3 --split 2 --out ../structure/pass8_level/runs/w_N_2_LL.json`.
-  Logs are in `runs/dfs3_*.txt`.
+  Logs are in `runs/dfs3_*.txt` (in `pass8_level/outputs.tar.gz`).
 - Results:
   - n = 176, p = 2 (level 1 NONE in pass 6): level 2 NONE (3008/3008 tasks), level 3 FOUND.
   - n = 184, p = 2 (level 1 NONE): level 2 FOUND, level 3 FOUND.

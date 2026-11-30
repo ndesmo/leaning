@@ -73,7 +73,7 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
 ### PR #141, reviewer-loop on 44093ee (answered pass 23, 2026-11-29)
 
 1. Pass 22 item 4, "about 19 600 tasks": **fixed**, now "19 358 distinct tasks (n = 30: 10 834;
-   n = 105: 1 973; n = 195: 6 551)", the count the reviewer derived from `logs/cmp_jsat_*.log`.
+   n = 105: 1 973; n = 195: 6 551)", the count the reviewer derived from `logs/cmp_jsat_*.log` (in `structure/pass22_jdfs/outputs.tar.gz`).
 2. `pass20_noncyclic/README.md`, dilation step "unreviewed" and "should cite": **fixed** in both
    places. It is now "[own argument, refereed pass 22 (`../pass22_review/REFEREE_DILATION.md`); not
    Lean-checked]" and cites dilation D as SPEC §1 does.
@@ -143,7 +143,7 @@ Strategies this pass:
      (97, 195] are placed by an exact cover of the holes. The symmetry is first-prime orbit-minimal
      under units fixing D0, with every uB tried at the leaf.
    - Bug caught and fixed mid-run: the first version tried only B itself at the leaf, which is
-     unsound when uB ≠ B + c. Old outputs are kept in `out/old_unsound_sym/` and are not used.
+     unsound when uB ≠ B + c. Old outputs are kept in `out/old_unsound_sym/` (in `out/old_unsound_sym.tar.gz`) and are not used.
    - Cross-check: with B = {0, 65, 130} (kper's class) gtile returns NONE after 2.1·10⁹ nodes in
      165 s, independently of kper. This is the second implementation for item 2.
    - Status at the end of this pass (third run, `gtile4`): **310 classes NONE, 4 TIMEOUT
@@ -158,7 +158,7 @@ Strategies this pass:
          is known to be NONE.
        - For these B, D0 is small and the pruning is weak. The search needs kper's full stabiliser
          chain instead of first-prime symmetry only.
-     - Run history: `out/old_unsound_sym/` (run 1, leaf bug) and `out/run2_slowleaf/` (run 2,
+     - Run history: `out/old_unsound_sym/` (in `out/old_unsound_sym.tar.gz`; run 1, leaf bug) and `out/run2_slowleaf/` (in `out/run2_slowleaf.tar.gz`; run 2,
        uncounted leaf work). Neither run found an EXISTS.
    - Labels: [numerical: single implementation, so far]. A NONE here is not evidence against 195
      (see item 4); only an EXISTS matters. `check_general.py` (independent, from the definition) is
@@ -718,7 +718,7 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
 1. **The per-partition level bound is false at (54,2)** [numerical: certificate checked by an
    independent script; the level-0 obstruction can also be checked by hand]. Files are in
    `search/smooth-colouring/structure/pass11_f/`.
-   - All 2038 S′ violators (from `pass10_sweep/ck/exh_{54,58,60}_2.ck`) were tested for an
+   - All 2038 S′ violators (from `pass10_sweep/ck/exh_{54,58,60}_2.ck` (in `pass10_sweep/outputs.tar.gz`)) were tested for an
      admissible f. For p = 2, f is forced: it is 1 on every block difference.
 
      | (n,p) | bound v_p(n/p) | violators | no admissible f | min level 0 | min level 1 |
@@ -746,7 +746,7 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
      all three mutated certificates.
    - Reproduction commands are in `pass11_f/README.md`.
 2. **Odd-p S′ sweep: still no odd-p violation** [numerical: single implementation, lems.rs].
-   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt`.
+   Outputs are in `pass10_sweep/out_pass11/` (partly packed in `pass10_sweep/outputs.tar.gz`), with resume commands in `RESUME.txt`.
    - (60,5) is complete: 137,082,380 g, all with Γ_5 = 0.
    - (62,31), (69,23) and (74,37) are complete, with 0 violations.
    - Partial runs, all with 0 violations so far:
@@ -1210,7 +1210,7 @@ attack. The finite-level PR is opened this pass.
    - **No fatal error.** The three declared gaps are the only substantive ones.
    - CM Lemma 2.4's proof was checked against the paper, so gap 2 now covers only Theorem B2.
    - Five wording findings (W1–W5) are **not yet applied**.
-   - **Gap 1 (Z225) is still open.** There is an independent SAT checker in `pass19_review/z225/`
+   - **Gap 1 (Z225) is still open.** There is an independent SAT checker in `pass19_review/z225/` (partly packed in `pass19_review/outputs.tar.gz`)
      (`goodcheck.py`, with self-tests in `selftest.py`). Its negative control finds a bad Z72
      factorization, and Z36 is UNSAT. Four single-core Z225 runs, s1 and s2 with and without sym,
      all timed out after 1816–2401 s with no answer.

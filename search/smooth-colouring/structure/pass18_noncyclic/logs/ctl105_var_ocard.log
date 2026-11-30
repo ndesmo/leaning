@@ -1,2 +1,0 @@
-n=105 G=(3, 3, 25, 7) b=15 split=0 tasks=1 opts={'aper': None, 'card': None, 'ocard': True, 'cover': None, 'solver': 'glucose4'}
-encoding built / pool started 1.9s

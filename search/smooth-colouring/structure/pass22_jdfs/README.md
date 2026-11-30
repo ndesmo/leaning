@@ -69,11 +69,11 @@ Arguments are as for jsat.py: R is the prime with α_R = 1, and R = 1 gives the 
      α. This includes n = 21, α = (1,2) = 9792, which only jsat had computed.
    - They match both without symmetry (split 0) and as a weighted sum over the split-2 tasks.
    - Three-prime counts at n = 30 against a new brute_j.py run:
-     - α = (1,1,1): 105216 = 105216 (`logs/brute30_111.log`);
-     - α = (2,1,1): 183168 = 183168 (`logs/brute30_211.log`);
+     - α = (1,1,1): 105216 = 105216 (`logs/brute30_111.log` (in `outputs.tar.gz`));
+     - α = (2,1,1): 183168 = 183168 (`logs/brute30_211.log` (in `outputs.tar.gz`));
      - a third brute run (5:2) did not finish within its 40-minute timeout, so it is not compared.
 2. **SAT/UNSAT per task against jsat.py, with large-prime elimination** (`cmp_jsat.py`, see
-   `logs/cmp_jsat_pertask.log` and `logs/cmp_jsat_n195.log`). There are 0 disagreements in every
+   `logs/cmp_jsat_pertask.log` (in `outputs.tar.gz`) and `logs/cmp_jsat_n195.log` (in `outputs.tar.gz`)). There are 0 disagreements in every
    comparison below:
    - n = 30: every split-2 task of (3,2,1), (2,3,1), (2,1,2), (1,2,2) and (1,1,1). That is
      2618 + 3710 + 1850 + 2516 + 140 = 10834 tasks, and jsat was run fresh by `jsat_v30.sh`.
@@ -95,11 +95,11 @@ Arguments are as for jsat.py: R is the prime with α_R = 1, and R = 1 gives the 
      in a background shell and may not survive the hand-off. Rerun `./checkall.sh` to finish it.
 4. **Negative control α = (1,1,1) at n = 195** (the multiplicative case, known NONE): **all 525
    tasks finished UNSAT in 1.3 s** with 4 threads (`out/neg195_111/ck.txt`,
-   `logs/neg195_111_run1.log`). jsat had finished only 23 of them, at 250–340 s each. This is the
+   `logs/neg195_111_run1.log` (in `outputs.tar.gz`)). jsat had finished only 23 of them, at 250–340 s each. This is the
    first complete run of that control [numerical: jdfs, single program].
 
 Remark (not used): the full n = 105 split-2 runs have exactly 117 SAT tasks for each of the four α
-(`logs/f105_*.log`).
+(`logs/f105_*.log` (in `outputs.tar.gz`)).
 
 ## 4. n = 195 (split 2, `--tlimit 60`)
 
@@ -139,10 +139,10 @@ The processes are detached and run until their task lists end.
 
 | α | PID | started by | threads |
 |---|---|---|---|
-| (3,2,1) | 37512 | `logs/pids_run2.txt` | 2 |
-| (2,3,1) | 15024 | `logs/pids_run2.txt` | 2 |
-| (2,1,2) | 8792 | `logs/pids_run1.txt` | 1 |
-| (1,2,2) | 36584 | `logs/pids_run1.txt` | 1 |
+| (3,2,1) | 37512 | `logs/pids_run2.txt` (in `outputs.tar.gz`) | 2 |
+| (2,3,1) | 15024 | `logs/pids_run2.txt` (in `outputs.tar.gz`) | 2 |
+| (2,1,2) | 8792 | `logs/pids_run1.txt` (in `outputs.tar.gz`) | 1 |
+| (1,2,2) | 36584 | `logs/pids_run1.txt` (in `outputs.tar.gz`) | 1 |
 
 Each run skips the tasks that are done in its `out/n195_<α>/ck.txt`. To resume after they stop or
 are killed, run from this directory in PowerShell:

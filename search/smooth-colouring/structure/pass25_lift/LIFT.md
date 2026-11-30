@@ -26,7 +26,7 @@ Status: written 2026-11-29 by a pass-25 subagent. **Not reviewed.** Every argume
   - `../pass24_j222/out/n195_222/ck.txt` has 123913 distinct task ids marked `done`, all UNSAT,
     0 SAT;
   - the weights of the `done` lines sum to exactly 38025² = 1445900625;
-  - the 54 TIMEOUT tasks of run1 were finished by run2 (`logs/n195_222_run2.log`:
+  - the 54 TIMEOUT tasks of run1 were finished by run2 (`logs/n195_222_run2.log` (in `../pass24_j222/outputs.tar.gz`):
     "SAT 0 UNSAT/COUNT 54 TIMEOUT 0").
 
   So (2,2,2) at n = 195 is **NONE by one program** [numerical: j3dfs, single program, not
@@ -210,8 +210,8 @@ All commands are run from `structure/pass25_lift/` in Git Bash, with `J=../pass2
 
 | n | primes | G | genuine sweep (split 2, `--genuine`) | (J_{2,2,2}) satisfiable? |
 |---|---|---|---|---|
-| 42 | 2,3,7 | Z_4×Z_9×Z_49 | 11050/11050 tasks UNSAT, weight sum 1764² ✓ | yes: `--count --alllarge` weighted total 56171520 (`out/c42`) |
-| 66 | 2,3,11 | Z_4×Z_9×Z_121 | 24650/24650 UNSAT, weight sum 4356² ✓ | yes: partial count run, nonzero counts (`out/c66`, stopped early) |
+| 42 | 2,3,7 | Z_4×Z_9×Z_49 | 11050/11050 tasks UNSAT, weight sum 1764² ✓ | yes: `--count --alllarge` weighted total 56171520 (`out/c42` (in `outputs.tar.gz`)) |
+| 66 | 2,3,11 | Z_4×Z_9×Z_121 | 24650/24650 UNSAT, weight sum 4356² ✓ | yes: partial count run, nonzero counts (`out/c66` (in `outputs.tar.gz`), stopped early) |
 | 70 | 2,5,7 | Z_4×Z_25×Z_49 | 24050/24050 UNSAT, weight sum 4900² ✓ | yes: `out/f70/wit_task_0.txt`, check_j3 PASS (lift in 5 and 7) |
 | 78 | 2,3,13 | Z_4×Z_9×Z_169 | 33490/33490 UNSAT, weight sum 6084² ✓ | yes: `out/f78/wit_task_0.txt`, check_j3 PASS (lift in 2 and 13) |
 | 105 | 3,5,7 | Z_9×Z_25×Z_49 | 40885/40885 UNSAT (pass24 run, now finished), weight sum 11025² ✓ | yes (pass24 task 494) |

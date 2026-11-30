@@ -155,7 +155,7 @@ pair ([λ], [μ]) determines a single class [λμ].
 - Z3²×Z5²: 4 × 6 = 24.
 
 [numerical: `class_check.py`, own code] The witness B of every class in
-`../pass19_noncyclic_B/pat/*.json` was recomputed exactly with `nc20.py`:
+`../pass19_noncyclic_B/pat/*.json` (in `../pass19_noncyclic_B/outputs.tar.gz`) was recomputed exactly with `nc20.py`:
 - its W(B) is exactly one triple;
 - the orbit sizes sum to 8, 12 and 24. These sizes are read from the pass-19 JSON, not recomputed,
   so this part is not an independent check. By hand: GL2(F3) and GL2(F5) act transitively on the

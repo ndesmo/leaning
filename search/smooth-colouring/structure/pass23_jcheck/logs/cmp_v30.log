@@ -1,5 +1,0 @@
-out/v30/res_21315.txt: 140 tasks; compared 140: agree 140, DISAGREE 0, jcnf-undecided 0, not run 0; jdfs-TIMEOUT decided by jcnf: none
-out/v30/res_22335.txt: 3710 tasks; compared 3710: agree 3710, DISAGREE 0, jcnf-undecided 0, not run 0; jdfs-TIMEOUT decided by jcnf: none
-out/v30/res_22523.txt: 1850 tasks; compared 1850: agree 1850, DISAGREE 0, jcnf-undecided 0, not run 0; jdfs-TIMEOUT decided by jcnf: none
-out/v30/res_23325.txt: 2618 tasks; compared 2618: agree 2618, DISAGREE 0, jcnf-undecided 0, not run 0; jdfs-TIMEOUT decided by jcnf: none
-out/v30/res_32522.txt: 2516 tasks; compared 2516: agree 2516, DISAGREE 0, jcnf-undecided 0, not run 0; jdfs-TIMEOUT decided by jcnf: none

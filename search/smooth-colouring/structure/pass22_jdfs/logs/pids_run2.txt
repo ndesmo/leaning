@@ -1,2 +1,0 @@
-﻿321 PID 37512 : jdfs.exe 195 3 3 5 2 13 --split 2 --threads 2 --tlimit 60 --ckpt out\n195_321\ck.txt --witdir out\n195_321
-231 PID 15024 : jdfs.exe 195 3 2 5 3 13 --split 2 --threads 2 --tlimit 60 --ckpt out\n195_231\ck.txt --witdir out\n195_231

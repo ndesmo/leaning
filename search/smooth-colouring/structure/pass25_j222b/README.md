@@ -36,8 +36,8 @@ Other symmetries:
   coordinate, and its weight is the orbit size.
 - At n = 195 this gives **123913 tasks with weights summing to 38025²**.
 - The `--map` mode canonicalises j3dfs's (ψ(2), ψ(3)) under our action. Result: their 123913 tasks map
-  **bijectively, with equal weights**, onto ours (`out/map195.txt`). The same holds at n = 30
-  (6290 tasks, `out/map30.txt`).
+  **bijectively, with equal weights**, onto ours (`out/map195.txt` (in `outputs.tar.gz`)). The same holds at n = 30
+  (6290 tasks, `out/map30.txt` (in `outputs.tar.gz`)).
 - So the two decompositions coincide orbit for orbit, which gives a per-task comparison. This also
   checks j3dfs's own reduction from the outside.
 
@@ -53,7 +53,7 @@ Other symmetries:
       and a class of r interchangeable primes needs ≥ r values.
   - The default order is increasing (5, 7, 11, 13). Decreasing (13, 11, 7, 5; `COVER_P1DEC=1`) was
     tried first, as the brief suggested. It was far slower: 0 of 28 hard tasks finished within 20 s,
-    against 23 of 28 for increasing (`out/h_dec.txt`, `out/h_inc.txt`).
+    against 23 of 28 for increasing (`out/h_dec.txt` (in `outputs.tar.gz`), `out/h_inc.txt` (in `outputs.tar.gz`)).
 - **Phase 2** covers the primes ℓ with ℓ² > n.
   - Every m ≤ n contains at most one such prime, with exponent 1. So ψ(ℓ·s) = ψ(ℓ) + ψ(s), with ψ(s)
     already known, and the rest is an **exact cover**. The columns are the free cells; the rows are
@@ -85,16 +85,16 @@ Build: `rustc -O -C target-cpu=native cover.rs -o cover.exe` (the .exe and .pdb 
 `COVER_FIX` test hook.
 
 ## 3. Validation (all commands from this directory, Git Bash)
-1. **Counts** (`./val_counts_b.sh` → `logs/val_counts_b_final.log`): **23/23 OK.**
+1. **Counts** (`./val_counts_b.sh` → `logs/val_counts_b_final.log` (in `outputs.tar.gz`)): **23/23 OK.**
    - These are the 22 instances of `../pass24_j222/val_counts.sh` plus (2,2,2) at n = 30
      (344448, pass24 §2.6).
    - Each instance runs three ways: split 0 (no symmetry at all), split 2 (weighted orbit sum), and
      split 2 `--labeled` (no class symmetry).
    - So the U-symmetry and the class symmetry are each tested against no-symmetry runs on 23 instances.
 2. **Per task against j3dfs at n = 30** (`./cover.exe 30 2 2 3 2 5 2 --count --threads 8 --ckpt
-   out/cnt30.txt`, then compared through `out/map30.txt`): 6290 tasks, **0 disagreements** in count.
+   out/cnt30.txt (in `outputs.tar.gz`)`, then compared through `out/map30.txt`): 6290 tasks, **0 disagreements** in count.
    72 tasks are nonzero.
-3. **Per task against the black-box brute force** (`./cmp_brute30_b.sh` → `logs/cmp_brute30_b.log`):
+3. **Per task against the black-box brute force** (`./cmp_brute30_b.sh` → `logs/cmp_brute30_b.log` (in `outputs.tar.gz`)):
    all 72 nonzero tasks plus 100 random zero tasks give **172/172 equal counts**. Every brute
    candidate passed the Fourier definition (fail=0).
 4. **Own witness checker** `wcheck.py`. It checks the homomorphism, exact tiling by cell count, and
@@ -103,8 +103,8 @@ Build: `rustc -O -C target-cpu=native cover.rs -o cover.exe` (the .exe and .pdb 
      - n = 30: `out/c30/wit_task_1360.txt`, found in 0.004 s, PASS (440 characters, 1.6e-13);
      - pass24's `wit_task_494` (105) and `wit_task_324` (30) PASS.
    - Negative controls FAIL as expected:
-     - `out/bad1_c30.txt` (ψ(5) altered);
-     - `out/bad2_c30.txt` (ψ(7) and ψ(11) swapped);
+     - `out/bad1_c30.txt` (in `outputs.tar.gz`) (ψ(5) altered);
+     - `out/bad2_c30.txt` (in `outputs.tar.gz`) (ψ(7) and ψ(11) swapped);
      - pass24's `wit/bad_c105_222.txt` and `bad2_c105_222.txt`.
 5. **n = 105 positive control.**
    - With ψ(5), ψ(7) fixed to the values of pass24's witness
@@ -114,7 +114,7 @@ Build: `rustc -O -C target-cpu=native cover.rs -o cover.exe` (the .exe and .pdb 
    - `out/c105/wit_task_182.txt` PASSES both `wcheck.py` and pass24's `check_j3.py … 5000`.
    - **Weakness:** without the fix, task 182 did not reach SAT within 100 s (46k phase-2 nodes in
      the first, dead, phase-1 leaf). j3dfs needed 0.8 s.
-   - A 1500 s unfixed run (`logs/c105_unfixed_task182.log`) was still running at hand-off and was killed
+   - A 1500 s unfixed run (`logs/c105_unfixed_task182.log` (in `outputs.tar.gz`)) was still running at hand-off and was killed
      with the session, so this control is unresolved.
 6. **Symmetry, per task.** The weight-preserving bijection with j3dfs's tasks (§1) holds at n = 30 and 195.
 
@@ -123,10 +123,10 @@ Build: `rustc -O -C target-cpu=native cover.rs -o cover.exe` (the .exe and .pdb 
   checkpoint `out/n195/ck.txt`.
 - **Launch.** Started detached 2026-11-29 12:00 by
   `Start-Process 'C:\Program Files\Git\bin\bash.exe' -ArgumentList <dir>/run195.sh` (PIDs in
-  `logs/pids.txt`; the sweep-1 cover_run.exe is 35244).
+  `logs/pids.txt` (in `outputs.tar.gz`); the sweep-1 cover_run.exe is 35244).
 - An accidental duplicate run was killed in the first minutes. It left a few duplicate lines in
   ck.txt, which are harmless because readers take distinct ids. It also left a stale
-  `logs/n195_sweep2.log`, which the real sweep 2 overwrites.
+  `logs/n195_sweep2.log` (in `outputs.tar.gz`), which the real sweep 2 overwrites.
 - **Snapshot at 12:13 (of an uncommitted checkpoint; not checkable from the repo): 20981 of 123913 tasks done, all UNSAT, 0 SAT, 0 disagreements with j3dfs,
   260 pending after TIMEOUT(30 s).** The timeouts are mostly in the ψ(2) groups (0,1,13), (0,0,13)
   and (0,5,13), the same lift-like region where j3dfs timed out.
@@ -136,7 +136,7 @@ Build: `rustc -O -C target-cpu=native cover.rs -o cover.exe` (the .exe and .pdb 
   - j3dfs's whole run took 31k task-seconds, and its longest task 2351 s.
   - Projection: about 150k CPU-s in total, roughly 3 h of wall time on 14 threads for the bulk. The
     tail (single tasks maybe 10⁴ s each) could push completion to **3–8 h. This is uncertain.**
-  - A 3000-task random sample (`out/sample195.txt`, older decreasing-order binary, 5 s limit):
+  - A 3000-task random sample (`out/sample195.txt` (in `outputs.tar.gz`), older decreasing-order binary, 5 s limit):
     2555 tasks were refuted at task start, 341 cheaply, 104 timed out.
 - **Progress** (Git Bash, this directory): `python cmp_j3dfs.py`. It prints done/total, the weight
   done, SAT/UNSAT, pending timeouts and per-task disagreements with j3dfs.

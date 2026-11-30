@@ -89,7 +89,7 @@ column 2); the π′-part of G0 is irrelevant, as in BR.
 | BR′ | bridge for m_π ∈ {45, 75, 39, 65} | §2.2; `MIXED_15.md` §3.1 | [own argument; BR refereed pass 24 for m_π = 15 (`structure/pass24_review/REFEREE_BRIDGE.md`); extension not refereed] |
 | T | (T1), and (T2) via LL-FMP Cor 6.2 | `structure/pass20_descent/README.md` §1, §3 | [paper: Łaba–Londner arXiv:2106.14042v3, Thm 1.1 and Cor 6.2, read in full via pdftotext]; hypotheses checked in §2.1 step 3 |
 | TD | L0, L1, L2, Theorem D, monotonicity | pass20_descent §2–3 | [own argument, refereed pass 21 (`structure/pass21_review/REFEREE_DESCENT.md`); not Lean-checked] |
-| CD | (J_α) with exactly one α_r = 1 ⇔ injective and every Z_r-fibre a C- or D-shape; large-prime elimination and completion | `structure/pass21_jalpha/README.md` §2 | [own argument, **unreviewed**]. Re-read by the drafting agent in pass 25 (linear disjointness step, the "u(i) + v(j) is 0/1 ⇒ one variable" step, the counting s·p + t·q = pq, the marginals): no gap found. That is not a referee. Indirect support: the C/D-based programs match `brute_j.py` (which has no C/D theory, only box disjointness + Fourier test) on 20+ count instances, incl. two-prime α = (2,2), (3,2), (2,3), (3,3); j3dfs (box packing only, no C/D) agrees with jdfs on 10694 n = 30 tasks (`structure/pass24_j222/logs/cmp_jdfs30.log`) |
+| CD | (J_α) with exactly one α_r = 1 ⇔ injective and every Z_r-fibre a C- or D-shape; large-prime elimination and completion | `structure/pass21_jalpha/README.md` §2 | [own argument, **unreviewed**]. Re-read by the drafting agent in pass 25 (linear disjointness step, the "u(i) + v(j) is 0/1 ⇒ one variable" step, the counting s·p + t·q = pq, the marginals): no gap found. That is not a referee. Indirect support: the C/D-based programs match `brute_j.py` (which has no C/D theory, only box disjointness + Fourier test) on 20+ count instances, incl. two-prime α = (2,2), (3,2), (2,3), (3,3); j3dfs (box packing only, no C/D) agrees with jdfs on 10694 n = 30 tasks (`structure/pass24_j222/logs/cmp_jdfs30.log` (in `structure/pass24_j222/outputs.tar.gz`)) |
 | J1 | (J_α) NONE, program 1 | `structure/pass22_jdfs/` (`jdfs.rs`) | [numerical: jdfs, validated, unreviewed] |
 | J2 | (J_α) NONE, program 2 | `structure/pass24_jdfs2/` (`jdfs2.rs`) | [numerical: jdfs2, written without reading jdfs.rs, validated, unreviewed] |
 
@@ -105,7 +105,7 @@ programs miss solutions in the same way. CD is the main shared dependency of the
 jdfs (`structure/pass22_jdfs/README.md` §3):
 - exact counts against brute force (`brute_j.py`, `jsat.py`): 20/20 two-prime instances plus the
   three-prime n = 30 counts (1,1,1) = 105216 and (2,1,1) = 183168 (`logs/val_counts.log`,
-  `logs/brute30_*.log`);
+  `logs/brute30_*.log` (in `structure/pass22_jdfs/outputs.tar.gz`));
 - task-by-task SAT/UNSAT against `jsat.py` (a CNF program, a generalisation of rsat.py): 10834
   n = 30 tasks, 1973 n = 105 tasks, 6551 n = 195 tasks, 0 disagreements;
 - 8/8 positive controls SAT; all 790 SAT witnesses of the n = 30 and n = 105 runs pass

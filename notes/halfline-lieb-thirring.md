@@ -1,7 +1,8 @@
 # NOTES: sharp Lieb–Thirring constant, Neumann half-line
 
-Labels: [Lean], [Lean | hyp: …], [paper: ref, Thm], [preprint: ref, Thm],
-[numerical ± err], [conjecture]. See `prompt.txt` for definitions.
+Labels: [Lean], [Lean | hyp: …], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref],
+[numerical ± err], [conjecture], [own argument, unreviewed] or [own argument, reviewed <date>].
+See `.claude/skills/prove/SKILL.md` (Shared rules) for definitions.
 
 ## Task 0: setup (2026-11-24)
 
@@ -1020,3 +1021,4 @@ Review of ebc1ba8 (reviewer-loop):
 - 2026-11-25 (author-loop): literature check of DH10 for ledger gap G10. DF15 eq. (5) holds for star graphs with N ≥ 2 infinite edges, so Corollary 2's improving range, odd N ≥ 3 with 3/2 < γ < 2, is unconditional. The page edit is pending. See Literature item 4a.
 - 2026-11-25 (author-loop): answered the PR #6 review. The infinite-leaf step now goes through finite Dirichlet stars and R → ∞; equation references, the Weyl-step location and the novelty scope are corrected.
 - 2026-11-25 (author-loop): merged main (PR #9: G9 section, row and review entries kept) into PR #6; fixed the two minor findings of the review of 1b43c64 (DH10 quote now sourced to p. 9; "now unconditional" wording).
+- 2026-11-30 (author-loop): correction #41. The Labels line now lists [standard: ref] and the [own argument] labels and points to the shared rules in `/prove`, not `prompt.txt`.

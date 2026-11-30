@@ -48,7 +48,8 @@ files.
 
 | Label | Meaning |
 |---|---|
-| `approved` | The owner said yes. Only the owner adds it; agents work only on these. |
+| `approved` | The owner said yes. Only the owner adds it; agents work only on these, and on corrections. |
+| `correction` | Only makes existing text accurate (a stale label, a wrong sentence, a citation); adds no claim. Needs no approval. |
 | `priority:high` / `normal` / `low` | The order in which approved work is taken. |
 | `gap`, `problem`, `follow-up`, `tooling` | What kind of item it is. |
 | `in-progress`, `blocked` | Its current state. |

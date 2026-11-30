@@ -86,6 +86,13 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
 2. pass17_R_sat/README.md one-line result ran `summarize.py` on `out/n195_R`: **fixed**, adds
    "(after unpacking `out/n195_R.tar.gz`)".
 
+### PR #231, reviewer-loop on 5efd305 (answered 2026-11-30)
+
+1. PR title and head commit message gave the pre-fix counts (567 files, 22 archives): **fixed** for
+   the title, now "Pack 389 more smooth-colouring outputs into 16 archives (#180)". The commit
+   message of 5efd305 cannot change without a force-push, which is not allowed; the merge takes the
+   corrected PR title.
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)

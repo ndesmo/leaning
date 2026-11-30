@@ -35,6 +35,11 @@ in the search scope, including the ones that turned out not to apply.
 - **Erdős problems:** erdosproblems.com disallows Claude's agents, so never fetch it. Use the
   `teorth/erdosproblems` mirror only if its license allows (`/scout`, "Respect each site's access
   rules"), and say in the scope that the site itself was not read.
+- **GitHub,** where people now post Lean proofs of open conjectures within days, unrefereed:
+  `gh search repos`, `gh search code` and `gh search issues` for the problem's identifiers
+  (OEIS A-number, Erdős number) and its key terms. An earlier proof found there still counts:
+  credit it, and say it is unrefereed. (Added 2026-11-30: three GitHub Lean proofs of A402341,
+  the first two days before our page, were missed by the search of 27 November.)
 - **arXiv, the last 12 months,** with the problem's terms plus "Lean", "formalized", or "AI".
 
 Record the date of the search. The required list grows: when an overlap is found through a source

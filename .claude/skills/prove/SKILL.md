@@ -64,7 +64,8 @@ Statement) and in its issue body (VISION.md principle 5):
 
 - These are judgement, not claims: they need no label, but must not overstate. Name who asked and
   what changes; never "would revolutionise".
-- A problem without them is not started; the first unit on one under way without them writes them.
+- A problem without them gets no other unit until a first unit has written them, whether it is
+  new or already under way.
 - Agents choosing work read them. "Stop when" is a real exit, not a formality.
 
 ## Finishing a result

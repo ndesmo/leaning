@@ -118,7 +118,8 @@ That is the whole iteration. Go to step 5.
   never add or remove `approved`, and you never work on any other unapproved issue.
 - **Stop when the problem says so.** When a problem's "Stop when" condition is met, stop work on
   it: comment on the issue with the evidence and what remains, and propose closing it (close a
-  sub-issue as not planned; leave an approved parent for the owner). Group 1 units still go on.
+  sub-issue as not planned; leave an approved parent for the owner). Do not pick it again while
+  that comment stands unanswered by the owner. Group 1 units still go on.
 - **Corrections need no approval** (owner's decision, VISION.md open decision 5). An issue
   labelled `correction` asks only to make existing text of a merged result accurate: a stale
   label, a wrong or outdated sentence on a page, a missing or wrong citation, notes that
@@ -154,7 +155,8 @@ That is the whole iteration. Go to step 5.
     body) and comment why.
 - **Starting a new problem** (an issue labelled `problem`). First re-check that it is still open:
   search for solutions dated after the scout's check. A problem without the three fields of
-  "Significance" in `/prove` is not started: its first unit writes them (notes and issue body).
+  "Significance" in `/prove` gets no other unit until a first unit has written them (notes and
+  issue body).
   - If it has been solved, open a PR that marks it `rejected: solved by <ref>` in `PROBLEMS.md`,
     with `Closes #<n>`.
   - Otherwise give it a slug, a `LEDGER.md` entry and a `notes/<slug>.md` file, mark it `taken` in

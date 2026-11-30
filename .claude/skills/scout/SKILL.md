@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Search all of mathematics for open problems this harness can make real progress on, verify they are still open, score them for Lean fit and tractability, and write a ranked shortlist to PROBLEMS.md for the user to choose from. Never starts work on a candidate. Use when the user wants new problems, or occasionally (about weekly) to refresh the shortlist.
+description: Search all of mathematics for open problems this harness can make real progress on, verify they are still open, score them for Lean fit, tractability and value, and write a ranked shortlist to PROBLEMS.md for the user to choose from. Never starts work on a candidate. Use when the user wants new problems, or occasionally (about weekly) to refresh the shortlist.
 ---
 
 # /scout: find new problems worth working on

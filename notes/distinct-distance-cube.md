@@ -15,7 +15,7 @@ values. A set is **perfect** if n = C(m,2) and its distances are exactly 1, …,
 is needed: constant coordinates can be added to any set).
 
 - **Trivial bound** [own argument, elementary]: N(m) ≥ C(m,2), since the distances are distinct values in {1..n}.
-- **Parity bound L(m)** [own argument, unreviewed; elementary]: split the points by weight parity
+- **Parity bound L(m)** [Lean: `DistinctDistanceParity.L_le_of_distinct`, `Proofs/DistinctDistanceParity.lean`; elementary]: split the points by weight parity
   into classes of sizes a + b = m. Cross distances are odd, within-class distances even, so
   ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. L(m) is the least n ≥ C(m,2) for which some a + b = m
   satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10.
@@ -98,7 +98,7 @@ Strategies run:
 
 **Results of the pass.**
 - N(m) ≤ L(m) for m = 6..10 [Lean: certificates]; with the parity bound
-  [own argument, unreviewed, elementary], **N(m) = L(m) for 2 ≤ m ≤ 10**:
+  [Lean: `L_le_of_distinct`, added 2026-11-29], **N(m) = L(m) for 2 ≤ m ≤ 10**:
   N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10). For m ≤ 5 the upper bounds are Golomb rulers.
   N(8) = 29 < G(8) = 34, N(9) = 36 < 44, N(10) = 47 < 55.
 - **A perfect set exists for m = 9** (sub-target (a)) [Lean].
@@ -140,3 +140,9 @@ known, proved here"; prime number theorem noted as enough for the o(1) statement
 the incomplete novelty search and the error term. Lean: `perfect_m9n36` strengthened to "length 36
 and every value 1..36 occurs" (was length only; re-checked CLEAN) and its docstring matched;
 Claim 3 labelled "[Lean + one-line counting step]". Rebutted: none.
+
+## Log
+
+- 2026-11-29: parity bound N(m) ≥ L(m) for all m formalized (issue #208): `L_le_of_distinct` in
+  `halfline_lt/Proofs/DistinctDistanceParity.lean`, with `L` defined as the least n satisfying
+  `ParityOK m n`; audit CLEAN, standard axioms only. The L(m) values themselves stay [numerical].

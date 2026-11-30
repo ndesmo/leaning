@@ -8,13 +8,9 @@ them. Nothing here has been peer reviewed.
 
 ## Proofs
 
-| Date | Proof | Lean |
-|---|---|---|
-| 2026-11-27 | [Weakly consecutive sequences start or end with 1: the cases k a prime power, k = r·s^b with s ∤ r − 1, k = s²·r with r ∤ s² − s + 1, k = s^b·r with r > s^b, k = 2^b·r with r ≡ 2 (mod 3), k = 8r, k = 16r and k = 32r](https://ndesmo.github.io/leaning/weakly-consecutive/) ([notes](notes/weakly-consecutive.md)) | [`halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`](halfline_lt/Proofs/WeaklyConsecutiveEnds.lean), [`WeaklyConsecutiveSlice.lean`](halfline_lt/Proofs/WeaklyConsecutiveSlice.lean), [`WeaklyConsecutiveS2R.lean`](halfline_lt/Proofs/WeaklyConsecutiveS2R.lean), [`WeaklyConsecutiveSBR.lean`](halfline_lt/Proofs/WeaklyConsecutiveSBR.lean), [`WeaklyConsecutive2BR.lean`](halfline_lt/Proofs/WeaklyConsecutive2BR.lean), [`WeaklyConsecutive32R.lean`](halfline_lt/Proofs/WeaklyConsecutive32R.lean), [`WeaklyConsecutiveCount.lean`](halfline_lt/Proofs/WeaklyConsecutiveCount.lean), [`WeaklyConsecutiveLe29.lean`](halfline_lt/Proofs/WeaklyConsecutiveLe29.lean), [`WeaklyConsecutive.lean`](halfline_lt/Proofs/WeaklyConsecutive.lean) |
-| 2026-11-27 | [The 2-adic valuation of the central coefficients of (1 + x + ⋯ + x^(q−1))^n](https://ndesmo.github.io/leaning/central-2adic/) ([notes](notes/central-2adic.md)) | [`halfline_lt/Proofs/Central2adic.lean`](halfline_lt/Proofs/Central2adic.lean) |
-| 2026-11-25 | [Sharp Lieb–Thirring bounds on the Neumann half-line](https://ndesmo.github.io/leaning/halfline-lieb-thirring/) ([RESULTS.md](RESULTS.md)) | [`halfline_lt/HalflineLt/Spec.lean`](halfline_lt/HalflineLt/Spec.lean) |
-
-Results not yet on the site (with their Lean, where it exists) are in [`LEDGER.md`](LEDGER.md).
+The proofs are on the site, listed newest first on its [index page](https://ndesmo.github.io/leaning/),
+each with its evidence labels, its Lean and its working notes. Results that are proved but do not
+have a page yet, with their Lean where it exists, are in [`LEDGER.md`](LEDGER.md).
 
 ## Layout
 
@@ -195,7 +191,7 @@ Proofs reach the site through pull requests, like everything else:
 
 1. Put the write-up in `docs/<slug>/index.html`, following [`DESIGN.md`](DESIGN.md), and label
    each step as Lean, paper or standard.
-2. Add an entry at the top of the list in `docs/index.html` and a row to the table above.
+2. Add an entry at the top of the list in `docs/index.html`.
 3. Open a pull request. Once the reviewer finds nothing blocking, the merge bot merges it (or the
    owner does), and the site updates within a few minutes.
 

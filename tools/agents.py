@@ -263,10 +263,29 @@ def is_orphan_pass(command_line: str, role: str) -> bool:
     return f"/{role}-loop [supervisor]" in (command_line or "")
 
 
-def child_env(base: dict) -> dict:
-    env = {k: v for k, v in base.items() if k not in STRIP_ENV}
+# The project's reviewer identity (a machine account) is held only on trusted maintainer nodes, in
+# a file outside every worktree. Only reviewer passes get it, as GH_TOKEN, so their verdicts are
+# posted under that account and a merge workflow can trust them; other roles never see it.
+REVIEWER_TOKEN_FILE = Path.home() / ".config" / "proofs-agents" / "reviewer-token"
+TOKEN_ENV = ("GH_TOKEN", "GITHUB_TOKEN", "GH_ENTERPRISE_TOKEN", "GITHUB_ENTERPRISE_TOKEN")
+
+
+def reviewer_token(path: Path = REVIEWER_TOKEN_FILE) -> str | None:
+    try:
+        token = path.read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    return token or None
+
+
+def child_env(base: dict, role: str = "", token: str | None = None) -> dict:
+    """A pass's environment: no parent-session markers and no GitHub token from the parent, so
+    each pass uses gh's own login; a reviewer pass gets the reviewer identity's token if given."""
+    env = {k: v for k, v in base.items() if k not in STRIP_ENV and k not in TOKEN_ENV}
     env["CLAUDE_CODE_FORCE_SESSION_PERSISTENCE"] = "1"   # keep transcripts for status/auditing
     env["AGENT_SUPERVISOR"] = "1"
+    if role == "reviewer" and token:
+        env["GH_TOKEN"] = token
     return env
 
 
@@ -453,7 +472,11 @@ class Supervisor:
         self.save_state(role, status="running", started=started.isoformat(timespec="seconds"))
         log(f"{role}: pass started")
         try:
-            r = run(cmd, cwd=wt, timeout=PASS_TIMEOUT[role], env=child_env(dict(os.environ)))
+            token = reviewer_token() if role == "reviewer" else None
+            if role == "reviewer" and not token:
+                log("reviewer: no reviewer identity token; reviewing under gh's own login")
+            r = run(cmd, cwd=wt, timeout=PASS_TIMEOUT[role],
+                    env=child_env(dict(os.environ), role, token))
             out, err, code = r.stdout, r.stderr, r.returncode
         except subprocess.TimeoutExpired as e:
             out, err, code = (e.stdout or ""), (e.stderr or ""), -1

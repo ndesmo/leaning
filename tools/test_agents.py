@@ -78,6 +78,23 @@ class ChildEnv(unittest.TestCase):
         self.assertEqual(env["PATH"], "x")
         self.assertEqual(env["CLAUDE_CODE_FORCE_SESSION_PERSISTENCE"], "1")
 
+    def test_reviewer_token_only_for_reviewer(self):
+        base = {"PATH": "x", "GH_TOKEN": "owner", "GITHUB_TOKEN": "ci"}
+        for role in ("author", "explorer", "formalizer", "prospector"):
+            env = agents.child_env(base, role, "bot")
+            self.assertNotIn("GH_TOKEN", env, role)
+            self.assertNotIn("GITHUB_TOKEN", env, role)
+        self.assertEqual(agents.child_env(base, "reviewer", "bot")["GH_TOKEN"], "bot")
+        self.assertNotIn("GH_TOKEN", agents.child_env(base, "reviewer", None))
+
+    def test_reviewer_token_file(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "reviewer-token"
+            self.assertIsNone(agents.reviewer_token(p))
+            p.write_text("  ghp_example" + chr(10), encoding="utf-8")
+            self.assertEqual(agents.reviewer_token(p), "ghp_example")
+
 
 class Orphans(unittest.TestCase):
     def test_matches_only_supervisor_passes_of_that_role(self):

@@ -11,7 +11,7 @@ seed: 8f8959c14ba2f2fb
 verdict: promising
 question: In the suffix topology on words, how large can the minimal automaton of the interior of the closure of an n-state regular language be, and does it grow faster than every exponential in n?
 inspired_by: none
-led_to: none
+led_to: #241
 ---
 
 ## Question

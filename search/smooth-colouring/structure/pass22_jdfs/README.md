@@ -99,7 +99,7 @@ Arguments are as for jsat.py: R is the prime with α_R = 1, and R = 1 gives the 
    first complete run of that control [numerical: jdfs, single program].
 
 Remark (not used): the full n = 105 split-2 runs have exactly 117 SAT tasks for each of the four α
-(`logs/f105_*.log`).
+(`logs/f105_*.log`, no longer tracked; see `SUMMARY.md`).
 
 ## 4. n = 195 (split 2, `--tlimit 60`)
 

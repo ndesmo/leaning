@@ -753,7 +753,8 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
      all three mutated certificates.
    - Reproduction commands are in `pass11_f/README.md`.
 2. **Odd-p S′ sweep: still no odd-p violation** [numerical: single implementation, lems.rs].
-   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt`.
+   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt` (the checkpoints
+   of the finished cases are no longer tracked; see `pass10_sweep/SUMMARY.md`).
    - (60,5) is complete: 137,082,380 g, all with Γ_5 = 0.
    - (62,31), (69,23) and (74,37) are complete, with 0 violations.
    - Partial runs, all with 0 violations so far:

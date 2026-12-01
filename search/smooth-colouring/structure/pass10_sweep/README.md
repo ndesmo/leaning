@@ -57,6 +57,7 @@ Counts are up to the unit symmetry on g(2). Values are histograms of log_p exp(�
 | 60 | 5 | 0 | — | not started | — |
 
 Complete: every (n, p) with 44 ≤ n ≤ 58, and (60, 2). Full lines are in `sweep_out.txt`.
+Most checkpoints in `ck/` are no longer tracked (see `SUMMARY.md`); the cited ones are.
 Samples were cross-checked with check_indep.py, with 0 disagreements: 120 samples each for
 (48,2), (54,3) and (50,5), and 94 for (49,7), stratified by exponent (`xc_*.json`).
 

@@ -31,10 +31,17 @@ never to the user. Nothing here is peer reviewed, and every page says so.
     reproduction commands, the certificates a claim cites, and short summaries; leave other output
     (logs, checkpoints, bulk results) out of git, in the worktree or regenerated on demand.
     `python tools/check_bulk.py` must pass before you push (a hook runs it for agents).
+  - Ignore rules for a search go in `search/<slug>/.gitignore`, never the root `.gitignore`. A
+    change to the root file is outside the merge bot's paths, so the PR waits for the owner.
   - Each `search/<slug>/` has a short `README.md` written for a mathematician who has never seen
     this project: what it computes, the main results in a small table with their labels, and the
     one command that reproduces each. Notes are working logs; this README is what anything sent
     outside the project links to.
+- **Subagent models.** Subagents that only fetch, search or extract (reading a paper for quotes,
+  a web or GitHub search, a novelty search, gathering candidates) run on Sonnet: pass
+  `model: "sonnet"` to the Agent tool. Everything that judges or proves keeps your own model:
+  attacking a proof, `/review`'s reviewers, Lean work, and checking a candidate match against an
+  exact statement. When unsure, keep your own model.
 - **Never overclaim.**
   - Novelty is at most "not found in the works searched".
   - Partial results are published as partial, with the gap stated exactly.

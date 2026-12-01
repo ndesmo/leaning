@@ -49,7 +49,7 @@ not on it, add that source here in the same PR.
 
 Paper text fills context fast. Read each paper with its own fetch subagent, run them in parallel,
 and keep only what they report. Use the `web-fetch` agent if available, otherwise
-`general-purpose`.
+`general-purpose`, with `model: "sonnet"` ("Subagent models" in `/prove`).
 
 - **Brief each agent with:**
   - the URL (an arXiv abs, ar5iv HTML or PDF link);

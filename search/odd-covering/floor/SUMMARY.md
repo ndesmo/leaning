@@ -1,0 +1,106 @@
+# Floor sweep (2026-12-01)
+
+**Claim.** An odd distinct covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That
+is, no such covering has lcm ≤ 121,750,145,141,624.
+- Conditional only on Lemma B′ and the profile reduction below [own argument, unreviewed]. They
+  rest on one standard theorem, the comonotonic convex-order bound.
+- Uses **neither** DLLY's 45 | Q **nor** Schroeder's ω ≥ 9.
+- If B′ holds, this beats Wu's 1.53·10⁹ (Lean) and Schroeder's 9.70·10⁹ by about 4 orders of
+  magnitude.
+
+Labels: per-profile checks [numerical: exact rationals, checked by an independent script].
+Novelty: not checked against DLLY (arXiv 2611.15110) for an explicit lcm statement.
+
+## Lemma B′ (the tree/cond form of `../adaptive` Lemma B)
+
+**Measure.**
+- Process the primes of L in increasing order, and draw x_q one prime at a time.
+- A class a_d with d = m·p^l (p the largest prime of d, m | L_{<p}) is *active* at stage p if
+  x_{<p} ≡ a_d (mod m).
+- At prime p, with caps c_{p,1..e}, each node of the residue tree mod p^{l−1} zeroes c_{p,l}
+  children (active ones first). Each remaining child gets mass/(p − c_{p,l}).
+- So, given any prefix, every class mod p^l has mass ≤ M_p(l) = ∏_{i≤l} 1/(p − c_{p,i}).
+- The first prime may instead use "cond": the uniform measure on the complement of its pure
+  classes. Then M(l) = min(1, p^{−l}/(1−w)) with w = Σ_l p^{−l}, and the stage costs 0.
+
+**Stage bound.** Let N_l(y) be the number of m | L_{<p} with y ≡ a_{mp^l} (mod m).
+- Killing c children kills at least min(c, #active children) classes.
+- Also Σ_v (A_v − c)_+ ≤ (Σ_v A_v − c)_+.
+- So P(stage p covers at level l) ≤ M_p(l)·E(N_l − c_{p,l})_+.
+
+**Comparison.** Let f be convex and nondecreasing, and allow r classes per modulus. Then
+E f(N) ≤ E f(r·D), where D = ∏_{q<p}(1 + T_q), the T_q are independent, and P(T_q ≥ j) = M_q(j).
+- *Proof*, by induction on the last prime q. Condition on y′ = x_{<q}. The level-j classes are
+  classes mod q^j of conditional mass ≤ M_q(j).
+- The comonotonic upper bound in convex order (Meilijson–Nádas 1979; Dhaene et al. 2002)
+  dominates the indicator sum by Σ_{j≤T} N_j(y′). Here T is independent of y′,
+  P(T ≥ j) = M_q(j), and M_q is nonincreasing.
+- For fixed T = t, Σ_{j≤t} N_j counts r(t+1) classes per modulus of L_{<q}. Apply the
+  induction hypothesis. ∎
+
+**Conclusion.** P(covered) ≤ V = Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+. So V < 1 means no
+covering of ℤ/L. The DLLY-δ stages of `../adaptive` are NOT used, because their weighted
+comparison was not re-proved here.
+
+**Profile reduction.** Let q_i be the i-th smallest prime of an odd Q. Then q_i ≥ p_i, the
+i-th odd prime.
+- V is nondecreasing in every M_q(l), and the tree and cond bounds decrease in q. So
+  V(Q) ≤ V_formal(e), computed with slot primes p_i and Q's exponent profile e.
+- Also Q ≥ N_e := ∏ p_i^{e_i}, and σ(Q)/Q ≤ σ(N_e)/N_e.
+- So it suffices to certify every profile e with N_e ≤ X and σ(N_e) ≥ 2N_e.
+
+## Results
+
+| X | abundant profiles | certified | max V |
+|---|---|---|---|
+| 10¹⁰ | 2,485 | all | 8509/8640 ≈ 0.98484 |
+| 10¹³ | 15,135 | all | 319264/324135 ≈ 0.98497 |
+| 121,750,145,141,624 | 27,887 | all | 66019241791/66284064000 ≈ 0.99600 |
+| 10¹⁵ | 46,117 | 46,084 (33 fail) | — |
+
+The search stops optimising once V < 0.985.
+
+**First failure.** N_e = 121,750,145,141,625 = 3⁵·5³·7³·11²·13·17·19·23, with V ≈ 1.0043
+after coordinate descent. A better optimiser might certify it.
+
+**Goal 1.** L = 9,704,539,845 = 3²·5·7·…·29 has V = 118297/283140 ≈ 0.4178. The schemes are
+cond at 3, then caps 2, 3, 4, 6, 8, 8, 12, 16. Lemma A alone gives 1.144 and fails.
+
+**Goals 2–3** (ω ≥ 9, 45 | Q sweeps) are subsumed: the profile sweep needs neither hypothesis.
+
+**Sanity.**
+- `even_sanity.py`: exhaustive schemes on even L that do have coverings (12, 24, 36, 48, 60, 72,
+  120, 144) all give min V ≥ 1. L = 12 gives exactly 1.
+- `../adaptive/sim.py 3^3 5^2 7 200`: the adversarial covered mass, 0.118, stays below the
+  bound of 0.301.
+
+## Certificates (sha256)
+
+- `cert_9704539845.json`: 1307b31e91d296165c190ae12bb9a433f496adb0d90efe55d07bdb29f67ab6af
+- `bulk/certs_all_1e10.json`: b0bac72715d2ffedeaa55b126b8d223e77b79e836cb506500dd98cc1090bd4f7
+- `bulk/certs_all_1e13.json`: c5bf6da883edffa533f9fb740e3a02f96ebfdc9e5a24469c358830b1a3f3eff8
+- `bulk/certs_all_floor.json` (X = 121750145141624):
+  ba6d3f004b0690745a7a11e465345ea261620a967683b718339477866d5386b3
+
+## Reproduce (in this folder)
+
+**Search.**
+- `python search.py 1e10 all` (2 s).
+- `python search.py 1e13 all` (4.5 min).
+- `python -u search.py 1e15 all` (about 25 min). Then run `python cut.py bulk/certs_all_1e15.json 121750145141624 bulk/certs_all_floor.json`.
+
+**Check.** `check.py` is the independent checker. It shares no code with `search.py`: it has its
+own primes, exact Fractions and its own profile enumeration. It checks that V < 1 equals the
+claimed value for every entry, and that every abundant profile with N_e ≤ X is dominated by an
+entry.
+- `python check.py bulk/certs_all_1e13.json` (4.5 min) prints OK.
+- `python check.py bulk/certs_all_floor.json`: 27,887 entries, max V = 66019241791/66284064000, 0 uncovered, OK (about 12 min).
+- `python check.py cert_9704539845.json` prints OK.
+- `python even_sanity.py`.
+
+## Dependencies
+
+1. Lemma B′ and the profile reduction: own argument, unreviewed. This is the only mathematical
+   input, and it needs /review. The key step is the induction with r classes per modulus,
+   together with the comonotone bound applied conditionally on the prefix.
+2. Nothing from DLLY, Schroeder or Gokalp is used.

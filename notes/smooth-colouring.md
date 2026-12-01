@@ -93,6 +93,12 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
    message of 5efd305 cannot change without a force-push, which is not allowed; the merge takes the
    corrected PR title.
 
+### PR #255, reviewer-loop on 11dcc19 (answered 2026-12-01)
+
+1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` has 54 duplicate lines, so a naive count
+   gives 123967 tasks, not 123913: **fixed**, the SUMMARY now says so and to use `sort -u` first
+   (checked: 123967 lines, 123913 distinct).
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)

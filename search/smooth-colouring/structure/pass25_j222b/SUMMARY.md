@@ -20,7 +20,8 @@ archive, because a tar.gz of them would exceed 1 MB. They stay local: `.gitignor
   - `out/tasks30.txt`, `out/tasks105.txt`, `out/tasks195.txt`: the split-2 task lists of
     `cover.exe` (6290, 40885 and 123913 tasks, one `task <id> <ψ2> <ψ3> weight <w>` line each).
     The task counts and weight sums are stated in the README, and the kept `--map` outputs
-    match them task by task to j3dfs.
+    match them task by task to j3dfs. `out/map195.txt` repeats 54 lines (123967 lines, 123913
+    distinct): deduplicate with `sort -u` before counting tasks or summing weights.
   - `logs/val_counts_b.log`: byte-identical to the kept `logs/val_counts_b_final.log` (23/23 OK).
   - `logs/brute30_b.log`: three early brute-force tasks (counts 0, 192, 144, all equal); the cited
     comparison is `logs/cmp_brute30_b.log`.

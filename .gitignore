@@ -142,3 +142,45 @@ search/smooth-colouring/structure/pass24_jdfs2/out/*
 search/smooth-colouring/structure/pass8_level/runs/
 search/smooth-colouring/structure/pass9_lemmaS/out/
 search/smooth-colouring/structure/pass9_lemmaS/xcheck/
+
+# smooth-colouring, fourth unit of issue #180: outputs of six structure passes whose archive would
+# exceed 1 MB were removed without an archive. Each folder's SUMMARY.md lists the removed files,
+# their SHA-256 and the commands that regenerate them; "!" lines keep the files claims rest on.
+search/smooth-colouring/structure/pass10_sweep/ck/*
+!search/smooth-colouring/structure/pass10_sweep/ck/exh_54_2.ck
+!search/smooth-colouring/structure/pass10_sweep/ck/exh_58_2.ck
+!search/smooth-colouring/structure/pass10_sweep/ck/exh_60_2.ck
+!search/smooth-colouring/structure/pass10_sweep/ck/exh_60_3.ck
+search/smooth-colouring/structure/pass10_sweep/n195/rand_p13.txt
+search/smooth-colouring/structure/pass10_sweep/n195/trand_p5.txt
+search/smooth-colouring/structure/pass10_sweep/n195/stderr.txt
+search/smooth-colouring/structure/pass10_sweep/out_pass11/ck/exh_60_5.ck
+search/smooth-colouring/structure/pass10_sweep/out_pass11/ck/exh_62_31.ck
+search/smooth-colouring/structure/pass10_sweep/out_pass11/ck/exh_69_23.ck
+search/smooth-colouring/structure/pass10_sweep/out_pass11/ck/exh_74_37.ck
+search/smooth-colouring/structure/pass10_sweep/out_pass11/ck/stderr.txt
+search/smooth-colouring/structure/pass14_c22/out/n105_c22_genuine_nosym.log.gz
+search/smooth-colouring/structure/pass14_c22/out/n195_c22_nosym.log.gz
+search/smooth-colouring/structure/pass14_c22/out/n195_c22_sym.log
+search/smooth-colouring/structure/pass14_c22/out/n195_c23.log
+search/smooth-colouring/structure/pass14_c22/out/n195_c32.log
+search/smooth-colouring/structure/pass22_jdfs/logs/*.err
+search/smooth-colouring/structure/pass22_jdfs/logs/c105_*.log
+search/smooth-colouring/structure/pass22_jdfs/logs/f105_*.log
+search/smooth-colouring/structure/pass22_jdfs/logs/n195_*_run1.log
+search/smooth-colouring/structure/pass22_jdfs/logs/n195_*_run2.log
+search/smooth-colouring/structure/pass22_jdfs/logs/probe321.log
+search/smooth-colouring/structure/pass24_j222/logs/*.err
+search/smooth-colouring/structure/pass24_j222/logs/c105_222_first.log
+search/smooth-colouring/structure/pass24_j222/logs/cmp_brute30_a.log
+search/smooth-colouring/structure/pass24_j222/logs/cmp_brute30_b.log
+search/smooth-colouring/structure/pass24_j222/logs/g105_222.log
+search/smooth-colouring/structure/pass24_j222/logs/n195_222_run1.log
+search/smooth-colouring/structure/pass24_j222/logs/sample195.log
+search/smooth-colouring/structure/pass24_j222/out/sample195/
+search/smooth-colouring/structure/pass25_j222b/logs/brute30_b.log
+search/smooth-colouring/structure/pass25_j222b/logs/n195_sweep1.log
+search/smooth-colouring/structure/pass25_j222b/logs/val_counts_b.log
+search/smooth-colouring/structure/pass25_j222b/out/tasks*.txt
+search/smooth-colouring/structure/pass25_lift/out/*/run.err
+search/smooth-colouring/structure/pass25_lift/out/*/run.log

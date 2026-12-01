@@ -93,6 +93,12 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
    message of 5efd305 cannot change without a force-push, which is not allowed; the merge takes the
    corrected PR title.
 
+### PR #255, reviewer-loop on 11dcc19 (answered 2026-12-01)
+
+1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` has 54 duplicate lines, so a naive count
+   gives 123967 tasks, not 123913: **fixed**, the SUMMARY now says so and to use `sort -u` first
+   (checked: 123967 lines, 123913 distinct).
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)
@@ -753,7 +759,8 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
      all three mutated certificates.
    - Reproduction commands are in `pass11_f/README.md`.
 2. **Odd-p S′ sweep: still no odd-p violation** [numerical: single implementation, lems.rs].
-   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt`.
+   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt` (the checkpoints
+   of the finished cases are no longer tracked; see `pass10_sweep/SUMMARY.md`).
    - (60,5) is complete: 137,082,380 g, all with Γ_5 = 0.
    - (62,31), (69,23) and (74,37) are complete, with 0 violations.
    - Partial runs, all with 0 violations so far:

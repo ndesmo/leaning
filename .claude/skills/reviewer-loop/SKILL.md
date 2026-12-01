@@ -16,6 +16,11 @@ another session: it never changes what you review or how.
 
 ## 0. Preflight (stop the iteration if any check fails)
 
+- **One call first:** `python tools/agents.py preflight reviewer`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `reviewer`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir` (a linked
   worktree, not the main checkout). By default it is `C:\w\reviewer` on Windows and

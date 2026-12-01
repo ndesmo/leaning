@@ -378,6 +378,20 @@ class PrTroubles(unittest.TestCase):
         self.assertNotEqual(k(1, "h1", ("m1",), "CI fails (lean)"),
                             k(1, "h2", ("m1",), "CI fails (lean)"))
 
+    def test_needs_review(self):
+        done = self.reviewed(1, "agent/me/a", "abc1234", ("abc1234", "No blocking findings"))
+        stale = self.reviewed(2, "agent/me/b", "bbb2222", ("abc1234", "No blocking findings"))
+        self.assertFalse(agents.needs_review([done]))
+        self.assertTrue(agents.needs_review([done, stale]))
+        self.assertTrue(agents.needs_review([{"headRefOid": "ccc3333", "comments": []}]))
+        self.assertFalse(agents.needs_review([]))
+
+    def test_preflight_verdict(self):
+        self.assertEqual(agents.preflight_verdict("author", "author", True, True), "OK")
+        self.assertEqual(agents.preflight_verdict("prospector", "prospector", True, False), "OK")
+        self.assertTrue(agents.preflight_verdict("author", "leaning", False, True).startswith("STOP"))
+        self.assertIn("Mathlib", agents.preflight_verdict("formalizer", "formalizer", True, False))
+
     def test_closed_prs(self):
         before = {10: "agent/me/x", 11: "agent/me/y", 12: "site/z", 13: "explore/q"}
         self.assertEqual(agents.closed_prs(before, [{"number": 11}]),

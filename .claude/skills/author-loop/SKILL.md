@@ -10,6 +10,11 @@ work, leave all state in files and PRs, then schedule the next wakeup.
 
 ## 0. Preflight (stop the iteration if any check fails)
 
+- **One call first:** `python tools/agents.py preflight author`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `author`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir` (a linked
   worktree, not the main checkout). By default it is `C:\w\author` on Windows and
@@ -171,9 +176,17 @@ That is the whole iteration. Go to step 5.
   branches never share a name.
 - **Do one stage** using the stage skills (`/conjecture`, `/literature`, `/attack`, `/lean-check`,
   `/proof-page`), in a subagent (see "Keep this session small").
-- **Run `/review` before opening the PR** whenever the PR adds or changes a mathematical argument,
-  a citation verdict or a claim label, in any file: pages, notes and `LEDGER.md` alike. Only purely
-  mechanical PRs skip it.
+- **Don't run `/review` yourself.** The reviewer agent runs `/review`, with fresh subagents, on
+  every commit of every PR, and that review is the `/review` that `/prove` requires. Running it
+  here too doubled the cost of review (trace analysis, 2026-12-01). Before opening the PR, check
+  instead, yourself and briefly:
+  - every claim carries the label its evidence supports, the same in the page, notes and
+    `LEDGER.md`;
+  - each cited theorem's hypotheses are checked in the notes;
+  - novelty is "not found in: …" with a dated search, and the re-check is recorded if a page
+    changes;
+  - the Lean statement, if any, matches the notes' statement exactly.
+  Then answer the reviewer's findings when they come, as in step 2.
 - **If the attempt fails, still open the PR.** Record the honest negative result: the gap,
   stated precisely, and the failed approach in `LEDGER.md`. A failed attempt that is recorded is
   progress.
@@ -187,7 +200,7 @@ That is the whole iteration. Go to step 5.
   - what is claimed, with labels;
   - what Lean checks;
   - what is still open;
-  - `/review` status;
+  - that `/review` is left to the reviewer agent, and the self-check above was done;
   - the sub-issues filed to finish the result, if it proves one;
   - a line `Yield: yes` if this unit proved or found something new (a new case, a correction, a
     citation checked), otherwise `Yield: no`. `tools/boredom.py` reads it;

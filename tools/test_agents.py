@@ -386,6 +386,14 @@ class PrTroubles(unittest.TestCase):
         self.assertTrue(agents.needs_review([{"headRefOid": "ccc3333", "comments": []}]))
         self.assertFalse(agents.needs_review([]))
 
+    def test_workable_lean_issues(self):
+        issues = [{"number": 264, "title": "Lemma B′ (#193 / PR #256)", "body": "see #193"},
+                  {"number": 270, "title": "Formalize X", "body": "Notes merged in PR #250."},
+                  {"number": 271, "title": "Formalize Y", "body": "Part of #256"}]
+        self.assertEqual(agents.workable_lean_issues(issues, {256}), [270, 271])
+        self.assertEqual(agents.workable_lean_issues(issues, set()), [264, 270, 271])
+        self.assertEqual(agents.workable_lean_issues([], {256}), [])
+
     def test_preflight_verdict(self):
         self.assertEqual(agents.preflight_verdict("author", "author", True, True), "OK")
         self.assertEqual(agents.preflight_verdict("prospector", "prospector", True, False), "OK")

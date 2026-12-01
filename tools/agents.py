@@ -408,6 +408,64 @@ def blocking_review(pr: dict) -> bool:
     return bool(verdicts) and verdicts[-1]
 
 
+def needs_review(prs: list[dict]) -> bool:
+    """True if some open PR's head commit has no reviewer-loop comment yet.
+    `prs` is `gh pr list --json headRefOid,comments`."""
+    for p in prs:
+        head = (p.get("headRefOid") or "").lower()
+        marks = (REVIEW_MARKER.search((c.get("body") or "").split("\n", 1)[0])
+                 for c in p.get("comments") or [])
+        if head and not any(m and head.startswith(m.group(1).lower()) for m in marks):
+            return True
+    return False
+
+
+PRECHECKED = ("reviewer", "formalizer")   # roles whose idle passes a free check can skip
+NEEDS_MATHLIB = ("author", "explorer", "formalizer", "reviewer")
+
+
+def preflight_verdict(role: str, folder: str, linked: bool, mathlib: bool) -> str:
+    """The structural part of a loop's preflight: right worktree, linked, Mathlib cache present."""
+    why = []
+    if folder != role:
+        why.append(f"the repo root is folder '{folder}', not this role's worktree '{role}'")
+    if not linked:
+        why.append("this is the main checkout, not a linked worktree")
+    if role in NEEDS_MATHLIB and not mathlib:
+        why.append("no Mathlib cache; run `python tools/agents.py setup`")
+    return "OK" if not why else "STOP: " + "; ".join(why)
+
+
+def cmd_preflight(args) -> int:
+    """One call for a loop's preflight checks, so a pass doesn't spend a turn on each."""
+    role = args.role
+
+    def git(*a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8")
+
+    top = Path(git("rev-parse", "--show-toplevel").stdout.strip() or ".")
+    dirs = git("rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir").stdout.split()
+    linked = len(dirs) == 2 and Path(dirs[0]).resolve() != Path(dirs[1]).resolve()
+    fetch = git("fetch", "origin")
+    branch = git("branch", "--show-current").stdout.strip()
+    head = git("rev-parse", "--short=8", "HEAD").stdout.strip()
+    main = git("rev-parse", "--short=8", "origin/main").stdout.strip()
+    lines = git("status", "--porcelain").stdout.splitlines()
+    tracked = [l for l in lines if not l.startswith("??")]
+    untracked = [l[3:] for l in lines if l.startswith("??")]
+    mathlib = (top / "halfline_lt" / ".lake" / "packages" / "mathlib").exists()
+    print(f"worktree: {top} (folder {top.name}; {'linked worktree' if linked else 'MAIN CHECKOUT'})")
+    print(f"fetch: {'ok' if fetch.returncode == 0 else 'FAILED: ' + fetch.stderr.strip()[-200:]}")
+    print(f"head: {'branch ' + branch if branch else 'detached'} at {head}; origin/main {main}"
+          f"{' (same)' if head == main else ''}")
+    print(f"status: {len(tracked)} tracked changed, {len(untracked)} untracked")
+    for l in (tracked + ["?? " + u for u in untracked])[:15]:
+        print(f"  {l}")
+    print(f"mathlib: {'ok' if mathlib else 'missing'}")
+    print(f"verdict: {preflight_verdict(role, top.name, linked, mathlib)}")
+    return 0
+
+
 def wake_key(number: int, head, main: tuple, reason: str) -> tuple:
     """What makes a PR problem new. A conflict depends on main, so a new main commit is a new
     problem; failing CI and review findings depend only on the PR's head commit, so merges to
@@ -461,6 +519,7 @@ class Supervisor:
         if explorer_model:
             self.models["explorer"] = explorer_model
         self.models.update(models or {})
+        self._last_skip: dict = {}
         self.pass_budget = pass_budget or dict(PASS_BUDGET_USD)
         self.daily_budget = daily_budget or dict(DAILY_BUDGET_USD)
         self.claude = find_claude()
@@ -478,6 +537,29 @@ class Supervisor:
             return {p["number"]: p["headRefOid"] for p in json.loads(r.stdout or "[]")}
         except json.JSONDecodeError:
             return {}
+
+    def has_work(self, role: str) -> bool:
+        """A free check, with no model call, that a pass of a PRECHECKED role could do something.
+        Any error means yes: a wasted pass is cheaper than a missed one."""
+        try:
+            if role == "reviewer":
+                r = run(["gh", "pr", "list", "--state", "open", "--json", "headRefOid,comments"],
+                        cwd=REPO)
+                if r.returncode or needs_review(json.loads(r.stdout or "[]")):
+                    return True
+                r = run([console_python(), str(REPO / "tools" / "novelty_watch.py"), "due"], cwd=REPO)
+                return r.returncode != 0 or (r.stdout or "").startswith("due")
+            if role == "formalizer":
+                r = run(["gh", "issue", "list", "--state", "open", "--label", "lean", "--json",
+                         "number"], cwd=REPO)
+                if r.returncode or json.loads(r.stdout or "[]"):
+                    return True
+                r = run(["gh", "pr", "list", "--state", "open", "--json", "headRefName"], cwd=REPO)
+                return r.returncode != 0 or any(pr_owner(p.get("headRefName") or "") == "formalizer"
+                                                for p in json.loads(r.stdout or "[]"))
+        except Exception:
+            return True
+        return True
 
     def save_state(self, role: str, **fields) -> None:
         with self.state_lock:
@@ -588,6 +670,17 @@ class Supervisor:
                 self.save_state(role, status="budget-paused", resumes=resume.isoformat(timespec="minutes"))
                 self.wait_until(role, resume)
                 continue
+            if role in PRECHECKED and not self.dry_run and not self.has_work(role):
+                wait = max(DEFAULT_NEXT[role], IDLE_NEXT)
+                nxt_at = dt.datetime.now() + dt.timedelta(minutes=wait)
+                if self._last_skip.get(role) != "idle":
+                    log(f"{role}: nothing to do (checked without a pass); checking every {wait} min, "
+                        f"or sooner when woken")
+                self._last_skip[role] = "idle"
+                self.save_state(role, status="ok", next=nxt_at.isoformat(timespec="minutes"))
+                self.wait_until(role, nxt_at)
+                continue
+            self._last_skip[role] = None
             before = self.open_pr_heads() if role in CHANGES_PRS else None
             try:
                 outcome, nxt = self.run_pass(role)
@@ -1010,6 +1103,8 @@ def main() -> None:
     once.add_argument("role", choices=ROLES)
     once.add_argument("--dry-run", action="store_true")
     sub.add_parser("status", help="show the last and next pass of each role")
+    pre = sub.add_parser("preflight", help="a loop's preflight checks in one call (run in a worktree)")
+    pre.add_argument("role", choices=ROLES)
     sub.add_parser("doctor", help="check the prerequisites (read-only)")
     sub.add_parser("setup", help="check prerequisites, create the worktrees, build Lean, self-test")
     sub.add_parser("teardown", help="remove the worktrees (never forces; refuses if work could be lost)")
@@ -1031,6 +1126,8 @@ def main() -> None:
 
     if args.cmd == "status":
         return cmd_status(args)
+    if args.cmd == "preflight":
+        return cmd_preflight(args)
     if args.cmd == "usage":
         return cmd_usage(args)
     if args.cmd == "doctor":

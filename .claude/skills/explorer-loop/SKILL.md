@@ -11,6 +11,11 @@ PRs, and that is expected.
 
 ## 0. Preflight (stop the pass if any check fails)
 
+- **One call first:** `python tools/agents.py preflight explorer`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `explorer`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir` (a linked
   worktree, not the main checkout). By default it is `C:\w\explorer` on Windows and
@@ -77,7 +82,11 @@ kinds: conventional, lateral, radical, computational or retrospective.
 - At least one is **new on this problem**: not in the journal before.
 - At most half are computational searches, unless a search is one pass from finishing.
 
-Run each in its own `general-purpose` subagent, in one message.
+Run each in its own `general-purpose` subagent, in one message. **Models** ("Subagent models" in
+`/prove`): a computational strategy's subagent, which writes and runs a search whose output is a
+certificate checked independently, runs on Sonnet (`model: "sonnet"`). The imagining subagent,
+conventional, lateral, radical and retrospective strategies, and every check of a claim keep your
+own model.
 
 **Brief each subagent with:**
 - the problem;

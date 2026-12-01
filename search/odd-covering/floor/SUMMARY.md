@@ -2,7 +2,7 @@
 
 **Claim (conditional on Lemma B′ and the profile reduction, an own argument).** An odd distinct
 covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That is, no such covering has lcm ≤ 121,750,145,141,624.
-- Conditional only on Lemma B′ and the profile reduction below [own argument, unreviewed: one adversarial subagent check and the `review6/` falsification tests, see Review; the full two-reviewer `/review` has not run]. They
+- Conditional only on Lemma B′ and the profile reduction below [own argument, reviewed 2026-12-01: two independent reviewers, see Review (pass 7)]. They
   rest on one standard theorem, the comonotonic convex-order bound.
 - Uses **neither** DLLY's 45 | Q **nor** Schroeder's ω ≥ 9.
 - If B′ holds, this beats Wu's 1.53·10⁹ (Lean) and Schroeder's 9.70·10⁹ by about 4 orders of
@@ -21,20 +21,31 @@ Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7�
   children (active ones first). Each remaining child gets mass/(p − c_{p,l}).
 - So, given any prefix, every class mod p^l has mass ≤ M_p(l) = ∏_{i≤l} 1/(p − c_{p,i}).
 - The first prime may instead use "cond": the uniform measure on the complement of its pure
-  classes. Then M(l) = min(1, p^{−l}/(1−w)) with w = Σ_l p^{−l}, and the stage costs 0.
+  classes (the classes whose modulus is p^l, at most one per level since the moduli are
+  distinct). Their union has density ≤ w = Σ_l p^{−l} < 1/2, so the complement has size
+  ≥ (1−w)p^e, and by a union bound M(l) = min(1, p^{−l}/(1−w)). The stage costs 0, because at
+  the first prime only pure moduli occur.
 
 **Stage bound.** Let N_l(y) be the number of m | L_{<p} with y ≡ a_{mp^l} (mod m).
-- Killing c children kills at least min(c, #active children) classes.
-- Also Σ_v (A_v − c)_+ ≤ (Σ_v A_v − c)_+.
+- Killing c children kills at least min(c, #active children) classes, so the surviving active
+  classes at a node v number at most (A_v − c)_+ (if v has fewer than c active children, all are
+  killed). Zero-mass nodes inherited from earlier levels are harmless.
+- Also Σ_v (A_v − c)_+ ≤ (Σ_v A_v − c)_+ for A_v ≥ 0, and Σ_v A_v ≤ N_l.
 - So P(stage p covers at level l) ≤ M_p(l)·E(N_l − c_{p,l})_+.
 
-**Comparison.** Let f be convex and nondecreasing, and allow r classes per modulus. Then
+**Comparison.** Let f be convex and nondecreasing. Let m range over all m | L_{<p}, including
+m = 1 (hence D ≥ 1), and allow at most r classes per modulus, possibly coinciding (padding
+absent slots with arbitrary classes only raises N). The hypothesis is stated for any prefix
+measure whose conditional stage masses satisfy the M_q bounds. Then
 E f(N) ≤ E f(r·D), where D = ∏_{q<p}(1 + T_q), the T_q are independent, and P(T_q ≥ j) = M_q(j).
 - *Proof*, by induction on the last prime q. Condition on y′ = x_{<q}. The level-j classes are
   classes mod q^j of conditional mass ≤ M_q(j).
-- The comonotonic upper bound in convex order (Meilijson–Nádas 1979; Dhaene et al. 2002)
-  dominates the indicator sum by Σ_{j≤T} N_j(y′). Here T is independent of y′,
-  P(T ≥ j) = M_q(j), and M_q is nonincreasing.
+- The comonotonic upper bound in convex order (Meilijson–Nádas 1979; Dhaene et al. 2002,
+  Thm 3: for any random vector with marginals F_i and finite means, ΣX_i ≤_cx ΣF_i^{−1}(U))
+  gives Σ indicators ≤_cx Σ 1[U ≤ π′_i] with π′_i ≤ M_q(j_i) the conditional masses. Raising
+  π′_i to M_q(j_i) is a pointwise increase, so the bound holds in increasing convex order.
+- Because M_q is nonincreasing, Σ 1[U ≤ M_q(j_i)] = Σ_{j≤T} N_j(y′) with P(T ≥ j) = M_q(j).
+  The law of T does not depend on y′, so T can be taken independent of y′.
 - For fixed T = t, Σ_{j≤t} N_j counts r(t+1) classes per modulus of L_{<q}. Apply the
   induction hypothesis. ∎
 
@@ -42,9 +53,11 @@ E f(N) ≤ E f(r·D), where D = ∏_{q<p}(1 + T_q), the T_q are independent, and
 covering of ℤ/L. The DLLY-δ stages of `../adaptive` are NOT used, because their weighted
 comparison was not re-proved here.
 
-**Profile reduction.** Let q_i be the i-th smallest prime of an odd Q. Then q_i ≥ p_i, the
-i-th odd prime.
-- V is nondecreasing in every M_q(l), and the tree and cond bounds decrease in q. So
+**Profile reduction.** Let q_i be the i-th smallest prime of an odd Q, and e_i ≥ 1 its exponent
+(the profile e is in prime order, not sorted; `check.py` enumerates profiles in every order).
+Then q_i ≥ p_i, the i-th odd prime.
+- For componentwise-ordered valid (nonincreasing) survival vectors M_q, T_q is stochastically
+  ordered, so D and V are monotone; the tree and cond bounds decrease in q. So
   V(Q) ≤ V_formal(e), computed with slot primes p_i and Q's exponent profile e.
 - Also Q ≥ N_e := ∏ p_i^{e_i}, and σ(Q)/Q ≤ σ(N_e)/N_e.
 - So it suffices to certify every profile e with N_e ≤ X and σ(N_e) ≥ 2N_e.
@@ -64,7 +77,7 @@ The search stops optimising once V < 0.985.
 after coordinate descent. A better optimiser might certify it.
 
 **Goal 1.** L = 9,704,539,845 = 3²·5·7·…·29 has V = 118297/283140 ≈ 0.4178. The schemes are
-cond at 3, then caps 2, 3, 4, 6, 8, 8, 12, 16. Lemma A alone gives 1.144 and fails.
+cond at 3, then caps 2, 3, 4, 6, 8, 8, 12, 16. Lemma A alone gives 1.144 and fails [numerical, unchecked].
 
 **Goals 2–3** (ω ≥ 9, 45 | Q sweeps) are subsumed: the profile sweep needs neither hypothesis.
 
@@ -90,8 +103,8 @@ cond at 3, then caps 2, 3, 4, 6, 8, 8, 12, 16. Lemma A alone gives 1.144 and fai
 - `python -u search.py 1e15 all` (about 25 min). Then run `python cut.py bulk/certs_all_1e15.json 121750145141624 bulk/certs_all_floor.json`.
 
 **Check.** `check.py` is the independent checker. It shares no code with `search.py`: it has its
-own primes, exact Fractions and its own profile enumeration. It checks that V < 1 equals the
-claimed value for every entry, and that every abundant profile with N_e ≤ X is dominated by an
+own primes, exact Fractions and its own profile enumeration. It checks that V equals the
+claimed value and V < 1 for every entry, and that every abundant profile with N_e ≤ X is dominated by an
 entry.
 - `python check.py bulk/certs_all_1e13.json` (4.5 min) prints OK.
 - `python check.py bulk/certs_all_floor.json`: 27,887 entries, max V = 66019241791/66284064000, 0 uncovered, OK (about 12 min).
@@ -119,10 +132,27 @@ Three presentation gaps it raised, now stated explicitly:
    children alike. Which active children are killed is arbitrary; the bound needs only that
    min(c, #active children) of them are killed.
 
+## Review (pass 7, 2026-12-01): two independent reviewers
+
+The `/review` protocol (two fresh subagents, seeing only this file and `check.py`/`search.py`,
+not the journal or `review6/`) was run on Lemma B′ and the profile reduction. **Both: PASS with
+gaps; no BLOCKER or FIX findings.** Their MINOR presentation points (m = 1 included, coinciding
+classes, the exact convex-order theorem, the cond union bound, the meaning of "profile", the
+monotonicity statement, the garbled checker sentence, an unchecked sanity figure) are fixed above.
+- Reviewer A (`../review7a/`, `python run.py <L> <seed>`): rebuilt the measure on ℤ/L for
+  L = 315, 675, 1155, 1575, 2025, 3465; about 150 random schemes, hill-climbed classes: 0
+  violations of covered ≤ V, often with equality (the bound is sharp).
+- Reviewer B (`../review7b/`): reconstructed the proof from the statement before reading it;
+  three kill policies on 17 odd L up to 4725, L without 3, out-of-order exponents, caps up to
+  p−1: 0 violations (`python run.py <L> <seed> <iters> <hc>`, `python tight.py 315 1 4 60`);
+  direct test of the comparison (`python cmp.py 315 1 20 40`, ratio ≤ 1.0); 3,000 random real
+  prime sequences with V_real ≤ V_formal (`python prof.py`); re-ran `check.py` on
+  `bulk/certs_all_floor.json` and `cert_9704539845.json`: OK, hashes match.
+
 ## Dependencies
 
-1. Lemma B′ and the profile reduction: [own argument, unreviewed]: one adversarial subagent check (above), not
-   yet the full two-reviewer `/review`, not yet Lean. The key step is the induction with r classes
+1. Lemma B′ and the profile reduction: [own argument, reviewed 2026-12-01] (two independent
+   reviewer subagents, above; earlier one adversarial check in pass 6). Not yet Lean. The key step is the induction with r classes
    per modulus, together with the comonotone bound applied conditionally on the prefix.
 2. Nothing from DLLY, Schroeder or Gokalp is used.
 

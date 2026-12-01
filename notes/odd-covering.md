@@ -350,3 +350,56 @@ measures are strong. Taken: 1 (floor sweep), 2 (F1 on finite support), 3 (slack 
    DP (about 1.0–1.1 estimated).
 
 Yield: yes
+
+### 2026-12-01: pass 7 (review of Lemma B′; finite supports; optimiser limit)
+
+**Housekeeping.** Addressed the reviewer-loop findings on PR #256 (conditional labels, credit for
+OC1/OC2 to Öztürk 2026 and Hackmon 2026, `mkdir bulk`, stale McNew–Setty bullet).
+
+**Imagined angles** (subagent, ten; ranked): (1) global cap optimisation; (2) fractional,
+randomised caps; (3) stage order permuted by slot; (4) a hybrid stage with cond for pure classes
+and caps for mixed ones; (5) cond on a whole 3^a·5^b block; (6) B′ with unbounded exponents on a
+finite support; (7) literature filters (Schroeder ω ≥ 9, DLLY 45 | Q) on the profile sweep;
+(8) exact LP worst case on a small core, comonotone bound only on the tail; (9) exhaustive
+falsification of B′ on small L; (10) a death-point diagnostic for B′. Taken: 1+3, 6, and a full
+review (with 9 folded in).
+
+1. **Two-reviewer `/review` of Lemma B′ and the profile reduction (retrospective, new).** Two
+   fresh subagents saw only `floor/SUMMARY.md` and the code. Reviewer B rebuilt the proof from
+   the statement before reading it. **Both: PASS with gaps, only MINOR findings**, all fixed in
+   `floor/SUMMARY.md`. 0 violations of covered ≤ V on ~150 + many hill-climbed schemes over 20+
+   odd L ≤ 4725 (equality is attained, so the bound is sharp). Reviewer B re-ran `check.py` on
+   the floor certificate: OK, hashes match. OC5 is now [own argument, reviewed 2026-12-01], and
+   OC6 (lcm ≥ 1.2·10¹⁴) is conditional only on a reviewed argument. Not Lean.
+2. **Better cap optimisers (computational).** `caps2/`. Annealing with restarts, near-exhaustive
+   search over the caps of 5 and 7, and permuted stage orders on all 33 failures up to 10¹⁵:
+   **0 of 33 clear**; 31 equal coordinate descent to 6 decimals, 2 improve by ≤ 0.003 under
+   order 5, 3, 7, … (still > 1). Dead end: the floor at 1.2·10¹⁴ is a limit of B′ itself.
+   Permuted orders look sound [own argument, unreviewed], but `check.py` handles only
+   increasing order.
+3. **B′ on finite supports with unbounded exponents (radical, new).** `support/`. Exact rational
+   V_∞ (closed-form tails). [numerical: checked by an independent script; conditional on B′ and
+   an unreviewed domination step]:
+   - ω(Q) ≥ 7 (0.915); {3..19} fails at 1.028. A dead end as a general ω bound (Schroeder
+     claims 9), but it is now free of DLLY.
+   - **27 ∤ Q ⇒ ω ≥ 12** (0.975) and **25 ∤ Q ⇒ ω ≥ 11** (0.961): new conditional structure from
+     B′ alone.
+   - F1 ⇒ ω ≥ 27 (0.994): weaker than R6's 31, but needs only B′.
+
+**Dead ends:** better optimisers for B′ caps (the bound, not the search, is the limit); B′ for a
+general ω ≥ 8 (1.028 at {3..19}, robust to restarts and orders).
+
+**Imagined angles not taken:** 2 (fractional caps: a convex relaxation, but integer caps are
+already locally optimal), 4 (hybrid cond/cap stage), 5 (cond on a 3^a·5^b block), 7 (literature
+filters, labelled conditional: with Schroeder's ω ≥ 9 the first failure moves to 1.37·10¹⁴ at
+V = 1.0005), 8 (exact LP on the core), 10 (death point).
+
+**Next ideas, ranked:**
+1. **Sharpen B′ itself.** Angles 5 and 8: replace the comonotone bound on the 3^a·5^b core by
+   an exact block measure or LP worst case. The 33 failures sit at 1.0005–1.036, so even a 4%
+   gain would push the floor towards 10¹⁵ and beyond, and might give ω ≥ 8 on supports.
+2. Review the support/domination step (step 3 of `support/SUMMARY.md`), then run a literature
+   check on "27 ∤ Q ⇒ ω ≥ 12"; if new, it is a second finding.
+3. Lean plan for B′ on `ZMod L` (the finishing unit after #256 merges).
+
+Yield: yes

@@ -354,6 +354,26 @@ class PrTroubles(unittest.TestCase):
             ("author", 118, "CI fails (lean)"),
             ("author", 117, "conflicts with main and CI fails (lean)")])
 
+    def reviewed(self, n, branch, head, *verdicts):
+        p = self.pr(n, branch)
+        p["headRefOid"] = head
+        p["comments"] = [{"body": f"<!-- reviewer-loop sha={sha} -->\n**Verdict: {v}**"}
+                         for sha, v in verdicts]
+        return p
+
+    def test_blocking_review_at_head_is_reported(self):
+        prs = [self.reviewed(5, "agent/me/a", "abc1234", ("abc1234", "2 blocking findings")),
+               self.reviewed(6, "agent/me/b", "def4567", ("def4567", "No blocking findings")),
+               self.reviewed(7, "agent/me/c", "fff9999", ("abc1234", "1 blocking finding")),
+               self.reviewed(8, "agent/me/d", "aaa1111", ("aaa1111", "1 blocking finding"),
+                             ("aaa1111", "No blocking findings"))]
+        self.assertEqual(agents.pr_troubles(prs), [("author", 5, "has blocking review findings")])
+
+    def test_closed_prs(self):
+        before = {10: "agent/me/x", 11: "agent/me/y", 12: "site/z", 13: "explore/q"}
+        self.assertEqual(agents.closed_prs(before, [{"number": 11}]),
+                         [("author", 10), ("explorer", 13)])
+
     def test_healthy_pending_unknown_and_human_prs_are_ignored(self):
         prs = [self.pr(1, "agent/me/a"),
                self.pr(2, "agent/me/b", mergeable="UNKNOWN", checks=("",)),

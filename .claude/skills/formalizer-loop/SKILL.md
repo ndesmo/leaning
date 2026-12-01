@@ -42,6 +42,10 @@ If you did any of these, that is the pass. If 2 or more of your PRs are open, do
   issue (check the parent, as in `/author-loop`), and are not claimed. Take the highest priority,
   then the oldest. Claim it as "Claims" in `/prove` says. Branch `agent/<me>/lean-<slug>` from
   `origin/main`.
+- **Waiting issues:** an issue that names an open PR as `PR #n` waits until that PR merges, since
+  that PR brings the notes to formalize. Skip it. The supervisor skips your pass for free while
+  every `lean` issue is waiting, so when filing or editing a `lean` issue that depends on an
+  unmerged PR, write it as `PR #n`.
 - If there is none, end the pass with `NEXT: 120`.
 
 ## 3. Formalize

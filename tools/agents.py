@@ -420,6 +420,18 @@ def needs_review(prs: list[dict]) -> bool:
     return False
 
 
+WAITS_ON_PR = re.compile(r"\bPR\s*#(\d+)", re.I)
+
+
+def workable_lean_issues(issues: list[dict], open_prs: set[int]) -> list[int]:
+    """`lean` issues a formalizer pass could start: those not waiting on an open PR they name
+    as `PR #n` (the PR that brings the notes to formalize). `issues` is `gh issue list --json
+    number,title,body`."""
+    return [i["number"] for i in issues
+            if not any(int(n) in open_prs for n in
+                       WAITS_ON_PR.findall((i.get("title") or "") + "\n" + (i.get("body") or "")))]
+
+
 PRECHECKED = ("reviewer", "formalizer")   # roles whose idle passes a free check can skip
 NEEDS_MATHLIB = ("author", "explorer", "formalizer", "reviewer")
 
@@ -550,13 +562,17 @@ class Supervisor:
                 r = run([console_python(), str(REPO / "tools" / "novelty_watch.py"), "due"], cwd=REPO)
                 return r.returncode != 0 or (r.stdout or "").startswith("due")
             if role == "formalizer":
-                r = run(["gh", "issue", "list", "--state", "open", "--label", "lean", "--json",
-                         "number"], cwd=REPO)
-                if r.returncode or json.loads(r.stdout or "[]"):
+                r = run(["gh", "pr", "list", "--state", "open", "--json", "number,headRefName"],
+                        cwd=REPO)
+                if r.returncode:
                     return True
-                r = run(["gh", "pr", "list", "--state", "open", "--json", "headRefName"], cwd=REPO)
-                return r.returncode != 0 or any(pr_owner(p.get("headRefName") or "") == "formalizer"
-                                                for p in json.loads(r.stdout or "[]"))
+                prs = json.loads(r.stdout or "[]")
+                if any(pr_owner(p.get("headRefName") or "") == "formalizer" for p in prs):
+                    return True
+                r = run(["gh", "issue", "list", "--state", "open", "--label", "lean", "--json",
+                         "number,title,body"], cwd=REPO)
+                return r.returncode != 0 or bool(workable_lean_issues(
+                    json.loads(r.stdout or "[]"), {p["number"] for p in prs}))
         except Exception:
             return True
         return True

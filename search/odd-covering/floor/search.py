@@ -3,7 +3,7 @@
 # exponent profile is e has Q >= N_e and sigma(Q)/Q <= sigma(N_e)/N_e, and V(Q) <= V_formal(e) (monotone
 # in the class-mass bounds M). So certifying every abundant profile with N_e <= X excludes every lcm <= X.
 # Usage: python search.py X [mode]   mode: all (default) | 45  ; writes bulk/certs_<mode>_<X>.json
-import sys, json, math
+import sys, json, math, os
 from fractions import Fraction as Fr
 
 def oddprimes(n):
@@ -126,4 +126,5 @@ if __name__ == '__main__':
             fails.append((N, prof, float(ex))); print('FAIL', N, prof, float(ex), flush=True)
     print('certified', len(certs), 'failed', len(fails), 'worst certified V %.6f at N=%s' % (float(worst[0]), worst[1]))
     if fails: print('first failure N_e =', min(fails)[0])
+    os.makedirs('bulk', exist_ok=True)
     json.dump({'X': X, 'mode': mode, 'certs': certs}, open('bulk/certs_%s_%s.json' % (mode, sys.argv[1]), 'w'))

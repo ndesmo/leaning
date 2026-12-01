@@ -35,8 +35,7 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
 - [preprint: Dai–Li–Li–Yi, arXiv:2611.15110, Thm 1.1] odd ⇒ 45 | Q; Thm 1.2: some modulus ≤ 9.
   No numerical lcm bound in the parts read verbatim (§1–§2.2, appendix).
 - Mian–Siddique §1 cites McNew–Setty, arXiv:2507.23041, as classifying covering numbers up to
-  10⁶ with a solver pipeline. **Not yet read.** If it lists covering numbers ≤ 10⁶, it implies an
-  uncertified odd lcm bound > 10⁶. Read it before claiming novelty for anything ≤ 10⁶.
+  10⁶ with a solver pipeline. Read in pass 2 (Table 2 cited in the pass-2 update above).
 - Openness: web search 2026-11-30 ("odd covering system distinct moduli … 2026") found nothing
   beyond the two preprints above.
 
@@ -291,7 +290,7 @@ Q ≥ 9P ≈ 2.9·10¹⁰.
 
 Yield: no
 
-### 2026-12-01: pass 6 (profile floor sweep: lcm ≥ 1.2·10¹⁴; F1 ⇒ ω ≥ 31; slack ledger)
+### 2026-12-01: pass 6 (profile floor sweep: lcm ≥ 1.2·10¹⁴ conditional on Lemma B′ (own argument); F1 ⇒ ω ≥ 31; slack ledger)
 
 **Imagined angles** (subagent, ten). Its key observation: Schroeder's 9,704,539,845 is exactly
 3·(3·5·…·29), i.e. ω ≥ 9 times 9 | Q, and fixed L with small exponents is where our fixed-L
@@ -307,8 +306,8 @@ measures are strong. Taken: 1 (floor sweep), 2 (F1 on finite support), 3 (slack 
    - **Result: no odd distinct covering has lcm ≤ 121,750,145,141,624.** That is 27,887 profiles,
      with max V = 66019241791/66284064000 ≈ 0.996. [numerical: certificate checked by an
      independent script, conditional on Lemma B′ and the profile reduction.]
-   - B′ and the reduction are an own argument; they **passed one adversarial review** (PASS, three
-     presentation gaps, now fixed). The reviewer's exact falsification tests, in `review6/`, found 0
+   - B′ and the reduction are an own argument; [own argument, unreviewed]: one adversarial subagent
+     check gave PASS with three presentation gaps, now fixed; the full `/review` has not run. The reviewer's exact falsification tests, in `review6/`, found 0
      violations, and V ≥ 1 on every genuine even covering.
    - Uses neither DLLY 45 | Q nor Schroeder ω ≥ 9. It would beat Wu's 1.53·10⁹ (Lean) and
      Schroeder's claimed 9.7·10⁹ by about 10⁴. A web search on 2026-12-01 found no larger bound.

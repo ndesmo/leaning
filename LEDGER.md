@@ -254,11 +254,11 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| OC1 | Lemma A (product measure): V(L,k) < 1 ⇒ no covering of ℤ/L by distinct divisors > 1 | [own argument, unreviewed] | `search/odd-covering/lp/SUMMARY.md` |
-| OC2 | No odd distinct covering has lcm ≤ 11,486,474 (via OC1) | [numerical: certificate checked by an independent script], conditional on OC1 | `search/odd-covering/lp/` |
+| OC1 | Lemma A (product measure): V(L,k) < 1 ⇒ no covering of ℤ/L by distinct divisors > 1 | [own argument, unreviewed]; independently rederived, known (Öztürk 2026, erdosproblems.com #7 forum; Hackmon 2026, Zenodo 10.5281/zenodo.19495464) | `search/odd-covering/lp/SUMMARY.md` |
+| OC2 | No odd distinct covering has lcm ≤ 11,486,474 (via OC1) | [numerical: certificate checked by an independent script], conditional on OC1; known (Öztürk 2026; Hackmon 2026) | `search/odd-covering/lp/` |
 | OC3 | Lemma P (coprime-split capacity); excludes all odd L ≤ 10⁶ except 675675 | [own argument, unreviewed] + [numerical: certificate checked by an independent script] | `search/odd-covering/fiber/` |
 | OC4 | Odd distinct covering ⇒ 7 \| Q or 3³·5²·11·13 \| Q (distortion method of DLLY) | [numerical: certificate checked by an independent script], with four [own argument, unreviewed] adaptations | `search/odd-covering/distortion/` |
-| OC5 | Lemma B′ (tree/cond adaptive measure) + profile reduction: V < 1 on a profile ⇒ no odd covering with that exponent profile and slot-dominated primes | [own argument; passed one adversarial review, 2026-12-01] | `search/odd-covering/floor/SUMMARY.md` |
+| OC5 | Lemma B′ (tree/cond adaptive measure) + profile reduction: V < 1 on a profile ⇒ no odd covering with that exponent profile and slot-dominated primes | [own argument, unreviewed] (one adversarial subagent check 2026-12-01; full `/review` not yet run) | `search/odd-covering/floor/SUMMARY.md` |
 | OC6 | No odd distinct covering has lcm ≤ 121,750,145,141,624 (via OC5; 27,887 profiles) | [numerical: certificate checked by an independent script], conditional on OC5 | `search/odd-covering/floor/` |
 | OC7 | Odd distinct covering ⇒ 27 \| Q or 25 \| Q or ω(Q) ≥ 31 (density DP with caps) | [numerical: certificate checked by an independent script], conditional on DLLY and [own argument, unreviewed] A3-DP, A4-DP | `search/odd-covering/f1support/` |
 

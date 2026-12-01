@@ -1,8 +1,8 @@
 # Floor sweep (2026-12-01)
 
-**Claim.** An odd distinct covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That
-is, no such covering has lcm ≤ 121,750,145,141,624.
-- Conditional only on Lemma B′ and the profile reduction below [own argument; passed one adversarial review, see Review]. They
+**Claim (conditional on Lemma B′ and the profile reduction, an own argument).** An odd distinct
+covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That is, no such covering has lcm ≤ 121,750,145,141,624.
+- Conditional only on Lemma B′ and the profile reduction below [own argument, unreviewed: one adversarial subagent check and the `review6/` falsification tests, see Review; the full two-reviewer `/review` has not run]. They
   rest on one standard theorem, the comonotonic convex-order bound.
 - Uses **neither** DLLY's 45 | Q **nor** Schroeder's ω ≥ 9.
 - If B′ holds, this beats Wu's 1.53·10⁹ (Lean) and Schroeder's 9.70·10⁹ by about 4 orders of
@@ -121,7 +121,7 @@ Three presentation gaps it raised, now stated explicitly:
 
 ## Dependencies
 
-1. Lemma B′ and the profile reduction: own argument; passed one adversarial review (above), not
+1. Lemma B′ and the profile reduction: [own argument, unreviewed]: one adversarial subagent check (above), not
    yet the full two-reviewer `/review`, not yet Lean. The key step is the induction with r classes
    per modulus, together with the comonotone bound applied conditionally on the prefix.
 2. Nothing from DLLY, Schroeder or Gokalp is used.

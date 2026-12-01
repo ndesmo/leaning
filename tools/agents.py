@@ -408,6 +408,13 @@ def blocking_review(pr: dict) -> bool:
     return bool(verdicts) and verdicts[-1]
 
 
+def wake_key(number: int, head, main: tuple, reason: str) -> tuple:
+    """What makes a PR problem new. A conflict depends on main, so a new main commit is a new
+    problem; failing CI and review findings depend only on the PR's head commit, so merges to
+    main must not re-wake the owner about them."""
+    return (number, head, main if "conflicts" in reason else None, reason)
+
+
 def closed_prs(before: dict, prs: list[dict]) -> list[tuple[str, int]]:
     """(role, PR number) for each agent PR open in `before` ({number: branch}) and gone now."""
     now = {p["number"] for p in prs}
@@ -637,7 +644,7 @@ class Supervisor:
                         self.wake[role].set()
             open_before = {p["number"]: p.get("headRefName") or "" for p in prs}
             for role, number, reason in pr_troubles(prs):
-                key = (number, heads.get(number), tuple(main), reason)
+                key = wake_key(number, heads.get(number), tuple(main), reason)
                 if key in seen or role not in self.roles:
                     continue
                 seen.add(key)

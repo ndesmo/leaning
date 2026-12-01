@@ -369,6 +369,15 @@ class PrTroubles(unittest.TestCase):
                              ("aaa1111", "No blocking findings"))]
         self.assertEqual(agents.pr_troubles(prs), [("author", 5, "has blocking review findings")])
 
+    def test_wake_key_ignores_main_except_for_conflicts(self):
+        k = agents.wake_key
+        self.assertEqual(k(1, "h", ("m1",), "has blocking review findings"),
+                         k(1, "h", ("m2",), "has blocking review findings"))
+        self.assertNotEqual(k(1, "h", ("m1",), "conflicts with main"),
+                            k(1, "h", ("m2",), "conflicts with main"))
+        self.assertNotEqual(k(1, "h1", ("m1",), "CI fails (lean)"),
+                            k(1, "h2", ("m1",), "CI fails (lean)"))
+
     def test_closed_prs(self):
         before = {10: "agent/me/x", 11: "agent/me/y", 12: "site/z", 13: "explore/q"}
         self.assertEqual(agents.closed_prs(before, [{"number": 11}]),

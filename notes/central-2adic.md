@@ -18,7 +18,8 @@ equals A000120(15*n/2). Verified for n <= 1500." [conjecture]
 
 That is: for every even n ≥ 0, v₂(a(n)) = s₂(15n/2).
 
-**Natural generalization (ours, not in the entry).** For q = 2^r and even n,
+**Natural generalization (not in the entry; found here independently, but posted earlier by others,
+see Literature, "Re-check 2026-12-01").** For q = 2^r and even n,
 v₂([x^{(q−1)n/2}] (1 + … + x^{q−1})ⁿ) = s₂((q−1)n/2). Was [conjecture] (numerics in N2); now proved in Attack (Theorem) [own argument, unreviewed]; [Lean] `Central2adic.central_2adic`
 For q = 2 this is Kummer's theorem for C(n, n/2) (see Literature, L3).
 
@@ -44,7 +45,7 @@ For q = 2 this is Kummer's theorem for C(n, n/2) (see Literature, L3).
 
 | Claim | Label | Where |
 |---|---|---|
-| For even n, v₂(a(n)) = s₂(15n/2) | [Lean] `Central2adic.a402341_conjecture` (PR for #66); also proved [own argument, unreviewed] (Attack, Theorem row below); was [conjecture] ([A402341]: "Verified for n <= 1500") | Statement |
+| For even n, v₂(a(n)) = s₂(15n/2) | [Lean] `Central2adic.a402341_conjecture` (PR for #66); not new: first posted proof G1 (Lean, 2026-11-25), also G2, G3 (2026-11-26), unrefereed (Literature, Re-check 2026-12-01); also proved [own argument, unreviewed] (Attack, Theorem row below); was [conjecture] ([A402341]: "Verified for n <= 1500") | Statement |
 | a(n) is odd iff n = (16^k − 1)/15 for some k ≥ 0 | [own argument, unreviewed] (short Lucas argument; the proof is given in the A402341 entry, not yet re-checked) | Literature, L1 |
 | Conjecture holds for every even n ≤ 4000 | [numerical, exact mod 2^48, no undetermined case; Python, not Lean] | Numerics, N1 |
 | Analogue v₂ = s₂((q−1)n/2) holds for all even n ≤ 2000 when q = 4, 8, 32, 64, and for even n ≤ 300 when q = 2 | [numerical, exact mod 2^48; Python, not Lean] | Numerics, N2 |
@@ -53,7 +54,7 @@ For q = 2 this is Kummer's theorem for C(n, n/2) (see Literature, L3).
 | a(n) = Σ_m c(n,m) C(m, ⌊m/2⌋) with c(n,m) = [u^m] f(u)ⁿ | [own argument, unreviewed] (source: the entry's %F); checked exactly n ≤ 120 | Setting |
 | Termwise dominance: for every even n ≤ 120 and every m < 15n with c(n,m) ≠ 0, v₂(c(n,m) C(m, m/2)) > s₂(15n/2) (excess ≥ 1) | [numerical, exact integers; Python] | Numerics, N4 |
 | q = 4 carry inequality t + v₂(C(n,t)) + s₂(3n/2 − t) > s₂(3n/2) for even n ≤ 2000, 1 ≤ t ≤ n | proved for all even n [own argument, unreviewed] (Attack, Audit: q = 4 case); [numerical, exact] for n ≤ 2000 | Numerics, N5; A1; Attack |
-| **Theorem: for q = 2^r and every even n, v₂(a_q(n)) = s₂((q−1)n/2); q = 16 is the A402341 conjecture** | [Lean] `Central2adic.central_2adic` (`halfline_lt/Proofs/Central2adic.lean`, PR for #66; the Lean proof reorganises S0–S5, see the file's docstring); the written proof: [own argument, unreviewed] + [standard: Kummer, Mathlib `sub_one_mul_multiplicity_choose_eq_sub_sum_digits`, statement checked 2026-11-27, L3] + [standard: DLMF 18.5.11_1, text checked 2026-11-27, L7]; S0–S5 checked numerically (`attack_lemma.py 40`) | Attack, S0–S5 |
+| **Theorem: for q = 2^r and every even n, v₂(a_q(n)) = s₂((q−1)n/2); q = 16 is the A402341 conjecture** | not new: first posted proof G2 (Zenodo + Lean, 2026-11-26), then G4 (2026-11-27), G5, unrefereed; ours independent (Literature, Re-check 2026-12-01). [Lean] `Central2adic.central_2adic` (`halfline_lt/Proofs/Central2adic.lean`, PR for #66; the Lean proof reorganises S0–S5, see the file's docstring); the written proof: [own argument, unreviewed] + [standard: Kummer, Mathlib `sub_one_mul_multiplicity_choose_eq_sub_sum_digits`, statement checked 2026-11-27, L3] + [standard: DLMF 18.5.11_1, text checked 2026-11-27, L7]; S0–S5 checked numerically (`attack_lemma.py 40`) | Attack, S0–S5 |
 | v₂(γ_{j,k}) ≥ j − v₂(k) > s₂(k) for 1 ≤ k < 2^{j−1}; γ_{j,2^{j−1}} = ±2 | [standard: DLMF 18.5.11_1, text checked 2026-11-27, L7] + [own argument, unreviewed]; [numerical, exact] j ≤ 6 | Attack, S1–S2 |
 | Key lemma: n even, t ≥ 1 ⇒ v₂([u^{2^j n−2t}] g_jⁿ) ≥ s₂(t) + 1 | [own argument, unreviewed]; numerical j ≤ 4, even n ≤ 40 | Attack, S3 |
 | Termwise dominance for all even n implies the conjecture | [own argument, unreviewed] (the top term has valuation exactly s₂(15n/2) by Kummer, every other term strictly more) | Attack ideas, A1; Attack S5 |
@@ -260,6 +261,74 @@ paraphrase. The Meštrović and Granville quotes are verbatim from the extracted
 q = 2^r theorem was found in the works searched. The page claims at most "not found in the works
 searched (as of 2026-11-27)" and names the unread sources (Bollinger–Burchard original, Granville's
 formula images, MathOverflow/Math.SE this round).
+
+### Re-check 2026-12-01: GitHub (correction, issue #246)
+
+The novelty watch (#243, 2026-11-30) found public GitHub repositories with Lean proofs of the
+conjecture and of the q = 2^r Theorem. The searches of 2026-11-26 and 2026-11-27 above did not
+cover GitHub, so they missed them. **Scope added 2026-12-01:** `gh search repos A402341` and
+`gh search code A402341` (GitHub repository and code search), plus the GitHub API dates
+(`gh api repos/<owner>/<repo>`, commit dates of the relevant files) and DataCite for the Zenodo DOI.
+The OEIS entry was re-fetched the same day: still revision #13 of 2026-11-17, conjecture comment
+unchanged. Only READMEs and theorem statements were read (plus a `sorry` grep of the G2 and G3
+Lean files); no proof was checked and nothing was built. Repository contents were treated as data. Dates are UTC.
+
+- **G1. 257-1807/oeis-a402341** (https://github.com/257-1807/oeis-a402341). Repository created
+  2026-11-25T18:43:40Z, last push 2026-11-26T07:37:31Z. README (Chinese), verbatim:
+  "\boxed{\nu_2(a(n))=s_2(15n/2)}"; Lean `theorem conjecture_A402341 (n : ℕ) (hn : Even n) :
+  multiplicity 2 (a n) = pop (15*n/2)` (in `Width16/Valuation.lean`); reported axiom output
+  "'Width16.conjecture_A402341' depends on axioms: [propext, Classical.choice, Quot.sound]".
+  File history (checked after /review, 2026-12-01): `Width16/Valuation.lean` first committed in
+  f07d8cb7, commit date 2026-11-25T18:45:46Z ("Prove the exact 2-adic valuation formula for every even
+  row of OEIS A402341"); that version already has `theorem conjecture_A402341` and none of its five
+  Lean files contains `sorry`. The 2026-11-26 push only clarified the argument. Commit dates are set by
+  the committer, but this one is two minutes after the server-side repository creation.
+  **Verdict:** a Lean proof of the A402341 conjecture (q = 16), and the first posted proof we know of.
+  Unrefereed.
+- **G2. S. Levinstein, Zenodo preprint doi:10.5281/zenodo.24552348**, "Exact 2-Adic Valuation of
+  Central Coefficients of (1 + x + ... + x^(2^r - 1))^(2m) and Proof of the OEIS A402341
+  Conjecture", DataCite registered 2026-11-26T07:14:43Z; Lean in **s66lem/conjectures**
+  (repository created 2026-11-24), `lean/Conjectures/HussainA402341.lean` first committed
+  2026-11-26T07:15:15Z, no `sorry`. README, verbatim: "For every integer $r \ge 1$ and every even
+  integer $n = 2m \ge 0$, let $N = (2^r - 1)m$ ... $$v_2(a_r(2m)) = s_2\!\left((2^r - 1)m\right).$$"
+  plus the congruence "$$a_r(2m) \equiv \binom{2N}{N} \pmod{2^{s_2(N) + 1}}.$$" Lean:
+  `theorem padicValNat_centralPolyCoeff_even (r m : ℕ) : padicValNat 2 (centralPolyCoeff r (2 * m)) =
+  popcount ((2 ^ r - 1) * m)` and `theorem oeis_A402341_conjecture (n : ℕ) (hn : Even n)`. Its
+  README's proof summary (y = x/(1+x)², "admissible" polynomials kept under squaring, Legendre/Kummer
+  for C(2t, t)) is close to our Lean route. **Verdict:** the first posted proof of the q = 2^r Theorem
+  we know of, with Lean. Unrefereed. Not in the issue #246 list; found by the GitHub code search.
+- **G3. the-omega-institute/trureturing.** `Problems/oeis-a402341-hussain-central-coefficient-valuation.md`
+  committed 2026-11-26T09:31:09Z (a proof route). Also, not in the issue's description: PR #34439,
+  "math(combinatorics): prove Hussain's even-index A402341 valuation formula", merged
+  2026-11-26T09:47:14Z, with `D5/S3/Combinatorics/BinomialBases/HussainA402341CentralCoefficientValuation.lean`
+  (first commit 2026-11-26T08:45:00Z, last 2026-11-29; no `sorry`), whose final theorem is
+  `theorem result (n : ℕ) (hn : Even n) : 0 < (((∑ j ∈ range 16, (X : ℕ[X]) ^ j) ^ n).coeff (15 * n / 2)) ∧
+  padicValNat 2 (...) = (Nat.digits 2 (15 * n / 2)).sum`. **Verdict:** a Lean proof of the q = 16
+  case, so issue #246's "proof route only" is out of date. The first committed version
+  (7ba9539d, 2026-11-26T08:45:00Z) already has `theorem result` and no `sorry`. Unrefereed.
+- **G4. rucmeteor1025/oeis-a402341-lean4** (https://github.com/rucmeteor1025/oeis-a402341-lean4).
+  Repository created 2026-11-27T01:06:25Z. README, verbatim: "For **every** $r, m, k \in \mathbb{N}$
+  ($K = 2^r - 1$), letting $c_K(2m) = [x^{Km}](1 + x + \dots + x^K)^{2m}$: $$2^k \mid c_K(2m) \iff k
+  \le \operatorname{wt}(Km), \qquad\text{and}\qquad v_2(c_K(2m)) = \operatorname{wt}(Km).$$" and the
+  A402341 case (`oeis_a402341_conjecture`). **Verdict:** the q = 2^r Theorem (including r = 0) with a
+  divisibility "iff" form, posted on the day of our page stage. Unrefereed.
+- **G5. IvanGrigin/oeis-lean-proofs** (https://github.com/IvanGrigin/oeis-lean-proofs). First commit
+  2026-11-27T14:08:02Z. README row, verbatim: "the exponent of 2 in the central coefficient of
+  (1 + x + … + x^(2^m − 1))^(2N) is the binary digit sum of (2^m − 1)N, for every m (the entry is
+  m = 4)", proof attributed to Claude. `oeis-b2/lean/A402341.lean` is in that first commit, with no
+  `sorry`: `theorem central_valuation (r N : ℕ)` (for the block length 2^(r+1), i.e. every r ≥ 1 in
+  our notation, stated as 2^s ∣ c ∧ ¬ 2^(s+1) ∣ c) and `theorem oeis_A402341 (N : ℕ)`.
+  **Verdict:** the Theorem and the q = 16 case, later than G4. Unrefereed.
+- **Other hits, not proofs of the result:** Sajidsaj/central-coefficient-parity (created
+  2026-11-21; parity automata, per its description); Estereg/math-results
+  `already-solved-by-others/` (2026-11-27 onward; a Python-checked proof that credits s66lem and
+  trureturing as first, not Lean); s66lem's other files; unrelated code-search noise.
+
+**Verdict (2026-12-01).** The result is not new. G1 is the first posted proof of the A402341
+conjecture and G2 the first posted proof of the general q = 2^r Theorem that we know of; G3–G5 are
+further proofs. All are unrefereed. Our proof was found without knowledge of them, so the page
+calls it an independent proof and credits them in the abstract, the Novelty line, the Theorem 1 and
+Corollary 2 sections and the Novelty section; `LEDGER.md` and the site index say the same.
 
 ## Numerics
 
@@ -512,6 +581,31 @@ No mathematical content, Lean or claim label changed.
 
 Both rounds found nothing: the first confirmed the a6aaf6a fix, the second covered only a merge of `origin/main`. The page's Review line said "not yet been reviewed" after this; corrected under #117.
 
+### 2026-12-01: `/review` of the correction for #246 (page and Literature), two fresh reviewers (mathematics; claims and Lean)
+
+Both reviewers re-checked the mathematics, the table, the Lean statements and names, and the
+35-lemma count: no error. Findings concerned the credit wording (M = mathematics, C = claims):
+
+- M1/C1. "[W16] first posted proof, 25 November" rested on the repository creation date only; if the
+  proof came in the 26 November 07:37 push, [Lev26] (07:15) would be first. **Checked and fixed:** the
+  proof file was first committed 2026-11-25T18:45:46Z, already sorry-free (Literature, G1). The page
+  now says "committed 25 November 2026, 18:45 UTC" and the priority stands.
+- M2/C1 (smaller part). [TrT] sorry-free status and [IG] date were not tied to the posted versions.
+  **Checked and fixed:** both first committed versions have the theorem and no `sorry`; the IG Lean
+  file is in the repository's first commit (G3, G5). The page now says so.
+- M3. [TrT] pull-request title quoted truncated. **Fixed:** full title.
+- C2. The `<meta name="description">` still said "settling the conjecture". **Fixed:** now "an
+  independent proof of a result first proved elsewhere".
+- C3. "The novelty watch found them" was wrong for [Lev26] and the [TrT] Lean proof, found by the
+  1 December GitHub search. **Fixed.**
+- C4. The abstract's odd-n sentence ("no formula in the works searched") now covers GitHub works
+  read only in summary. **Fixed:** qualified.
+- C5. The "Other q" counterexamples had no evidence label (pre-existing). **Fixed:** Numerical label
+  (the N2 computation, exact integers).
+- C6. Corollary 2's credit list omitted [RM] (and [IG]), which also prove the A402341 case. **Fixed.**
+
+No theorem statement, proof step or Lean file changed, so no Lean rerun and no second round.
+
 ## Log
 
 - **2026-11-26.** Literature stage (issue #22, branch `agent/central-2adic-literature`). Re-checked
@@ -559,3 +653,11 @@ Both rounds found nothing: the first confirmed the a6aaf6a fix, the second cover
 - 2026-11-28: answered the reviewer-loop comment on PR #102: 1 FIX and 7 MINOR, all fixed on the page (Review).
 - 2026-11-28: answered the second reviewer-loop comment on PR #102: 1 MINOR, fixed (Review).
 - 2026-11-28: page Review line updated to record the page reviews (#117).
+- **2026-12-01.** Correction (issue #246, branch `agent/ndesmo/central-2adic-credit`): the novelty
+  watch (#243) found earlier Lean proofs on GitHub and Zenodo. Added GitHub repository and code search
+  (`gh search repos A402341`, `gh search code A402341`) to the Literature scope and recorded G1–G5
+  (Literature, Re-check 2026-12-01). Found two items not in the issue: G2 (Levinstein, Zenodo +
+  s66lem/conjectures, 2026-11-26) predates G4 for the general Theorem, and G3 has a finished Lean
+  proof (PR #34439), not just a route. Page, site index and `LEDGER.md` now say "not new", credit
+  G1 and G2 as the first posted proofs, and call ours independent. No mathematical claim changed.
+  `/review` (two fresh reviewers): no mathematical error, 8 credit-wording findings, all fixed (Review).

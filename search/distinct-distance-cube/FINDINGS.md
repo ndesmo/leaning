@@ -1,18 +1,20 @@
 # Distinct Hamming distances in the cube: findings of pass 1 (issue #170)
 
-N(m) := the least n such that {0,1}^n contains m points whose C(m,2) pairwise Hamming distances
+N(m) := the least n such that {0,1}^n contains m distinct points whose C(m,2) pairwise Hamming distances
 are all distinct. A set is *perfect* if n = C(m,2) and its distances are exactly 1, …, C(m,2)
 (the condition on n matters: constant coordinates can be added to any set).
 Prior work: such sets are the *rainbow sets* of Brukhim–Bruner–Raz, arXiv:2510.10869, whose
 Theorem 5 gives rainbow sets of size (1/√2 − ε)√n in F_2^n [preprint: BBR25, Thm 5; checked
 against the PDF on 2026-11-29, notes "Citation check"].
 
-## Claim 1 (parity bound) [own argument, unreviewed]
+## Claim 1 (parity bound) [own argument, reviewed 2026-11-29]
 
 Let L(m) be the least n ≥ C(m,2) such that some integers a, b ≥ 0 with a + b = m satisfy
 ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. Then N(m) ≥ L(m).
 
-*Proof.* Take m points in {0,1}^n with distinct distances. d(x,y) ≡ |x| + |y| (mod 2), where |x|
+*Proof.* Take m points in {0,1}^n with distinct distances. The points are distinct: for m ≥ 3
+because x = y would give d(x,z) = d(y,z) for a third point z, and for m = 2 by definition. So
+every distance lies in {1..n}. d(x,y) ≡ |x| + |y| (mod 2), where |x|
 is the weight. Let a, b be the numbers of points of even and odd weight. The ab cross pairs have
 distinct odd distances in {1..n}, of which there are ⌈n/2⌉; the C(a,2) + C(b,2) other pairs have
 distinct even distances in {1..n}, of which there are ⌊n/2⌋. Since the C(m,2) distances are
@@ -22,7 +24,7 @@ n ≥ L(m) (the condition is monotone in n, so "least" is well defined). ∎
 Values [numerical: computed from the definition by a one-line script, see notes]: L(m) = 1, 3, 6, 11, 15, 22, 29,
 36, 47, 55, 68, 79 for m = 2..13.
 
-## Claim 2 (exact values) N(m) = L(m) for 2 ≤ m ≤ 10 [upper bounds: Lean (m = 6..10); lower bound: own argument (Claim 1), unreviewed; L(m) values numerical]
+## Claim 2 (exact values) N(m) = L(m) for 2 ≤ m ≤ 10 [upper bounds: Lean (m = 6..10); lower bound: own argument (Claim 1), reviewed 2026-11-29; L(m) values numerical]
 
 - Upper bounds: explicit point sets attaining n = L(m).
   - m = 2..5: thermometer codes 1^a 0^{n−a} of Golomb rulers {0,1}, {0,1,3}, {0,1,4,6},
@@ -37,8 +39,11 @@ Values [numerical: computed from the definition by a one-line script, see notes]
     listed in `audit.py`) [numerical: certificate checked by an independent script].
 - Lower bounds: Claim 1.
 - So N = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [upper bounds: Lean for m = 6..10, numerical or by
-  inspection for m = 2..5; lower bound: own argument (Claim 1), unreviewed; L(m) values numerical]. Golomb lengths G = 1, 3, 6, 11, 17, 25, 34, 44, 55 [standard: optimal
+  inspection for m = 2..5; lower bound: own argument (Claim 1), reviewed 2026-11-29; L(m) values numerical]. Golomb lengths G = 1, 3, 6, 11, 17, 25, 34, 44, 55 [standard: optimal
   Golomb rulers, OEIS A003022]: the cube beats rulers from m = 6.
+- Addendum 2026-11-30 (#235): N(11) = 55 = L(11), by a perfect 11-point set in {0,1}^55
+  (`obstruction/found_perfect_11_55_seed3.txt`, set 1) [upper bound and perfection: Lean, `good_m11n55`,
+  `perfect_m11n55`; lower bound: pigeonhole, C(11,2) = 55, own argument, reviewed 2026-11-30].
 
 ## Claim 3 (a perfect 9-point set) [Lean + one-line counting step]
 
@@ -50,7 +55,7 @@ checked by an independent script]. Perfect sets can exist only when m = k² or k
 [own argument, unreviewed: n = C(m,2) forces ab = ⌈n/2⌉ with a + b = m, i.e. (a−b)² = m when n is
 even and m − 2 when n is odd].
 
-## Claim 4 (asymptotics) N(m) = m²/2 + O(m^1.525) [own argument, unreviewed]
+## Claim 4 (asymptotics) N(m) = m²/2 + O(m^1.525) [own argument, reviewed 2026-11-29]
 
 1. *C_M ⊂ Q_{M/2} isometrically (M even; well known, proved here).* For x ∈ Z/M and k = 0..M/2−1 put
    b_k(x) = [(x − k) mod M ∈ {0, …, M/2 − 1}]. Between z − 1 and z, coordinate b_k changes iff
@@ -63,9 +68,10 @@ even and m − 2 when n is odd].
    (a,b) = (c,d) or (d,c). Hence N(|A|) ≤ M/2.
 3. *Bose (1942)* [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]: for a prime power q and θ primitive in F_{q²}, A = {i : θ^i − θ ∈ F_q} has q
    elements and its sums a + a′ are distinct mod q² − 1 up to order. For q odd this gives
-   distinct ordered differences, as step 2 needs: away from (q² − 1)/2 the two notions agree, and
+   distinct ordered differences, as step 2 needs: away from (q² − 1)/2 the two notions agree
+   (proved in `singer/ARGUMENT.txt`, "Sum form"), and
    a − a′ ≡ (q² − 1)/2 would give θ + s = −(θ + t), s, t ∈ F_q, so 2θ ∈ F_q, impossible
-   [own argument, unreviewed; see notes, "Citation check"]. For q odd,
+   [own argument, reviewed 2026-11-29; see notes, "Citation check"]. For q odd,
    q² − 1 is even, so N(q) ≤ (q² − 1)/2 = C(q,2) + (q − 1)/2.
    Certificates for q = 3..49 (odd prime powers) in `singer/certs_algebraic.txt`, checked by
    `audit.py`.
@@ -82,7 +88,7 @@ difference M/2), so it never attains n = C(m,2).
 
 ## Open
 
-- The conjecture N(m) = L(m) for all m; perfect sets for m = 11 (n = 55) and for infinitely many m.
+- The conjecture N(m) = L(m) for all m; perfect sets for infinitely many m (a perfect set for m = 11, n = 55, was found 2026-11-30: Claim 2 addendum).
 - Novelty of the constant 1/2 (Claim 4): not found in a wider search (2026-11-29, #207), but
   zbMATH/MathSciNet and older coding-theory work were not searched (scope in the notes).
 - Whether the error term O(m^1.525) can be improved, e.g. to C(m,2) + O(m) for all m.

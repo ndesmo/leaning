@@ -361,6 +361,41 @@ command outputs against these notes and the scripts; 3 wording findings, none bl
 2. "False since every period is a multiple of 8d − 3" omitted that 8d − 3 ∤ 8d − 1. Fixed.
 3. The Lemma 7 summary dropped "consecutive, from position K + 1" and used K undefined. Fixed.
 
+**2026-11-29, proof page (`docs/sumfree-periodic/index.html` and its `docs/index.html` entry).**
+/review with two fresh reviewers (mathematics; claims and Lean). They saw the page, the Literature
+section of these notes and `SumfreePeriodic.lean`, not the Statement, Setting, proof or Log. The
+mathematics reviewer checked steps 1–8, Corollary 2 and the Lean definitions, and ran its own greedy
+generator (S = Σ on [1, 12m] for 6 ≤ d ≤ 29; d = 3..7 values as in the table). No mathematical
+error, nothing blocking. Findings (M = mathematics, C = claims) and responses:
+1. (M1, C3) Abstract "Nothing is open for d ≥ 6" contradicted "What remains open" (Lean for
+   Corollary 2). Fixed: "Nothing mathematical is open …, though Corollary 2 is not yet checked in Lean".
+2. (M2, C1) The §1 periodicity convention was paraphrased without a quote, and "k entries plus
+   b_i + jm" alone does not fix k (for this sequence 4 leftover entries suffice, via
+   b_d = m + 2d − 2). Fixed: the verbatim §1 quote (already in Setting above) is on the page with a
+   Preprint label, plus a sentence saying k and p are counted on C with minimal preperiod and period,
+   as the paper states, and that the disproof depends only on the modulus. The reviewers' concern
+   that the quote was unverifiable came from the excerpt they were given; the quote is in Setting.
+3. (C2) Index entry attached "checked in Lean" to the Corollary 2 values. Fixed: "described exactly
+   (checked in Lean); from this, by our own argument, it is periodic modulo 8d − 3 …".
+4. (C4) Corollary 2 concluded the minimal preperiod from the single shift m. Fixed: states
+   C_{4d−1+km} = 0 for all k ≥ 1 and concludes after the every-period-is-a-multiple-of-m step.
+5. (C5) Step 1's Lean label omitted `greedySet_eq`'s hypotheses f, g ≤ h and unboundedness.
+   Fixed (and says unboundedness of Σ is discharged in `greedySet_eq_sig`).
+6. (C6) The equivalence of the two forms and the block form had no evidence label. Fixed: Own
+   argument label. The §1 definition now carries a Preprint label (item 2).
+7. (C7) Novelty "arXiv, the web" was broader than the recorded scope. Fixed: five arXiv searches,
+   two web searches, v1 and v2; not-accessed sources listed.
+8. (C8) "The misprint (…, and d = 4 as a further exception)" called d = 4 a misprint. Fixed:
+   "The likely misprint (8d − 1 for 8d − 3) and the further exception d = 4 …".
+9. (C, unnumbered) The verbatim Conjecture 4 was not in the Literature excerpt. Rebutted: the
+   verbatim quote is in Statement above (from the v2 PDF); the page quote matches it.
+Corollary 2's proof step changed, so one more reviewer checked the changed sections only. It found
+the logic complete and three wording points, all fixed: the 8d − 3 ∤ 8d − 1 remark moved to its own
+closing sentence; C is said to be indexed from z = 1 (so the preperiod is 4d − 1, not 4d);
+Shimizu's work (the paper's [15]) added to the facts-box not-accessed list. Stopped there per the
+skill. `check-pages.ps1`: CLEAN. No unresolved blocking issue; the page's Review entry now says it
+was reviewed by the /review subagents on 29 Nov 2026.
+
 ## Log
 
 - **2026-11-29.** Literature + setup stage (issue #24, branch
@@ -380,3 +415,7 @@ command outputs against these notes and the scripts; 3 wording findings, none bl
 - 2026-11-29: Lean (issue #182): the Theorem S = Σ for all d ≥ 6 is [Lean]
   `SumfreePeriodic.greedySet_eq_sig`, with the greedy sequence defined from the quoted definition;
   the Corollary is not formalized.
+- 2026-11-29: proof page docs/sumfree-periodic/ written (#183). Novelty re-check before writing
+  (arXiv API: `abs:sumfree` sorted by date, and `id_list=2609.16843`): [vBB26] still at v2
+  (updated 2026-11-11); the only newer `abs:sumfree` hit (2026-11-01, "Extremal zero-sum
+  sequences without elements of maximal order") is unrelated. Verdict unchanged.

@@ -62,7 +62,7 @@ When the loop ends with `--tilecut`, the zero set of every 15-set that tiles H l
 Aut-image of some class. The older `zpat.py` maximises |Z| with cuts. It is correct but far
 slower, and is superseded.
 
-**Controls.** [computed, `logs/brute_pat.log`] `brute_pat.py` is independent: numpy FFT over
+**Controls.** [computed, `logs/brute_pat.log` (in `outputs.tar.gz`)] `brute_pat.py` is independent: numpy FFT over
 all characters, brute-force Aut(H), and every b-subset. It agrees exactly with zpat2, in class
 counts and in (#zero characters, orbit size) per class:
 
@@ -157,7 +157,7 @@ fibre vanishing on a Stab-invariant W is preserved by σ∘ψ_H.
 - The count controls above pass.
 - **Positive control at n = 105 FAILED to finish.** Z3²×Z25, class containing the lifted witness,
   task ψ(2) = (0, 0, 0, 1): UNKNOWN after 300 s with 2 workers. Other tasks: UNSAT in 1–6 s for
-  ψ_H(2) of small order, and UNKNOWN after 120 s otherwise (`logs/c105_*.log`).
+  ψ_H(2) of small order, and UNKNOWN after 120 s otherwise (`logs/c105_*.log` (in `outputs.tar.gz`)).
 
 So the CP-SAT ψ solver is no stronger than ncsat in practice. **No n = 195 ψ runs were made**, and
 there is no n = 195 UNSAT, SAT or NONE claim. The quotient reduction in section 4 replaces it.
@@ -174,7 +174,7 @@ python -u zpat2.py 3,3,5,5,13 15 --tilecut --workers 2 --out pat/3x3_5x5.json > 
 python reduce.py pat/<H>.json        # the quotient reduction per class
 ```
 
-`pat/9_5x5.json` currently holds the plain zpat2 partial result, with 2 classes. The tilecut run
+`pat/9_5x5.json` (in `outputs.tar.gz`) currently holds the plain zpat2 partial result, with 2 classes. The tilecut run
 overwrites it once it finds its first class.
 
 ## Other reproduction commands

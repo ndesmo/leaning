@@ -4,6 +4,9 @@ The n = 30 control checkpoints `out/t30/` were packed and removed first (issue #
 `out/n195_R/task_*.txt` checkpoints, which MIXED_15.md cites and `audit_mixed15.py` (C1) reads one
 by one, were packed later into `out/n195_R.tar.gz`; the audit reads every one from the archive.
 
+Later (issue #180, second unit) the remaining logs and outputs were packed into `outputs.tar.gz`
+and removed; the section `outputs.tar.gz` at the end lists what was packed and what stays.
+
 ### `out/t30/`
 
 - Removed: `search/smooth-colouring/structure/pass17_R_sat/out/t30` (28 files, 2466 bytes).
@@ -54,3 +57,32 @@ Each archive was made with
 removed files byte for byte. Unpack it from the repository root with `tar xzf <archive>`: the paths
 inside are repository-relative, so the files return to their old places. The files are also in the
 git history (`git checkout 2e03b438 -- <path>`).
+
+### `outputs.tar.gz` (logs and outputs)
+
+- Removed: 6 files (1357 bytes) under `search/smooth-colouring/structure/pass17_R_sat/`: `logs/` (3 files), `out/` (3 files).
+- Kept as plain files in those folders: `logs/count_fix2_30.log`, `logs/count_nosym_30.log`, `logs/count_sym_30.log`, `logs/count_sym_30_needCD.log`, `logs/n195_R_run1.log`, `logs/n195_R_run2.log`, `logs/n195_R_run3.log`, `logs/n195_R_run4.log`, `logs/n195_R_run5.log`, `logs/n195_R_summary.txt` (read by the audits, code, or short summaries) and 2 witness or witness-check files `wit*`.
+- What was searched and the result: the runs these logs and outputs belong to, with their results and rerun commands, are described in `README.md`; that text still names the files by their old paths, which `tar xzf` restores.
+- Rerun: the commands in `README.md` write these paths again. Commands that read them need the archive unpacked first, from the repository root: `tar xzf search/smooth-colouring/structure/pass17_R_sat/outputs.tar.gz`.
+- Archive: `search/smooth-colouring/structure/pass17_R_sat/outputs.tar.gz` (6 files; SHA-256 of the archive `2bb846ff53d80242c5dba72eef4d00061a6b81b86abfb71750b5395f1142e4ac`), built from commit `92383b69`.
+- SHA-256 of the removed set (recipe below, with `C=92383b69`): `0710debfd9af568f17027ed50b0c939b2253f7bb99cbf1d5d5dfc76dcb9b24e0`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and `audit_mixed15.py` give byte-identical output before and after.
+
+## How the hash of `outputs.tar.gz` was computed
+
+The removed set is hashed from the committed blobs at commit `92383b69` (the last commit that holds the
+files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash:
+
+```
+C=92383b69
+tar tzf search/smooth-colouring/structure/pass17_R_sat/outputs.tar.gz | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/structure/pass17_R_sat/outputs.tar.gz 92383b69 -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
+`tar xzf search/smooth-colouring/structure/pass17_R_sat/outputs.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
+The files are also in the git history (`git checkout 92383b69 -- <path>`).

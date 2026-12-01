@@ -93,9 +93,9 @@ Scripts:
      three-prime n = 30 values 105216 (1,1,1) and 183168 (2,1,1) from brute_j.
    - Brute force produced 21 of the 22 expected values. The value for n = 21, α = (1,2) (9792) was
      produced by jsat and jdfs only.
-   - **With the fully reversed order** (`--order` = all primes decreasing; `logs/val_counts_rev.log`),
+   - **With the fully reversed order** (`--order` = all primes decreasing; `logs/val_counts_rev.log` (in `outputs.tar.gz`)),
      the 20 two-prime instances also all match.
-   - **With order 2,3,13,11,7,5,…** (`logs/val_counts_order13.log`), both n = 30 three-prime counts
+   - **With order 2,3,13,11,7,5,…** (`logs/val_counts_order13.log` (in `outputs.tar.gz`)), both n = 30 three-prime counts
      match.
 2. **Task split.** At n = 195, for all four α:
    - the orbit sets agree exactly with jdfs's ck.txt: 29415 / 47685 / 23443 / 36445 tasks, 0 keys
@@ -107,7 +107,7 @@ Scripts:
    - n = 30 with order 13,11,7,5: 10834 tasks, 0 disagreements.
 4. **Witnesses** (`logs/witness_checks.log`): all **790** SAT witnesses (n = 30 and 105) pass
    `python ../pass21_jalpha/check_j.py <wit> 5000`. That is 790 PASS and 0 FAIL.
-5. **Negative control α = (1,1,1) at n = 195** (`logs/neg195_111.log`): 525 of 525 tasks UNSAT, in
+5. **Negative control α = (1,1,1) at n = 195** (`logs/neg195_111.log` (in `outputs.tar.gz`)): 525 of 525 tasks UNSAT, in
    13 s with 8 threads, and agreeing with jdfs on all 525.
 
 **How independent is the search tree?** [numerical]

@@ -9,5 +9,7 @@ import Proofs.WeaklyConsecutive32R
 import Proofs.WeaklyConsecutiveCount
 import Proofs.WeaklyConsecutiveLe29
 import Proofs.DistinctDistanceCube
+import Proofs.DistinctDistanceParity
 import Proofs.MinModulusR1
+import Proofs.MinModulusU1
 import Proofs.SumfreePeriodic

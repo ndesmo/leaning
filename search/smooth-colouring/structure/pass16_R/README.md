@@ -75,12 +75,12 @@ files that `p13_accept.sh` and `symcheck.py` regenerate, and need not be committ
   - ψ(2) = (2,3,1): all 8256, onlyD 6000;
   - ψ(2) = (2,3,0): all 6144.
 
-  rsearch and brute_r.py agree on all five (`out/brute_fix2_*.out`). The unrestricted brute-force
+  rsearch and brute_r.py agree on all five (`out/brute_fix2_*.out` (in `outputs.tar.gz`)). The unrestricted brute-force
   runs, and the (3,5,2) one, were too slow in Python (more than 40 min) and were stopped.
 - Symmetry: per-ψ(2) counts are constant on Aut(G) orbits. This holds for n = 30 (2,3,5) (180
-  values, also with need CD) and for n = 30 (3,5,2) (450 values). Output: `out/symcheck_*.out`.
+  values, also with need CD) and for n = 30 (3,5,2) (450 values). Output: `out/symcheck_*.out` (in `outputs.tar.gz`).
 - Pass-13 acceptance: 290 pass-13 n = 30 tilings on Z4 × Z9 were tested. 260 are accepted by
-  both check_r.py and `rsearch --fix`, and 30 are rejected by both (`out/p13_accept.out`).
+  both check_r.py and `rsearch --fix`, and 30 are rejected by both (`out/p13_accept.out` (in `outputs.tar.gz`)).
   - The 30 rejects all come from seed 2, where S_{B'} = {4, 3}. That is the analogue of Theorem 4
     case (ii), not R, so rejection is expected.
   - Seed 1 (Φ12 | B', Φ18 ∤ B') gives only P/D fibres. Seed 3 (Φ18 | B', Φ12 ∤ B') gives only P/C

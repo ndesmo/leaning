@@ -88,14 +88,18 @@ That is the whole iteration. Go to step 5.
   carry no `approved` label of their own, and prefer them to their parent. Skip issues that are
   claimed (see "Claims" in `/prove`) or labelled `blocked`, `moonshot` or `lean`. The explorer
   works the moonshots and the formalizer works the Lean units. Skip the issue whose title starts
-  with `Prospecting:` too: it is the prospector's standing approval, not a task. Take the highest priority
+  with `Prospecting:` too: it is the prospector's standing approval, not a task. Skip the issue
+  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are). Take the highest priority
   (`priority:high`, then normal, then low). Within a priority, **finish before you start**, in
   this order:
   1. units that finish a proved result (citations, page; "Finishing a result" in `/prove`);
   2. other units of problems already under way;
   3. a new problem.
 
-  Within each group, take the oldest first.
+  Within each group, prefer a unit that advances the problem's "Significant result" ("Significance"
+  in `/prove`) over one that only adds special cases; otherwise take the oldest first. A problem
+  under way that lacks the three fields gets, as its next unit, one that writes them: in the notes
+  (in the PR) and in the issue body (`gh issue edit`). That is a group 2 unit.
 - **Boredom.** One problem must not take all the work while other approved problems wait. Run
   `python tools/boredom.py author --worker <me>`. It scores how tired you are of each approved
   problem from your own recent PRs (each unit adds to it, a unit that yielded nothing adds more,
@@ -113,6 +117,10 @@ That is the whole iteration. Go to step 5.
   not planned, and take another target. A later unit may reopen the line with a new idea.
   Only issues the owner labelled `approved` are eligible, and `correction` issues (below). You
   never add or remove `approved`, and you never work on any other unapproved issue.
+- **Stop when the problem says so.** When a problem's "Stop when" condition is met, stop work on
+  it: comment on the issue with the evidence and what remains, and propose closing it (close a
+  sub-issue as not planned; leave an approved parent for the owner). Do not pick it again while
+  that comment stands unanswered by the owner. Group 1 units still go on.
 - **Corrections need no approval** (owner's decision, VISION.md open decision 5). An issue
   labelled `correction` asks only to make existing text of a merged result accurate: a stale
   label, a wrong or outdated sentence on a page, a missing or wrong citation, notes that
@@ -147,7 +155,10 @@ That is the whole iteration. Go to step 5.
     asking for a special case of what is now proved, retarget it with `gh issue edit` (title and
     body) and comment why.
 - **Starting a new problem** (an issue labelled `problem`). First re-check that it is still open:
-  search for solutions dated after the scout's check.
+  search for solutions dated after the scout's check, with `/literature`'s Required sources
+  (GitHub included) if the problem is crowded ("Crowding" in `/prove`). A problem without the three fields of
+  "Significance" in `/prove` gets no other unit until a first unit has written them (notes and
+  issue body).
   - If it has been solved, open a PR that marks it `rejected: solved by <ref>` in `PROBLEMS.md`,
     with `Closes #<n>`.
   - Otherwise give it a slug, a `LEDGER.md` entry and a `notes/<slug>.md` file, mark it `taken` in

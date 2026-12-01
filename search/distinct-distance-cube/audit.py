@@ -21,7 +21,8 @@ def groups(path):  # maximal runs of lines that are pure bit strings
     if g: yield g
 bad = 0; out = []
 for f in ['exact/found_8_29.txt','exact/found_8_30.txt','exact/found_9_36.txt','exact/found_10_47.txt',
-          'design/m9_perfect_bits_all24.txt','design/m6_all_perfect_bits.txt','certificates.txt']:
+          'design/m9_perfect_bits_all24.txt','design/m6_all_perfect_bits.txt','certificates.txt',
+          'obstruction/found_perfect_11_55_seed3.txt']:
     for g in groups(f):
         n, ok, perf = check(g); out.append((f, len(g), n, ok, perf)); bad += not ok
 for line in open('certificates.txt'):  # prospector's format: m n STATUS then a python list of strings

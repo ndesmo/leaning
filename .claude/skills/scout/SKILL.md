@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Search all of mathematics for open problems this harness can make real progress on, verify they are still open, score them for Lean fit and tractability, and write a ranked shortlist to PROBLEMS.md for the user to choose from. Never starts work on a candidate. Use when the user wants new problems, or occasionally (about weekly) to refresh the shortlist.
+description: Search all of mathematics for open problems this harness can make real progress on, verify they are still open, score them for Lean fit, tractability and value, and write a ranked shortlist to PROBLEMS.md for the user to choose from. Never starts work on a candidate. Use when the user wants new problems, or occasionally (about weekly) to refresh the shortlist.
 ---
 
 # /scout: find new problems worth working on
@@ -51,7 +51,8 @@ whose terms allow it, or ask the user to paste what they want considered.
 ## 2. Screen every candidate
 
 **Still open.** Search for a solution after the source's date: arXiv, Google Scholar, the list's
-own status page.
+own status page, and the **Required sources** in `/literature`, where AI labs' solutions appear
+first.
 - Record what was searched.
 - Any credible sign it is solved means reject. Rejection is cheap; claiming a known result as new
   is not.
@@ -69,7 +70,8 @@ own status page.
 - 0: only the full problem is meaningful.
 
 **Value, 0–2:** who asked, how much the answer matters, and whether a partial result is
-publishable.
+publishable. Score it from the three fields of "Significance" in `/prove`, written for every
+candidate that passes the screen; rank by value alongside Lean fit and tractability, not below them.
 
 **Moonshot or problem.** A candidate is a **moonshot** only if the field would recognise its
 solution, or substantial partial progress, as significant (vision principle 5): a named
@@ -83,6 +85,10 @@ attempts, or a prize. Record that evidence, with links. A moonshot also needs:
 
 Everything else that passes the screen is an ordinary `problem`, however hard.
 
+**Crowded.** Mark a candidate crowded if it meets the test in "Crowding" in `/prove` (posted in
+the last 3 months, or a short statement on a list AI tools sweep). Lower its tractability score by
+one, and say "Crowded: <why>" in its entry. Prefer uncrowded candidates of similar value.
+
 **Reject:**
 - famous hard problems with no partial win this factory could plausibly reach, such as the
   Riemann hypothesis or twin primes;
@@ -94,7 +100,8 @@ Everything else that passes the screen is an ordinary `problem`, however hard.
 - A ranked table: id, short name, area, scores (open-evidence / Lean / tractability / value),
   status.
 - One section per candidate: verbatim statement, source, open-status evidence with what was
-  searched and the date, known partial results, first target, risks. For a moonshot also: the
+  searched and the date, known partial results, first target, risks, and the three significance
+  fields (also in the body of any issue filed for it). For a moonshot also: the
   evidence of importance, the partial wins with the records they would beat, and our edge.
 - Moonshot candidates get issues labelled `problem` and `moonshot`; the owner approves.
 

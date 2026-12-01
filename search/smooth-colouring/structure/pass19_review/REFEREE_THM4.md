@@ -145,14 +145,14 @@ written from the definitions and does not reuse any pass-18 code.
 - Optional "sym": partial lex-leader breaking of the unit-multiplication symmetry (A, C) ↦ (uA, uC).
   This symmetry preserves every constraint above.
 
-**Self-tests (`python selftest.py`, output in `z225/selftest.out`, about 12 s). All pass.**
+**Self-tests (`python selftest.py`, output in `z225/selftest.out` (in `outputs.tar.gz`), about 12 s). All pass.**
 - **Negative control: the checker reports a genuine violation.** Z72 is not a good group.
   - The known both-aperiodic pair A = {0,8,16,18,26,34}, C = {0,1,5,6,12,25,29,36,42,48,49,53} is
     accepted by `verify()`.
   - With A pinned, the solver finds a C, which is re-verified.
   - **From scratch**, `python goodcheck.py 72 6 12 plain` returns
     `SAT (196.2s): A=[0, 2, 10, 18, 56, 64] C=[0, 4, 19, 24, 25, 28, 31, 48, 52, 55, 61, 67]`, re-verified
-    as a factorization with both factors aperiodic (`z225/ctl72_free.out`).
+    as a factorization with both factors aperiodic (`z225/ctl72_free.out` (in `outputs.tar.gz`)).
   - With `sym`, the same instance is SAT in 2.2 s.
 - `verify()` rejects periodic pairs and non-factorizations.
 - **The Φ_m encoding agrees with numerical evaluation** of Σ ζ_m^x on 500 (set, m) pairs, 72 of them
@@ -161,8 +161,8 @@ written from the definitions and does not reuse any pass-18 code.
   - Z36 in s1 and s2 is SAT once an aperiodicity requirement is dropped, and the models are checked
     factorizations.
   - Z225 in s1 with C's aperiodicity dropped is SAT in 1.4 s: A = [0..14], C = 15Z225
-    (`z225/ctl225.out`).
-- **Calibration (`z225/ctl36.out`).** Z36 with |A| = |C| = 6 and both factors aperiodic:
+    (`z225/ctl225.out` (in `outputs.tar.gz`)).
+- **Calibration (`z225/ctl36.out` (in `outputs.tar.gz`)).** Z36 with |A| = |C| = 6 and both factors aperiodic:
   - plain: UNSAT in 25.1 s;
   - s1: UNSAT in 0.4 s;
   - s2: UNSAT in 0.6 s.
@@ -178,7 +178,7 @@ core:
 | `goodcheck.py 225 15 15 s1 cadical153 sym` | timeout after 1816 s, no answer |
 | `goodcheck.py 225 15 15 s2 cadical153 sym` | timeout after 1816 s, no answer |
 
-Outputs are in `z225/z225_*.out`. No SAT model appeared, so there is no counterexample, but also
+Outputs are in `z225/z225_*.out` (in `outputs.tar.gz`). No SAT model appeared, so there is no counterexample, but also
 no proof. As the author predicted, this is a pigeonhole-like UNSAT instance that plain CDCL does not
 close in about 40 minutes, even with the signature split and the unit-symmetry breaking.
 
@@ -192,7 +192,7 @@ I would not run either on a busy machine without a longer budget.
 
 ## 4. Reproduction
 
-From `search/smooth-colouring/structure/pass19_review/z225/`, with Python 3.12 and python-sat 1.9:
+From `search/smooth-colouring/structure/pass19_review/z225/` (partly packed in `search/smooth-colouring/structure/pass19_review/outputs.tar.gz`), with Python 3.12 and python-sat 1.9:
 ```
 python selftest.py                                   # ~12 s, prints ALL SELF-TESTS PASSED
 python goodcheck.py 72 6 12 plain                    # negative control, SAT ~200 s (exit 10)

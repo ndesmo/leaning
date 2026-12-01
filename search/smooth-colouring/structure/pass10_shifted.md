@@ -63,8 +63,8 @@ Consequences:
 
 `python small_m.py 6 foreign` and `python small_m.py 6 pm` enumerate **every** set R of unordered
 pairs in Z_m ∖ {0}. That is 2, 8, 64, 1024 and 32768 sets for m = 2…6. Each run computes the
-Smith form of the relation matrix (sympy). Outputs are in `out/small_m.txt` and
-`out/small_m_pm.txt`.
+Smith form of the relation matrix (sympy). Outputs are in `out/small_m.txt` (in `pass10_shifted/outputs.tar.gz`) and
+`out/small_m_pm.txt` (in `pass10_shifted/outputs.tar.gz`).
 
 | m | primes q ∤ m dividing \|Tor A_R\| for some R | max_R v_q(exp Tor A_R) for q \| m | v_q(m) |
 |---|---|---|---|
@@ -98,7 +98,7 @@ A_R ≅ Z or A_R ≅ Z_m. In particular Γ has no p-torsion for p ∤ m.
    {0, −m}, because t_a + t_c < 2m and it is ≡ t_{a+c} mod m.
 3. So A_R is Z/dZ with d ∈ {0, m}. ∎
 
-[numerical: `python chain_crit.py p` on the pass-9 T_195 samples; output `out/chain_crit.txt`]
+[numerical: `python chain_crit.py p` on the pass-9 T_195 samples; output `out/chain_crit.txt` (in `pass10_shifted/outputs.tar.gz`)]
 
 | p | samples where Lemma C applies |
 |---|---|
@@ -124,7 +124,7 @@ Self-tests (`python selftest.py`):
 - The enumeration counts (1, 1, 2, 3, 5, 8, 13 for sizes 1–7) match a brute force by single-point
   extension with a direct shiftedness check.
 
-Results (`out/exh_shifted.txt`, `out/exh_shifted_b.txt`):
+Results (`out/exh_shifted.txt` (in `pass10_shifted/outputs.tar.gz`), `out/exh_shifted_b.txt` (never committed)):
 
 | p | m | \|T\| | shifted downsets | pairs (T, g) | violations |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Results (`out/exh_shifted.txt`, `out/exh_shifted_b.txt`):
 | 3 | 4 | 12 | 119 | 97 221 | 0 |
 | 7 | 2 | 14 | 279 | 7 074 | 0 |
 
-- Outputs are in `out/exh_shifted_small.txt` (first four rows) and `out/exh_shifted.txt`.
+- Outputs are in `out/exh_shifted_small.txt` (in `pass10_shifted/outputs.tar.gz`) (first four rows) and `out/exh_shifted.txt` (in `pass10_shifted/outputs.tar.gz`).
 - (p, m) = (2, 7), (5, 3) and (3, 5) were started and killed unfinished at the time limit; the g
   enumeration prunes weakly. (11, 2) did not finish within 200 s.
 - These sizes overlap the pass-9 random shifted runs (2, 5) and (3, 4), and the pass-9 T_n

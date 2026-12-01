@@ -61,13 +61,24 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 ## Problems in progress
 
-### weakly-consecutive: open (P1, #21)
+### weakly-consecutive: partial; not new, full proof posted elsewhere (P1, #21)
 
+- **Earlier proofs (correction 2026-12-01, #254).** Our results are not new, and Conjecture 5.2 is
+  no longer open as far as we know. A proof for every k ≥ 1, with a Lean formalization
+  (their theorem garrison_conjecture_5_2, no sorry), was posted in GitHub kolinhuang0427/open-math-results,
+  `lean/OpenMath/Garrison240109497Conj52.lean` and `targets/garrison-2401.09497-conj5.2/PROOF.md`
+  (commit 5697c5af, 2026-11-27T18:17Z, before our page was first committed, 2026-11-28T04:13Z);
+  a third-party build receipt (isitsolved/lean-receipts 559c9600ef4e, built 2026-11-28) says
+  ACCEPTED. The prime-power case (our A6.3 / Theorem 4), with σ(1), σ(k) ∣ k and coprime, was proved
+  in Lean earlier in rainwangphy/aftd-platform (commit e9c19436, 2026-10-02). Both unrefereed, not
+  built by us. Ours are independent proofs of special cases. Our 2026-11-25…29 searches did not
+  include GitHub. Found by the novelty watch (2026-12-01); notes, Literature, Re-check 2026-12-01.
 - Notes: [notes/weakly-consecutive.md](notes/weakly-consecutive.md)
 - Target: Conjecture 5.2 of Garrison–Seiler–Knowles, arXiv:2401.09497: every weakly consecutive
-  permutation σ of [k] has σ(1) = 1 or σ(k) = 1. [conjecture]
+  permutation σ of [k] has σ(1) = 1 or σ(k) = 1. [conjecture] on our side (not proved by us); a
+  Lean proof for every k was posted earlier elsewhere (see the correction above).
 - Literature stage done 2026-11-25: no proof or counterexample found, and no citing work other than
-  OEIS A395372, which lists counts only (scope in the notes). Exact enumeration finds no counterexample for k ≤ 23 (Python, not yet Lean); the
+  OEIS A395372, which lists counts only (scope in the notes; GitHub not searched, see the correction above). Exact enumeration finds no counterexample for k ≤ 23 (Python, not yet Lean); the
   authors report checking their stronger Conjecture 5.1 up to k = 500.
 - Attack stage 2026-11-25 (#48): an argument for k a prime power (own argument, unreviewed; /review found no
   mathematical error; notes A6.3),
@@ -134,10 +145,10 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
-| WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
-| WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
+| WC1 (#21) | **Conjecture 5.2** for all k | not proved by us; a Lean proof is posted in kolinhuang0427/open-math-results (2026-11-27, unrefereed, not built by us; third-party build receipt ACCEPTED) | notes, Statement, Re-check 2026-12-01 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial (independent; the full conjecture has a Lean proof posted elsewhere, see WC1); not proved by us for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
+| WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`); independent proof, not new: proved earlier in Lean in rainwangphy/aftd-platform (2026-10-02), unrefereed | notes, A6.3, Re-check 2026-12-01 |
+| WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | not proved by us for k > 29 (covered by the full proof posted elsewhere, see WC1) | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; with the structural theorems every k ≤ 29, [Lean], `conjecture_5_2_le_29`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
 
 ### central-2adic: proved in Lean (P2, #22); not new, earlier proofs posted

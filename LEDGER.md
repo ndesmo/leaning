@@ -151,13 +151,23 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | not proved by us for k > 29 (covered by the full proof posted elsewhere, see WC1) | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; with the structural theorems every k ≤ 29, [Lean], `conjecture_5_2_le_29`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
 
-### central-2adic: proved in Lean (P2, #22)
+### central-2adic: proved in Lean (P2, #22); not new, earlier proofs posted
 
 - Notes: [notes/central-2adic.md](notes/central-2adic.md)
+- **Earlier proofs (correction 2026-12-01, #246).** The result is not new. Lean proofs were posted
+  before or alongside ours, none peer reviewed: the A402341 conjecture in GitHub 257-1807/oeis-a402341
+  (repository created 2026-11-25, the first posted proof we know of) and the-omega-institute/trureturing
+  PR #34439 (merged 2026-11-26); the general q = 2^r statement (CA3) in S. Levinstein, Zenodo
+  10.5281/zenodo.24552348 (registered 2026-11-26), with Lean in s66lem/conjectures (first commit
+  2026-11-26), then rucmeteor1025/oeis-a402341-lean4 (created 2026-11-27, also the divisibility iff
+  form) and IvanGrigin/oeis-lean-proofs (first commit 2026-11-27, later that day). Ours is an
+  independent proof; our 26–27 November searches did not cover GitHub. Found by the novelty watch
+  (#243); GitHub repository and code search added to the scope 2026-12-01 (notes, Literature).
 - Target: OEIS A402341 conjecture: for even n, v₂(a(n)) = s₂(15n/2), where a(n) is the central
   coefficient of (1 + x + … + x¹⁵)ⁿ. [conjecture]
-- Literature stage done 2026-11-26: no proof, disproof or discussion found; the entry is unchanged
-  since 2026-11-17 (scope in the notes). Closest known results are for the infinite product
+- Literature stage done 2026-11-26: no proof, disproof or discussion found in the scope then searched,
+  which omitted GitHub (see the correction above); the entry is unchanged since 2026-11-17 (scope in
+  the notes). Closest known results are for the infinite product
   ∏(1 − x^{2^j}) (Gawron–Miska–Ulas arXiv:1703.01955, Shen arXiv:2609.16966).
 - Attack stage 2026-11-27 (#65): proof by termwise 2-adic dominance in the entry's u-formula
   (notes, Attack S0–S5), for every q = 2^r and every even n. [own argument, unreviewed; steps
@@ -177,15 +187,15 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   `Central2adic.central_2adic` and `Central2adic.a402341_conjecture`, standard axioms only.
 - Page stage 2026-11-27 (#78): page `docs/central-2adic/index.html`, listed in the site index and the
   README. /review 2026-11-27 (two fresh reviewers): no mathematical error, 11 wording findings, all fixed (notes, Review). Novelty re-check 2026-11-27 found nothing new: no proof or discussion in
-  the works searched. Bollinger–Burchard (original not accessible) and Granville (partly read) give
+  the works searched (GitHub not searched; superseded by the 2026-12-01 correction above). Bollinger–Burchard (original not accessible) and Granville (partly read) give
   only mod p results. MathOverflow and Math.SE could not be fetched this round (notes, Search scope
   2026-11-27).
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66); independent proof, not new: first posted proof GitHub 257-1807/oeis-a402341 (2026-11-25), also Levinstein (Zenodo, 2026-11-26) and trureturing PR #34439 (2026-11-26), all unrefereed | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
 | CA2 | q = 4 case (A005190): termwise carry inequality t + v₂(C(n,t)) + s₂(3n/2 − t) > s₂(3n/2) | proved (special case of CA3, derived in the Attack Audit) [own argument, unreviewed] | notes, Attack |
-| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66); independent proof, not new: first posted by Levinstein (Zenodo 10.5281/zenodo.24552348 and s66lem/conjectures, 2026-11-26), then rucmeteor1025/oeis-a402341-lean4 (2026-11-27), all unrefereed | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
 | CA4 | Odd n: any closed form for v₂(a(n)) (N3 shows v₂ − s₂(⌊15n/2⌋) ranges −11..10) | open, no conjecture | notes, N3 |
 
 ### min-modulus: open (P3, #23)
@@ -211,14 +221,21 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | MM5 (#129) | Refined gap after MM4: a dyadic family of size c·2^{n−1}, c > 1, for odd \|G\|; a substitute for even N | /attack 2026-11-29: additive gain doubled, no constant factor. R1 (reflect the doubles y_i through x_all): for n ≥ 4 and any finite abelian G, \|G\| ≥ 2^{n−1} + 2(k − 1), so N ≥ 2^{n−1} + 2n − 2 (N odd), N ≥ 2^{n−1} + 2n − 4 (N even), and Conjecture 1 for n = 4 by hand (already known) [own argument, reviewed 2026-11-29 (single /review reviewer)]; the \|G\| bound and the N odd / N even bounds [Lean] `MinModulusR1.r1_card`, `MinModulusR1.min_modulus_r1`; equality checked on all valid families in small groups, n = 4, 5 [numerical, exact; Python]. Above L4's claimed bound for 4 ≤ n ≤ 19, below from n = 20. Numerics (Python, not Lean): dyadic families containing a whole anchor set stop at 2^{n−1} + 2(n − 1) (R2, boxes, n = 4, 5, 6); the n = 5 dyadic clique number is 25 < 31 in all boxes tried (R3), so the clique method probably cannot reach the odd-order conjecture. Remaining gap (odd: an input beyond F − F ⊆ S ∪ {0}, e.g. the least index of an odd-index sublattice of L missing D; even: control of Σ d_i g_i = N/2) in the notes [own argument, unreviewed] | notes, Attack on #129 |
 | MM6 (#171) | Gap after R1: c·2^{n−1}, c > 1, for odd \|G\| (or \|G\| ≥ 2^n − 1); control of Σ d_i g_i = N/2 for even N | /attack 2026-11-29: no general bound; sharper gap. New input U1: Cauchy–Schwarz over the cosets of K = ker φ, using that K is a lattice, so K ∩ supp R_f is a symmetric set whose differences avoid S (odd) or D plus a 2-torsion condition (\|G[2]\| ≤ 2) [own argument, reviewed 2026-11-30]; the coset bound and the constraints on K [Lean: `collision_bound`, `kernel_disjoint_S`, `kernel_disjoint_D`, `kernel_two_torsion`], the step to max-weight W on paper. On T_n = L ∩ {−1,0,1}^n with weights λ^{nz} it gives odd \|G\| ≥ 28 (n = 5; clique method 25) and ≥ 54 (n = 6; R1 42), and 23, 44 for \|G[2]\| ≤ 2 (R1 22, 40) [numerical; solver optimum except n = 6 odd, where CP-SAT gave a proven upper bound at a 400 s limit, not an optimum; CP-SAT/networkx, not an independently checked certificate; script not committed]. These are c ≈ 1.7 (odd) and 1.4 (even) for n = 5, 6 only, where the minima are known (except n = 6 with \|G[2]\| ≤ 2: non-cyclic orders 50, 54 not searched). Odd-order conjecture checked by exhaustive search for all odd-order groups for n ≤ 7 (n ≤ 5 by T4) and for cyclic groups at n = 8 (least odd order 63, 127; cyclic 255) [numerical, exact exhaustive search; cyclic: search.rs (Rust), run output not committed; non-cyclic: uncommitted DFS script; not Lean]. Failed: chromatic number of the S-graph (χ = 23 on T_5, below U1); Blichfeldt volume (< 2^{n−1}); even {1,2}-dyadic families (fibres ≤ 2, capped by the clique number 24 < 28 at n = 5). Remaining gap: an analytic bound on U1's max-weight W for general n [own argument, unreviewed] | notes, Attack on #171 |
 
-### sumfree-periodic: open (P4, #24)
+### sumfree-periodic: open (P4, #24); not new, earlier proofs posted
 
 - Notes: [notes/sumfree-periodic.md](notes/sumfree-periodic.md)
+- **Earlier proofs (correction 2026-12-01, #251).** The main result is not new. It was posted before
+  our page (2026-11-29), produced with AI and not peer reviewed, in GitHub rpinho/math-certificates,
+  `conjectures/2609-16843-conj4/` (2026-11-26; Lean proof of the minimal (k, p, m) for d = 3, 4, 5
+  and every d ≥ 6, not built by us) and raghavs1729/Research-Math, `R06-3-sumfree.md` (2026-11-27;
+  written proof, also a general-f version; in Lean only a native_decide check of the d = 4, 6 sequences up to 200). Ours is an independent proof; the 2026-11-29 search did
+  not run `gh search code "2609.16843"`. Found by the novelty watch (2026-11-30); notes, Literature,
+  Re-check 2026-12-01.
 - Target: van Berkel–Bosma Conjecture 4 (arXiv:2609.16843 **v2**, 11 Nov 2026; not in v1): for
   d ≥ 3, S_{1,d−1,2d−1} is ultimately periodic, and except for d = 3, 5 has preperiod length d + 3
   and period length d modulo 8d − 1. [conjecture]
 - Literature + setup 2026-11-29: no proof or disproof found in the works searched (notes, Search
-  scope). Closest proved results: Theorems 17, 19, 20, 24 of the paper (block induction), and its
+  scope), which omitted GitHub code search (see the correction above). Closest proved results: Theorems 17, 19, 20, 24 of the paper (block induction), and its
   Lemma 7, which certifies ultimate periodicity of a fixed sequence by a finite computation.
 - Numerics (Python, not Lean, `search/sumfree-periodic/`): the generator reproduces all 84 rows of
   the paper's Table 1. **The conjecture as stated fails numerically (Lemma 7 certificate)**: for 6 ≤ d ≤ 400 the modulus is
@@ -226,9 +243,9 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (SP4) | notes, N2–N3, Proof of Conjecture 4′ |
-| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | proved for all d ≥ 6 [own argument, reviewed 2026-11-29] (/attack 2026-11-29, #174); the description of S (S = Σ) [Lean] `SumfreePeriodic.greedySet_eq_sig` (#182), (k, p, m) not in Lean; also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Proof of Conjecture 4′, N3 |
-| SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2 |
+| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (SP4); independent proof, not new: shown earlier in rpinho/math-certificates (2026-11-26, with Lean, also d = 4) and raghavs1729/Research-Math (2026-11-27), produced with AI, unrefereed | notes, N2–N3, Proof of Conjecture 4′ |
+| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | proved for all d ≥ 6 [own argument, reviewed 2026-11-29] (/attack 2026-11-29, #174); the description of S (S = Σ) [Lean] `SumfreePeriodic.greedySet_eq_sig` (#182), (k, p, m) not in our Lean; independent proof, not new: rpinho/math-certificates (2026-11-26; Lean proof of (k, p, m), not built by us) and raghavs1729/Research-Math (2026-11-27), produced with AI, unrefereed; also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Proof of Conjecture 4′, N3 |
+| SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; the same values have an earlier Lean proof in rpinho/math-certificates (2026-11-26, AI-produced, unrefereed, not built by us) | notes, N2 |
 | SP4 (#174) | Proof of SP2 for all d ≥ 6 (residue bound for survival, one-summand covers for exclusion; planned as block induction) | done 2026-11-29 [own argument, reviewed 2026-11-29]. Survival: every 3-sum of the conjectured set has residue sum in [3d − 2, 10d − 6], so it is never ≡ [2d − 2, 3d − 3] mod 8d − 3. Exclusion: one summand in the surviving interval of the same block plus a pair from the first block; d ≥ 6 is used only in the first block. Consequence: Conjecture 4 as stated (8d − 1) is false for every d ≥ 6 [own argument, reviewed 2026-11-29]. Lean: S = Σ done (#182). Next: page in PR (#183, docs/sumfree-periodic/) | notes, Proof of Conjecture 4′ |
 
 ### smooth-colouring: open (P11, #31, moonshot)

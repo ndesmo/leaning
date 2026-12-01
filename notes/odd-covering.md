@@ -403,3 +403,20 @@ V = 1.0005), 8 (exact LP on the core), 10 (death point).
 3. Lean plan for B′ on `ZMod L` (the finishing unit after #256 merges).
 
 Yield: yes
+
+### 2026-12-01: stocktake (parked; tools/boredom.py reports BORED at 3.15 after 7 passes)
+
+**Learned.**
+- Product and adaptive measures exclude small lcm. Lemma A, rederived here and already known
+  (Öztürk; Hackmon), walls at 1.15·10⁷.
+- **Lemma B′**, the tree/cond adaptive measure with the comonotone bound, was reviewed by two
+  independent reviewers and gives **lcm ≥ 1.2·10¹⁴** with no literature inputs. That is about 10⁴
+  beyond the records (Wu, Lean, 1.53·10⁹; Schroeder, claimed, 9.7·10⁹). It is PR #256.
+- B′ on finite supports gives conditional structure (27 ∤ Q ⇒ ω ≥ 12) but no general ω ≥ 8.
+- B′'s floor is a limit of the bound, not of the optimiser.
+
+**What remains.**
+- Merge #256, then its finishing units: citations, Lean for B′ on `ZMod L`, and a page.
+- Sharpen B′ on the 3^a·5^b core (exact block measure or LP); the failures are within 0.05–4%.
+- Review the support domination step.
+- "27 | Q or 25 | Q" is still open.

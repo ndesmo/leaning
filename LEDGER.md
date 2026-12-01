@@ -140,13 +140,23 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; with the structural theorems every k ≤ 29, [Lean], `conjecture_5_2_le_29`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
 
-### central-2adic: proved in Lean (P2, #22)
+### central-2adic: proved in Lean (P2, #22); not new, earlier proofs posted
 
 - Notes: [notes/central-2adic.md](notes/central-2adic.md)
+- **Earlier proofs (correction 2026-12-01, #246).** The result is not new. Lean proofs were posted
+  before or alongside ours, none peer reviewed: the A402341 conjecture in GitHub 257-1807/oeis-a402341
+  (repository created 2026-11-25, the first posted proof we know of) and the-omega-institute/trureturing
+  PR #34439 (merged 2026-11-26); the general q = 2^r statement (CA3) in S. Levinstein, Zenodo
+  10.5281/zenodo.24552348 (registered 2026-11-26), with Lean in s66lem/conjectures (first commit
+  2026-11-26), then rucmeteor1025/oeis-a402341-lean4 (created 2026-11-27, also the divisibility iff
+  form) and IvanGrigin/oeis-lean-proofs (first commit 2026-11-27, later that day). Ours is an
+  independent proof; our 26–27 November searches did not cover GitHub. Found by the novelty watch
+  (#243); GitHub repository and code search added to the scope 2026-12-01 (notes, Literature).
 - Target: OEIS A402341 conjecture: for even n, v₂(a(n)) = s₂(15n/2), where a(n) is the central
   coefficient of (1 + x + … + x¹⁵)ⁿ. [conjecture]
-- Literature stage done 2026-11-26: no proof, disproof or discussion found; the entry is unchanged
-  since 2026-11-17 (scope in the notes). Closest known results are for the infinite product
+- Literature stage done 2026-11-26: no proof, disproof or discussion found in the scope then searched,
+  which omitted GitHub (see the correction above); the entry is unchanged since 2026-11-17 (scope in
+  the notes). Closest known results are for the infinite product
   ∏(1 − x^{2^j}) (Gawron–Miska–Ulas arXiv:1703.01955, Shen arXiv:2609.16966).
 - Attack stage 2026-11-27 (#65): proof by termwise 2-adic dominance in the entry's u-formula
   (notes, Attack S0–S5), for every q = 2^r and every even n. [own argument, unreviewed; steps
@@ -166,15 +176,15 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   `Central2adic.central_2adic` and `Central2adic.a402341_conjecture`, standard axioms only.
 - Page stage 2026-11-27 (#78): page `docs/central-2adic/index.html`, listed in the site index and the
   README. /review 2026-11-27 (two fresh reviewers): no mathematical error, 11 wording findings, all fixed (notes, Review). Novelty re-check 2026-11-27 found nothing new: no proof or discussion in
-  the works searched. Bollinger–Burchard (original not accessible) and Granville (partly read) give
+  the works searched (GitHub not searched; superseded by the 2026-12-01 correction above). Bollinger–Burchard (original not accessible) and Granville (partly read) give
   only mod p results. MathOverflow and Math.SE could not be fetched this round (notes, Search scope
   2026-11-27).
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66); independent proof, not new: first posted proof GitHub 257-1807/oeis-a402341 (2026-11-25), also Levinstein (Zenodo, 2026-11-26) and trureturing PR #34439 (2026-11-26), all unrefereed | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
 | CA2 | q = 4 case (A005190): termwise carry inequality t + v₂(C(n,t)) + s₂(3n/2 − t) > s₂(3n/2) | proved (special case of CA3, derived in the Attack Audit) [own argument, unreviewed] | notes, Attack |
-| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66); independent proof, not new: first posted by Levinstein (Zenodo 10.5281/zenodo.24552348 and s66lem/conjectures, 2026-11-26), then rucmeteor1025/oeis-a402341-lean4 (2026-11-27), all unrefereed | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
 | CA4 | Odd n: any closed form for v₂(a(n)) (N3 shows v₂ − s₂(⌊15n/2⌋) ranges −11..10) | open, no conjecture | notes, N3 |
 
 ### min-modulus: open (P3, #23)

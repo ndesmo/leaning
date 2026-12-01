@@ -8,7 +8,7 @@ kind: bridge
 mode: invent
 drawn_at: 2026-11-30T16:02
 seed: 5b389421ad85cb24
-verdict: known
+verdict: unclear
 question: For N identical point vortices with pair energy r^(-s), for which exponents s is the regular N-gon linearly stable, and is the Thomson heptagon unstable for every s > 0?
 inspired_by: none
 led_to: none
@@ -130,7 +130,9 @@ claim); the thresholds are double-precision values, not certified enclosures.
 
 ## Verdict
 
-`known`, with a caveat. For 0 ≤ s ≤ 1 the question is, as far as the abstracts show, the subject
+`unclear`. The question as stated (all s > −2, and the heptagon for every s > 0) was not found
+in the works searched, so it is not `known`; what is missing is a reading of the full text of
+Reinaud (2022). For 0 ≤ s ≤ 1 the question is likely covered: as far as the abstracts show, it is the subject
 of Reinaud (2022), and the SQG end point (stable for N < 6) is in Reinaud (2019). I could not
 read either full text, so I cannot confirm that the parameter of Reinaud is this exponent, nor
 that the threshold s_6 ≈ 0.967 appears there. The parts not found in the works searched (s > 1,

@@ -27,10 +27,11 @@ DFA of L, and
     f_X(n) = max { sc(X(L)) : sc(L) = n, any alphabet },   X in {c, ic, cic}.
 
 (ci and ici have the same maxima as ic and cic, by complementing L.) It is known that
-f_c(n) = 2^n − 1 (Brzozowski, Jirásková, Zou).
+f_c(n) = 2^n − 1 (Brzozowski, Jirásková, Zou) [preprint: arXiv 0912.1034, HTML opened; the
+theorem number was not recorded in this pass].
 
 Question. [conjecture] f_ic(n) = 2^Θ(n log n); in particular f_ic(n) / 2^n → ∞. Determine f_ic(n)
-exactly. By contrast f_cic(n) ≤ 2^n − 1 (proved below), so in this topology the *interior of the
+exactly. By contrast f_cic(n) ≤ 2^n − 1 (shown below by an own argument, unreviewed), so in this topology the *interior of the
 closure* would be strictly harder than both the closure and the closure of the interior of the
 closure.
 
@@ -101,12 +102,12 @@ Let A be a minimal complete DFA of L with state set Q (all reachable), transitio
 set F. An *image* is a set Q·u; r is the least size of an image and a *minimal image* is one of
 size r.
 
-**Lemma 1** [proved here; elementary, not yet in Lean]. Every image contains a minimal image, and
+**Lemma 1** [own argument, unreviewed; elementary, not yet in Lean]. Every image contains a minimal image, and
 M·w is a minimal image whenever M is.
 *Proof.* Take t with |Q·t| = r. Then Q·tu ⊆ Q·u and |Q·tu| ≤ r, so Q·tu is a minimal image inside
 Q·u. And for M = Q·t, M·w = Q·tw is an image of size at most r. ∎
 
-**Lemma 2** [proved here; not yet in Lean]. With 𝓜 the set of minimal images and K their union:
+**Lemma 2** [own argument, unreviewed; not yet in Lean]. With 𝓜 the set of minimal images and K their union:
 - cL = { w : Q·w ∩ F ≠ ∅ };
 - icL = { w : M·w ∩ F ≠ ∅ for every M in 𝓜 };
 - cicL = { w : K·w ∩ F ≠ ∅ }.
@@ -117,7 +118,7 @@ has M·vw ∩ F ≠ ∅ for all M in 𝓜. If so, any M·v is a minimal image M'
 meets F. Conversely let M'·w meet F with M' = Q·t minimal; put v = t: for each M, M·t ⊆ Q·t and
 both have size r, so M·t = M' and M·tw meets F. ∎
 
-**Consequences** [proved here, given Lemma 2].
+**Consequences** [own argument, unreviewed; given Lemma 2].
 - f_cic(n) ≤ 2^n − 1: the DFA with states K·w recognises cicL.
 - sc(icL) ≤ number of families 𝓜·w ≤ size of the transition monoid ≤ n^n.
 - If r = 1 (A synchronizing) then sc(icL) ≤ 2^n − 1 too. Anything larger needs r ≥ 2.
@@ -150,7 +151,7 @@ lower bounds with no claim of tightness. Whether f_ic(5) exceeds 31 is not known
 ## Verdict
 
 **Promising.** The statement is exact; the search did not find it (with the limits stated
-above); the collapse f_cic(n) ≤ 2^n − 1 and the bound f_ic(n) ≤ n^n are proved, and explicit
+above); the collapse f_cic(n) ≤ 2^n − 1 and the bound f_ic(n) ≤ n^n are shown by an own argument (unreviewed), and explicit
 automata show f_ic exceeds 2^n − 1 at n = 6 and n = 8. What is missing is the growth rate: two
 data points do not establish 2^Θ(n log n), which stays a [conjecture].
 

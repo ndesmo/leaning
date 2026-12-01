@@ -290,3 +290,64 @@ Q ≥ 9P ≈ 2.9·10¹⁰.
 3. Otherwise park and take the next moonshot.
 
 Yield: no
+
+### 2026-12-01: pass 6 (profile floor sweep: lcm ≥ 1.2·10¹⁴; F1 ⇒ ω ≥ 31; slack ledger)
+
+**Imagined angles** (subagent, ten). Its key observation: Schroeder's 9,704,539,845 is exactly
+3·(3·5·…·29), i.e. ω ≥ 9 times 9 | Q, and fixed L with small exponents is where our fixed-L
+measures are strong. Taken: 1 (floor sweep), 2 (F1 on finite support), 3 (slack ledger).
+
+1. **Profile floor sweep (computational, new).** `search/odd-covering/floor/`.
+   - **Lemma B′** is the tree/cond form of `adaptive/` Lemma B without DLLY-δ stages. The measure
+     zeroes c_{p,l} children per residue-tree node, so every class mod p^l has mass ≤ M_p(l). The
+     bound is V = Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+, via the comonotone (increasing) convex-order
+     bound.
+   - **Profile reduction:** V is monotone in each M_q, and M_q decreases in q. So it suffices to
+     certify each exponent profile on the slot primes 3, 5, 7, … with N_e ≤ X and σ(N_e) ≥ 2N_e.
+   - **Result: no odd distinct covering has lcm ≤ 121,750,145,141,624.** That is 27,887 profiles,
+     with max V = 66019241791/66284064000 ≈ 0.996. [numerical: certificate checked by an
+     independent script, conditional on Lemma B′ and the profile reduction.]
+   - B′ and the reduction are an own argument; they **passed one adversarial review** (PASS, three
+     presentation gaps, now fixed). The reviewer's exact falsification tests, in `review6/`, found 0
+     violations, and V ≥ 1 on every genuine even covering.
+   - Uses neither DLLY 45 | Q nor Schroeder ω ≥ 9. It would beat Wu's 1.53·10⁹ (Lean) and
+     Schroeder's claimed 9.7·10⁹ by about 10⁴. A web search on 2026-12-01 found no larger bound.
+   - First failure: 3⁵·5³·7³·11²·13·17·19·23, V ≈ 1.0043. The optimiser is only coordinate
+     descent.
+2. **F1 on finite prime supports (conventional, new).** `search/odd-covering/f1support/`.
+   - **R6: odd ⇒ 27 | Q or 25 | Q or ω(Q) ≥ 31** [numerical: exact certificates, independent
+     checker; conditional on DLLY Lemma 3.2 / Thm 2.6 and on own unreviewed A3-DP and A4-DP. A4-DP
+     is load-bearing and only float-tested].
+   - K = 31 sits at 1.0043. This does *not* give "27 | Q or 25 | Q" even with ω ≥ 9: a finite
+     support only raises ω.
+3. **Slack ledger on annealed real near-covers (lateral, new).** `search/odd-covering/ledger/`.
+   - The DLLY Thm 2.6 nesting step at the 3-coordinate is 62–69% of the bound-vs-truth gap on the
+     best covers of 45045 and 675675.
+   - But it is not loose: a legal nested configuration attains 92% of the bound. A sharper
+     inequality must use that the classes cover.
+   - The fibre lemma at core {3} recovers about 58% of the possible gain on fixed L. Extrapolated,
+     it gives 7∤Q ≈ 1.11 and F1 ≈ 1.31: neither excluded.
+
+**Imagined angles not taken:**
+- logic-based Benders / CP-SAT with LRAT on fixed L;
+- a joint two-stage adversary over stages 11 and 13;
+- the F₂[t] analogue as a diagnostic;
+- the Shearer bound inside distorted fibres;
+- a top-prime multiplicity cut;
+- an orbit split with finite support;
+- exact max-coverage as ground truth (partly done: SA optima).
+
+**Dead ends:**
+- Sharpening DLLY's chain of inequalities in isolation (the nesting step is nearly attained).
+- A core {3, 5} fibre lemma for families (the multiplicity blows up the tail).
+
+**Next ideas, ranked:**
+1. **Finish the floor finding.** Get the full `/review` and a Lean plan: one theorem (Lemma B′ on
+   ZMod L) plus per-profile `norm_num` checks. The proved enumeration of profiles is the hard
+   part.
+2. Push the floor with a better optimiser for the caps (the first failure is at 1.0043). Add
+   DLLY-δ stages to B′ once their weighted comparison is re-proved.
+3. Bring the 7∤Q family down with a fibre-lemma LP at the 3-coordinate combined with the density
+   DP (about 1.0–1.1 estimated).
+
+Yield: yes

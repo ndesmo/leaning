@@ -17,3 +17,7 @@ Bulk outputs (`*/bulk/`) and downloaded papers are gitignored; hashes and regene
 - `caps/`: scalar distortion for v3 ≤ 2 ∧ v5 ≤ 1 with 7 allowed: 1.42 (negative). See `caps/SUMMARY.md`.
 - `joint/`: exact joint core on ℤ/315 for the same family: ≥ 1.16 (negative). See `joint/SUMMARY.md`.
 - `fourier/`: phase-free Fourier/moment bounds are much weaker than Lemma A (negative). See `fourier/SUMMARY.md`.
+- `floor/`: Lemma B′ (tree/cond adaptive measure) plus a profile reduction: no odd covering with lcm ≤ 121,750,145,141,624 (27,887 profile certificates, independent checker; lemma passed one adversarial review). See `floor/SUMMARY.md`.
+- `review6/`: the pass-6 reviewer's exact falsification tests for Lemma B′.
+- `f1support/`: odd ⇒ 27 | Q or 25 | Q or ω(Q) ≥ 31 (density DP with caps; unreviewed A4-DP). See `f1support/SUMMARY.md`.
+- `ledger/`: where the DLLY bound loses on real near-covers (nesting at 3, not loose). See `ledger/SUMMARY.md`.

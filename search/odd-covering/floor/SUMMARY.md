@@ -2,14 +2,14 @@
 
 **Claim.** An odd distinct covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That
 is, no such covering has lcm ≤ 121,750,145,141,624.
-- Conditional only on Lemma B′ and the profile reduction below [own argument, unreviewed]. They
+- Conditional only on Lemma B′ and the profile reduction below [own argument; passed one adversarial review, see Review]. They
   rest on one standard theorem, the comonotonic convex-order bound.
 - Uses **neither** DLLY's 45 | Q **nor** Schroeder's ω ≥ 9.
 - If B′ holds, this beats Wu's 1.53·10⁹ (Lean) and Schroeder's 9.70·10⁹ by about 4 orders of
   magnitude.
 
 Labels: per-profile checks [numerical: exact rationals, checked by an independent script].
-Novelty: not checked against DLLY (arXiv 2611.15110) for an explicit lcm statement.
+Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
 
 ## Lemma B′ (the tree/cond form of `../adaptive` Lemma B)
 
@@ -98,9 +98,33 @@ entry.
 - `python check.py cert_9704539845.json` prints OK.
 - `python even_sanity.py`.
 
+## Review (pass 6, 2026-12-01)
+
+An independent adversarial reviewer (fresh subagent, saw only this file and the code) found **no
+error** (verdict PASS). Its scripts are in `../review6/`: they rebuild the measure exactly on ℤ/L
+from this statement, and on ~1,500 random and hill-climbed assignments (odd L up to 3²·5·7·11, and
+even L) found 0 violations of covered ≤ V, of the stage bound, or of E(N−c)_+ ≤ E(D−c)_+. On genuine
+coverings of 12, 24, 36, 48, 60 and 72 every scheme gives V ≥ 1. It recomputed V for the goal-1
+certificate and five floor entries (including the worst) exactly.
+
+Three presentation gaps it raised, now stated explicitly:
+1. *Increasing convex order.* The comonotone bound is for exact marginals. With marginals only
+   bounded above (P ≤ π) the quantile functions are dominated pointwise, so the bound holds in
+   increasing convex order, which is all that is used (f nondecreasing and convex). The levels
+   are ordered so that π_j = M_q(j) is nonincreasing.
+2. *Longer certificates.* `check.py` accepts a certificate profile that dominates the target
+   profile and may be longer. This is sound: a covering with lcm Q is also a covering of ℤ/Q′ for
+   Q′ = Q·(fresh larger primes) with raised exponents, and the i-th prime of Q′ is still ≥ p_i.
+3. *Caps.* At each node the cap satisfies c_{p,l} ≤ p − 1 and applies to active and inactive
+   children alike. Which active children are killed is arbitrary; the bound needs only that
+   min(c, #active children) of them are killed.
+
 ## Dependencies
 
-1. Lemma B′ and the profile reduction: own argument, unreviewed. This is the only mathematical
-   input, and it needs /review. The key step is the induction with r classes per modulus,
-   together with the comonotone bound applied conditionally on the prefix.
+1. Lemma B′ and the profile reduction: own argument; passed one adversarial review (above), not
+   yet the full two-reviewer `/review`, not yet Lean. The key step is the induction with r classes
+   per modulus, together with the comonotone bound applied conditionally on the prefix.
 2. Nothing from DLLY, Schroeder or Gokalp is used.
+
+Reproduce the review: in `../review6/`, `python falsify.py 0 15`, `python run2.py 1 200`,
+`python adversary.py 2 300`, `python adv_compare.py 5 150`, `python even_cov.py 3`, `python spot.py`.

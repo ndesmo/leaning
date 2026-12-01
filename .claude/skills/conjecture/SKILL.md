@@ -19,6 +19,8 @@ Follow the shared rules in `/prove`. Its `lessons.md` has examples for this stag
   - edges of known theorems: the next parameter range, a non-sharp constant, an excluded case;
   - the point where a known optimizer stops being optimal.
 - Prefer targets with pieces Lean can check.
+- Prefer uncrowded targets ("Crowding" in `/prove`). A conjecture posted in the last 3 months is
+  probably being worked by others' AI agents already.
 
 ## State it exactly
 

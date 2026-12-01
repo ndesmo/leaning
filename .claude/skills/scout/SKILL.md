@@ -85,6 +85,10 @@ attempts, or a prize. Record that evidence, with links. A moonshot also needs:
 
 Everything else that passes the screen is an ordinary `problem`, however hard.
 
+**Crowded.** Mark a candidate crowded if it meets the test in "Crowding" in `/prove` (posted in
+the last 3 months, or a short statement on a list AI tools sweep). Lower its tractability score by
+one, and say "Crowded: <why>" in its entry. Prefer uncrowded candidates of similar value.
+
 **Reject:**
 - famous hard problems with no partial win this factory could plausibly reach, such as the
   Riemann hypothesis or twin primes;

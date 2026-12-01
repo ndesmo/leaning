@@ -54,6 +54,8 @@ CHANGES_PRS = ("author", "explorer", "formalizer", "prospector")   # roles whose
 MERGE_EVERY = 1200                  # seconds between starts of the merge-policy workflow
 WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
 CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
+REVIEW_MARKER = re.compile(r"<!--\s*reviewer-loop sha=([0-9a-f]{7,40})\s*-->")
+BLOCKING = re.compile(r"(\d+)\s+blocking finding", re.I)
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
 # track how much of the shared plan allowance a role uses. All roles share one account, so the caps
 # keep the explorer from starving the author and reviewer. Override with --budgets.
@@ -393,11 +395,33 @@ def pr_owner(branch: str) -> str | None:
     return None
 
 
-def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
-    """(role, PR number, reason) for each agent PR that conflicts with main or fails CI.
+def blocking_review(pr: dict) -> bool:
+    """True if the reviewer's latest comment for the PR's head commit reports blocking findings."""
+    head = (pr.get("headRefOid") or "").lower()
+    verdicts = []
+    for c in pr.get("comments") or []:
+        body = c.get("body") or ""
+        m = REVIEW_MARKER.search(body.split("\n", 1)[0])
+        if m and head and head.startswith(m.group(1).lower()):
+            b = BLOCKING.search(body)
+            verdicts.append(bool(b and int(b.group(1)) > 0))
+    return bool(verdicts) and verdicts[-1]
 
-    `prs` is `gh pr list --json number,headRefName,mergeable,statusCheckRollup`. A mergeable state
-    of UNKNOWN is not yet computed (the query starts the computation); it is not read as either.
+
+def closed_prs(before: dict, prs: list[dict]) -> list[tuple[str, int]]:
+    """(role, PR number) for each agent PR open in `before` ({number: branch}) and gone now."""
+    now = {p["number"] for p in prs}
+    return [(role, n) for n, branch in sorted(before.items())
+            if n not in now and (role := pr_owner(branch))]
+
+
+def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
+    """(role, PR number, reason) for each agent PR that conflicts with main, fails CI, or has
+    blocking review findings at its head commit.
+
+    `prs` is `gh pr list --json number,headRefName,headRefOid,mergeable,statusCheckRollup,comments`.
+    A mergeable state of UNKNOWN is not yet computed (the query starts the computation); it is not
+    read as either.
     """
     out = []
     for p in prs:
@@ -411,6 +435,8 @@ def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
                   if (c.get("conclusion") or c.get("state")) in CI_FAILED]
         if failed:
             reasons.append("CI fails (" + ", ".join(sorted(set(failed))) + ")")
+        if blocking_review(p):
+            reasons.append("has blocking review findings")
         if reasons:
             out.append((role, p["number"], " and ".join(reasons)))
     return out
@@ -586,20 +612,30 @@ class Supervisor:
         self.wake[role].clear()
 
     def watch_prs(self) -> None:
-        """Every WATCH_EVERY seconds, wake the owner of any agent PR that conflicts with main or
-        fails CI, so it is fixed now rather than at the owner's next scheduled pass. Each problem
-        wakes its owner once: a state is (PR, head commit, main commit, reason)."""
+        """Every WATCH_EVERY seconds, wake the owner of any agent PR that conflicts with main, fails
+        CI or has blocking review findings, so it is fixed now rather than at the owner's next
+        scheduled pass. Each problem wakes its owner once: a state is (PR, head commit, main
+        commit, reason). Also wake the author when one of its PRs is merged or closed: a slot under
+        its open-PR limit is free, and at the limit it sleeps long (`/author-loop` step 5)."""
         seen: set = set()
+        open_before: dict | None = None
         while not self.stop.wait(WATCH_EVERY):
             try:
                 r = run(["gh", "pr", "list", "--state", "open", "--json",
-                         "number,headRefName,headRefOid,mergeable,statusCheckRollup"], cwd=REPO)
+                         "number,headRefName,headRefOid,mergeable,statusCheckRollup,comments"],
+                        cwd=REPO)
                 prs = json.loads(r.stdout or "[]")
                 main = run(["git", "ls-remote", "origin", "refs/heads/main"], cwd=REPO).stdout.split()[:1]
             except Exception as e:  # a failed check just waits for the next one
                 log(f"watch: could not list pull requests: {e!r}")
                 continue
             heads = {p["number"]: p.get("headRefOid") for p in prs}
+            if open_before is not None:
+                for role, number in closed_prs(open_before, prs):
+                    if role == "author" and role in self.roles:
+                        log(f"PR #{number} was merged or closed; waking the author")
+                        self.wake[role].set()
+            open_before = {p["number"]: p.get("headRefName") or "" for p in prs}
             for role, number, reason in pr_troubles(prs):
                 key = (number, heads.get(number), tuple(main), reason)
                 if key in seen or role not in self.roles:

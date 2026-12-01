@@ -84,13 +84,15 @@
           A conjecture of Garrison, Seiler and Knowles says every weakly consecutive permutation of \(\{1, \dots, k\}\) has 1 at
           one of its ends. It is proved in Lean for every prime power \(k\), every \(k = r s^b\) (\(r\), \(s\) distinct primes, \(b \ge 1\)) with
           \(s \nmid r - 1\) (including all squarefree \(pq\)), every \(k = s^2 r\) with \(s \mid r - 1\) and
-          \(r \nmid s^2 - s + 1\) (including every \(4r\) with \(r \ge 5\) prime), \(k = 63\) and \(2107\), every \(k = s^b r\) with \(r &gt; s^b\)
-          (new for \(b \ge 3\) and \(s \mid r - 1\)), every \(8r\) with \(r\) an odd prime, every \(2^b r\) with \(r\) an odd prime, \(r \equiv 2 \pmod 3\) and \(b \ge 1\), every \(16r\) with \(r\) an odd prime, every \(32r\) with \(r\) an odd prime, and every \(k \le 29\);
-          the general case stays open (the smallest open \(k\) is 30).
+          \(r \nmid s^2 - s + 1\) (including every \(4r\) with \(r \ge 5\) prime), \(k = 63\) and \(2107\), every \(k = s^b r\) with \(r &gt; s^b\),
+          every \(8r\) with \(r\) an odd prime, every \(2^b r\) with \(r\) an odd prime, \(r \equiv 2 \pmod 3\) and \(b \ge 1\), every \(16r\) with \(r\) an odd prime, every \(32r\) with \(r\) an odd prime, and every \(k \le 29\);
+          these proofs do not reach the general case (the smallest \(k\) not covered is 30). Not new: a proof for every \(k\),
+          with Lean, was posted on GitHub on 27 November 2026 (18:17 UTC), about ten hours before this page was first committed, and the prime-power case was proved in Lean
+          in another GitHub repository on 2 October 2026; both are unrefereed and were not built by us. These are independent proofs of special cases.
         </p>
         <div class="chips">
           <span class="ev lean">Proved cases checked in Lean, no sorry</span>
-          <span class="ev conj">General conjecture open</span>
+          <span class="ev conj">General case not proved here; proved elsewhere (unrefereed)</span>
         </div>
         <p class="links">
           <a href="weakly-consecutive/">Read the proofs</a>

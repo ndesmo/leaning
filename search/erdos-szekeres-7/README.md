@@ -1,0 +1,15 @@
+# search/erdos-szekeres-7: ES(7) = 33 (Erdős #107, issue #194)
+
+Journal: `notes/erdos-szekeres-7.md`. Abstract setting: rank-3 signotopes (orientation of each
+sorted triple; at most one sign change on every 4-set); a convex k-gon is a p-cup and a q-cap with
+common endpoints, p + q = k + 2.
+
+| Folder | What | Result (pass 1, 2026-12-02) |
+|---|---|---|
+| `encode.py`, `solve.py` | baseline signotope CNF "N points, no convex k-gon" | ES(5)=9 reproduced (N=8 SAT, N=9 UNSAT, instant); N=16,k=6 SAT; **N=17,k=6 did not finish in 15 min** (too weak: Lean-verified encoding of Subercaseaux et al. takes 28 s) |
+| `upper/` | Schroeder's M_n(a,b) quantities (max size, no n-gon, no a-cap, no b-cup) by SAT: `menc.py`, `run.py`, independent checker `check.py` | witnesses (checked): M7(5,6) ≥ 25, M7(6,6) ≥ 30, M7(5,7) ≥ 26, D7 ≥ 26 in `upper/certs/`. No UNSAT above sanity sizes |
+| `decomp/` | Baek–Balko "decomposable" as a signotope predicate (all directions), samplers, independent brute-force checker | **negative:** maximum k-gon-free sets need not be decomposable (k=5: 886/2920 sampled 8-point sets fail in every direction; k=6: all 336 sampled 16-point sets fail). Geometric 8-point certificate: `decomp/realize_8_5_1_2.txt` |
+
+Reproduce (each folder): `python run.py 30 7 6 6 M 600 1` then `python check.py certs/M_n7_a6_b6_N30.json` (upper/);
+`python es_construction.py 6`, `python sample2.py 8 5 100000 1`, `python brute_check.py dir_8_5_1.txt 8 60`,
+`python realize.py dir_8_5_1.txt 8 5 2` (decomp/). Sampled model files are gitignored (regenerate with the samplers).

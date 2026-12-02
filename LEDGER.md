@@ -281,6 +281,16 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, reviewed 2026-11-29] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
 | DD4 | Perfect sets for infinitely many m | open | notes |
 
+### erdos-szekeres-7: open (P17, #194, moonshot)
+
+- Notes: [notes/erdos-szekeres-7.md](notes/erdos-szekeres-7.md) (explorer journal on `explore/erdos-szekeres-7`); search: `search/erdos-szekeres-7/`.
+- Target: ES(7) = 33 (Erdős #107). Live explicit bound ES(7) ≤ 81 (Schroeder 2026, Lean with native evaluation, not peer reviewed).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| ES1 | Maximum k-gon-free sets need not be Baek–Balko decomposable (k = 5: explicit 8-point set; k = 6: 336 sampled 16-point signotopes) | [numerical: checked by an independent script] (no convex 5-gon); non-decomposability in every direction [numerical: brute force] | `search/erdos-szekeres-7/decomp/` |
+| ES2 | ES(7) ≤ C7 + M7(5,7) + 2 (Schroeder's split; U has no 5-cap) | [own argument, unreviewed] | notes, pass 1 |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

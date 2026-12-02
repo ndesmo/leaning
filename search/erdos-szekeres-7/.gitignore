@@ -1,0 +1,10 @@
+__pycache__/
+bulk/
+*.log
+decomp/dir_*.txt
+decomp/models_*.txt
+decomp/log_*.txt
+decomp/logx_*.txt
+upper/lit/
+upper/logs/
+upper/unthrottle.ps1

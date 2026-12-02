@@ -23,6 +23,24 @@ see Literature, "Re-check 2026-12-01").** For q = 2^r and even n,
 v₂([x^{(q−1)n/2}] (1 + … + x^{q−1})ⁿ) = s₂((q−1)n/2). Was [conjecture] (numerics in N2); now proved in Attack (Theorem) [own argument, unreviewed]; [Lean] `Central2adic.central_2adic`
 For q = 2 this is Kummer's theorem for C(n, n/2) (see Literature, L3).
 
+### Significance (2026-12-02, #165)
+
+**Why it matters:** to Sajid Khan Hussain, who posed the conjecture in OEIS A402341 (Nov 2026),
+and to OEIS editors and readers of the entry: a proof turns the entry's comment from a conjecture
+checked for n ≤ 1500 into a theorem. Since a(n) is also the largest antichain in a product of n
+chains of 16 elements (de Bruijn et al., cited in the entry), it fixes the 2-adic valuation of
+those numbers for even n. The interest is local to this entry and its q = 2^r relatives. It is
+done: proved in Lean for every q = 2^r (CA1, CA3), but not new: earlier proofs were posted from
+2026-11-25 (G1, G2, G3; unrefereed).
+
+**Significant result:** the conjecture for all even n (done, not new: CA1), or a proven law for
+v₂(a(n)) at odd n (CA4), for which we have no conjecture yet. More values of q = 2^r, or longer
+ranges of n checked numerically, are special cases.
+
+**Stop when:** the A402341 conjecture is proved in Lean for every even n. Then close #22. Odd n
+(CA4) is worth a unit only as a new approved problem, after a conjecture for odd n has been formed
+from data.
+
 ## Setting
 
 - Exact formula ([A402341] %F, verbatim in L1; also A077042, A273975):
@@ -661,3 +679,4 @@ No theorem statement, proof step or Lean file changed, so no Lean rerun and no s
   proof (PR #34439), not just a route. Page, site index and `LEDGER.md` now say "not new", credit
   G1 and G2 as the first posted proofs, and call ours independent. No mathematical claim changed.
   `/review` (two fresh reviewers): no mathematical error, 8 credit-wording findings, all fixed (Review).
+- **2026-12-02.** Added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.

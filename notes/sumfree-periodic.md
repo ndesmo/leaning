@@ -46,6 +46,24 @@ certificate [preprint: vBB26, Lemma 7]] (N2)
 
 This mirrors the form of [vBB26] Theorem 19 (L4).
 
+### Significance (2026-12-02, #165)
+
+**Why it matters:** to van Berkel and Bosma, who stated Conjecture 4 in [vBB26] v2 without a
+written proof, and to readers of their paper, where ultimate periodicity of 3-sumfree sequences is
+proved family by family (Theorems 3, 19, 20) and the general case is folklore (Conjecture 5). A
+proof settles one more family and corrects the printed statement (modulus 8d − 3, not 8d − 1; d = 4
+a further exception). The result is modest. It is done (SP2, SP3, SP4) but not new: earlier proofs
+were posted on 2026-11-26 (R1, with Lean) and 2026-11-27 (R2), produced with AI and unrefereed.
+
+**Significant result:** the corrected Conjecture 4 for every d ≥ 6, with d = 3, 4, 5 certified
+(done, not new: SP2–SP4). Beyond it, only progress on Conjecture 5 (every 3-sumfree sequence is
+ultimately periodic) or a proof for a whole family outside Theorem 3 would count. Another single
+f, g, h checked by Lemma 7 is a special case.
+
+**Stop when:** the corrected Conjecture 4 is proved for every d ≥ 6 and the values for d = 3, 4, 5
+are certified, here or elsewhere. Then close #24. Telling the authors about the 8d − 1 misprint is
+the owner's decision, not a unit; Conjecture 5 would be a new problem needing its own approval.
+
 ## Setting
 
 - **Definition ([vBB26] §1, verbatim):** "initialize the first t ≥ 1 values s1 < s2 < · · · < st,
@@ -478,3 +496,4 @@ was reviewed by the /review subagents on 29 Nov 2026.
   2026-11-29 search had not run `gh search code "2609.16843"`. Our result is now described as an
   independent proof, not new, on the page, the site index and LEDGER.md; no claim added and no label
   of our own proofs changed (Literature, Re-check 2026-12-01).
+- 2026-12-02: added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.

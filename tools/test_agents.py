@@ -394,6 +394,13 @@ class PrTroubles(unittest.TestCase):
         self.assertEqual(agents.workable_lean_issues(issues, set()), [264, 270, 271])
         self.assertEqual(agents.workable_lean_issues([], {256}), [])
 
+    def test_shown_next(self):
+        stale = {"status": "ok", "next": "2026-12-01T18:53", "resumes": "2026-11-30T09:02"}
+        self.assertEqual(agents.shown_next(stale), "2026-12-01T18:53")
+        paused = {"status": "budget-paused", "next": "2026-12-01T07:00", "resumes": "2026-12-02T00:01"}
+        self.assertEqual(agents.shown_next(paused), "2026-12-02T00:01")
+        self.assertEqual(agents.shown_next({}), "-")
+
     def test_preflight_verdict(self):
         self.assertEqual(agents.preflight_verdict("author", "author", True, True), "OK")
         self.assertEqual(agents.preflight_verdict("prospector", "prospector", True, False), "OK")

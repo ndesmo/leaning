@@ -873,6 +873,15 @@ def supervisor_pid() -> int:
 
 # ---------- commands ----------
 
+PAUSED = ("usage-limit", "budget-paused")
+
+
+def shown_next(s: dict) -> str:
+    """When a role next runs, as `status` shows it: `resumes` only while paused, since a pause
+    leaves it behind once the role runs again."""
+    return (s.get("resumes") if s.get("status") in PAUSED else None) or s.get("next") or "-"
+
+
 def cmd_status(_args) -> None:
     path = LOGS / "state.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -881,7 +890,7 @@ def cmd_status(_args) -> None:
     for role in ROLES:
         s = state.get(role, {})
         print(f"{role}: {s.get('status', 'never run')}; last {s.get('finished') or s.get('started', '-')}; "
-              f"next {s.get('resumes') or s.get('next', '-')}")
+              f"next {shown_next(s)}")
         if s.get("summary"):
             print(f"  {s['summary']}")
     r = run(["gh", "pr", "list", "--state", "open"], cwd=REPO)

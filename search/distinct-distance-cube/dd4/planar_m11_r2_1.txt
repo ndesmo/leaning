@@ -1,0 +1,7 @@
+m=11 r=2 ranges=(1, 54): INFEASIBLE (45.7s) 
+m=11 r=2 ranges=(2, 53): INFEASIBLE (46.1s) 
+m=11 r=2 ranges=(3, 52): INFEASIBLE (67.3s) 
+m=11 r=2 ranges=(4, 51): UNKNOWN (150.5s) 
+m=11 r=2 ranges=(5, 50): UNKNOWN (150.3s) 
+m=11 r=2 ranges=(6, 49): UNKNOWN (150.2s) 
+m=11 r=2 ranges=(7, 48): UNKNOWN (150.2s) 

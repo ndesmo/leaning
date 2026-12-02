@@ -1,0 +1,28 @@
+excl 7 11 0.8704
+excl 7 13 0.9441
+excl 7 17 1.0398
+excl 7 19 1.0710
+excl 7 23 1.1189
+excl 7 29 1.1637
+excl 11 13 1.2923
+excl 11 17 1.4067
+excl 11 19 1.4441
+excl 11 23 1.5015
+excl 11 29 1.5526
+excl 13 17 1.5077
+excl 13 19 1.5467
+excl 13 23 1.6013
+excl 13 29 1.6546
+excl 7 caps {5: 1} 0.9714
+excl 7 caps {3: 2} 0.9457
+excl 7 caps {5: 1, 3: 2} 0.6772
+excl 7 caps {5: 1, 11: 1} 0.9102
+excl 11 caps {5: 1} 1.3450
+excl 11 caps {3: 2} 1.2887
+excl 11 caps {5: 1, 3: 2} 0.9806
+excl 11 caps {5: 1, 7: 1} 1.1570
+excl 13 caps {5: 1} 1.4488
+excl 13 caps {3: 2} 1.3820
+excl 13 caps {5: 1, 3: 2} 1.0634
+excl 13 caps {5: 1, 7: 1} 1.2547
+excl 13 caps {5: 1, 11: 1} 1.3744

@@ -15,3 +15,4 @@ import Proofs.MinModulusU1
 import Proofs.SumfreePeriodic
 import Proofs.OddCoveringComparison
 import Proofs.OddCoveringMultiStage
+import Proofs.OddCoveringProfile

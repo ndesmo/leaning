@@ -1,0 +1,424 @@
+# NOTES: the odd covering problem (Erdős #7)
+
+Moonshot issue #193 (P16 in PROBLEMS.md). Slug `odd-covering`.
+
+Labels: [Lean], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref], [numerical: …],
+[conjecture], [own argument, unreviewed]. See `.claude/skills/prove/SKILL.md`.
+
+## Statement
+
+Is there a covering system of ℤ, i.e. finitely many classes a_i mod d_i whose union is ℤ, with
+the d_i distinct, odd and > 1? Write Q for the lcm of the moduli. A covering with lcm Q is a
+covering of ℤ/Q by distinct divisors > 1 of Q, so "no covering of ℤ/L" for L excludes every
+covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, i.e. σ(L) ≥ 2L.
+
+## Literature (checked 2026-11-30)
+
+- **Update, pass 2 (full quotes in `search/odd-covering/LITERATURE-pass2.md`):**
+  - Lemma A and its wall at 11,486,475 are already public: Öztürk, erdosproblems.com #7 forum,
+    18 Aug 2026.
+  - The method is also in Hackmon, Zenodo 10.5281/zenodo.19495464 (Apr 2026). Its squarefree
+    limit is the Berger–Felzenbaum–Fraenkel condition (quoted in Guo–Sun, math/0412217).
+  - **Claimed record:** Wu & Claude Fable 5.1, GitHub rw762-sketch/Open-Math-problem (Nov 2026),
+    lcm ≥ 1,527,701,175, Lean, kernel only, via a "distorted tower". Not rebuilt by us.
+  - Schroeder, Zenodo 10.5281/zenodo.22759614 (Sep 2026), claims lcm ≥ 9,704,539,845 and
+    ω ≥ 9. Unchecked.
+  - McNew–Setty, Table 2: every primitive covering number < 10⁶ is even, which implicitly
+    gives odd lcm ≥ 10⁶ (uncertified).
+  - The problem is still open.
+
+- [preprint: Mian–Siddique, arXiv:2607.25628, abstract and §1] Lean 4 kernel-checked: "any
+  covering of ℤ by finitely many congruence classes with distinct odd moduli > 1 has lcm of the
+  moduli exceeding 10000". Their "capacity certificates" are Thm 4.4: for a pairwise-coprime
+  family T of divisors > 1 of N, Σ_{d∉T} 1/d < ∏_{d∈T}(1 − 1/d) excludes N. §7: "stalls at the
+  four-prime-factor stragglers 10395, 12285, 17325". (Quotes by a fetch subagent.)
+- [preprint: Dai–Li–Li–Yi, arXiv:2611.15110, Thm 1.1] odd ⇒ 45 | Q; Thm 1.2: some modulus ≤ 9.
+  No numerical lcm bound in the parts read verbatim (§1–§2.2, appendix).
+- Mian–Siddique §1 cites McNew–Setty, arXiv:2507.23041, as classifying covering numbers up to
+  10⁶ with a solver pipeline. Read in pass 2 (Table 2 cited in the pass-2 update above).
+- Openness: web search 2026-11-30 ("odd covering system distinct moduli … 2026") found nothing
+  beyond the two preprints above.
+
+## Exploration journal
+
+### 2026-11-30: pass 1 (claim, literature, three strategies)
+
+**Imagined angles** (subagent; the ones not taken are listed below). Taken:
+
+1. **Fiber / coprime-split capacity (conventional + computational).** Split L = A·N with gcd = 1.
+   Classes with modulus dividing A leave ≥ u(A) points of ℤ/A, those dividing N leave ≥ u(N),
+   and the product of the two uncovered sets must be covered by mixed classes. Lemma P
+   (`search/odd-covering/fiber/ARGUMENT.md`) [own argument, unreviewed] is applied recursively.
+   - It excludes all 210 abundant odd L ≤ 10⁵ and all odd L ≤ 10⁶ except 675675 = 3³·5²·7·11·13
+     [numerical: certificate checked by an independent script].
+   - 32 survivors ≤ 10⁷ (not checked), all with 45 | L, which agrees with DLLY.
+2. **LP dual measures → product measure (lateral: LP duality).** The LP for L = 945 is already
+   infeasible after fixing a₃ = 0 (value 0.862). Generalising the optimal dual measure gives
+   **Lemma A** (`search/odd-covering/lp/SUMMARY.md`, full proof there) [own argument, unreviewed;
+   checked by hand by the explorer on 2026-11-30, and by brute force on six L]. Lemma A builds a
+   measure on each ℤ/q^e that zeroes the chosen classes of q, …, q^k and splits uniformly
+   otherwise, then takes the CRT product. The criterion is V = ∏T_q − 1 − ΣF_q < 1.
+   - **OC2: no odd distinct covering has lcm ≤ 11,486,474** [numerical: certificate checked by an
+     independent script, conditional on Lemma A]. The verifier was rerun by the explorer: 23,758
+     L, 0 missing, 0 failures, max V = 720707/737280.
+   - First failure: 11,486,475 = 3³·5²·7·11·13·17 (V = 1.035). 33 failures ≤ 10⁸.
+   - This is 1100× Mian–Siddique's certified 10⁴, and the per-L certificate is a few integers.
+     Lemma A is stronger than their Thm 4.4 (it handles prime powers adaptively).
+3. **Distortion method as rational certificates (radical).** This reimplements DLLY §2
+   (`search/odd-covering/distortion/`) with an independent exact verifier.
+   - Reproduces DLLY's 5 | Q certificate (finite part agrees to 8 digits).
+   - New: odd ⇒ 7 | Q or 3³·5²·11·13 | Q. The four families are each excluded with a verified
+     bound < 1, using four adaptations [own argument, unreviewed].
+   - "7 ∤ Q" alone fails (≈ 1.28): the p = 5 stage costs 0.25–0.31.
+
+**Imagined angles not taken:**
+- LRAT-to-Lean SAT pipeline with affine symmetry breaking.
+- Simulated annealing for near-covers at huge L, to see what a counterexample would look like.
+- A counting lemma: at least p − 1 classes have a modulus divisible by p (verify the statement).
+- A Fourier obstruction at the top prime power.
+- The F_q[t] analogue.
+- The multiplicity-2 relaxation.
+
+**Dead ends:**
+- The plain LP is useless by symmetry: with nothing fixed, the uniform measure gives 1.03 for 945.
+- Lemma A cannot settle the problem: T_3 → 2 and ∏(q−1)/(q−2) diverges.
+- Lemma P with exact small u values does not kill 675675.
+
+**Next ideas, ranked:**
+1. Read McNew–Setty (arXiv:2507.23041) and search for "product measure" lcm bounds, to settle
+   novelty. Then `/review` Lemma A and open a finding PR (OC1 + OC2). The Lean plan: one theorem
+   (Lemma A on ZMod L) plus a decidable per-L check. The hard part is a proved enumeration of
+   abundant odd L, which might instead be done by a structured argument: V < 1 holds for all L
+   with few prime factors.
+2. Combine Lemma A with the distortion conditions (7 | Q, 45 | Q) and a non-product joint
+   measure on the 3^a·5^b block to push past 1.15·10⁷. Also try LP branching on the 33
+   survivors ≤ 10⁸.
+3. Strengthen OC4 to 7 | Q via DLLY's §3 joint comparison, or an LP-optimised starting measure
+   on the 3- and 5-coordinates.
+
+Yield: yes
+
+### 2026-11-30: pass 2 (novelty, review, block independence, adaptive measure)
+
+**Strategies:**
+
+1. **Literature (retrospective).** *Lemma A is not new, and the record has moved far past us*
+   (see Literature, update). OC2 (lcm > 11,486,474) is an independent re-derivation of Öztürk's
+   bound, not a finding, so no finding PR for it.
+2. **Adversarial review of Lemma A (conventional).** No error found. The reviewer's fresh brute
+   force is `search/odd-covering/review/bf.py`. Lemma A holds, and the 11,486,474 certificate
+   reverifies (sha256 matches).
+3. **Block independence + measure-valued Lemma P (lateral: probability).** This is
+   `search/odd-covering/block/`.
+   - Lemma PM: μ(U_{A⊔N}) ≥ ν_Aν_N − G_A(ν_A)G_N(ν_N), with caps min(t, m(d)), applied along a
+     binary split tree [own argument, unreviewed].
+   - Result: no odd covering with lcm ≤ 34,459,424 [numerical: certificate checked by an
+     independent script, conditional on PM]. First survivor: 3⁴·5²·7·11·13·17.
+   - Survivors: 4 ≤ 10⁸, 65 ≤ 10⁹.
+   - Below the claimed record (1.5·10⁹), so not a finding. The flat block-independence lemma alone
+     is weak (10 of 33).
+4. **Fiberwise adaptive measure (radical).** This is `search/odd-covering/adaptive/`.
+   - It is DLLY distortion in another shape: a per-level cap tree instead of a single threshold.
+   - It certifies 11,486,475 (V = 0.56) and all 33 Lemma-A failures ≤ 10⁸ (≤ 0.66; no
+     independent verifier yet).
+   - V_adapt > 1 by L ≈ 10¹⁵–10²⁸, so it has no asymptotic gain.
+
+**Imagined angles not taken** (pass-2 list):
+- optimal joint block profiles for 3³·5² by a game LP;
+- Sherali–Adams level 2 with affine symmetry;
+- a divisor-closed antichain of certificates, which would compress the Lean enumeration;
+- near-cover anatomy by annealing at 675675;
+- Fourier balancing |f̂(ξ)| ≤ δ;
+- a Shearer local lemma on the prime-support graph.
+
+**Dead ends:**
+- Finite lcm bounds by first-order measures. The record (1.5·10⁹ in Lean, 9.7·10⁹ claimed) is
+  2–3 orders above what our methods reach this pass, and every method here hits V > 1 by
+  10¹⁵–10²⁸.
+- The flat block lemma: its independence gain is about s_1·s_2 but is eaten by the cross terms.
+
+**Next ideas, ranked:**
+1. **Re-aim the partial wins.** Records to beat: lcm 1.53·10⁹ (Lean), and 9.7·10⁹ / ω ≥ 9
+   (Schroeder, unchecked). Check Schroeder's claim independently: a refutation or confirmation
+   of a published Lean claim is itself useful.
+2. Combine PM with the hybrid DLLY+tree stage measure (PM's caps on top of adaptive leaves).
+   Sweep the 65 survivors ≤ 10⁹ and then push to 10¹⁰ with an independent verifier. Only worth it
+   if it plausibly passes 9.7·10⁹.
+3. Structural rather than finite: a new divisibility condition beyond 45 | Q (e.g. 7 | Q or
+   27 | Q) using the hybrid stage measure. `distortion/` already has 7 | Q or 3³5²11·13 | Q.
+4. If neither moves within a pass, park: the bound race is crowded and moving fast.
+
+Yield: no
+
+
+### 2026-11-30: pass 3 (ω bound, exact core for 7 | Q, minimum modulus ≤ 7)
+
+**Imagined angles** (subagent, ten; three taken). Taken:
+
+1. **ω bound via distortion with arbitrary exponents (lateral, new).** `search/odd-covering/omega/`.
+   Restrict the DLLY distortion certificate to a finite prime support S with all exponents free.
+   - **Every odd distinct covering has ω(Q) ≥ 7**, and ω(Q) = 7 forces supp(Q) = {3,…,19}; ω = 8
+     forces supp ⊇ {3..19} or two exceptional sets [numerical: certificate checked by an
+     independent script; rests on a finite-support remark and a dominance lemma, both
+     own argument, unreviewed]. Exact bounds: B({3..17}) ≈ 0.8947, B({3..17,23}) ≈ 0.9639.
+     Both checkers rerun by the explorer: all VERIFIED.
+   - Beats BFF / Wu's ω ≥ 5; below Schroeder's claimed ω ≥ 9 (unchecked).
+   - **Obstruction: {3..19} sits at 1.0026**, robust to δ up to 1−1/p, Lemma 2.4 pure-power
+     removal and all 720 orders. Only 0.26% over 1.
+2. **Reversed order + exact 3·5 core, aimed at 7 | Q (radical, new).** `search/odd-covering/core/`.
+   Negative. Reversed order costs ~log P (unbounded). Exact core first gives ≥ 1.17 in the 7 ∤ Q
+   family (current 1.276): the core is already near-optimal; the bottleneck is the p ≥ 11 stages
+   (F ≈ 0.435 even with 3, 5 uniform). Closed form for the core game [own argument, unreviewed].
+3. **Minimum modulus ≤ 7 (conventional, new).** `search/odd-covering/minmod/`. Negative. With
+   DLLY's scalar method, H7 (no modulus 3, 5, 7) gives ≈ 1.14; H5 1.26; H3 1.40 [float]. The
+   modulus-9 class alone costs ≈ 0.118. No source found that states least modulus ≤ 7.
+
+**Imagined angles not taken:**
+- second-moment (pairwise) staging at p = 5 for 7 | Q;
+- 27 | Q / 25 | Q by enumerating 3-adic configurations with per-pattern LP first-stage measures;
+- averaging over 3- and 5-adic fibres to get a low-multiplicity covering by moduli coprime to 30;
+- F₂[t] analogue with Alon–Füredi / Jamison bounds;
+- rank-of-moduli via cluster-expansion / partial-resampling LLL ("some modulus has ω(d) ≥ 4");
+- column generation for non-product optimal measures (675675; 3⁴·5²·7·11·13 fibre);
+- record sweep pruned by 45 | Q and OC4, with PM on adaptive leaves.
+
+**Dead ends:**
+- Reversed stage order (cost grows like log P).
+- Exact 3·5 core as the lever for 7 | Q: it gains ≤ 0.1, the gap is ≥ 0.17.
+- Scalar distortion for least modulus ≤ 7: 1.14, and DLLY's own q = 11 case has 0.6% slack.
+
+**Next ideas, ranked:**
+1. **Break {3..19} (1.0026 → < 1) to get ω ≥ 8.** Only 0.26% to find. Levers: a joint
+   (non-product) initial measure on the 3- and 5-coordinates (column generation, angle above);
+   DLLY §3 joint comparison on fibres with α < δ; second-moment at p = 5. Then the k = 8 frontier
+   (two exceptional sets) and k = 9.
+2. **Check Schroeder's ω ≥ 9 claim** (Zenodo 10.5281/zenodo.22759614). If it fails or is not
+   rigorous, ω ≥ 7 (or 8) is the best checked bound and becomes a finding PR after `/review` of
+   A3/A4, with a Lean target: the exact rationals are small enough for `norm_num`/`decide`.
+3. DLLY §3 joint comparison for both the H7 minimum-modulus case (1.14) and 7 ∤ Q (1.276).
+
+Yield: yes
+
+### 2026-11-30: pass 4 (density-dependent distortion; literature pass 4)
+
+Recorded retrospectively at the start of pass 5: the pass-4 session ended before writing its
+journal entry. Its files were left uncommitted and are committed with this entry. Which angles
+the pass-4 imagine step proposed is not known.
+
+1. **Literature pass 4 (retrospective).** `search/odd-covering/LITERATURE-pass4.md`.
+   - **ω(Q) ≥ 7 and ≥ 8 are not new.** Schroeder (Zenodo, Sep 2026) claims ω ≥ 7, 8 and 9 with Lean.
+     The ω ≥ 9 top-level Lean statement is faithful and has no sorry, axiom or native_decide in a
+     source scan. It has not been rebuilt by us or by anyone we found. Rating: probably correct,
+     unverified by us.
+   - New source: Gokalp (Zenodo 24587641, 27 Nov 2026) proves "315 | Q or 2025 | Q or 3375 | Q".
+     It is computer-assisted and conditional on DLLY lemmas. It also lists the 11 possible Q < 10⁸.
+   - Shimada (Zenodo, 30 Nov 2026): the largest modulus is ≥ 167.
+   - **27 | Q, 25 | Q or 7 | Q, each on its own, would be new.** These are now the live partial
+     wins, together with the lcm records in the table there.
+2. **Density-dependent distortion (lateral).** `search/odd-covering/omega/DENSITY.md`.
+   - For a fixed fibre cap, the DLLY hinge is pointwise optimal, so no multi-threshold stage map
+     helps [own argument, unreviewed].
+   - DLLY Lemma 3.2 (small-fibre multiplier κ(a) passed to the next stage) collapses, on a finite
+     support, to a DP over x = τ(R_<p) [own argument, unreviewed].
+   - U({3..19}) = 0.998418661… < 1 (plain: 1.0026) [numerical: exact rationals, two programs
+     sharing no code]. Conditionally, this gives ω ≥ 8. **Superseded by Schroeder**, but the DP is
+     a reusable tool: it is a strict improvement over the scalar method.
+   - The exceptional 8-sets still fail: 1.0124 and 1.0047.
+3. **DLLY-Table-2-shaped δ families (computational).** `distortion/pass4_make.py`, `pass4_tab.py`.
+   Generators only; no result was recorded.
+
+**Dead ends:** multi-threshold or concave stage maps under a fixed cap (pointwise optimality).
+
+**Next ideas, ranked:**
+1. Aim the density DP (and a joint 3·5 or 3·7 start) at **7 ∤ Q** (scalar 1.276, core ≥ 1.17),
+   27 ∤ Q, or 25 ∤ Q.
+2. Lean-check the {3..19} DP rationals as a warm-up for a formal pipeline.
+
+Yield: yes
+
+### 2026-11-30: pass 5 (aimed at "27 | Q or 25 | Q"; three negatives)
+
+**Target.** The family F1 = {v3(Q) ≤ 2, v5(Q) ≤ 1, 7 allowed}. Excluding it, together with the
+pass-1 exclusion (7∤Q ∧ v3 ≤ 2), gives "27 | Q or 25 | Q". This is new: Gokalp's
+315 | Q ∨ 2025 | Q ∨ 3375 | Q does not imply it. With Schroeder's ω ≥ 9 it would give
+Q ≥ 9P ≈ 2.9·10¹⁰.
+
+**Strategies:**
+
+1. **Scalar distortion with caps (conventional/computational).** `search/odd-covering/caps/`.
+   - F1 verified bound 1.4215: NOT excluded.
+   - Lemma C1, the optimal ℤ/9 start under v3 ≤ 2 [own argument, unreviewed], brings it to 1.391.
+   - F2 (v3 ≤ 2) is 1.72; F3 (v5 ≤ 1) is 1.87.
+   - Cost: stage 5 is 0.198, stage 7 is 0.246; all p ≤ 50 together ≈ 0.99.
+   - Allowing 7 costs about 0.49 relative to the 7∤Q family (0.936).
+2. **Exact joint core on ℤ/9 × ℤ/5 × ℤ/7 (radical; revisits the pass-3 core with v3 and v5
+   capped and 7 absorbed).** `search/odd-covering/joint/`.
+   - One adversary configuration (241/315 cells covered) forces ≥ 1.204 for the best μ [float LP
+     lower bound]. The method's gain over scalar is at most about 0.22.
+   - The p ≥ 11 tail alone costs 0.50, even with a free core.
+3. **Phase-free Fourier / Delsarte / moment LP (radical, from coding theory).**
+   `search/odd-covering/fourier/`. Dead.
+   - A fixed test function reduces to Σ1/d (convexity + translation averaging).
+   - The moment LP excludes only B₁ ≲ 1.04 (first failure 1575), with exact two-point witnesses
+     at every degree.
+   - It cannot see the per-prime residue tree, so it can give no divisibility results.
+
+**Imagined angles not taken** (pass-5 list):
+- read Gokalp's extra lemmas for the (7∤Q ∧ 25∤Q) case;
+- orbit-split certificates over 3-adic configurations (Schroeder's 28 rooted-tree orbits);
+- anneal real adversaries to find which DLLY inequality loses most (true sums ≈ 0.15 vs bound 0.68);
+- Shearer/lopsided LLL on the moduli graph;
+- Sherali–Adams level 2 on the ℤ/315 core.
+
+**Dead ends:**
+- "27 | Q or 25 | Q" by any first-order stage method. The p = 7 and p ≥ 11 stages already exceed
+  the budget once 7 is allowed.
+- Phase-free bounds of any degree.
+
+**Stocktake, and why this is near parking.**
+- Everything finite we reach is known: Lemma A = Öztürk; ω ≥ 7, 8 = Schroeder.
+- The records are 1–3 orders past our methods.
+- Every structural target with 7 allowed sits ≥ 0.2–0.4 above 1 under all the stage measures tried.
+- What remains needs a genuinely stronger comparison than DLLY Thm 2.6: one that keeps the
+  correlation of overlaps across primes (the tail-convexity loss in `joint/`), or the slack
+  measured by angle "anneal real adversaries".
+
+**Next ideas, ranked:**
+1. Anneal real adversaries on 9·5·7·11·13 to locate the lost slack (true sum ≈ 0.15 vs 0.68).
+2. Read Gokalp's method for any lemma beyond DLLY §2.
+3. Otherwise park and take the next moonshot.
+
+Yield: no
+
+### 2026-12-01: pass 6 (profile floor sweep: lcm ≥ 1.2·10¹⁴ conditional on Lemma B′ (own argument); F1 ⇒ ω ≥ 31; slack ledger)
+
+**Imagined angles** (subagent, ten). Its key observation: Schroeder's 9,704,539,845 is exactly
+3·(3·5·…·29), i.e. ω ≥ 9 times 9 | Q, and fixed L with small exponents is where our fixed-L
+measures are strong. Taken: 1 (floor sweep), 2 (F1 on finite support), 3 (slack ledger).
+
+1. **Profile floor sweep (computational, new).** `search/odd-covering/floor/`.
+   - **Lemma B′** is the tree/cond form of `adaptive/` Lemma B without DLLY-δ stages. The measure
+     zeroes c_{p,l} children per residue-tree node, so every class mod p^l has mass ≤ M_p(l). The
+     bound is V = Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+, via the comonotone (increasing) convex-order
+     bound.
+   - **Profile reduction:** V is monotone in each M_q, and M_q decreases in q. So it suffices to
+     certify each exponent profile on the slot primes 3, 5, 7, … with N_e ≤ X and σ(N_e) ≥ 2N_e.
+   - **Result: no odd distinct covering has lcm ≤ 121,750,145,141,624.** That is 27,887 profiles,
+     with max V = 66019241791/66284064000 ≈ 0.996. [numerical: certificate checked by an
+     independent script, conditional on Lemma B′ and the profile reduction.]
+   - B′ and the reduction are an own argument; [own argument, unreviewed]: one adversarial subagent
+     check gave PASS with three presentation gaps, now fixed; the full `/review` has not run (reviewed later the same day by two independent reviewers, see pass 7 below). The reviewer's exact falsification tests, in `review6/`, found 0
+     violations, and V ≥ 1 on every genuine even covering.
+   - Uses neither DLLY 45 | Q nor Schroeder ω ≥ 9. It would beat Wu's 1.53·10⁹ (Lean) and
+     Schroeder's claimed 9.7·10⁹ by about 10⁴. A web search on 2026-12-01 found no larger bound.
+   - First failure: 3⁵·5³·7³·11²·13·17·19·23, V ≈ 1.0043. The optimiser is only coordinate
+     descent.
+2. **F1 on finite prime supports (conventional, new).** `search/odd-covering/f1support/`.
+   - **R6: odd ⇒ 27 | Q or 25 | Q or ω(Q) ≥ 31** [numerical: exact certificates, independent
+     checker; conditional on DLLY Lemma 3.2 / Thm 2.6 and on own unreviewed A3-DP and A4-DP. A4-DP
+     is load-bearing and only float-tested].
+   - K = 31 sits at 1.0043. This does *not* give "27 | Q or 25 | Q" even with ω ≥ 9: a finite
+     support only raises ω.
+3. **Slack ledger on annealed real near-covers (lateral, new).** `search/odd-covering/ledger/`.
+   - The DLLY Thm 2.6 nesting step at the 3-coordinate is 62–69% of the bound-vs-truth gap on the
+     best covers of 45045 and 675675.
+   - But it is not loose: a legal nested configuration attains 92% of the bound. A sharper
+     inequality must use that the classes cover.
+   - The fibre lemma at core {3} recovers about 58% of the possible gain on fixed L. Extrapolated,
+     it gives 7∤Q ≈ 1.11 and F1 ≈ 1.31: neither excluded.
+
+**Imagined angles not taken:**
+- logic-based Benders / CP-SAT with LRAT on fixed L;
+- a joint two-stage adversary over stages 11 and 13;
+- the F₂[t] analogue as a diagnostic;
+- the Shearer bound inside distorted fibres;
+- a top-prime multiplicity cut;
+- an orbit split with finite support;
+- exact max-coverage as ground truth (partly done: SA optima).
+
+**Dead ends:**
+- Sharpening DLLY's chain of inequalities in isolation (the nesting step is nearly attained).
+- A core {3, 5} fibre lemma for families (the multiplicity blows up the tail).
+
+**Next ideas, ranked:**
+1. **Finish the floor finding.** Get the full `/review` and a Lean plan: one theorem (Lemma B′ on
+   ZMod L) plus per-profile `norm_num` checks. The proved enumeration of profiles is the hard
+   part.
+2. Push the floor with a better optimiser for the caps (the first failure is at 1.0043). Add
+   DLLY-δ stages to B′ once their weighted comparison is re-proved.
+3. Bring the 7∤Q family down with a fibre-lemma LP at the 3-coordinate combined with the density
+   DP (about 1.0–1.1 estimated).
+
+Yield: yes
+
+### 2026-12-01: pass 7 (review of Lemma B′; finite supports; optimiser limit)
+
+**Housekeeping.** Addressed the reviewer-loop findings on PR #256 (conditional labels, credit for
+OC1/OC2 to Öztürk 2026 and Hackmon 2026, `mkdir bulk`, stale McNew–Setty bullet).
+
+**Imagined angles** (subagent, ten; ranked): (1) global cap optimisation; (2) fractional,
+randomised caps; (3) stage order permuted by slot; (4) a hybrid stage with cond for pure classes
+and caps for mixed ones; (5) cond on a whole 3^a·5^b block; (6) B′ with unbounded exponents on a
+finite support; (7) literature filters (Schroeder ω ≥ 9, DLLY 45 | Q) on the profile sweep;
+(8) exact LP worst case on a small core, comonotone bound only on the tail; (9) exhaustive
+falsification of B′ on small L; (10) a death-point diagnostic for B′. Taken: 1+3, 6, and a full
+review (with 9 folded in).
+
+1. **Two-reviewer `/review` of Lemma B′ and the profile reduction (retrospective, new).** Two
+   fresh subagents saw only `floor/SUMMARY.md` and the code. Reviewer B rebuilt the proof from
+   the statement before reading it. **Both: PASS with gaps, only MINOR findings**, all fixed in
+   `floor/SUMMARY.md`. 0 violations of covered ≤ V on ~150 + many hill-climbed schemes over 20+
+   odd L ≤ 4725 (equality is attained, so the bound is sharp). Reviewer B re-ran `check.py` on
+   the floor certificate: OK, hashes match. OC5 is now [own argument, reviewed 2026-12-01], and
+   OC6 (lcm ≥ 1.2·10¹⁴) is conditional only on a reviewed argument. Not Lean.
+2. **Better cap optimisers (computational).** `caps2/`. Annealing with restarts, near-exhaustive
+   search over the caps of 5 and 7, and permuted stage orders on all 33 failures up to 10¹⁵:
+   **0 of 33 clear**; 31 equal coordinate descent to 6 decimals, 2 improve by ≤ 0.003 under
+   order 5, 3, 7, … (still > 1). Dead end: the floor at 1.2·10¹⁴ is a limit of B′ itself.
+   Permuted orders look sound [own argument, unreviewed], but `check.py` handles only
+   increasing order.
+3. **B′ on finite supports with unbounded exponents (radical, new).** `support/`. Exact rational
+   V_∞ (closed-form tails). [numerical: checked by an independent script; conditional on B′ and
+   an unreviewed domination step]:
+   - ω(Q) ≥ 7 (0.915); {3..19} fails at 1.028. A dead end as a general ω bound (Schroeder
+     claims 9), but it is now free of DLLY.
+   - **27 ∤ Q ⇒ ω ≥ 12** (0.975) and **25 ∤ Q ⇒ ω ≥ 11** (0.961): new conditional structure from
+     B′ alone.
+   - F1 ⇒ ω ≥ 27 (0.994): weaker than R6's 31, but needs only B′.
+
+**Dead ends:** better optimisers for B′ caps (the bound, not the search, is the limit); B′ for a
+general ω ≥ 8 (1.028 at {3..19}, robust to restarts and orders).
+
+**Imagined angles not taken:** 2 (fractional caps: a convex relaxation, but integer caps are
+already locally optimal), 4 (hybrid cond/cap stage), 5 (cond on a 3^a·5^b block), 7 (literature
+filters, labelled conditional: with Schroeder's ω ≥ 9 the first failure moves to 1.37·10¹⁴ at
+V = 1.0005), 8 (exact LP on the core), 10 (death point).
+
+**Next ideas, ranked:**
+1. **Sharpen B′ itself.** Angles 5 and 8: replace the comonotone bound on the 3^a·5^b core by
+   an exact block measure or LP worst case. The 33 failures sit at 1.0005–1.036, so even a 4%
+   gain would push the floor towards 10¹⁵ and beyond, and might give ω ≥ 8 on supports.
+2. Review the support/domination step (step 3 of `support/SUMMARY.md`), then run a literature
+   check on "27 ∤ Q ⇒ ω ≥ 12"; if new, it is a second finding.
+3. Lean plan for B′ on `ZMod L` (the finishing unit after #256 merges).
+
+Yield: yes
+
+### 2026-12-01: stocktake (parked; tools/boredom.py reports BORED at 3.15 after 7 passes)
+
+**Learned.**
+- Product and adaptive measures exclude small lcm. Lemma A, rederived here and already known
+  (Öztürk; Hackmon), walls at 1.15·10⁷.
+- **Lemma B′**, the tree/cond adaptive measure with the comonotone bound, was reviewed by two
+  independent reviewers [own argument, reviewed 2026-12-01; not Lean]. Conditionally on B′ it
+  gives [numerical: certificate checked by an independent script] **lcm > 121,750,145,141,624**
+  (≈ 1.2·10¹⁴) with no literature inputs. That is about 10⁴
+  beyond the records (Wu, Lean, 1.53·10⁹; Schroeder, claimed, 9.7·10⁹). It is PR #256.
+- B′ on finite supports gives conditional structure (27 ∤ Q ⇒ ω ≥ 12) but no general ω ≥ 8.
+- B′'s floor is a limit of the bound, not of the optimiser.
+
+**What remains.**
+- Merge #256 (conditionally on B′, [numerical: certificate checked by an independent script] lcm > 121,750,145,141,624), then its finishing units: citations, Lean for B′ on `ZMod L`, and a page.
+- Sharpen B′ on the 3^a·5^b core (exact block measure or LP); the failures are within 0.05–4%.
+- Review the support domination step.
+- "27 | Q or 25 | Q" is still open.

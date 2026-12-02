@@ -8,7 +8,7 @@ kind: bridge
 drawn_at: 2026-12-02T07:24
 seed: 21e5b649d4ac3148
 verdict: promising
-question: For iid Gaussian X_1..X_n in su(3), is E|M_T|^6 of the nested commutator M_T maximised over bracketings T exactly by brackets of two left-normed monomials?
+question: For n iid Gaussian elements of su(3), is the sixth moment of the norm of their nested commutator maximised over bracketings exactly by brackets of two left-normed monomials?
 inspired_by: none
 led_to: none
 ---

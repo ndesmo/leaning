@@ -425,3 +425,4 @@ Yield: yes
 
 **Log.**
 - 2026-12-02 (formalizer, #264): the one-step comparison of Lemma B′ (conditional on the prefix, stop-loss `f(z) = (z − c)_+`, the only `f` the conclusion uses) is [Lean] as `OddCoveringComparison.one_step` in `halfline_lt/Proofs/OddCoveringComparison.lean`, proved directly without the convex-order theorem. The multi-stage induction, the measure, the stage bound, the conclusion and the profile reduction are not Lean yet (progress note in that file).
+- 2026-12-02 (formalizer, #264): the arithmetic half of the profile reduction is [Lean] in `halfline_lt/Proofs/OddCoveringProfile.lean`: for odd primes q_0 < … < q_{k−1}, `oddPrime_le` (q_i ≥ p_i, the i-th odd prime), `profileN_le` (N_e ≤ Q), `sigma_ratio_le` (σ(Q)·N_e ≤ σ(N_e)·Q) and `profile_reduction` (Q ≤ X and σ(Q) ≥ 2Q ⇒ N_e ≤ X and σ(N_e) ≥ 2N_e). The monotonicity half (V(Q) ≤ V_formal(e)) needs V and waits for the Conclusion.

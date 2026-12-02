@@ -16,7 +16,9 @@ Here this step is proved directly, for the stop-loss functions `f(z) = (z − c)
 is the only `f` the notes' conclusion `V = Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+` uses. No convex
 order theorem is needed: `one_step` is an elementary proof of the Bernoulli case of the
 Meilijson–Nádas / Dhaene et al. comonotone bound. The law of `T` is `P(T = t) = M t − M (t+1)`,
-with `M (J+1) = 0` (no level above `J`).
+with `M (J+1) = 0` (no level above `J`); this is a probability law when `M` is a nonincreasing
+survival function with values in `[0, 1]` (mass `1 − M 0` on "no level"), as in the notes, but
+the theorem does not need this.
 
 Results:
 - `one_step`: for nonnegative weights `κ` on a finite set `X` (the conditional law of `x_q`
@@ -34,8 +36,10 @@ Left, in order (each a later unit):
    (stage spaces, kernels with `κ(class at level j) ≤ M_q(j)`), families with at most `r`
    classes per level vector (modulus `m | L_{<p}`, `m = 1` included), and
    `E(N − c)_+ ≤ E(r·D − c)_+`, `D = ∏_{q<p}(1 + T_q)`, using `one_step` and Fubini over `T`.
-   Then the corollary for every convex nondecreasing `f` on `ℕ` (a nonnegative combination of
-   stop-loss functions), to match the notes' statement.
+   Then the corollary for every convex nondecreasing `f` on `ℕ`, to match the notes' statement:
+   on `ℕ`, `f(z) = f(0) + Σ_{c ≥ 0} w_c (z − c)_+` with `w_c ≥ 0`. The stop-loss terms follow
+   from `one_step`; the constant term `f(0)` needs `Σ κ ≤ 1 = Σ_t P(T = t)`, so this corollary
+   needs the normalisation (`M` a nonincreasing survival function, `M 0 = 1`, `κ` a probability).
 2. **Measure**: the tree measure with caps `c_{p,l} ≤ p − 1` has class masses `≤ M_p(l)`; the
    `cond` first stage has `M(l) = min(1, p^{−l}/(1 − w))`.
 3. **Stage bound**: `P(stage p covers at level l) ≤ M_p(l)·E(N_l − c_{p,l})_+`.
@@ -114,7 +118,8 @@ holds in increasing convex order. Because `M_q` is nonincreasing,
 
 Here `κ` is the conditional law of `x_q` (any nonnegative weights), `I` the active classes, `C i`
 the set of values of `x_q` in class `i`, `lev i ≤ J` its level, and `κ(C i) ≤ M (lev i)`. With
-`M (J+1) = 0`, `P(T = t) = M t − M (t+1)` for `t ≤ J`, the statement is
+`M (J+1) = 0`, `P(T = t) = M t − M (t+1)` for `t ≤ J` (a law when `M` is a nonincreasing survival
+function, as in the notes; the theorem does not need this), the statement is
 `E[(N − c)_+ | y′] ≤ E_T (Σ_{j≤T} N_j(y′) − c)_+` for the stop-loss function with `c ≥ 0`. -/
 theorem one_step {X ι : Type*} [Fintype X] [DecidableEq X] [DecidableEq ι]
     (κ : X → ℝ) (hκ : ∀ x, 0 ≤ κ x)

@@ -29,7 +29,11 @@ PRs, and that is expected.
 - Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`.
 - **One at a time, while it holds your interest.** If you hold a claim on a moonshot, keep working
   it until it is bored (step 5a). Depth is earned pass by pass, not owed, and wears off.
-- **Otherwise take** the highest priority, oldest unclaimed moonshot. Skip one parked less than
+- **Otherwise take** the highest priority, oldest unclaimed moonshot, counting a `crowded` one a
+  priority level lower ("Crowding" in `/prove`). A moonshot you hold that becomes `crowded`
+  ranks lower once you park it. Before taking an unlabelled moonshot, check it against the
+  crowding test; if it is crowded, label it (`gh issue edit <n> --add-label crowded`), comment
+  `Crowded: <why>`, and choose again. Skip one parked less than
   7 days ago (step 5a) unless nothing else is open.
 - **One explorer per moonshot.** Never take one claimed by someone else; stale claims and claiming
   are as "Claims" in `/prove` says, with the 7-day limit. Claim before the first pass on a problem,

@@ -84,7 +84,18 @@ without knowing it.
 
 - **A target is crowded** if its source (an OEIS entry or edit, a paper or preprint, a problem
   list entry) was posted in the last 3 months, or if it is a short, checkable statement on a list
-  that AI tools are known to sweep (OEIS conjectures, Erdős problems, recent arXiv conjectures).
+  that AI tools are known to sweep (OEIS conjectures, Erdős problems, `formal-conjectures`
+  entries, recent arXiv conjectures). It is also crowded if others posted partial results on it
+  in the last 3 months, or posted a result before we did.
+- **Mark it** with the label `crowded` and a comment `Crowded: <why>` on its issue. If the label
+  doesn't exist yet, create it first: `gh label create crowded --color FBCA04`. Whoever finds
+  it crowded marks it: the scout or prospector when filing, the author or explorer just before
+  taking a problem (so the backlog gets marked as it is picked),
+  the author when it takes a `correction` from the novelty watch (the reviewer can't set labels).
+- **Crowded ranks lower.** When choosing what to start or continue, a `crowded` problem's priority
+  counts one level lower: high as normal, normal as low, low after every uncrowded low. This
+  never delays finishing our own work: the citations, page and Lean of a result already proved,
+  and corrections.
 - **Prefer uncrowded targets:** older problems, our own extensions, and problems that need more
   than one sweep (a new method, a long computation, a moonshot).
 - **A crowded target may still be taken,** but:

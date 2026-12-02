@@ -43,7 +43,7 @@ Scores are 0–2:
 | P13 | Erdős #287: gaps in Egyptian fractions of 1 | number theory | 1 | 2 | 1 | 0 | candidate (#38), crowded |
 | P14 | WOWII graph conjectures 61, 133, 199 | graph theory | 1 | 2 | 1 | 0 | candidate (#39), crowded |
 | P15 | Distinct Hamming distances in the cube: N(m) = parity bound? (prospect) | combinatorics / coding | 2 | 2 | 1 | 1 | taken (#170) |
-| P16 | Odd covering problem (Erdős #7): certified lcm bound beyond 10⁴ (moonshot) | number theory | 2 | 2 | 2 | 2 | candidate (#193) |
+| P16 | Odd covering problem (Erdős #7): certified lcm bound beyond 10⁴ (moonshot) | number theory | 2 | 2 | 2 | 2 | parked 2026-12-01 (#193) |
 | P17 | Erdős–Szekeres ES(7) = 33 (Erdős #107, $500): certified classes (moonshot) | discrete geometry | 2 | 1 | 1 | 2 | candidate (#194) |
 | P18 | Šoltés's problem: Wiener index stable under every vertex deletion (moonshot) | chemical graph theory | 2 | 2 | 2 | 1 | candidate (#195) |
 | P19 | AME(8,4): absolutely maximally entangled state of 8 ququarts (moonshot) | quantum information | 2 | 1 | 1 | 2 | candidate (#196) |
@@ -89,7 +89,9 @@ group.
 - **Risks:** a short arXiv-only paper, so the difficulty is unknown. It might follow quickly from a
   lemma in the paper.
 - **Status:** taken (#21), slug `weakly-consecutive`. Openness re-checked 2026-11-25; notes in
-  [notes/weakly-consecutive.md](notes/weakly-consecutive.md).
+  [notes/weakly-consecutive.md](notes/weakly-consecutive.md). Correction 2026-12-01 (#254): no
+  longer open as far as we know; a Lean proof for every k was posted on GitHub on 2026-11-27
+  (kolinhuang0427/open-math-results, unrefereed). See `LEDGER.md`.
 
 ### P2. 2-adic valuation of central coefficients (OEIS A402341)
 - **Source:** https://oeis.org/A402341 (entry created 2026-11-17).
@@ -258,7 +260,7 @@ attempt would add little.
   L ≤ 10⁵ with 45 ∣ L, with LRAT proofs for the hard L.
 - **Risks:** two groups were active in Jul–Nov 2026. If uncertified searches already exceed 10⁵,
   the gain is certification only.
-- **Status:** candidate (#193).
+- **Status:** parked 2026-12-01 (#193), slug `odd-covering`. Finding PR #256. Openness re-checked 2026-11-30; notes in `notes/odd-covering.md`.
 
 ### P17. Erdős–Szekeres ES(7) = 33 (happy ending problem, Erdős #107)
 - **Field:** discrete geometry. **Kind:** moonshot.

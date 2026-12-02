@@ -18,7 +18,8 @@ the large-prime completion, and the symmetry argument are in the header of `c22.
   and the colouring itself for all x <= 5000 (primes > n get random values). Shares no code with c22.rs.
 - `count_controls.sh`: runs c22 `--count` against brute_c.py. Output: `out/count_controls.out`.
 - `wit/`: witnesses. `bad_w30.txt` is a perturbed witness, which the checker must reject.
-- `out/`: logs (one `TASK id done` line per finished task).
+- `out/`: logs (one `TASK id done` line per finished task). The large logs are no longer tracked;
+  their final lines are in the `.out` files and in the kept `n195_c22_sym.log2` (see `SUMMARY.md`).
 
 ## Commands (from this directory; at most 3 threads were used)
 

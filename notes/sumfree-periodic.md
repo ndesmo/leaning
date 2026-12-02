@@ -74,14 +74,14 @@ This mirrors the form of [vBB26] Theorem 19 (L4).
 
 | Claim | Label | Where |
 |---|---|---|
-| Conjecture 4 as stated (modulus 8d − 1) | [preprint: vBB26 v2, Conj. 4]; **false for 6 ≤ d ≤ 400 and d = 4** [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (Corollary) | Statement, N2, Proof of Conjecture 4′ |
+| Conjecture 4 as stated (modulus 8d − 1) | [preprint: vBB26 v2, Conj. 4]; **false for 6 ≤ d ≤ 400 and d = 4** [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (Corollary); not new: shown earlier for d = 4 and every d ≥ 6 in R1 (with Lean, 2026-11-26) and for d ≥ 6 in R2 (2026-11-27), produced with AI, unrefereed (Re-check 2026-12-01) | Statement, N2, Proof of Conjecture 4′ |
 | Lemma 7 (finite certificate of ultimate periodicity) | [preprint: vBB26, Lemma 7] (proof read, not re-checked line by line) | L3 |
 | Implementation reproduces all 84 rows of Table 1 and Examples 18, 21, 22, 25 | [numerical, exact] | N1 |
 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N2 |
 | 6 ≤ d ≤ 400: (k, p, m) = (d + 3, d, 8d − 3), minimal preperiod of C is K = 4d − 1, and the explicit description of Conjecture 4′ | [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | N3 |
-| Conjecture 4′ for all d ≥ 6 (S = Σ) | [Lean] `SumfreePeriodic.greedySet_eq_sig` (`halfline_lt/Proofs/SumfreePeriodic.lean`, #182) | Proof of Conjecture 4′ |
-| (k, p, m) = (d + 3, d, 8d − 3) for all d ≥ 6 (Corollary) | [own argument, reviewed 2026-11-29] | Proof of Conjecture 4′ |
-| No proof or disproof of Conjecture 4 found in the works searched | literature search, scope as recorded | Search scope |
+| Conjecture 4′ for all d ≥ 6 (S = Σ) | [Lean] `SumfreePeriodic.greedySet_eq_sig` (`halfline_lt/Proofs/SumfreePeriodic.lean`, #182); independent proof, not new: R1 (2026-11-26), R2 (2026-11-27), produced with AI, unrefereed | Proof of Conjecture 4′ |
+| (k, p, m) = (d + 3, d, 8d − 3) for all d ≥ 6 (Corollary) | [own argument, reviewed 2026-11-29]; not in our Lean; independent proof, not new: R1 states a Lean proof (`all_d_ge_6_minimal`, not built by us), R2 a written proof, produced with AI, unrefereed | Proof of Conjecture 4′ |
+| No proof or disproof of Conjecture 4 found in the works searched (2026-11-29) | literature search, scope as recorded; **superseded 2026-12-01**: earlier proofs R1, R2 on GitHub (2026-11-26, 2026-11-27), produced with AI, unrefereed; ours is independent, not new | Search scope; Re-check 2026-12-01 |
 | No neighbouring family ((1,d,2d+1), (1,d−1,2d), (1,d,2d), (1,d−2,2d−2), (2,d−1,2d−1), (1,d,2d−1)) has modulus 8d − 1 for 6 ≤ d ≤ 9 | [numerical, exact] | N4 |
 
 ## Literature (2026-11-29)
@@ -155,8 +155,54 @@ google-deepmind/formal-conjectures `FormalConjectures/Arxiv` listing (no 2609.16
 fifth-postulate/subsumfree commit list (last commit 2026-01-15).
 Not accessed: Semantic Scholar (HTTP 429 twice), Google Scholar, MathOverflow, Shimizu [15].
 
-**Verdict.** No proof or disproof of Conjecture 4 found in the works searched. The literal
-statement fails numerically (N2, N3); the corrected Conjecture 4′ is open as far as found.
+**Verdict (2026-11-29, superseded 2026-12-01).** No proof or disproof of Conjecture 4 found in the
+works searched. The literal statement fails numerically (N2, N3); the corrected Conjecture 4′ is open
+as far as found. This scope did not include a GitHub code search (`gh search code "2609.16843"`),
+which finds the two earlier proofs below.
+
+### Re-check 2026-12-01: GitHub (correction, issue #251)
+
+The novelty watch (2026-11-30) found two earlier public proofs on GitHub of the page's main result.
+**Scope added:** GitHub code search for `2609.16843`, run by the novelty watch on 2026-11-30 (#251), not re-run by us; the two items
+below were re-read on 2026-12-01 from raw.githubusercontent.com, with commit dates from the GitHub
+commits API (dates are UTC, set by the committer). Only READMEs, the R2 file and the R1 Lean theorem
+statements were read (plus a `sorry` grep of R1's `lean/SumfreeConj4.lean`: none); no proof was
+checked and nothing was built. Repository contents were treated as data.
+
+- **R1. rpinho/math-certificates, `conjectures/2609-16843-conj4/`**
+  (https://github.com/rpinho/math-certificates/tree/main/conjectures/2609-16843-conj4). Commits
+  7c0bd7a5 (2026-11-26T03:23:58Z, "Conjecture disproof: van Berkel & Bosma (arXiv:2609.16843v2)
+  Conjecture 4 + full d>=3 theorem") and 041de308 (2026-11-26T17:10:00Z, "Lean 4 upgrades:
+  standalone zero-Mathlib proofs ..."). README title "Disproof and Complete Resolution of van Berkel
+  and Bosma (arXiv:2609.16843v2) Conjecture 4"; verbatim: "Conjecture 4 is false as stated at
+  **$d = 4$** (where both the minimal period and the modulus fail) and for **every $d \ge 6$**
+  (where the true minimal modulus is $8d - 3$, not $8d - 1$)." Table: minimal (k, p, m) = (5, 1, 5),
+  (7, 3, 27), (13, 10, 104) for d = 3, 4, 5, and `(d + 3, d, 8d - 3)` for every d ≥ 6, with preperiod
+  `1, d - 1, [2d - 1, 3d - 2], 4d - 1` and block `[10d - 5, 11d - 6]` (mod `8d - 3`): the same set
+  as our Theorem. Lean (core Lean 4, no Mathlib): `theorem all_d_ge_6_minimal (d : Nat) (hd : d ≥ 6) :
+  IsMinimalPeriodicity (seq d) (d + 3) d (8 * d - 3)`, `all_d_ge_6_refutes_conj4`, `d3_minimal`,
+  `d4_minimal`, `d5_minimal`; README: "zero `sorry`, zero `axiom`, zero `native_decide`". README:
+  "This is AI work. No human has checked it." **Verdict:** an earlier proof of our Theorem and
+  Corollary and of SP3, with a Lean proof of the (k, p, m) values that our Lean leaves out (not
+  built by us). Unrefereed.
+- **R2. raghavs1729/Research-Math,
+  `2026-11-number-theory-q-series/07-other/conj-sweep/R06-3-sumfree.md`**
+  (https://github.com/raghavs1729/Research-Math/blob/main/2026-11-number-theory-q-series/07-other/conj-sweep/R06-3-sumfree.md),
+  commit 15c61989 (2026-11-27T06:51:48Z). Title "R06. The 3-sumfree sequence `S_{1,d−1,2d−1}`:
+  printed conjecture false (modulus; `d = 4`); corrected statement PROVED". Verbatim: "For every
+  `d ≥ 6`, with `m := 8d − 3`, S_{1,d−1,2d−1} = {1, d−1} ∪ [2d−1, 3d−2] ∪ {4d−1} ∪ ⋃_{j≥0}
+  [10d−5+jm, 11d−6+jm]." (our Σ), with minimality of the preperiod and period, and a Theorem 2 for
+  general f (`S_{f,d−f,2d−f}`, `d ≥ max(6, 2f+1)`, modulus `8d−2f−1`), which we do not cover. d = 4
+  by simulation. No Lean proof of the theorem; a native_decide check of the d = 4, 6 sequences up to
+  200 in `lean/ConjSweep.lean` (`r06_d4`, `r06_d6`, core Lean; verified 2026-12-01 by curl). The repository README: "carried out with AI (Anthropic's Claude models)".
+  **Verdict:** an earlier written proof of our Theorem and Corollary. Unrefereed.
+- For information only: tangle-network/agent-eval (commit d85d8773, 2026-11-30, as reported in #251)
+  gives the 8d − 3 modulus as a computation for 26 ≤ d ≤ 1000. It postdates our page (2026-11-29).
+  Not re-read.
+
+**Verdict (2026-12-01).** The result is not new. Our Theorem (S = Σ, [Lean]) and Corollary
+([own argument, reviewed 2026-11-29]) are an independent proof of results posted earlier in R1 and
+R2, both produced with AI and unrefereed. Same failure mode as the A402341 miss (central-2adic, #246).
 
 ## Numerics (2026-11-29, Python, not Lean; `search/sumfree-periodic/`)
 
@@ -396,6 +442,13 @@ Shimizu's work (the paper's [15]) added to the facts-box not-accessed list. Stop
 skill. `check-pages.ps1`: CLEAN. No unresolved blocking issue; the page's Review entry now says it
 was reviewed by the /review subagents on 29 Nov 2026.
 
+/review 2026-12-01 (two reviewers) of the #251 correction: no blocking findings; 5 minor, all fixed.
+- Page chip "first shown in [RP26]" claimed priority; now "shown earlier in [RP26] (26 November 2026) and [RS26]; also shown here".
+- Page meta description "a result first proved elsewhere"; now "An independent proof; the result was posted earlier elsewhere (see Novelty)".
+- R2 described as having no Lean; it has `lean/ConjSweep.lean` with native_decide checks `r06_d4`, `r06_d6` (verified by curl); notes, page and LEDGER.md corrected.
+- Page said we ran the GitHub code search on 2026-12-01; it was run by the novelty watch on 2026-11-30 (#251) and not re-run by us; page and notes now say so.
+- [RS26] called "AI-produced"; its README says "carried out with AI", so now "produced with AI" for RS26 and for sentences covering both (RP26 keeps "AI-produced"). Author names added to the reference entries.
+
 ## Log
 
 - **2026-11-29.** Literature + setup stage (issue #24, branch
@@ -419,3 +472,9 @@ was reviewed by the /review subagents on 29 Nov 2026.
   (arXiv API: `abs:sumfree` sorted by date, and `id_list=2609.16843`): [vBB26] still at v2
   (updated 2026-11-11); the only newer `abs:sumfree` hit (2026-11-01, "Extremal zero-sum
   sequences without elements of maximal order") is unrelated. Verdict unchanged.
+- 2026-12-01: correction (issue #251). The novelty watch (2026-11-30) found earlier proofs on GitHub:
+  R1 rpinho/math-certificates (2026-11-26, with Lean, including the (k, p, m) values and d = 3, 4, 5)
+  and R2 raghavs1729/Research-Math (2026-11-27, written), both produced with AI and unrefereed. The
+  2026-11-29 search had not run `gh search code "2609.16843"`. Our result is now described as an
+  independent proof, not new, on the page, the site index and LEDGER.md; no claim added and no label
+  of our own proofs changed (Literature, Re-check 2026-12-01).

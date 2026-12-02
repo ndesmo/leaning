@@ -30,7 +30,7 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 
 | Claim | Label | Where |
 |---|---|---|
-| Conjecture 5.2: every WCS has σ(1) = 1 or σ(k) = 1 | [conjecture] | Statement |
+| Conjecture 5.2: every WCS has σ(1) = 1 or σ(k) = 1 | [conjecture] here (not proved by us); a proof for every k with Lean was posted earlier in K1 (2026-11-27), unrefereed, not built by us | Statement; Re-check 2026-12-01 |
 | Conjecture 5.1 (4 seeds, 3 rules generate every WCS) verified by computer up to k = 500 | [preprint: GSK24, §5] (authors' claim, not re-run) | Literature |
 | Conjecture 5.1 implies Conjecture 5.2 | [preprint: GSK24, §5] (stated: check on the seeds, preserved by the rules) | Literature |
 | σ is a WCS iff S_m^σ = T_m^σ for all m ∈ [k] | [preprint: GSK24, Lemma 2.2] | Literature |
@@ -50,7 +50,7 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | If Conjecture 5.2 holds for all lengths ≤ ⌊k/2⌋, then for every WCS of length k and every d ∈ [2, k], σ^{-1}(d) is the first or the last element of T_d | [preprint: GSK24, Lemma 2.4] + [own argument, unreviewed] | Attack ideas, A4 |
 | Window lemma: if m ∈ [2, k] divides σ(i) then k mod m < min(i, k + 1 − i); hence σ(1) ∣ k and σ(k) ∣ k | [Lean] `WeaklyConsecutiveEnds.window`, `first_dvd`, `last_dvd` | Attack ideas, A6.1 |
 | gcd(σ(1), σ(k)) = 1 for every WCS; so if 1 < σ^{-1}(1) < k, σ(1) and σ(k) are coprime divisors of k, both ≥ 2 | [Lean] `WeaklyConsecutiveEnds.coprime_ends`, `interior_ends` | Attack ideas, A6.2 |
-| Conjecture 5.2 holds when k is a prime power (or k = 1) | [Lean] `WeaklyConsecutiveEnds.conjecture_5_2_prime_pow` | Attack ideas, A6.3 |
+| Conjecture 5.2 holds when k is a prime power (or k = 1) | [Lean] `WeaklyConsecutiveEnds.conjecture_5_2_prime_pow`; independent proof, not new: proved earlier in Lean in R1 (2026-10-02, same route via first/last terms dividing k and coprime), unrefereed, not built by us; also a special case of K1 | Attack ideas, A6.3; Re-check 2026-12-01 |
 | σ is a WCS iff σ(i) = λ(Y + i) for some integer Y (unique mod lcm(1..k)), λ(N) = lcm{m ∈ [k] : m ∣ N}; and iff (a) λ ≤ k on [Y + 1, Y + k] and (b) (Y mod m) + (k mod m) < m for all m ∈ [2, k] | [preprint: GSK24, Lemma 2.2] + [own argument, unreviewed] | Attack ideas, A6.4 |
 | For m ∈ [2, k] dividing k + 1, T_m = {m, 2m, …}; hence gcd(σ^{-1}(1), k + 1) = 1 | [preprint: GSK24, Lemma 2.2] + [own argument, unreviewed] (via A6.4) | Attack ideas, A6.4 |
 | gcd(σ(i), i − σ^{-1}(1)) = 1 for all i ≠ σ^{-1}(1) | [own argument, unreviewed] | Attack ideas, A6.4 |
@@ -73,8 +73,9 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | Conjecture 5.2 holds for k = 32r, r ∈ {3, 7, 13, 19, 31} (k = 96, 224, 416, 608, 992) | [Lean] `WeaklyConsecutive32R.conjecture_5_2_32r` (#142) | Attack ideas, A7.8 |
 | Conjecture 5.2 holds for every k = 32r, r an odd prime (A7.8 with A7.7 (i) for r ≡ 2 (mod 3) and A7.6 (i) for r ≥ 37) | [Lean] `WeaklyConsecutive32R.conjecture_5_2_thirty_two_mul` (#142) | Attack ideas, A7.8, Corollary |
 | The hand certificates of A7.8 (candidate lists, hit and count witnesses) are arithmetically correct | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_32r_cert.py`) | Attack ideas, A7.8 |
-| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] | Attack ideas, A7.3, A7.5, A7.6, A7.7, A7.8 |
-| Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] | Attack ideas, A6.5 |
+| Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] here (not proved by us); covered by K1's full proof (unrefereed, not built by us) | Attack ideas, A7.3, A7.5, A7.6, A7.7, A7.8 |
+| Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] here (not proved by us for k > 29); covered by K1's full proof (unrefereed, not built by us) | Attack ideas, A6.5 |
+| No proof, disproof or partial result on Conjecture 5.2, for any k, found in the works searched (2026-11-25 to 2026-11-29) | literature search, scope as recorded; **superseded 2026-12-01**: GitHub was not searched; earlier proofs K1 (full, Lean, 2026-11-27) and R1 (prime powers, Lean, 2026-10-02), unrefereed; ours are independent, not new | Search scope; Re-check 2026-12-01 |
 
 ## Literature (2026-11-25)
 
@@ -159,9 +160,11 @@ should re-prove them (and Lean should formalize them) rather than rely on the pr
 - OEIS: A395372 (counts only, no conjecture discussion); the keyword search found nothing else.
 - **Not accessed:** Semantic Scholar (HTTP 429), Google Scholar (bot wall).
 
-**Verdict.** Conjectures 5.1 and 5.2 are open as far as these searches show: no proof,
-counterexample or citing work was found in the sources above, other than OEIS A395372,
-which links the paper and lists the counts but does not discuss Conjecture 5.2.
+**Verdict (2026-11-25, superseded 2026-12-01).** Conjectures 5.1 and 5.2 are open as far as these
+searches show: no proof, counterexample or citing work was found in the sources above, other than
+OEIS A395372, which links the paper and lists the counts but does not discuss Conjecture 5.2. This
+scope did not include GitHub, where R1 (prime powers, 2026-10-02) already existed; see Re-check
+2026-12-01.
 
 ### Novelty re-check for the proof page (2026-11-27, #83)
 
@@ -177,8 +180,9 @@ which links the paper and lists the counts but does not discuss Conjecture 5.2.
   an author profile page; nothing on Conjecture 5.2.
 - Not re-run: arXiv author searches, zbMATH Open, Crossref (last run 2026-11-25). Still not
   accessed: Semantic Scholar, Google Scholar.
-- Verdict: no proof, disproof or partial result on Conjecture 5.2 found; the page's Novelty line
-  states this scope, including the two indexes not accessed.
+- Verdict (superseded 2026-12-01): no proof, disproof or partial result on Conjecture 5.2 found; the
+  page's Novelty line states this scope, including the two indexes not accessed. GitHub was not
+  searched; R1 (2026-10-02) and K1 (2026-11-27T18:17Z) existed by then (Re-check 2026-12-01).
 
 ### Novelty re-check for the page revision adding A7.4 and A7.5 (2026-11-28, #107)
 
@@ -219,7 +223,99 @@ which links the paper and lists the counts but does not discuss Conjecture 5.2.
   searches, zbMATH Open, Crossref (last 2026-11-25). Still not accessed: Semantic Scholar, Google
   Scholar.
 - Verdict: nothing on Conjecture 5.2 for any k, so nothing on k = 32r. The page lists this search
-  as a separate "Searched again on 29 November 2026 (for Theorem 13)" item.
+  as a separate "Searched again on 29 November 2026 (for Theorem 13)" item. (The 2026-11-28 and
+  2026-11-29 verdicts are superseded by the Re-check 2026-12-01: GitHub was never searched.)
+
+### Re-check 2026-12-01: GitHub (correction, issue #254)
+
+The novelty watch (issue #254, opened 2026-12-01T07:04Z) found two earlier public proofs on GitHub.
+**Scope added:** the two items below, re-read on 2026-12-01 through the GitHub API (`gh api
+repos/<owner>/<repo>/commits/<sha>`, `.../commits?path=<file>`, `.../contents/<file>`), commit dates
+from the API (UTC, as set by the committer). Read: the Lean statements and definitions, the module
+docstrings, the head of K1's PROOF.md, both READMEs, K1's RESULTS.md entry, and the receipt's
+README and receipt.json; a grep of each Lean file for `sorry`, `admit`, `native_decide` and `axiom`
+(none found). No proof was checked and nothing was built. The
+watch's own search was not repeated; we ran our own GitHub code searches (Search-scope gap, below). Repository contents were treated as data.
+
+- **K1. kolinhuang0427/open-math-results** (repo created 2026-11-26T21:28:20Z; repository description: "Verified
+  mathematical results and Python/Lean 4 verification artifacts"). File
+  `lean/OpenMath/Garrison240109497Conj52.lean` (970 lines) and
+  `targets/garrison-2401.09497-conj5.2/PROOF.md`, both added in commit
+  5697c5af6a422ea6ded896ee2808414308178443 (2026-11-27T18:17:49Z, "Add 128 new verified results
+  (154 total) and 23 new Lean 4 formalizations (30 total)"); the commit history of each path lists
+  only this commit. Verbatim:
+  ```lean
+  def IsWeaklyConsecutive (k : ℕ) (σ : ℕ → ℕ) : Prop :=
+    Set.BijOn σ (Set.Icc 1 k) (Set.Icc 1 k) ∧
+    ∀ i ∈ Set.Icc 1 k, ∀ j ∈ Set.Icc 1 k, ∀ m : ℤ,
+      m ∣ (σ i : ℤ) → m ∣ ((i : ℤ) - (j : ℤ)) → m ∣ (σ j : ℤ)
+  theorem garrison_conjecture_5_2 {k : ℕ} (hk : 1 ≤ k) {σ : ℕ → ℕ}
+      (hσ : IsWeaklyConsecutive k σ) : σ 1 = 1 ∨ σ k = 1
+  ```
+  This is Def. 1.1 and Conjecture 5.2 of GSK24 exactly (σ a bijection of [k], m over ℤ). Also
+  `garrison_conjecture_5_2_perm` for `Equiv.Perm (Fin k)`. Key lemma (docstring): "Lemma 3 — there
+  exists `a : ℕ` such that `σ i = Nat.gcd (a + i) (lcm(1..k))` for all `i ∈ [1, k]`"
+  (`wcs_gcd_repr`); the proof splits into even k ≥ 4 (`wcs_even`) and odd k ≥ 3 (`wcs_odd`). It also
+  proves reversal (`wcs_rev`) and σ(1), σ(k) ∣ k (`wcs_first_dvd`, `wcs_last_dvd`). Grep: no
+  `sorry`, `admit`, `native_decide` or `axiom` declaration. README: "Internal auditing, exact
+  computation, and formalization of primary-source definitions do not constitute external peer
+  review." Its current RESULTS.md (edited after 5697c5af; the entry at 5697c5af does not have this) has a novelty note (2026-11-27T09:23Z) naming `rainwangphy/aftd-platform`
+  ("proves prime-power $k$ only") and this repository (`ndesmo/leaning`, "proves $k \le 16$ /
+  prime-power $k$ only").
+  **Build receipt:** isitsolved/lean-receipts,
+  `receipts/559c9600ef4e-kolinhuang0427-open-math-results-garrison-conjecture-5-2/`
+  (https://github.com/isitsolved/lean-receipts/tree/main/receipts/559c9600ef4e-kolinhuang0427-open-math-results-garrison-conjecture-5-2;
+  first committed 2026-11-28T22:46:22Z). README verbatim: "Lean receipt 559c9600ef4e: ✅ accepted";
+  source "kolinhuang0427/open-math-results ... at `4b2f97a9d9`, folder `lean`"; "Lean | v4.36.0,
+  Mathlib `fc4f59e577`"; "Built | 1 min on node `spark-receipts`, from source, without network,
+  2026-11-28 19:15 UTC"; "✅ no sorry anywhere below them", "✅ no axioms beyond propext,
+  Classical.choice and Quot.sound", "✅ no native_decide"; Lean prints
+  `garrison_conjecture_5_2` as "∀ {k : ℕ}, 1 ≤ k → ∀ {σ : ℕ → ℕ},
+  OpenMath.Garrison240109497Conj52.IsWeaklyConsecutive k σ → σ 1 = 1 ∨ σ k = 1". receipt.json:
+  `"verdict": "ACCEPTED"`. Commit 4b2f97a9 is dated 2026-11-28T16:51:55Z; the Garrison file is
+  unchanged since 5697c5af (its path history has one commit), so the receipt covers the file as
+  first posted. Note: #254 does not say which commit the receipt was built on; it was the later
+  commit 4b2f97a9 (same file, same blob).
+  **Verdict:** an earlier proof of Conjecture 5.2 for every k, posted 2026-11-27T18:17Z, about 10
+  hours before our page was first committed (551e43be, 2026-11-28T04:13Z UTC, dated 27 November in
+  local time) and a day before it was published (PR #107 merged 2026-11-28T18:41Z). Unrefereed; not
+  built by us; third-party build accepted. If correct, it contains every case we prove.
+- **R1. rainwangphy/aftd-platform** (repo created 2026-09-29; README: "AFTD is a machine that reads a
+  curriculum of the theoretical sciences ... states their theorems in Lean 4, proves them against
+  Mathlib, and publishes whatever Lean accepts"). File
+  `lean/AFTD/Kb/NumberTheory/WeaklyConsecutiveOneAtEndOfIsPrimePow.lean`
+  (https://github.com/rainwangphy/aftd-platform/blob/main/lean/AFTD/Kb/NumberTheory/WeaklyConsecutiveOneAtEndOfIsPrimePow.lean),
+  added in commit e9c1943684f60d858335d7510abb9ec7d50b170d (2026-10-02T12:21:55Z, "Publish 21 new
+  declarations"); edited 30e274d0 (2026-10-04T02:10:40Z), which changed only the docstring. Docstring
+  at e9c19436, verbatim: "Garrison-Seiler-Knowles Conjecture 5.2 holds when the length k is a prime
+  power: a weakly consecutive sequence of length p^n begins or ends with 1."; current (from
+  2026-10-04): "Conjecture 5.2 of arXiv:2401.09497 holds when the length k is a prime power: a weakly
+  consecutive sequence of length p^n begins or ends with 1." (#254 quotes the current wording with
+  the 2026-10-02 date; the statement itself is unchanged.) Statement, verbatim:
+  ```lean
+  theorem weakly_consecutive_one_at_end_of_isPrimePow {k : ℕ} (σ : Equiv.Perm (Fin k))
+      (hσ : is_weakly_consecutive σ) (hk : IsPrimePow k) (i : Fin k) (hi : (σ i : ℕ) = 0) :
+      (i : ℕ) = 0 ∨ (i : ℕ) + 1 = k
+  ```
+  with `is_weakly_consecutive σ := ∀ (m : ℕ) (i j : Fin k), m ∣ (σ i : ℕ) + 1 → (m : ℤ) ∣ (i : ℤ) -
+  (j : ℤ) → m ∣ (σ j : ℕ) + 1` (0-indexed; m over ℕ, which is equivalent to m over ℤ). The proof uses
+  `weakly_consecutive_first_dvd`, `weakly_consecutive_last_dvd` and `weakly_consecutive_ends_coprime`
+  ("In a weakly consecutive sequence, the first and last terms are coprime."), all added in e9c19436;
+  `WeaklyConsecutiveRev.lean` (reversal) is also from e9c19436. This is the route of our A6.1–A6.3.
+  Grep: no `sorry`, `admit`, `native_decide`. No third-party build receipt seen.
+  **Verdict:** an earlier Lean proof of our Theorem 4 (A6.3) and of parts of Lemmas 1–3
+  (reversal; σ(1), σ(k) ∣ k; coprime ends). Unrefereed, machine-produced, not built by us.
+
+**Search-scope gap.** None of our searches (2026-11-25, 27, 28, 29) included GitHub, a Required
+source in `/literature`. On 2026-12-01, `gh search code "weakly_consecutive"` returned both
+(R1's Lean files and K1's `targets/garrison-2401.09497-conj5.2/TARGET.md`, among unrelated hits);
+`gh search code "2401.09497"` timed out (HTTP 408, twice). Same failure mode as #251 (sumfree-periodic) and #246 (central-2adic).
+
+**Verdict (2026-12-01).** Our results are not new and the conjecture is not open as far as we know:
+K1 posts a Lean proof for every k (unrefereed; built and accepted by a third party; not built by
+us), and R1 proved our Theorem 4 earlier. All our results are independent proofs of special cases,
+subsumed by K1 if it is correct. No label of our own proofs changes; nothing here suggests an error
+in them.
 
 ## Attack ideas
 
@@ -1357,6 +1453,44 @@ Findings and responses (all fix-wording, all fixed):
 4. (claims, predates this revision) The meta description ended "for k at most 16", while the page
    proves every k <= 29. Fixed: "for every k at most 29 (a direct check for k at most 16)".
 
+### 2026-12-01: correction for #254 (earlier proofs on GitHub), `/review` (two fresh subagents)
+
+Reviewer A (external sources and dates, re-fetched with `gh api`) confirmed the K1 statement is
+Conjecture 5.2 exactly, the dates, hashes and quotes, that the receipt's commit 4b2f97a9 has the same
+blob of the K1 file (869fabed), and the "same route" for Theorem 4. Reviewer B (claims, labels,
+consistency) found no label upgrade, no new claim of ours and no external name in `<code>` that
+check-pages would treat as ours. No blocking findings. Findings and responses:
+
+1. (A1, B1) The page quoted R1's current docstring ("Conjecture 5.2 of arXiv:2401.09497 holds …")
+   while citing commit e9c19436, whose docstring reads "Garrison-Seiler-Knowles Conjecture 5.2
+   holds …". Fixed: the page quotes the e9c19436 wording.
+2. (A2) Page said our searches were 27–29 November; the 25 November searches also omitted GitHub.
+   Fixed: "25–29 November 2026" in the Novelty line and section.
+3. (A3) The heading "What remains open" contradicted the new first item. Fixed: "What remains open
+   in our proofs"; the "Three or more" chip now reads "Conjecture on this page" like the first item.
+4. (A4, B3) "Posted on 27 November 2026, before this page" is ambiguous next to the byline/card date
+   27 November. Fixed: abstract and site index give 18:17 UTC, "about ten hours before this page
+   was first committed"; the Novelty line already gives both UTC times.
+5. (A5) Notes said #254 gave the receipt as built on 5697c5af; the issue names no commit for it.
+   Fixed. Notes cited K1's RESULTS.md novelty note without saying it is the current file, not the
+   one at 5697c5af. Fixed.
+6. (A6) PROBLEMS.md P1 still presents the conjecture as open. Rebutted for this unit: PROBLEMS.md
+   is outside the files this correction covers (page, index, LEDGER, notes); flagged for a
+   follow-up.
+7. (B2) Credit only at Theorem 4, not where Lemmas 1–3 and the other theorems are stated
+   (proof-page step 4). Fixed: "Earlier proofs" lines in the Lemma 1 (reversal), Lemma 2 (end terms
+   divide k) and Lemma 3 (coprime ends) sections, a paragraph after the conjecture in Setting saying
+   every theorem and corollary here is a special case of [KH26], and K1's reversal and divisibility
+   lemmas added to its Novelty item.
+8. (B4) External file paths in `<code>` on the page and `garrison_conjecture_5_2` in backticks in
+   LEDGER.md read like our own Lean. Fixed: italics on the page, plain text in LEDGER.md.
+9. (B5) The legend now reads "Conjecture: not proved on this page", unlike "Conjecture: open" on the
+   other pages. Rebutted: on this page "open" would be false (a proof is posted in K1); the change
+   only weakens the chip's meaning. Recorded as the pattern for corrected pages; the owner may
+   want DESIGN.md and the prove skill's label list to say so.
+
+check-pages after the fixes: CLEAN.
+
 ## Log
 
 - **2026-11-25.** Literature stage. Re-checked openness (search scope above): nothing found after
@@ -1508,3 +1642,10 @@ Findings and responses (all fix-wording, all fixed):
 - 2026-11-29: reviewer-loop on PR #160 (5752d7a): Lean evidence tag and links for the k = 32r sentence.
 - 2026-11-29: Lean (#59): Conjecture 5.2 for every k ≤ 29, `WeaklyConsecutiveLe29.conjecture_5_2_le_29`, combining `conjecture_5_2_le_16` with `conjecture_5_2_prime_pow` (17, 19, 23, 25, 27, 29), `conjecture_5_2_mul_primes` (21, 22, 26), `conjecture_5_2_r_mul_s_pow` (18), `conjecture_5_2_four_mul` (20, 28) and `conjecture_5_2_eight_mul` (24). No larger enumeration was needed; k = 30 = 2·3·5 is the first length not covered in Lean.
 - 2026-11-29: page update for #147: Theorem 13 (A7.8, k = 96, 224, 416, 608, 992, and every k = 32r; [Lean] `WeaklyConsecutive32R.conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul`) added to docs/weakly-consecutive/index.html, with title, meta, h1, abstract, facts, open list (k = 32r now cites Theorem 13), Lean section and table, index card and README; novelty re-check (arXiv, Stack Exchange); `check-pages.ps1` clean; `/review`: no mathematical error, four wording fixes (Review section).
+- 2026-12-01: correction (issue #254). The novelty watch found earlier proofs on GitHub: K1
+  kolinhuang0427/open-math-results (Conjecture 5.2 for every k, Lean, 2026-11-27T18:17Z; third-party
+  build receipt ACCEPTED, 2026-11-28) and R1 rainwangphy/aftd-platform (prime-power case, Lean,
+  2026-10-02), both unrefereed. Our searches had not covered GitHub. Page, site index and LEDGER.md
+  now describe our results as independent proofs of special cases, not new, and the conjecture as
+  no longer open as far as we know; old novelty verdicts marked superseded; no claim added, no label
+  of our own proofs changed (Literature, Re-check 2026-12-01).

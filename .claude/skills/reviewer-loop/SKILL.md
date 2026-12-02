@@ -94,6 +94,11 @@ another session: it never changes what you review or how.
   outputs to a temporary folder outside the worktree, never into the repo.
 - **Keep this session small.** Do the heavy reading and checking in subagents, and keep only their
   findings.
+- **Subagent model by what the PR changes.** If the PR changes no mathematics (no proof page, no
+  claim, label or statement in notes or `LEDGER.md`, no Lean, no computation a claim cites), for
+  example a probe log, a file cleanup, `.gitignore` rules or tooling, run its review subagents on
+  Sonnet (`model: "sonnet"`). Anything that touches mathematics keeps your own model, including
+  `/review` of pages and notes and checking Lean statements. When unsure, keep your own model.
 - **Verify before posting.** Check each finding yourself and drop any you cannot substantiate.
 - **Out-of-scope problems become issues.** If you find a problem outside the PR's scope (in other
   files, or a pre-existing error), file it with `gh issue create` and the label `follow-up`, and

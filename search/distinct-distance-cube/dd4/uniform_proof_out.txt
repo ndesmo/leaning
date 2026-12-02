@@ -1,0 +1,12 @@
+k^2: Phi(0): numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2: Phi(Y): numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2: Y >= 0: numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2+2: Phi2(N-1) = 0
+k^2+2: -(y^2 coeff) (concavity): numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2+2: Phi2(y_lo): numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2+2: Phi2(y_hi): numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2+2: a - 2 lam: numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2+2: b - 2 mu: numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2: a - 2 lam: numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+k^2: b - 2 mu: numerator coeffs (in j=k-2) single-signed=True, denominator single-signed=True, sign=1
+ALL OK

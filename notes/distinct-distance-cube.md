@@ -329,6 +329,108 @@ Novelty: the re-check for this entry is under Literature, "Novelty re-check for 
 
 Yield: yes
 
+### Attack on DD4 (2026-12-02, #170)
+
+Target: DD4, either perfect sets for infinitely many m or a second obstruction beyond parity.
+Code and outputs: `search/distinct-distance-cube/dd4/` (README there). Notation: N = C(m,2),
+P ⊂ {0,1}^N a perfect m-set, E, O its even- and odd-weight classes, |E| = a ≥ b = |O|,
+P̂(T) = Σ_{p∈P} (−1)^{p·T} for T ⊆ [N], K_t the binary Krawtchouk polynomial of length N.
+
+**1. The distance distribution gives no obstruction beyond parity.**
+- *Closed form* [own argument, unreviewed]: S_t := Σ_{|T|=t} P̂(T)² = Σ_{p,q∈P} K_t(d(p,q))
+  (MacWilliams; sum over ordered pairs, diagonal included). For a perfect set the right side is
+  fixed, and Σ_{k=0}^N K_t(k) = C(N+1, t+1) for t even, 0 for t odd (sum the generating function
+  Σ_t K_t(k) y^t = (1 − y)^k (1 + y)^{N−k} over k). Hence S_0 = m² and, for 1 ≤ t ≤ N,
+  **S_t = (m − 2) C(N,t) + 2 C(N+1, t+1) [t even]**. [numerical: the sum identity checked exactly
+  for N < 60 and for N = C(m,2), m ∈ {6, 9, 11, 16, 18, 25, 27}; `uniform.py`, `delsarte.py`.]
+- *Consequences* [own argument, unreviewed]: (i) S_t ≥ 0 for every t and every m, so all
+  Delsarte inequalities hold; (ii) the single term t = N is S_N = P̂([N])² = (a − b)², and the
+  formula gives m (N even) or m − 2 (N odd): this is exactly the known condition m ∈ {k², k² + 2}
+  (the parity condition is the t = N case of this family); (iii) P̂(T) ≡ m (mod 2), so
+  S_t ≡ C(N,t) (mod 8) for m odd and S_t ≡ 0 (mod 4) for m even. For m ∈ {k², k² + 2} these
+  congruences hold for every t (by Kummer: 4 | N and t odd give C(N,t) ≡ 0 mod 4 when m = k² is odd;
+  4 | N + 1 when m = k² + 2 is odd; N even, resp. N + 1 even, when m is even) [own argument,
+  unreviewed; numerical: `delsarte.py` part 1, exact, m = 6, 9, 11, 16, 18, 25, 27].
+- *Two classes* [own argument, unreviewed]: for each t the matrix
+  [[S_EE(t), S_EO(t)], [S_EO(t), S_OO(t)]], S_XY(t) = Σ_{|T|=t} X̂(T) Ŷ(T), is positive
+  semidefinite. Cross distances are exactly the odd k ≤ N, so S_EO(t) = Σ_{k odd} K_t(k) is
+  fixed, S_EE + S_OO = S_t − 2 S_EO is fixed, and only S_EE(t) = a C(N,t) + 2 Σ_{d∈D_E} K_t(d)
+  depends on the unknown set D_E of even distances inside E (|D_E| = C(a,2)). PSD is then an
+  interval condition on S_EE(t), linear in x_d = [d ∈ D_E].
+  - **The fractional system is feasible for every m = k², k² + 2 (k ≥ 2)** [own argument,
+    unreviewed; symbolic endpoint check `uniform_proof.py` → ALL OK; exact rational check of every t
+    for k ≤ 14, `uniform.py`]. Witness: the uniform point x_d = C(a,2)/⌊N/2⌋. Proof: with
+    α = (N+1)/(t+1)·[t even] and β = (N+1)/(N+1−t)·[N − t even] (the normalised sums of K_t(k) and
+    (−1)^k K_t(k) over 0 ≤ k ≤ N), PSD at the uniform point is a concave quadratic inequality in one
+    variable (y = α + β − 2; for N even use 1/α + 1/β = (N+2)/(N+1)); it holds at both ends of the
+    range of y, hence everywhere; t = 0 and t = N are equalities (rank one).
+  - The 0/1 system (a genuine candidate D_E) is feasible for m = 9, 11, 16, 18 [numerical: HiGHS
+    MILP in `delsarte.py`, each solution re-checked in exact integer arithmetic over all t;
+    `delsarte_out.txt`]. For the 79 known perfect sets (m = 6, 9, 11) the true D_E satisfies all
+    constraints (`check_actual.py`, 0 violations; a test of the code, not of the theory).
+- **Verdict:** the linear-programming (Delsarte) route, even refined by the parity split, cannot
+  give a second obstruction. A second obstruction, if there is one, must use the cut / ℓ1 structure
+  (hypermetric inequalities on the actual distance matrix) or constraints on triples (three-point
+  SDP, Schrijver-type), not counts of distances.
+
+**2. The nested lift k² → k² + 2 is impossible** [own argument, elementary, unreviewed]. Let Q be
+perfect with m + 2 points, N′ = C(m+2, 2), and u, ū its pair at distance N′ (antipodal, since it
+uses every coordinate). If the other m points had pairwise distances exactly 1..C(m,2) = N, then
+the 2m distances from u, ū to them would be exactly N + 1, …, N′ − 1; but d(u,z) + d(ū,z) = N′ for
+each z, so N + 1 ≤ N′ − N − 1, i.e. N′ ≥ 2N + 2, which fails for m ≥ 5. So no perfect (k² + 2)-set
+contains a perfect k²-set (k ≥ 3) on the points off its diametral pair; in the known 11-sets the
+36 distances among those 9 points are spread over 1..54 (`structure_out.txt`).
+
+**3. Structure of the known sets: ℓ1 dimension** [numerical: `chains.py`, `chains_out.txt`]. A
+perfect set lies in (Z^r, ℓ1) with total coordinate range N iff its cuts (normalised by the
+diametral pair) split into r chains; the least r is the width of the cut poset. m = 6: r = 2 (26 of
+51 sets), 3 (24), 4 (1). m = 9 (the 24 seven-cut sets): 4 (10), 5 (14). m = 11 (4 sets): 5, 5, 6, 7.
+The weights of the seven-cut 9-sets (16, 8, 5, 3, 2, 1, 1 and two variants) and the many weight-1
+cuts of the 11-sets (12–17 cuts) show no common pattern that would lift k → k + 1.
+
+**4. Test of a conjectured family: perfect ℓ1-rulers in the plane.** [conjecture, tested only at
+m = 9, 11]: for every m ∈ {k², k² + 2} there are m points in a box [0, X] × [0, Y] ⊂ Z², X + Y = N,
+with ℓ1 distances exactly 1..N (by thermometer coding, a perfect set in {0,1}^N). This is the
+two-dimensional analogue of a perfect Golomb ruler (dimension 1, which stops at m = 4).
+- m = 6: many (26 of the 51 sets have width 2; `planar.py 6 2` finds one for every 2 ≤ X ≤ 7).
+- **m = 9: a planar perfect set exists** [numerical: CP-SAT `planar.py 9 2 60 16`, run stopped after
+  the first success; checked by `verify_bits.py` on `planar_m9_bits.txt` → perfect]: box (10, 26),
+  points (0,0), (10,26), (4,0), (10,0), (0,14), (8,15), (3,26), (8,26), (10,25). It has 8 distinct
+  cuts, so it is not one of the 24 seven-cut 9-sets in the repo (a new perfect 9-set for the repo;
+  m = 9 was never enumerated beyond 7 cuts). Eight of its nine points lie on the boundary of the box.
+- m = 11: **undecided** [numerical: CP-SAT, `planar.py 11 2 150 4` in four chunks of X,
+  `planar_m11_r2_{1,8,15,22}.txt`]: boxes X = 1, 2, 3 (X ≤ Y) are infeasible (no planar perfect
+  11-set with min(X, Y) ≤ 3); every box 4 ≤ X ≤ 27 timed out (150 s, 4 workers, UNKNOWN). With the
+  ansatz "at most 2 of the 9 middle points off the box boundary" (`planar.py 11 2 60 4 lo hi 2`,
+  `planar_m11_r2_bd2_*.txt`): X = 1, 3, 4 infeasible, the rest UNKNOWN at 60 s. A second planar
+  9-set with a single interior point exists (`planar.py 9 2 30 4 10 10 1`: (0,0), (10,26), (0,1),
+  (2,0), (7,0), (2,11), (10,12), (0,26), (6,26); not saved as a certificate).
+- Status of the conjecture: survives m = 6, 9; m = 11 open. If planar sets exist for m = 11 and 16,
+  their boundary structure (8 of 9 points on the box boundary at m = 9) is the place to look for a
+  parametrised family; if they stop, a dimension-2 analogue of the Golomb-ruler argument would be a
+  first "structural" obstruction (for a restricted class).
+
+**Remaining gap (DD4, unchanged in substance).** No construction for infinitely many m and no
+obstruction beyond parity. Precisely: (a) obstruction side: an argument that uses the ℓ1 (cut)
+structure or triples, since part 1 shows the distance distribution alone, with the parity split
+and the mod-8 congruences, is always consistent for m = k², k² + 2; (b) construction side: a
+family with a free parameter; the planar family (part 4) is the best candidate found and needs
+either an m = 11 or m = 16 planar example with visible structure, or a proof that planar perfect
+sets stop (as Golomb rulers do in dimension 1).
+
+**Approaches that failed** (with reason): Delsarte LP, one class and two classes (feasible for
+every admissible m, part 1); mod-8 / mod-4 congruences of the MacWilliams sums (automatic,
+part 1); nested lift k² → k² + 2 with a diametral pair (impossible for m ≥ 5, part 2); pattern in
+the cut weights of the known sets (none found, part 3).
+
+Yield: partial. New: the closed form of the MacWilliams sums and a proof [own argument,
+unreviewed] that the Delsarte inequalities, their congruences and the fractional two-class system
+never obstruct beyond parity (the 0/1 two-class system only checked for m ≤ 18); the nested-lift
+impossibility; a new perfect 9-set (planar). No construction for infinitely many m and no new
+obstruction. For the Stop rule in Significance: the unit was on the general question, and its new
+ideas are a negative result about a whole class of obstructions and a candidate family; whether that
+counts as "a new idea beyond searching one more m" is for the reviewer to judge.
+
 ## Review
 
 ### Review (2026-11-29): /review of `search/distinct-distance-cube/FINDINGS.md` (pass 1)
@@ -534,3 +636,8 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
 - 2026-11-30: correction #236: the page's m = 9 split (Theorem 1 table, Theorem 2 Steps 3 and 5)
   and the notes' m = 11 split now say "up to order" (at n = 36, ab = 18 forces {3, 6}; at n = 55,
   ab = 28 forces {4, 7}). Wording only; no claim changed.
+- 2026-12-02: attack on DD4 (#170; journal "Attack on DD4"): the MacWilliams sums of a perfect
+  set in closed form; Delsarte, congruence and two-class (parity-split) conditions hold for every
+  m = k², k² + 2, so no second obstruction from distance counts; nested lift k² → k² + 2
+  impossible for m ≥ 5; a perfect 9-set in (Z², ℓ1) found; planar m = 11 undecided (min side ≤ 3 excluded, rest timed out). LEDGER DD4 row and
+  "Approaches that failed" updated. All new claims [own argument, unreviewed] or [numerical].

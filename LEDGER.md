@@ -279,7 +279,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | DD1 | N(m) = L(m) for 2 ≤ m ≤ 11 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55) | upper bounds for every m = 2..11 [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`; m ≤ 5 from Golomb rulers; m = 11: `good_m11n55`]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) for m = 2..10 [Lean: `L_values`]; for m = 11 the lower bound is the trivial bound N(11) ≥ C(11,2) = 55 (55 distinct values in 1..n) [own argument, elementary, reviewed 2026-11-30; not in Lean]; the equality is combined on paper (the two Lean halves use different encodings); argument reviewed 2026-11-29 (m ≤ 10) | notes, entry 1; m = 11: notes, entry 2 (2026-11-30) |
 | DD2 | Perfect sets (n = C(m,2), distances exactly 1..C(m,2)) for m = 2, 3, 4, 6, 9, 11 | m = 9, 11: [Lean: `perfect_m9n36`, `perfect_m11n55`]; m = 2, 3, 4, 6: [Lean + one-line counting step] (the certificates `good_m2n1`, `good_m3n3`, `good_m4n6`, `good_m6n15` have n = C(m,2), and C(m,2) distinct values in 1..C(m,2) are all of them). The m = 11 set was found by the explorer's pass 2 (commit 906c1feb) | notes, entries 1, 2 |
 | DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, reviewed 2026-11-29] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
-| DD4 | Perfect sets for infinitely many m | open | notes |
+| DD4 | Perfect sets for infinitely many m | open. Attack 2026-12-02: no obstruction from the distance distribution (MacWilliams sums in closed form; Delsarte inequalities, mod-8/mod-4 congruences and the two-class (parity-split) fractional system all hold for every m = k², k² + 2) [own argument, unreviewed]; parity is the t = N case of that family; nested lift k² → k² + 2 impossible for m ≥ 5 [own argument, elementary, unreviewed]; candidate family: perfect sets in (Z², ℓ1), found for m = 6, 9 [numerical: CP-SAT, checked by `verify_bits.py`], m = 11 undecided (CP-SAT timed out for min side ≥ 4). Gap: an obstruction must use the cut/ℓ1 structure or triples; a construction needs a parametrised family | notes, "Attack on DD4 (2026-12-02, #170)"; `search/distinct-distance-cube/dd4/` |
 
 ### odd-covering: open (P16, #193)
 
@@ -334,5 +334,10 @@ Don't repeat these without a new ingredient.
   stops at 2^{n−1} + 2(n − 1) (R2, numerical, boxes). Products on disjoint coordinates, the recursion
   F ∪ (F + e_j − e_n) and sign-split star sets all fail (notes, Attack on #129). For n = 5 the dyadic clique
   number is 25 < 31 in every box tried (R3), so a new input beyond F − F ⊆ S ∪ {0} is likely needed.
+- **Delsarte / MacWilliams obstruction to perfect distinct-distance sets (DD4).** The MacWilliams
+  sums of a perfect set have a closed form; all Delsarte inequalities, their mod-8 / mod-4
+  congruences and the parity-split (two-class) fractional system hold for every m = k², k² + 2, so
+  distance counts cannot give a second obstruction; a nested lift k² → k² + 2 is impossible for
+  m ≥ 5. (notes/distinct-distance-cube.md, Attack on DD4)
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test
   claims, not as a proof strategy.

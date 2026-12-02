@@ -13,3 +13,11 @@ common endpoints, p + q = k + 2.
 Reproduce (each folder): `python run.py 30 7 6 6 M 600 1` then `python check.py certs/M_n7_a6_b6_N30.json` (upper/);
 `python es_construction.py 6`, `python sample2.py 8 5 100000 1`, `python brute_check.py dir_8_5_1.txt 8 60`,
 `python realize.py dir_8_5_1.txt 8 5 2` (decomp/). Sampled model files are gitignored (regenerate with the samplers).
+
+Pass 2 (2026-12-02):
+
+| Folder | What | Result |
+|---|---|---|
+| `upper/menc2.py`, `run2.py`, `cnc2.py` | point encoding + Schroeder Ferrers-state clauses + reflection lex-leader | sanity agrees with `menc.py`; M7(5,6) N=26 and M7(5,7) N=27 unfinished after ~64 min; see `upper/runs_pass2.md`. pysat cadical195 ignores `interrupt()`: wrap runs in a hard kill |
+| `lateral/` | `tau.py` (SAT: 6-cup transversal number ≥ k), `tauchk.py` (independent brute force), `bridge66.py` | M7(5,7)-type 18-point witness with τ = 5; D7 16-point witness with τ = 4. Check: `python ../upper/check.py tau_M_a5_b7_N18_k5_L6.json; python tauchk.py tau_M_a5_b7_N18_k5_L6.json` |
+| `review/ul_split_test.py` | random-set test of the U/L split claims | `python ul_split_test.py 1 1500`: 0 violations |

@@ -289,7 +289,7 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | Id | Item | Status | Where |
 |---|---|---|---|
 | ES1 | Maximum k-gon-free sets need not be Baek–Balko decomposable (k = 5: explicit 8-point set; k = 6: 336 sampled 16-point signotopes) | [numerical: checked by an independent script] (no convex 5-gon); non-decomposability in every direction [numerical: brute force] | `search/erdos-szekeres-7/decomp/` |
-| ES2 | ES(7) ≤ C7 + M7(5,7) + 2 (Schroeder's split; U has no 5-cap) | [own argument, unreviewed] | notes, pass 1 |
+| ES2 | ES(7) ≤ C7 + M7(5,7) + 2 (Schroeder's split; U has no 5-cap) | correct (independent review), not new: implied by Schroeder (D_n ≤ M_n(n−2,n)) | notes, pass 1 |
 
 ## Approaches that failed
 

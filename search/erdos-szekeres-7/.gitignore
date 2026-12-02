@@ -8,3 +8,4 @@ decomp/logx_*.txt
 upper/lit/
 upper/logs/
 upper/unthrottle.ps1
+lateral/log*.txt

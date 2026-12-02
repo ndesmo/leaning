@@ -114,7 +114,9 @@ holds there), and the first mover is the loser of the three, where in the two-pl
 first mover gets about 1/3.
 
 [numerical, exact fractions] The path (a, b, c) above has win probabilities exactly
-(1/5, 2/5, 2/5) for every k from 6 to 40.
+(1/5, 2/5, 2/5) for every k from 6 to 40. At k = 6 it is not an equilibrium path (player 3's best
+reply to (a, b) is worth 0.413 > 2/5); the k = 6 equilibrium with payoffs (1/5, 2/5, 2/5) found
+by `spe.py` uses a different triple, HHHTHH, HHTTHT, HHHHTH.
 
 [numerical] **Player 3 is a kingmaker.** For k = 7..10, after (a, b) player 3 has exactly two
 best replies, both worth 2/5: c = H a[1..k-1] gives (1/5, 2/5, 2/5), and c' = H b[1..k-1] gives

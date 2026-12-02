@@ -111,11 +111,12 @@ Items marked "from memory" were not searched this pass.
   n = 25, 52 at n = 30, 132 at n = 35. The figures near 48 are not meaningful. So the tree of
   infinite solutions is much thinner than P(n) suggests, and these data do not decide between
   countable and uncountable.
-- **More structure** [numerical]. Survivors include sequences with a_{n+8} = exp(2πi/3)·a_n on
-  the whole window, for example exponents 0, 3, 4, 5, 6, 7, 8, 9, 2, 7, 8, 9, 10, 11, 0, 1, 6, …
+- **More structure** [numerical]. Survivors include sequences with a_{n+8} = exp(2πi/3)·a_n for
+  every n ≥ 1 in the window (not at n = 0), for example exponents 0, 3, 4, 5, 6, 7, 8, 9, 2, 7, 8, 9, 10, 11, 0, 1, 6, …
   (a_n = ω^(k_n)). Such a sequence, if it continues, is rational with denominator dividing
-  1 − exp(2πi/3)t^8. Of 2632 prefixes at depth 48, 12 are twisted-periodic in this sense with
-  period below 16.
+  1 − exp(2πi/3)t^8, since (1 − exp(2πi/3)t^8)·f(t) is then a polynomial of degree at most 8.
+  Of 2632 prefixes at depth 48, 12 are twisted-periodic in this sense (a_{n+p} = ζ·a_n for
+  n ≥ 1, as `survive.py` tests it) with period below 16.
 - **24th roots add nothing up to depth 26** [numerical; `mu12.py 24 26`]: the counts equal those
   for 12th roots.
 
@@ -124,9 +125,11 @@ Reproduction: `search/prospects/2026-12-01-ndesmo-reciprocal-inverse-series/READ
 ## Verdict
 
 `promising`, with reservations. The statement is exact, small cases do not settle it, nothing
-like it was found in a thin search, and a positive answer has a checkable form: an explicit
-family of rational solutions p̄(t)/p(t), each verified by a finite polynomial identity plus a
-periodicity argument, which Lean could check.
+like it was found in a thin search, and a positive answer to part (a), that S is infinite, has a
+checkable form: an explicit family of rational solutions p̄(t)/p(t), each verified by a finite
+polynomial identity plus a periodicity argument, which Lean could check. For part (b), that S
+is uncountable, no way to check a positive answer is known to me; the bar's point 4 is met
+only for (a).
 
 First attack and where it stops. A rational member of S has the form p̄/p with p(0) = 1 (the
 numerator is the coefficientwise conjugate of the denominator, since f·conj(f) = 1)

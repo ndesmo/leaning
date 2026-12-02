@@ -16,3 +16,4 @@ import Proofs.SumfreePeriodic
 import Proofs.OddCoveringComparison
 import Proofs.OddCoveringMultiStage
 import Proofs.OddCoveringProfile
+import Proofs.OddCoveringStage

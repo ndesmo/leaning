@@ -179,9 +179,12 @@ The files are also in the git history (`git checkout 92383b69 -- <path>`).
   - `g7_n195_hd243/run.out`, `g7_n195_hd625/driver.err` and `val_n200_c3.txt` were empty (0 bytes).
     `val_n200_c3.txt` was added in pass 3 (commit `72df329a`); no command for it was recorded and
     nothing cites it.
-- Rerun (from `general/`): `sh out/g7_n195_hd243/run_b.sh 14 400` and `sh out/g7_n195_hd625/run.sh 14 400`
-  (FINITE_LEVEL.md); with the parts unpacked from `parts.tar.gz` they only print the count line. The
-  redirections into these files, and the `SKIP` list given to `run_b.sh`, were not recorded.
+- Rerun (from `general/`): `sh out/g7_n195_hd243/run_b.sh 14 400` and `sh out/g7_n195_hd625/run.sh 14 400`.
+  FINITE_LEVEL.md gives `run.sh` for both folders; `run_b.sh` is the same driver with a third `SKIP`
+  argument listing parts to skip (its header comment: "pass 14: same as run.sh, but skips parts listed
+  in $SKIP"), and `driver_b.log` came from it. With the parts unpacked from `parts.tar.gz` either
+  driver only prints the count line. The redirections into these files, and the `SKIP` list given to
+  `run_b.sh`, were not recorded.
 - SHA-256 of the removed set (recipe at the end of this file, with `C=471f4a3d`): `50129173b26c73ada86766e7c24109ed2fd11f04b85fcfdc550bc0f34f2dbbd0`.
 - Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
   `audit_mixed15.py` give byte-identical output before and after.

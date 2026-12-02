@@ -27,6 +27,26 @@ Issue #87 was retargeted from N < 252 to N < 248 (2026-11-27): {2^k − 1 : k < 
 mod 248 (N3 below), so "no valid set for N < 252" is false.
 [numerical, exact; and arithmetic]
 
+### Significance (2026-12-02, #165)
+
+**Why it matters:** to Fonollosa, who posed Conjecture 1 in [Fon26] and certified it only for
+n ≤ 7, and to the formal-conjectures project, which lists `min_modulus` as open. A proof would
+give the least valid modulus, 2^n − 2^⌊log₂ n⌋, exactly for every n. The problem is crowded:
+N ≥ 2^{n−1} (Inal), n ≤ 6 in Lean and a slightly better bound (Sun16z, 2026-11-27) were posted by
+others (not re-checked here; L3, L4). Every bound known to us, ours included (T2, R1), is 2^{n−1} plus lower-order terms, and
+(ℤ/2)^{n−1} carries a valid family (A1), so a method must use cyclicity or odd order to get past
+2^{n−1}.
+
+**Significant result:** Conjecture 1 for all n, or a lower bound c·2^{n−1} with a constant c > 1
+for all large n (for cyclic ℤ_N, or for odd |G|): the first constant-factor step past the 2^{n−1}
+barrier. Additive gains (2^{n−1} + O(n)), certificates for one more n (n = 8 in Lean, n = 9 by
+search), or solver bounds for n = 5, 6 only are special cases.
+
+**Stop when:** Conjecture 1 or a c·2^{n−1} (c > 1) bound is proved, here or elsewhere; or two
+consecutive units on the general bound (an attack or an explorer pass) end without a c·2^{n−1}
+bound for any infinite set of n. Then park the problem with the best next idea recorded on #23,
+and do not open more single-n certificates or additive refinements.
+
 ## Setting
 
 - Translation invariance: replacing A by A + t shifts both sides by n·t, so WLOG 0 ∈ A; scaling by
@@ -823,6 +843,10 @@ W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. 
   failed approaches and the gap paragraph keep [own argument, unreviewed]: the mathematics reviewer
   checked them without finding an error, but they are left unpromoted as written.
 
+- **2026-12-02.** Reviewer-loop comment on PR #270 (sha 9469f2a).
+  - Significance, "Why it matters": the posted results of Inal and Sun16z were stated without the
+    table's "not re-checked" labels (MINOR): fixed; now "(not re-checked here; L3, L4)".
+
 ## Log
 
 - **2026-11-27.** Literature + setup stage (issue #86, part of #23, branch
@@ -864,3 +888,4 @@ W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. 
 - **2026-11-29.** /attack on #171 (gap after R1), branch `agent/ndesmo/min-modulus-gap-r1`. New input U1 (Cauchy–Schwarz over the cosets of the kernel lattice; unreviewed). It beats the dyadic-clique cap: odd |G| ≥ 28 (n = 5) and ≥ 54 (n = 6), and 23, 44 for |G[2]| ≤ 2 (U2, solver numerics). Odd-order conjecture checked for all odd groups for n ≤ 7 and for cyclic groups at n = 8 (U3). No general c·2^{n−1}. Gap restated as an analytic bound on U1's max-weight W.
 - **2026-11-30.** /review of Attack on #171 (two reviewers): no mathematical error in U1; 11 findings (labels for uncommitted scripts and the n = 6 solver bound, U3's range and attribution, the unsearched n = 6 non-cyclic groups with |G[2]| = 2), 10 fixed, 1 rebutted. U1 promoted to reviewed.
 - **2026-11-30.** Formalizer (#229): `halfline_lt/Proofs/MinModulusU1.lean` proves U1's coset Cauchy–Schwarz bound (Σ f)² ≤ |G| Σ_{w∈K} R_f(w) for f ≥ 0 finitely supported on L (`collision_bound`), K ∩ S = ∅ for odd |G| (`kernel_disjoint_S`), K ∩ D = ∅ (`kernel_disjoint_D`), and d ± d′ ∈ K for d, d′ ∈ D with 2d, 2d′ ∈ K when |G[2]| ≤ 2 (`kernel_two_torsion`). The passage to the max-weight W stays on paper. U1's row is labelled accordingly.
+- **2026-12-02.** Added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.

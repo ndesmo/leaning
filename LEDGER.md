@@ -61,13 +61,24 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 ## Problems in progress
 
-### weakly-consecutive: open (P1, #21)
+### weakly-consecutive: partial; not new, full proof posted elsewhere (P1, #21)
 
+- **Earlier proofs (correction 2026-12-01, #254).** Our results are not new, and Conjecture 5.2 is
+  no longer open as far as we know. A proof for every k ≥ 1, with a Lean formalization
+  (their theorem garrison_conjecture_5_2, no sorry), was posted in GitHub kolinhuang0427/open-math-results,
+  `lean/OpenMath/Garrison240109497Conj52.lean` and `targets/garrison-2401.09497-conj5.2/PROOF.md`
+  (commit 5697c5af, 2026-11-27T18:17Z, before our page was first committed, 2026-11-28T04:13Z);
+  a third-party build receipt (isitsolved/lean-receipts 559c9600ef4e, built 2026-11-28) says
+  ACCEPTED. The prime-power case (our A6.3 / Theorem 4), with σ(1), σ(k) ∣ k and coprime, was proved
+  in Lean earlier in rainwangphy/aftd-platform (commit e9c19436, 2026-10-02). Both unrefereed, not
+  built by us. Ours are independent proofs of special cases. Our 2026-11-25…29 searches did not
+  include GitHub. Found by the novelty watch (2026-12-01); notes, Literature, Re-check 2026-12-01.
 - Notes: [notes/weakly-consecutive.md](notes/weakly-consecutive.md)
 - Target: Conjecture 5.2 of Garrison–Seiler–Knowles, arXiv:2401.09497: every weakly consecutive
-  permutation σ of [k] has σ(1) = 1 or σ(k) = 1. [conjecture]
+  permutation σ of [k] has σ(1) = 1 or σ(k) = 1. [conjecture] on our side (not proved by us); a
+  Lean proof for every k was posted earlier elsewhere (see the correction above).
 - Literature stage done 2026-11-25: no proof or counterexample found, and no citing work other than
-  OEIS A395372, which lists counts only (scope in the notes). Exact enumeration finds no counterexample for k ≤ 23 (Python, not yet Lean); the
+  OEIS A395372, which lists counts only (scope in the notes; GitHub not searched, see the correction above). Exact enumeration finds no counterexample for k ≤ 23 (Python, not yet Lean); the
   authors report checking their stronger Conjecture 5.1 up to k = 500.
 - Attack stage 2026-11-25 (#48): an argument for k a prime power (own argument, unreviewed; /review found no
   mathematical error; notes A6.3),
@@ -134,19 +145,29 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| WC1 (#21) | **Conjecture 5.2** for all k | open | notes, Statement |
-| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial; open for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
-| WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`) | notes, A6.3 |
-| WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | open | notes, A6.5 |
+| WC1 (#21) | **Conjecture 5.2** for all k | not proved by us; a Lean proof is posted in kolinhuang0427/open-math-results (2026-11-27, unrefereed, not built by us; third-party build receipt ACCEPTED) | notes, Statement, Re-check 2026-12-01 |
+| WC1a (#68) | **Conjecture 5.2 for k with 2 distinct prime factors** (k = r·s^b with s ∤ r − 1, incl. all pq: A7.2, [Lean] `conjecture_5_2_r_mul_s_pow` (#82); k = 4r: A7.4, [Lean] `conjecture_5_2_four_mul` (#106); k = s²·r with r ∤ s² − s + 1, and 63, 2107: A7.5, [Lean] `conjecture_5_2_s_sq_mul_r'` (#96); k = s^b·r with r > s^b, and k = 24, 40, 56 (so all k = 8r): A7.6, [Lean] `conjecture_5_2_s_pow_mul_r`, `conjecture_5_2_eight_mul` (#110); k = 2^b·r with r ≡ 2 (mod 3), and 48, 112, 208 (so all k = 16r): A7.7, [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul` (#124); k = 32r with r ∈ {3, 7, 13, 19, 31} (so all k = 32r): A7.8, [Lean] `conjecture_5_2_32r`, `conjecture_5_2_thirty_two_mul` (#142); otherwise own argument, unreviewed; GSK24 citations re-proved, #80) | partial (independent; the full conjecture has a Lean proof posted elsewhere, see WC1); not proved by us for a, b ≥ 2, r·s^b with b ≥ 3, s ∣ r − 1, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …; k ≤ 1100 with s = 2 closed numerically, A7.7), and b = 2 exceptions (e.g. 26533) | notes, A7.3, A7.5, A7.6, A7.7, A7.8 |
+| WC1c | Conjecture 5.2 for prime-power k | [Lean] `conjecture_5_2_prime_pow` (#81, `halfline_lt/Proofs/WeaklyConsecutiveEnds.lean`); independent proof, not new: proved earlier in Lean in rainwangphy/aftd-platform (2026-10-02), unrefereed | notes, A6.3, Re-check 2026-12-01 |
+| WC1b | Conjecture 5.2 for k with ≥ 3 distinct prime factors | not proved by us for k > 29 (covered by the full proof posted elsewhere, see WC1) | notes, A6.5 |
 | WC2 | Lean check of 5.2 for small k by `decide`, plus Lemmas 2.2–2.4 of the paper | small-k part done (k ≤ 16, [Lean], `halfline_lt/Proofs/WeaklyConsecutive.lean`; with the structural theorems every k ≤ 29, [Lean], `conjecture_5_2_le_29`; counts N(k), k ≤ 16, [Lean], `WeaklyConsecutiveCount.lean`); Lemmas 2.2–2.4 not formalized | notes, A5, Log 2026-11-25 (Lean) |
 
-### central-2adic: proved in Lean (P2, #22)
+### central-2adic: proved in Lean (P2, #22); not new, earlier proofs posted
 
 - Notes: [notes/central-2adic.md](notes/central-2adic.md)
+- **Earlier proofs (correction 2026-12-01, #246).** The result is not new. Lean proofs were posted
+  before or alongside ours, none peer reviewed: the A402341 conjecture in GitHub 257-1807/oeis-a402341
+  (repository created 2026-11-25, the first posted proof we know of) and the-omega-institute/trureturing
+  PR #34439 (merged 2026-11-26); the general q = 2^r statement (CA3) in S. Levinstein, Zenodo
+  10.5281/zenodo.24552348 (registered 2026-11-26), with Lean in s66lem/conjectures (first commit
+  2026-11-26), then rucmeteor1025/oeis-a402341-lean4 (created 2026-11-27, also the divisibility iff
+  form) and IvanGrigin/oeis-lean-proofs (first commit 2026-11-27, later that day). Ours is an
+  independent proof; our 26–27 November searches did not cover GitHub. Found by the novelty watch
+  (#243); GitHub repository and code search added to the scope 2026-12-01 (notes, Literature).
 - Target: OEIS A402341 conjecture: for even n, v₂(a(n)) = s₂(15n/2), where a(n) is the central
   coefficient of (1 + x + … + x¹⁵)ⁿ. [conjecture]
-- Literature stage done 2026-11-26: no proof, disproof or discussion found; the entry is unchanged
-  since 2026-11-17 (scope in the notes). Closest known results are for the infinite product
+- Literature stage done 2026-11-26: no proof, disproof or discussion found in the scope then searched,
+  which omitted GitHub (see the correction above); the entry is unchanged since 2026-11-17 (scope in
+  the notes). Closest known results are for the infinite product
   ∏(1 − x^{2^j}) (Gawron–Miska–Ulas arXiv:1703.01955, Shen arXiv:2609.16966).
 - Attack stage 2026-11-27 (#65): proof by termwise 2-adic dominance in the entry's u-formula
   (notes, Attack S0–S5), for every q = 2^r and every even n. [own argument, unreviewed; steps
@@ -166,15 +187,15 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   `Central2adic.central_2adic` and `Central2adic.a402341_conjecture`, standard axioms only.
 - Page stage 2026-11-27 (#78): page `docs/central-2adic/index.html`, listed in the site index and the
   README. /review 2026-11-27 (two fresh reviewers): no mathematical error, 11 wording findings, all fixed (notes, Review). Novelty re-check 2026-11-27 found nothing new: no proof or discussion in
-  the works searched. Bollinger–Burchard (original not accessible) and Granville (partly read) give
+  the works searched (GitHub not searched; superseded by the 2026-12-01 correction above). Bollinger–Burchard (original not accessible) and Granville (partly read) give
   only mod p results. MathOverflow and Math.SE could not be fetched this round (notes, Search scope
   2026-11-27).
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA1 (#22) | **A402341 conjecture** for all even n | [Lean] `Central2adic.a402341_conjecture` (#66); independent proof, not new: first posted proof GitHub 257-1807/oeis-a402341 (2026-11-25), also Levinstein (Zenodo, 2026-11-26) and trureturing PR #34439 (2026-11-26), all unrefereed | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
 | CA2 | q = 4 case (A005190): termwise carry inequality t + v₂(C(n,t)) + s₂(3n/2 − t) > s₂(3n/2) | proved (special case of CA3, derived in the Attack Audit) [own argument, unreviewed] | notes, Attack |
-| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66) | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
+| CA3 | General q = 2^r analogue, even n | [Lean] `Central2adic.central_2adic` (#66); independent proof, not new: first posted by Levinstein (Zenodo 10.5281/zenodo.24552348 and s66lem/conjectures, 2026-11-26), then rucmeteor1025/oeis-a402341-lean4 (2026-11-27), all unrefereed | notes, Attack; `halfline_lt/Proofs/Central2adic.lean` |
 | CA4 | Odd n: any closed form for v₂(a(n)) (N3 shows v₂ − s₂(⌊15n/2⌋) ranges −11..10) | open, no conjecture | notes, N3 |
 
 ### min-modulus: open (P3, #23)
@@ -198,15 +219,23 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | MM3 (#88) | A general lower bound beating 2^{n−1}(1 + 1/(72(n−1)√((n−1) ln n))) | open, crowded. /attack 2026-11-28 gave a negative result. The barrier A1: (ℤ/2)^{n−1} carries a valid n-family, so arguments that only use "finite abelian group", including the anchor and other distinct-element families, stop at 2^{n−1}. The lifting lemma A2 and A2′: ℤ/2 × ℤ_{2^{n−1}−2^{⌊log₂(n−1)⌋}} carries a valid n-family of order below 2^n − 2^{⌊log₂ n⌋} unless n is a power of 2 (equal if it is), so for n not a power of 2 Conjecture 1's order bound (about ℤ_N) has no analogue for these non-cyclic groups. A1, A2, A2′ [own argument, reviewed 2026-11-28]; A2′ conditional on [preprint: Fon26, Thm A] for n ≥ 8; brute force n = 3..7 [numerical, exact]. The gap (an input that fails for (ℤ/2)^{n−1} is needed, for example one using cyclicity such as |G[2]| ≤ 2) is stated in the notes [own argument, unreviewed] | notes, L3–L4, Attack on #88 |
 | MM4 (#23) | Use cyclicity / 2-torsion (\|G[2]\| ≤ 2) to beat 2^{n−1} | /attack 2026-11-28: additive gain only. T1 (differences in a valid family repeat only as reversed 2-torsion pairs; [Lean] `MinModulusR1.ValidFamily.diff_eq`, with the Count's k ≥ n − \|G[2]\| + 1 in `MinModulusR1.card_le_card_two_mul_add`) and T2: N ≥ 2^{n−1} + n − 1 for N odd, N ≥ 2^{n−1} + n − 2 for N even, \|G\| ≥ 2^{n−1} + n − 1 for odd \|G\| [own argument, reviewed 2026-11-28 (single /review reviewer; re-derived by reviewer-loop, PR #130)]; odd-N case also claimed in L3 (s66lem, not re-checked); [numerical, exact] check on all valid families in small groups. Above L4's claimed bound for 4 ≤ n ≤ 17 (and for odd N also n = 3, 18); below it from n = 19. No c·2^{n−1}, c > 1. Numerics (Python, not Lean): for n = 3, 4, 5 the least order with \|G[2]\| ≤ 2 is 6, 12, 28 and the least odd order is 7, 15, 31 = 2^n − 1; conjecture: odd \|G\| needs \|G\| ≥ 2^n − 1 [conjecture]. Refined gap (a dyadic distinct-values family of size c·2^{n−1} for odd groups; a substitute for even N) in the notes [own argument, unreviewed] | notes, Attack on #23 |
 | MM5 (#129) | Refined gap after MM4: a dyadic family of size c·2^{n−1}, c > 1, for odd \|G\|; a substitute for even N | /attack 2026-11-29: additive gain doubled, no constant factor. R1 (reflect the doubles y_i through x_all): for n ≥ 4 and any finite abelian G, \|G\| ≥ 2^{n−1} + 2(k − 1), so N ≥ 2^{n−1} + 2n − 2 (N odd), N ≥ 2^{n−1} + 2n − 4 (N even), and Conjecture 1 for n = 4 by hand (already known) [own argument, reviewed 2026-11-29 (single /review reviewer)]; the \|G\| bound and the N odd / N even bounds [Lean] `MinModulusR1.r1_card`, `MinModulusR1.min_modulus_r1`; equality checked on all valid families in small groups, n = 4, 5 [numerical, exact; Python]. Above L4's claimed bound for 4 ≤ n ≤ 19, below from n = 20. Numerics (Python, not Lean): dyadic families containing a whole anchor set stop at 2^{n−1} + 2(n − 1) (R2, boxes, n = 4, 5, 6); the n = 5 dyadic clique number is 25 < 31 in all boxes tried (R3), so the clique method probably cannot reach the odd-order conjecture. Remaining gap (odd: an input beyond F − F ⊆ S ∪ {0}, e.g. the least index of an odd-index sublattice of L missing D; even: control of Σ d_i g_i = N/2) in the notes [own argument, unreviewed] | notes, Attack on #129 |
+| MM6 (#171) | Gap after R1: c·2^{n−1}, c > 1, for odd \|G\| (or \|G\| ≥ 2^n − 1); control of Σ d_i g_i = N/2 for even N | /attack 2026-11-29: no general bound; sharper gap. New input U1: Cauchy–Schwarz over the cosets of K = ker φ, using that K is a lattice, so K ∩ supp R_f is a symmetric set whose differences avoid S (odd) or D plus a 2-torsion condition (\|G[2]\| ≤ 2) [own argument, reviewed 2026-11-30]; the coset bound and the constraints on K [Lean: `collision_bound`, `kernel_disjoint_S`, `kernel_disjoint_D`, `kernel_two_torsion`], the step to max-weight W on paper. On T_n = L ∩ {−1,0,1}^n with weights λ^{nz} it gives odd \|G\| ≥ 28 (n = 5; clique method 25) and ≥ 54 (n = 6; R1 42), and 23, 44 for \|G[2]\| ≤ 2 (R1 22, 40) [numerical; solver optimum except n = 6 odd, where CP-SAT gave a proven upper bound at a 400 s limit, not an optimum; CP-SAT/networkx, not an independently checked certificate; script not committed]. These are c ≈ 1.7 (odd) and 1.4 (even) for n = 5, 6 only, where the minima are known (except n = 6 with \|G[2]\| ≤ 2: non-cyclic orders 50, 54 not searched). Odd-order conjecture checked by exhaustive search for all odd-order groups for n ≤ 7 (n ≤ 5 by T4) and for cyclic groups at n = 8 (least odd order 63, 127; cyclic 255) [numerical, exact exhaustive search; cyclic: search.rs (Rust), run output not committed; non-cyclic: uncommitted DFS script; not Lean]. Failed: chromatic number of the S-graph (χ = 23 on T_5, below U1); Blichfeldt volume (< 2^{n−1}); even {1,2}-dyadic families (fibres ≤ 2, capped by the clique number 24 < 28 at n = 5). Remaining gap: an analytic bound on U1's max-weight W for general n [own argument, unreviewed] | notes, Attack on #171 |
 
-### sumfree-periodic: open (P4, #24)
+### sumfree-periodic: open (P4, #24); not new, earlier proofs posted
 
 - Notes: [notes/sumfree-periodic.md](notes/sumfree-periodic.md)
+- **Earlier proofs (correction 2026-12-01, #251).** The main result is not new. It was posted before
+  our page (2026-11-29), produced with AI and not peer reviewed, in GitHub rpinho/math-certificates,
+  `conjectures/2609-16843-conj4/` (2026-11-26; Lean proof of the minimal (k, p, m) for d = 3, 4, 5
+  and every d ≥ 6, not built by us) and raghavs1729/Research-Math, `R06-3-sumfree.md` (2026-11-27;
+  written proof, also a general-f version; in Lean only a native_decide check of the d = 4, 6 sequences up to 200). Ours is an independent proof; the 2026-11-29 search did
+  not run `gh search code "2609.16843"`. Found by the novelty watch (2026-11-30); notes, Literature,
+  Re-check 2026-12-01.
 - Target: van Berkel–Bosma Conjecture 4 (arXiv:2609.16843 **v2**, 11 Nov 2026; not in v1): for
   d ≥ 3, S_{1,d−1,2d−1} is ultimately periodic, and except for d = 3, 5 has preperiod length d + 3
   and period length d modulo 8d − 1. [conjecture]
 - Literature + setup 2026-11-29: no proof or disproof found in the works searched (notes, Search
-  scope). Closest proved results: Theorems 17, 19, 20, 24 of the paper (block induction), and its
+  scope), which omitted GitHub code search (see the correction above). Closest proved results: Theorems 17, 19, 20, 24 of the paper (block induction), and its
   Lemma 7, which certifies ultimate periodicity of a fixed sequence by a finite computation.
 - Numerics (Python, not Lean, `search/sumfree-periodic/`): the generator reproduces all 84 rows of
   the paper's Table 1. **The conjecture as stated fails numerically (Lemma 7 certificate)**: for 6 ≤ d ≤ 400 the modulus is
@@ -214,10 +243,10 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (SP4) | notes, N2–N3, Proof of Conjecture 4′ |
-| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | proved for all d ≥ 6 [own argument, reviewed 2026-11-29] (/attack 2026-11-29, #174); the description of S (S = Σ) [Lean] `SumfreePeriodic.greedySet_eq_sig` (#182), (k, p, m) not in Lean; also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Proof of Conjecture 4′, N3 |
-| SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, N2 |
-| SP4 (#174) | Proof of SP2 for all d ≥ 6 (residue bound for survival, one-summand covers for exclusion; planned as block induction) | done 2026-11-29 [own argument, reviewed 2026-11-29]. Survival: every 3-sum of the conjectured set has residue sum in [3d − 2, 10d − 6], so it is never ≡ [2d − 2, 3d − 3] mod 8d − 3. Exclusion: one summand in the surviving interval of the same block plus a pair from the first block; d ≥ 6 is used only in the first block. Consequence: Conjecture 4 as stated (8d − 1) is false for every d ≥ 6 [own argument, reviewed 2026-11-29]. Lean: S = Σ done (#182). Next: citations, page | notes, Proof of Conjecture 4′ |
+| SP1 (#24) | **Conjecture 4** as stated (modulus 8d − 1) | false for d = 4 and 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; false for every d ≥ 6 [own argument, reviewed 2026-11-29] (SP4); independent proof, not new: shown earlier in rpinho/math-certificates (2026-11-26, with Lean, also d = 4) and raghavs1729/Research-Math (2026-11-27), produced with AI, unrefereed | notes, N2–N3, Proof of Conjecture 4′ |
+| SP2 | Conjecture 4′: for d ≥ 6, z ∈ S ⟺ z ∈ {1, d−1, 3d−2, 4d−1} or (z ≥ 2d−1 and z mod (8d−3) ∈ [2d−2, 3d−3]); so (k, p, m) = (d+3, d, 8d−3) | proved for all d ≥ 6 [own argument, reviewed 2026-11-29] (/attack 2026-11-29, #174); the description of S (S = Σ) [Lean] `SumfreePeriodic.greedySet_eq_sig` (#182), (k, p, m) not in our Lean; independent proof, not new: rpinho/math-certificates (2026-11-26; Lean proof of (k, p, m), not built by us) and raghavs1729/Research-Math (2026-11-27), produced with AI, unrefereed; also holds for 6 ≤ d ≤ 400 [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]] | notes, Proof of Conjecture 4′, N3 |
+| SP3 | d = 3, 4, 5: (k, p, m) = (5, 1, 5), (7, 3, 27), (13, 10, 104) | done [numerical, exact; Lemma 7 certificate [preprint: vBB26, Lemma 7]]; the same values have an earlier Lean proof in rpinho/math-certificates (2026-11-26, AI-produced, unrefereed, not built by us) | notes, N2 |
+| SP4 (#174) | Proof of SP2 for all d ≥ 6 (residue bound for survival, one-summand covers for exclusion; planned as block induction) | done 2026-11-29 [own argument, reviewed 2026-11-29]. Survival: every 3-sum of the conjectured set has residue sum in [3d − 2, 10d − 6], so it is never ≡ [2d − 2, 3d − 3] mod 8d − 3. Exclusion: one summand in the surviving interval of the same block plus a pair from the first block; d ≥ 6 is used only in the first block. Consequence: Conjecture 4 as stated (8d − 1) is false for every d ≥ 6 [own argument, reviewed 2026-11-29]. Lean: S = Σ done (#182). Next: page in PR (#183, docs/sumfree-periodic/) | notes, Proof of Conjecture 4′ |
 
 ### smooth-colouring: open (P11, #31, moonshot)
 
@@ -238,14 +267,19 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 ### distinct-distance-cube: open (P15, #170)
 
 - Notes: [notes/distinct-distance-cube.md](notes/distinct-distance-cube.md)
+- Page stage 2026-11-30 (#209): page `docs/distinct-distance-cube/index.html` (DD1, DD2, DD3 with
+  their labels; DD4 and the conjecture as open), listed in the site index. Novelty re-check
+  2026-11-30 found nothing new. /review 2026-11-30: 12 findings (all wording), 12 fixed, 0 rebutted (notes, Review).
+- 2026-11-30 (#235): the perfect 11-set of the explorer's pass 2 (commit 906c1feb) brought to main
+  (`good_m11n55`, `perfect_m11n55`); DD1 extended to m ≤ 11, DD2 to m = 11, DD4 narrowed; page updated. /review 2026-11-30 of the m = 11 additions: 4 findings (all wording), 4 fixed, 0 rebutted (notes, Review).
 - Target: N(m) = least n with m points of {0,1}^n at pairwise distinct Hamming distances; [conjecture] N(m) = L(m), the parity bound. Object studied as "rainbow sets" in [preprint: BBR25, arXiv:2510.10869, Thm 5].
 
 | Id | Item | Status | Where |
 |---|---|---|---|
-| DD1 | N(m) = L(m) for 2 ≤ m ≤ 10 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47) | upper bounds [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`]; lower bound = parity bound [own argument, unreviewed] | notes, entry 1 |
-| DD2 | A perfect set (distances exactly 1..36) for m = 9 | [Lean] | notes, entry 1 |
-| DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, unreviewed] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
-| DD4 | Perfect sets for m = 11, and for infinitely many m | open | notes |
+| DD1 | N(m) = L(m) for 2 ≤ m ≤ 11 (N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55) | upper bounds for every m = 2..11 [Lean: `Proofs/DistinctDistanceCube.lean`, certificates by `decide`; m ≤ 5 from Golomb rulers; m = 11: `good_m11n55`]; lower bound = parity bound N(m) ≥ L(m) [Lean: `Proofs/DistinctDistanceParity.lean`, `L_le_of_distinct`] with the values L(m) for m = 2..10 [Lean: `L_values`]; for m = 11 the lower bound is the trivial bound N(11) ≥ C(11,2) = 55 (55 distinct values in 1..n) [own argument, elementary, reviewed 2026-11-30; not in Lean]; the equality is combined on paper (the two Lean halves use different encodings); argument reviewed 2026-11-29 (m ≤ 10) | notes, entry 1; m = 11: notes, entry 2 (2026-11-30) |
+| DD2 | Perfect sets (n = C(m,2), distances exactly 1..C(m,2)) for m = 2, 3, 4, 6, 9, 11 | m = 9, 11: [Lean: `perfect_m9n36`, `perfect_m11n55`]; m = 2, 3, 4, 6: [Lean + one-line counting step] (the certificates `good_m2n1`, `good_m3n3`, `good_m4n6`, `good_m6n15` have n = C(m,2), and C(m,2) distinct values in 1..C(m,2) are all of them). The m = 11 set was found by the explorer's pass 2 (commit 906c1feb) | notes, entries 1, 2 |
+| DD3 | N(m) = m²/2 + O(m^1.525), via Sidon sets mod an even modulus (Bose 1942) and C_M ⊂ Q_{M/2} | [own argument, reviewed 2026-11-29] | notes, entry 1; `search/distinct-distance-cube/singer/ARGUMENT.txt` |
+| DD4 | Perfect sets for infinitely many m | open | notes |
 
 ### odd-covering: open (P16, #193)
 

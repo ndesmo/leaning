@@ -10,6 +10,11 @@ work, leave all state in files and PRs, then schedule the next wakeup.
 
 ## 0. Preflight (stop the iteration if any check fails)
 
+- **One call first:** `python tools/agents.py preflight author`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `author`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir` (a linked
   worktree, not the main checkout). By default it is `C:\w\author` on Windows and
@@ -88,14 +93,18 @@ That is the whole iteration. Go to step 5.
   carry no `approved` label of their own, and prefer them to their parent. Skip issues that are
   claimed (see "Claims" in `/prove`) or labelled `blocked`, `moonshot` or `lean`. The explorer
   works the moonshots and the formalizer works the Lean units. Skip the issue whose title starts
-  with `Prospecting:` too: it is the prospector's standing approval, not a task. Take the highest priority
+  with `Prospecting:` too: it is the prospector's standing approval, not a task. Skip the issue
+  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are). Take the highest priority
   (`priority:high`, then normal, then low). Within a priority, **finish before you start**, in
   this order:
   1. units that finish a proved result (citations, page; "Finishing a result" in `/prove`);
   2. other units of problems already under way;
   3. a new problem.
 
-  Within each group, take the oldest first.
+  Within each group, prefer a unit that advances the problem's "Significant result" ("Significance"
+  in `/prove`) over one that only adds special cases; otherwise take the oldest first. A problem
+  under way that lacks the three fields gets, as its next unit, one that writes them: in the notes
+  (in the PR) and in the issue body (`gh issue edit`). That is a group 2 unit.
 - **Boredom.** One problem must not take all the work while other approved problems wait. Run
   `python tools/boredom.py author --worker <me>`. It scores how tired you are of each approved
   problem from your own recent PRs (each unit adds to it, a unit that yielded nothing adds more,
@@ -113,6 +122,10 @@ That is the whole iteration. Go to step 5.
   not planned, and take another target. A later unit may reopen the line with a new idea.
   Only issues the owner labelled `approved` are eligible, and `correction` issues (below). You
   never add or remove `approved`, and you never work on any other unapproved issue.
+- **Stop when the problem says so.** When a problem's "Stop when" condition is met, stop work on
+  it: comment on the issue with the evidence and what remains, and propose closing it (close a
+  sub-issue as not planned; leave an approved parent for the owner). Do not pick it again while
+  that comment stands unanswered by the owner. Group 1 units still go on.
 - **Corrections need no approval** (owner's decision, VISION.md open decision 5). An issue
   labelled `correction` asks only to make existing text of a merged result accurate: a stale
   label, a wrong or outdated sentence on a page, a missing or wrong citation, notes that
@@ -147,7 +160,10 @@ That is the whole iteration. Go to step 5.
     asking for a special case of what is now proved, retarget it with `gh issue edit` (title and
     body) and comment why.
 - **Starting a new problem** (an issue labelled `problem`). First re-check that it is still open:
-  search for solutions dated after the scout's check.
+  search for solutions dated after the scout's check, with `/literature`'s Required sources
+  (GitHub included) if the problem is crowded ("Crowding" in `/prove`). A problem without the three fields of
+  "Significance" in `/prove` gets no other unit until a first unit has written them (notes and
+  issue body).
   - If it has been solved, open a PR that marks it `rejected: solved by <ref>` in `PROBLEMS.md`,
     with `Closes #<n>`.
   - Otherwise give it a slug, a `LEDGER.md` entry and a `notes/<slug>.md` file, mark it `taken` in
@@ -160,9 +176,17 @@ That is the whole iteration. Go to step 5.
   branches never share a name.
 - **Do one stage** using the stage skills (`/conjecture`, `/literature`, `/attack`, `/lean-check`,
   `/proof-page`), in a subagent (see "Keep this session small").
-- **Run `/review` before opening the PR** whenever the PR adds or changes a mathematical argument,
-  a citation verdict or a claim label, in any file: pages, notes and `LEDGER.md` alike. Only purely
-  mechanical PRs skip it.
+- **Don't run `/review` yourself.** The reviewer agent runs `/review`, with fresh subagents, on
+  every commit of every PR, and that review is the `/review` that `/prove` requires. Running it
+  here too doubled the cost of review (trace analysis, 2026-12-01). Before opening the PR, check
+  instead, yourself and briefly:
+  - every claim carries the label its evidence supports, the same in the page, notes and
+    `LEDGER.md`;
+  - each cited theorem's hypotheses are checked in the notes;
+  - novelty is "not found in: …" with a dated search, and the re-check is recorded if a page
+    changes;
+  - the Lean statement, if any, matches the notes' statement exactly.
+  Then answer the reviewer's findings when they come, as in step 2.
 - **If the attempt fails, still open the PR.** Record the honest negative result: the gap,
   stated precisely, and the failed approach in `LEDGER.md`. A failed attempt that is recorded is
   progress.
@@ -176,7 +200,7 @@ That is the whole iteration. Go to step 5.
   - what is claimed, with labels;
   - what Lean checks;
   - what is still open;
-  - `/review` status;
+  - that `/review` is left to the reviewer agent, and the self-check above was done;
   - the sub-issues filed to finish the result, if it proves one;
   - a line `Yield: yes` if this unit proved or found something new (a new case, a correction, a
     citation checked), otherwise `Yield: no`. `tools/boredom.py` reads it;
@@ -205,7 +229,10 @@ This loop runs for weeks, so its own context must stay small. Do the heavy work 
   next iteration then loads current instructions, not a PR branch's older copy. If something is
   uncommitted, leave it; preflight picks it up next time.
 - Did something: wake in about 30 minutes.
-- Idle, or at the PR limit: wake in 60 minutes.
+- Idle: wake in 60 minutes.
+- At the PR limit with nothing to answer: wake in 240 minutes. The supervisor wakes you sooner
+  when one of your PRs is merged or closed, gets blocking review findings, conflicts with main or
+  fails CI, so a long sleep costs nothing.
 - **Under `/loop`:** schedule the wake with `ScheduleWakeup`.
 - **Started by the supervisor** (`tools/agents.py`; the arguments say `[supervisor]`): don't call
   `ScheduleWakeup`, and skip "Notify the reviewer", since the supervisor wakes the reviewer itself.

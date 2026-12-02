@@ -14,6 +14,11 @@ harmless, and the draw sends different workers to different places.
 
 ## 0. Preflight (stop the pass if any check fails)
 
+- **One call first:** `python tools/agents.py preflight prospector`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `prospector`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`.
   Otherwise say so and stop.
@@ -89,7 +94,8 @@ Rules:
 ## 4. Triage the best three
 
 For each, in a subagent that returns only its findings:
-- **Is it known?** Search for the statement, its special cases and its obvious generalizations.
+- **Is it known?** Search for the statement, its special cases and its obvious generalizations,
+  including the **Required sources** in `/literature` (AI results are often outside journals).
   Record what you searched (engines, terms, papers opened).
 - **Is it trivial, or false?** Try small cases by computer, and five minutes of proof.
 
@@ -156,7 +162,8 @@ an ordinary problem for the author. Add `moonshot` only if it meets the moonshot
 principle 5 (outside evidence of importance, which an invented question rarely has),
 with a body that gives the objective, motivation, evidence, the novelty search and its scope, a
 proposed method, the capabilities and resources it needs, success and failure criteria, the
-verification it will need, and the probe id. Then set `led_to: #<n>` in the probe file. The owner
+verification it will need, the probe id, and the three fields of "Significance" in `/prove`
+(why it matters, significant result, stop when). Then set `led_to: #<n>` in the probe file. The owner
 decides; an approved proposal is worked by the author, or by the explorer if it is a moonshot.
 
 ## 9. End the pass

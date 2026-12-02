@@ -8,22 +8,45 @@ Labels: [Lean], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref], [numer
 
 ## Statement
 
-For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m points whose C(m,2) pairwise
+For m ≥ 2, **N(m)** is the least n such that {0,1}^n contains m distinct points whose C(m,2) pairwise
 Hamming distances are all distinct. Equivalently (for m ≥ 3; for m = 2 add "nonzero"), the least total weight n = Σ c_S of nonnegative
 integer weights c_S on the cuts S | S^c of [m] whose cut semimetric Σ c_S δ_S has C(m,2) distinct
 values. A set is **perfect** if n = C(m,2) and its distances are exactly 1, …, C(m,2) (the condition on n
 is needed: constant coordinates can be added to any set).
 
 - **Trivial bound** [own argument, elementary]: N(m) ≥ C(m,2), since the distances are distinct values in {1..n}.
-- **Parity bound L(m)** [own argument, unreviewed; elementary]: split the points by weight parity
+- **Parity bound L(m)** [Lean: `DistinctDistanceParity.L_le_of_distinct`, `Proofs/DistinctDistanceParity.lean`; reviewed 2026-11-29; elementary]: split the points by weight parity
   into classes of sizes a + b = m. Cross distances are odd, within-class distances even, so
   ab ≤ ⌈n/2⌉ and C(a,2) + C(b,2) ≤ ⌊n/2⌋. L(m) is the least n ≥ C(m,2) for which some a + b = m
-  satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10.
+  satisfies both. L = 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [Lean: `L_values`];
+  L(11) = 55 [own argument, elementary; not in Lean].
 - **Golomb bound** [own argument, elementary]: N(m) ≤ G(m) (thermometer codes of an optimal Golomb ruler).
 - **Perfect sets need m = k² or k² + 2** [own argument, unreviewed]: n = C(m,2) forces
   ab = ⌈n/2⌉ with a + b = m, i.e. (a − b)² = m (n even) or m − 2 (n odd).
 
 **[conjecture]** N(m) = L(m) for all m ≥ 2.
+
+### Significance (2026-11-30, #239)
+
+**Why it matters:** to people working on distinct-distance and Golomb-ruler problems, and on
+rainbow sets in F_2^n (BBR25, who give a lower bound on the largest rainbow set and pose no open
+question about its constant). We found no one outside this project asking for N(m) in the works
+searched (Literature); the question is the prospector's. The leading asymptotics N(m) ~ m²/2 are
+known (DD3, [own argument, reviewed 2026-11-29]), so an answer would add exact values: the size of
+the largest rainbow set in F_2^n for every n. It would also show whether parity is the only
+obstruction in the cube, unlike on the line, where perfect Golomb rulers stop at m = 4 [standard:
+no perfect Golomb ruler has more than 4 marks; see e.g. G. S. Bloom, S. W. Golomb, "Applications of
+numbered undirected graphs", Proc. IEEE 65 (1977) 562-570; not re-read for this note].
+
+**Significant result:** a proof of N(m) = L(m) for all m, or an m with N(m) > L(m) together with
+the second obstruction that explains it; or a construction of perfect sets for infinitely many m
+(DD4). Another exact value N(m) found by search, or one more perfect set (by the necessary
+condition above, [own argument, unreviewed], the next candidates are m = 16 and 18), is a special case. It is worth a unit only
+as a test of a conjectured general construction or obstruction.
+
+**Stop when:** the conjecture or DD4 is settled; or two consecutive units on the general question
+(an attack, or an explorer pass) end without a new idea beyond searching one more m. Then park the
+problem with the best next idea recorded on #170, and do not open more single-m searches.
 
 ## Literature
 
@@ -90,8 +113,10 @@ marks a glyph restored by hand.
     since then 2a ≡ 2a′ and a − a′ ≡ a′ − a. (Found by /review, 2026-11-29.) For Bose sets with
     q odd no such pair exists: θ^{n/2} = −1, so a − a′ ≡ n/2 gives θ + s = −(θ + t) with
     s, t ∈ F_q, i.e. 2θ ∈ F_q, impossible since θ ∉ F_q and the characteristic is odd. Away from
-    n/2, sum-Sidon and difference-Sidon agree (a + b ≡ c + d iff a − c ≡ d − b). So step 3 holds
-    as stated [own argument, unreviewed, for the n/2 case]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
+    n/2, sum-Sidon implies difference-Sidon: if a − b ≡ c − d with a ≠ b and (a,b) ≠ (c,d), then
+    a + d ≡ b + c, and at most 2 ordered representations forces a = d, b = c, i.e. a − b ≡ n/2
+    (`singer/ARGUMENT.txt`, "Sum form"). So step 3 holds as stated [own argument, reviewed
+    2026-11-29]. Label for the cited part: [standard: Bose 1942, as stated in O'Bryant DS11 entry [6] and Sec. 3.3; original not seen]
     (same label in FINDINGS step 3). The certificates q = 3..49 check Hamming distances directly
     and are unaffected.
 - **Baker–Harman–Pintz 2001.** R. C. Baker, G. Harman, J. Pintz, "The difference between
@@ -125,6 +150,30 @@ marks a glyph restored by hand.
     bound; (iii) exact values of N(m); (iv) perfect sets was found in the sources above. Novelty is "not found in"
     those sources only. The labels stay as they are. The asymptotic is a short combination of
     standard facts, so it may be folklore.
+
+### Novelty re-check before the page (2026-11-30, #209)
+
+- arXiv:2510.10869 abs page: only v1 listed ("Submitted Monday, 13 October 2025").
+- OEIS for 1,3,6,11,15,22,29,36,47: "Sorry, but the terms do not match anything in the table."
+- Web search "binary vectors pairwise Hamming distances all distinct "rainbow" OR "distinct
+  distances" hypercube minimum dimension": near misses only (distinct-vectors / column selection
+  arXiv:1512.01150, prescribed-distance families arXiv:1812.05989, Gutin–Jones arXiv:1202.6260,
+  average distance arXiv:2610.40486). Verdict: different problems.
+- Web search "\"rainbow set\" Hamming distances F_2^n Sidon 2026": only BBR25 on point; the other hits
+  are Sidon sets in F_2^n (a different notion) and rainbow subdivisions in graphs.
+- Not checked this round: the sources listed as not checked above (Google Scholar, zbMATH/MathSciNet,
+  Deza–Laurent body, older coding theory, Yazici, Xu–Ge, Bose's original).
+- **Verdict:** nothing new; the page's Novelty line is "not found in the works searched".
+
+### Novelty re-check for m = 11 (2026-11-30, #235)
+
+- OEIS for 1,3,6,11,15,22,29,36,47,55: "Sorry, but the terms do not match anything in the table."
+- Web search "11 binary vectors pairwise Hamming distances exactly 1 to 55 "distinct" perfect set
+  hypercube": near misses only (prescribed-distance families arXiv:1812.05989, Gutin–Jones
+  arXiv:1202.6260, average distance arXiv:2610.40486, packing colourings arXiv:2312.14576), all
+  already judged different problems above.
+- Not checked this round: the sources listed as not checked above.
+- **Verdict:** nothing new; a perfect 11-set was not found in the works searched.
 
 ## Exploration journal
 
@@ -182,13 +231,15 @@ Strategies run:
   (`check.ps1`: CLEAN, 6 theorems, standard axioms only, 21 s); imported in `Proofs.lean`, `lake build` succeeds.
 
 **Results of the pass.**
-- N(m) ≤ L(m) for m = 6..10 [Lean: certificates]; with the parity bound
-  [own argument, unreviewed, elementary], **N(m) = L(m) for 2 ≤ m ≤ 10**:
-  N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10). For m ≤ 5 the upper bounds are Golomb rulers.
+- N(m) ≤ 1, 3, 6, 11, 15, 22, 29, 36, 47 for m = 2..10 [Lean: certificates; m ≤ 5 from Golomb
+  rulers]; with the parity bound [Lean: `L_le_of_distinct`, values `L_values`; reviewed 2026-11-29],
+  **N(m) = L(m) for 2 ≤ m ≤ 10** [both bounds Lean; combined on paper, the two Lean halves use
+  different encodings]: N = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10).
   N(8) = 29 < G(8) = 34, N(9) = 36 < 44, N(10) = 47 < 55.
 - **A perfect set exists for m = 9** (sub-target (a)) [Lean].
-- **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, unreviewed].
-- The conjecture N = L survives to m = 10. Perfect sets so far: m = 2, 3, 4, 6, 9.
+- **N(m) = (1/2 + o(1)) m²** (sub-target (c)) [own argument, reviewed 2026-11-29].
+- The conjecture N = L survives to m = 10. Perfect sets so far: m = 2, 3, 4, 6, 9 (later extended to
+  m = 11 and N = L to m ≤ 11: entry 2, 2026-11-30).
 
 Imagined angles not taken (for later passes): Singer rounding with extra non-arc cuts towards
 L(m) + O(1); annealing on collision profiles; second obstruction from hypermetric / cut-cone
@@ -206,6 +257,75 @@ Next ideas, ranked:
 3. A general construction with N(m) ≤ C(m,2) + O(m) or L(m) + O(1): Bose gives + (m − 1)/2 for
    odd prime powers m; try local repair of Bose sets with a few extra cuts.
 4. m = 11..13 at n = L(m) by strategy A, to push the N = L evidence.
+
+Yield: yes
+
+### 2026-11-30: entry 2, a perfect 11-point set (N(11) = 55), brought to main (#235)
+
+**Statement.** The 11 points of {0,1}^55 below (coordinates 1..55 left to right; bit i − 1 of the
+Lean bitmask is coordinate i) have pairwise Hamming distances exactly 1, 2, …, 55, each once.
+So a perfect set exists for m = 11, and **N(11) = 55 = L(11)**.
+
+```
+0000000000000000000000000000000000000000000000000000000
+1111111111111111111111111111111111111111111111111111111
+0000011001111110000000000000000000000000000000111110010
+1001000001111111111111111111111111111111111111111111111
+1000111111111111111111111111111111000000000000100000000
+1000111111111111111111111111111111110000000000100000000
+1000000001111111111111111111111111111111111110111111100
+1100100001111111111111111111111111111111111111000000000
+0001000001111111111111111111111111111111111111111111111
+1110000000000000000000000000000000000000000000000000000
+1111111110000000000000000000000000000000000000000000000
+```
+
+Weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9: seven even and four odd, the split (7, 4), which
+the parity count forces at n = 55 up to order ((a − b)² = 9; the only splits with ab ≤ 28 and
+C(a,2) + C(b,2) ≤ 27 are (7, 4) and (4, 7)).
+
+**Certificate.** `m11n55` in `halfline_lt/Proofs/DistinctDistanceCube.lean` (the bitmasks
+0, 36028797018963967, 11188630324280928, 36028797018963465, 70385924046833, 70437463654385,
+8972014882651649, 70368744177171, 36028797018963464, 7, 511, length 55). Lean names:
+- `good_m11n55 : Good 11 55 m11n55` (11 points of length 55, the 55 distances pairwise distinct
+  and in 1..55), by `decide` [Lean];
+- `perfect_m11n55 : (dists m11n55).length = 55 ∧ ∀ k ∈ List.range' 1 55, k ∈ dists m11n55`,
+  by `decide` [Lean].
+Independently, `search/distinct-distance-cube/audit.py` (written from the definition) checks all
+four 11-sets of `search/distinct-distance-cube/obstruction/found_perfect_11_55_seed3.txt`
+(set 1 is `m11n55`): `python search/distinct-distance-cube/audit.py` → `ALL OK 119 sets`; a
+separate inline Python check on 2026-11-30 confirmed that the decoded `m11n55` equals set 1 of
+that file and that its sorted distances are 1..55.
+
+**Provenance.** Found by Claude in the explorer's pass 2 on #170 (2026-11-29; commit 906c1feb on
+`explore/distinct-distance-cube`, journal entry "pass 2" in that branch's copy of these notes and
+`obstruction/RESULTS.txt` there). Strategy S2 ("metric relaxation + cut-cone LP duality") aimed at
+an obstruction to perfect 11-sets and found sets instead: CP-SAT samples a distance map on 11
+points with the forced parity split (7, 4), all values distinct in 1..55, triangle and perimeter
+inequalities, an antipodal pair at distance 55 with d(0, z) + d(1, z) = 55; an LP (HiGHS), then
+an ILP (scipy `milp`), then decides whether the map is a nonnegative integer combination of the
+2^9 cuts separating the antipodal pair. 4 of 29 samples were realisable, giving four perfect
+11-sets (`python sample_lp.py 11 30 3` in `obstruction/` on that branch; the search code is not
+on main, only the certificate file). The search narrows where to look and proves nothing; the set
+stands on the Lean check. PR #185 merged before that commit, so this entry brings the result to
+main.
+
+**What it implies.**
+- N(11) ≤ 55 [Lean: `good_m11n55`] and N(11) ≥ C(11,2) = 55 (55 distinct values in 1..n)
+  [own argument, elementary, reviewed 2026-11-30; not in Lean], so N(11) = 55. `L_values` covers only m = 2..10; that
+  L(11) = 55 follows from the definition (55 = C(11,2), and the split (7, 4) satisfies
+  28 ≤ 28 and 6 + 21 ≤ 27) [own argument, elementary, reviewed 2026-11-30; also computed, Python, 2026-11-30]. Hence
+  **N(m) = L(m) for 2 ≤ m ≤ 11** (DD1), N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55. The m = 11 case
+  combines a Lean upper bound with a paper lower bound.
+- Perfect sets are known for m = 2, 3, 4, 6, 9, 11 (DD2) [Lean: `perfect_m9n36`,
+  `perfect_m11n55`; m = 2, 3, 4, 6 by the certificates plus counting]. These are exactly the
+  m ≤ 11 allowed by the k² / k² + 2 condition (m = 2, 3, 4, 6, 9, 11) [own argument, unreviewed],
+  so the first m whose perfect set is open is 16 (n = 120), then 18 (n = 153).
+- The conjecture N = L now survives to m = 11 (where L(11) = C(11,2), so it asked for a perfect
+  set). Open: N(m) = L(m) for m ≥ 12 (L(12) = 68, L(13) = 79), and perfect sets for
+  infinitely many m (DD4).
+
+Novelty: the re-check for this entry is under Literature, "Novelty re-check for m = 11".
 
 Yield: yes
 
@@ -251,3 +371,166 @@ Two fresh reviewers saw the diff, the cited statements and the arguments, not th
 3. Ruzsa remark had the same sum- vs difference-Sidon question: **fixed**, ARGUMENT step 3 now
    notes the cited form is sum-Sidon and closes the M/2 case (x_i − x_j ≡ 0 mod p forces i = j),
    [own argument, unreviewed]; certificates for p = 5..31 check the sets directly.
+
+### Review (2026-11-29): /review of DD1 (lower bound) and DD3 (issue #206)
+
+Scope: the parity bound N(m) ≥ L(m) with the L values (DD1; FINDINGS Claim 1) and
+N(m) = m²/2 + O(m^1.525) (DD3; `singer/ARGUMENT.txt`, FINDINGS Claim 4), as they stand on PR #210.
+Two fresh reviewers (mathematics; claims and labels) saw only a packet with the statements, the
+arguments and the cited statements; the Ruzsa statement in it was marked unverified (written from
+memory). Both re-derived every step and recomputed L(m) for m = 2..10 (witnesses (a, b) = (1,1),
+(1,2), (1,3), (2,3), (2,4), (2,5), (3,5), (3,6), (4,6)). No blocker for DD1 or DD3. Findings:
+
+1. *Distinct points (DD1)* [found by the earlier attempt]: the parity count needs the points
+   distinct, so that every distance lies in {1..n}. **Fixed**: FINDINGS Claim 1 now says that for
+   m ≥ 3 distinct distances force this, and for m = 2 the definition does.
+2. *Sum- vs difference-Sidon (DD3 Step 3; both reviewers)*: the cited Bose form is B*_2[2] (at most
+   2 ordered representations of each sum), which allows a + a ≡ b + b with a ≠ b; "sums distinct
+   up to order" hides that exception. The reduction to difference-Sidon was asserted ("away from
+   M/2 the two notions agree") but not proved. **Fixed**: the one-line reduction is added to
+   `ARGUMENT.txt` after Step 2 ("Sum form"): if a − b ≡ c − d, a ≠ b, (a,b) ≠ (c,d), then
+   a + d ≡ b + c, and at most 2 representations forces a = d, b = c, i.e. a − b = M/2.
+   The same reduction covers the Ruzsa remark.
+3. *Bose's M/2 step (DD3)*: it uses θ^{(q²−1)/2} = −1 (θ primitive, q odd), and "impossible" uses
+   that 2 is invertible in odd characteristic and θ ∉ F_q. **Accepted, recorded here**: these are
+   the implicit facts. The step is now labelled reviewed 2026-11-29 (ARGUMENT Step 3, FINDINGS
+   step 3, notes "Citation check").
+4. *"has q elements" (DD3 Step 3)*: the quote gives only ≥ q. **Recorded here**: exactly q, since
+   for each s ∈ F_q, θ + s ≠ 0 and θ^i = θ + s has a unique solution i ∈ [0, q² − 1); in any
+   case Step 2 needs only ≥ q (delete points).
+5. *Step 4, m = 2 and the BHP range (DD3)*: the least prime ≥ 2 is 2, where M = 3 is odd; and
+   x = m + 2m^0.525 needs x − x^0.525 ≥ m and x > x_0. **Rebutted as non-blocking**: FINDINGS
+   Claim 4 already says m ≥ 3; (m + 2m^0.525)^0.525 = (1 + o(1)) m^0.525 < 2m^0.525 for large m;
+   finitely many m go into the O-constant.
+6. *"excess over C(m,2) is only (m−1)/2"*: an upper bound, not a value. **Fixed** in
+   `ARGUMENT.txt`: "N(m) − C(m,2) is at most (m−1)/2".
+7. *Ruzsa remark N(p−1) ≤ C(p,2) unlabelled*: it rests on a Ruzsa statement not quoted from a
+   source. **Not a DD3 dependency** (Step 4 uses only Bose with prime q); the general remark is
+   supported only by the certificates p = 5..31 [numerical]. **Fixed** (after PR #210 landed):
+   `ARGUMENT.txt` now labels the remark "[conditional on an unquoted Ruzsa statement; numerical
+   for p = 5..31, certs_algebraic.txt]" and says Step 4 does not use it.
+8. *arXiv:2510.10869 not named; search scope not shown*: **Rebutted**: a packet artefact. In the
+   repo, FINDINGS names it as Brukhim–Bruner–Raz and the scope of the #207 search is in these notes.
+9. *Rainbow restatement (both reviewers)*: it used an unstated padding step and did not say where
+   the counting bound comes from. **Fixed** in `ARGUMENT.txt`: padding with zero coordinates, the
+   inversion to √(2n) − O(n^0.2625), and C(m,2) ≤ n for the upper bound. "Step 1 is standard"
+   (C_{2k} an isometric subgraph of Q_k) is a standard fact proved in full in Step 1.
+
+Labels: DD1 (lower bound) and DD3 → [own argument, reviewed 2026-11-29] in LEDGER.md, these notes
+(Statement, Results of the pass), FINDINGS Claims 1, 2, 4 and `ARGUMENT.txt`. Not changed: the
+pass-1 journal entry (historical). The Bose and Ruzsa M/2 steps (findings 2, 3) are labelled
+reviewed 2026-11-29 too.
+
+### PR #224, reviewer-loop on d97acc5 (answered 2026-11-30)
+
+1. Ruzsa remark unlabelled under a "reviewed" header (BLOCKER): **fixed**, labelled
+   [conditional on an unquoted Ruzsa statement; numerical for p = 5..31] and marked as unused by Step 4.
+2. Inner "unreviewed" tags on the Bose and Ruzsa M/2 steps after #210 landed: **fixed**, relabelled
+   reviewed 2026-11-29 (ARGUMENT, FINDINGS, notes); stale "left to PR #210" wording removed.
+3. Notes "sum-Sidon and difference-Sidon agree": **fixed**, the reduction is restated with a
+   pointer to ARGUMENT "Sum form".
+4. Finding 9 out of the list: **fixed**, moved into the numbered list and wrapped.
+5. "m points": **fixed**, "m distinct points" in the definitions (notes, FINDINGS).
+
+### Page review 2026-11-30 (#209)
+
+/review of `docs/distinct-distance-cube/index.html`: two fresh subagents (mathematics; claims,
+labels and Lean statements) saw only the page, the Literature section and the two Lean files.
+Both confirmed the L values, splits, certificates, bit strings, quotations and Theorem 3 steps.
+
+1. (Math) Theorem 3 remark "above L(m) in general" shown only when L(m) = C(m,2): **fixed**,
+   now "cannot reach L(m) when L(m) = C(m,2) (for example m = 2, 3, 4, 6, 9)".
+2. (Claims) Header and Provenance say the page was reviewed before a record existed: **fixed**,
+   this entry is the record; the sentence is true once it lands with the page.
+3. (Claims) "Perfect sets" open item: known list and k² / k² + 2 step unlabelled: **fixed**, Lean
+   label (certificates plus counting, `perfect_m9n36`) and "Own argument unreviewed" added.
+4. (Claims) "Preprint" label not in the legend: **fixed**, now "Paper [BBR25, Theorem 5] (arXiv preprint)".
+5. (Claims) Gallian's graceful survey missing from "Not checked": **fixed**, added.
+6. (Claims) Novelty dated only 30 November: **fixed**, "29–30 November 2026".
+7. (Claims) Split (3, 6) attributed to Theorem 1's statement: **fixed**, "as the counting in
+   Theorem 1, Step 2 forces".
+8. (Claims) Provenance of the m = 6, 7 sets unstated: **fixed**, Step 4 names the exact
+   cut-model CP-SAT search (`nmin.py`).
+
+All wording; no mathematics or claim strengthened, so no re-review was needed. 8 fixed, 0 rebutted.
+
+Late reports from two earlier reviewers (an interrupted first run of the same review): every
+point they raised is either one of the 8 findings above or fixed here:
+- Meta description stated N(m) = L(m) and the O(m^1.525) bound without qualifiers: fixed ("combined
+  on paper"; "by our own argument (not in Lean)").
+- "(√2 − o(1))√n" for the largest rainbow set reads as a one-sided bound in the wrong direction (Step 5
+  gives √(2n) + 1/2 + o(1) above): fixed to (√2 + o(1))√n (Theorem 3 statement and Novelty).
+- Implied constants come from BHP's uncomputed x₀ and the page did not say so: fixed (error-term item
+  under "What remains open").
+- Site index linked only DistinctDistanceParity.lean: fixed (added a link to DistinctDistanceCube.lean).
+
+### Review of the m = 11 additions (2026-11-30, #235)
+
+/review of what commit 2de169e9 changed (page, site index, `good_m11n55`, `perfect_m11n55`): two
+fresh subagents (mathematics; claims, labels and Lean statements) saw only the page, the Literature
+section and the two Lean files. Both independently recomputed the certificate (bitmasks < 2^55,
+distances exactly 1..55, weights 0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9, bit strings on the page
+match the Lean bitmasks and set 1 of the certificate file; the other three sets are also perfect),
+confirmed that the two Lean statements say what the page claims, that N(11) ≥ C(11,2) is valid
+(distinct distances in 1..n) and that L(11) = 55 follows from `ParityOK` (which contains
+C(m,2) ≤ n); L(12) = 68, L(13) = 79, L(16) = 120, L(18) = 153 recomputed. Nothing blocking.
+
+1. (Both) Step 4 of Theorem 2 called (7, 4) "the only" split the counting allows at n = 55, but
+   (4, 7) passes too: **fixed**, "up to order (the counting conditions are symmetric in a and b),
+   it is the only split". The same "forced" wording for m = 9 (Steps 3, 5, and the table's (3, 6)
+   for a 6-even/3-odd set) predates this commit and is read the same way, as an unordered split;
+   left as is (out of scope).
+2. (Both) Theorem 1's table stopped at m = 10 while the page claims N = L for m ≤ 11: **fixed**,
+   m = 11 column added (C = 55, L = 55, split (4, 7)) marked as not in `L_values`, own argument,
+   pointing to Theorem 2, Step 1.
+3. (Math) "L(12) = 68 and L(13) = 79" under What remains open had no label: **fixed**, labelled
+   Numerical, exact, from the definition of L, not in Lean (recomputed again 2026-11-30).
+4. (Claims) Meta description read as if the Lean-checked set alone gave N(11) = 55 = L(11):
+   **fixed**, now "gives N(11) ≤ 55; with the trivial bound N(11) ≥ C(11,2) = 55 (on paper),
+   N(11) = 55 = L(11)".
+
+All wording; no theorem statement or proof step changed, so no Lean re-check or re-review. 4 fixed,
+0 rebutted. The m = 11 additions are marked reviewed 2026-11-30 (page header, Theorem 2 labels,
+Provenance; notes entry 2; FINDINGS; LEDGER DD1).
+
+### PR #245, reviewer-loop on 88b2728 (answered 2026-11-30)
+
+1. "Nobody outside this project has asked for N(m)" overclaimed novelty: **fixed**, now "We found
+   no one outside this project asking for N(m) in the works searched (Literature)", and BBR25
+   "pose no open question about its constant". Same in the body of #170.
+2. "The asymptotics are already settled (DD3)" stronger than the evidence: **fixed**, now "The
+   leading asymptotics N(m) ~ m²/2 are known (DD3, [own argument, reviewed 2026-11-29])".
+3. Perfect Golomb rulers stopping at m = 4 had no label: **fixed**, labelled [standard] with a
+   reference (Bloom–Golomb 1977), marked as not re-read here.
+4. Candidates m = 16, 18 lean on an unreviewed condition: **fixed**, "[own argument, unreviewed]"
+   repeated there.
+
+## Log
+
+- 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
+  3, 4 recorded, 5, 8 rebutted, 7 deferred to PR #210; DD1 and DD3 labelled reviewed 2026-11-29.
+- 2026-11-29: parity bound N(m) ≥ L(m) for all m formalized (issue #208): `L_le_of_distinct` in
+  `halfline_lt/Proofs/DistinctDistanceParity.lean`, with `L` defined as the least n satisfying
+  `ParityOK m n`; audit CLEAN, standard axioms only.
+- 2026-11-30: answered reviewer-loop on PR #224 (5 findings fixed; labels updated after #210 landed).
+- 2026-11-30: the values L = 1, 3, 6, 11, 15, 22, 29, 36, 47 (m = 2..10) proved in Lean
+  (`L_values`, kernel `decide`), answering the reviewer-loop on PR #219.
+- 2026-11-30: Golomb-ruler certificates for m = 2..5 (n = 1, 3, 6, 11) added to
+  `DistinctDistanceCube.lean` (`good_m2n1` … `good_m5n11`, `decide`), answering the reviewer-loop
+  on PR #219 (e80b37e). Both halves of DD1 are now in Lean for every m = 2..10; they use different
+  encodings (`List Bool` certificates, `Fin m → Fin n → Bool` for the bound), and the equality
+  N(m) = L(m) is assembled on paper from them.
+- 2026-11-30: proof page `docs/distinct-distance-cube/index.html` (#209) reviewed by /review;
+  12 findings, all wording, all fixed (Review, "Page review 2026-11-30").
+- 2026-11-30: the perfect 11-point set of the explorer's pass 2 (commit 906c1feb) brought to main
+  (#235): `m11n55`, `good_m11n55`, `perfect_m11n55` in `DistinctDistanceCube.lean`; N(11) = 55, so
+  N = L for m ≤ 11 and perfect sets for m = 2, 3, 4, 6, 9, 11 (entry 2); LEDGER DD1, DD2, DD4 and
+  the page updated; novelty re-checked.
+- 2026-11-30: the m = 11 additions (#235) reviewed by /review; 4 findings, all wording, 4 fixed,
+  0 rebutted (Review, "Review of the m = 11 additions"); m = 11 marked reviewed on the page.
+- 2026-11-30: significance fields written (#239, part of #165): Statement, "Significance", and the
+  body of #170.
+- 2026-11-30: answered reviewer-loop on PR #245 (4 findings, all wording, all fixed).
+- 2026-11-30: correction #236: the page's m = 9 split (Theorem 1 table, Theorem 2 Steps 3 and 5)
+  and the notes' m = 11 split now say "up to order" (at n = 36, ab = 18 forces {3, 6}; at n = 55,
+  ab = 28 forces {4, 7}). Wording only; no claim changed.

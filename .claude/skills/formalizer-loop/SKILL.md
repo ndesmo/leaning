@@ -11,6 +11,11 @@ Follow the shared rules in `/prove`, including "Claims", and the Lean rules in `
 
 ## 0. Preflight (stop the pass if any check fails)
 
+- **One call first:** `python tools/agents.py preflight formalizer`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `formalizer`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir`.
 - `git status --porcelain` is empty, or you are on an `agent/*` branch with Lean work from the last
@@ -37,6 +42,10 @@ If you did any of these, that is the pass. If 2 or more of your PRs are open, do
   issue (check the parent, as in `/author-loop`), and are not claimed. Take the highest priority,
   then the oldest. Claim it as "Claims" in `/prove` says. Branch `agent/<me>/lean-<slug>` from
   `origin/main`.
+- **Waiting issues:** an issue that names an open PR as `PR #n` waits until that PR merges, since
+  that PR brings the notes to formalize. Skip it. The supervisor skips your pass for free while
+  every `lean` issue is waiting, so when filing or editing a `lean` issue that depends on an
+  unmerged PR, write it as `PR #n`.
 - If there is none, end the pass with `NEXT: 120`.
 
 ## 3. Formalize

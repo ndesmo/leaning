@@ -89,7 +89,9 @@ group.
 - **Risks:** a short arXiv-only paper, so the difficulty is unknown. It might follow quickly from a
   lemma in the paper.
 - **Status:** taken (#21), slug `weakly-consecutive`. Openness re-checked 2026-11-25; notes in
-  [notes/weakly-consecutive.md](notes/weakly-consecutive.md).
+  [notes/weakly-consecutive.md](notes/weakly-consecutive.md). Correction 2026-12-01 (#254): no
+  longer open as far as we know; a Lean proof for every k was posted on GitHub on 2026-11-27
+  (kolinhuang0427/open-math-results, unrefereed). See `LEDGER.md`.
 
 ### P2. 2-adic valuation of central coefficients (OEIS A402341)
 - **Source:** https://oeis.org/A402341 (entry created 2026-11-17).

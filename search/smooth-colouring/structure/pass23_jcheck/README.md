@@ -46,12 +46,12 @@ Helper scripts:
 
 ## 2. Validation
 
-1. **Counts** (`logs/val_counts.log`). `jcnf.py … count` (model enumeration over all prime values,
+1. **Counts** (`logs/val_counts.log` (in `outputs.tar.gz`)). `jcnf.py … count` (model enumeration over all prime values,
    no symmetry) matches **all 20** two-prime instances of the pass-21 brute-force table:
    - n = 6, 10, 14, 15, 21, including n = 21 (1,2) = 9792 and (2,1) = 13248.
    - I started the three-prime n = 30 counts (105216, 183168) but killed them unfinished to free
      CPU. **They are not compared.**
-2. **n = 30, every split-2 task of all five configurations** (`logs/cmp_v30.log`):
+2. **n = 30, every split-2 task of all five configurations** (`logs/cmp_v30.log` (in `outputs.tar.gz`)):
    - (1,1,1), (2,3,1), (2,1,2), (3,2,1), (1,2,2) in jdfs' `v30_*` naming;
    - 10834 tasks, **0 disagreements with jdfs** (which itself agrees with jsat on these);
    - this covers all **322 SAT tasks**. All 322 jcnf witnesses pass `../pass21_jalpha/check_j.py`
@@ -62,7 +62,7 @@ Helper scripts:
    - Task 7409 also came out SAT (55 s) and its witness passes check_j too. Task 7464 was still running at hand-off.
    - **Weakness:** on the hardest n = 105 SAT tasks (1093, 38, 832, the first SAT ids in the
      pass-22 table), jcnf reached UNKNOWN after about 400 s on the starved machine. Also, the 70
-     n = 105 jdfs-UNSAT tasks that finished agree with jdfs (`out/c105/res_*.txt`), and 0
+     n = 105 jdfs-UNSAT tasks that finished agree with jdfs (`out/c105/res_*.txt` (in `outputs.tar.gz`)), and 0
      disagree.
 4. **Negative control.** n = 30 (1,1,1), the multiplicative case, gives all 140 tasks UNSAT,
    matching jdfs. The n = 195 (1,1,1) control was not run.
@@ -142,7 +142,7 @@ python jcnf.py 195 5 2 13 2 3 tasks out/n195/unsat2_122.txt out/n195/res_unsat_1
 ./summary.sh                      # current state; flags any SAT witness in out/n195
 ```
 
-Any `wit_*` in `out/n195/` **must** be checked with `python ../pass21_jalpha/check_j.py <wit> 5000`.
+Any `wit_*` in `out/n195/` (in `outputs.tar.gz`) **must** be checked with `python ../pass21_jalpha/check_j.py <wit> 5000`.
 Runs started before the naming change may write `wit_task_<id>.txt`.
 
 ## 7. Verdict

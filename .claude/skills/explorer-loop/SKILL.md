@@ -11,6 +11,11 @@ PRs, and that is expected.
 
 ## 0. Preflight (stop the pass if any check fails)
 
+- **One call first:** `python tools/agents.py preflight explorer`. It fetches origin and reports, in
+  one go, the worktree check below, the branch, `git status` and the Mathlib cache, ending
+  `verdict: OK` or `verdict: STOP: <why>`. On STOP, say why and stop. Otherwise apply the rules
+  below to its report, without rerunning those git commands one by one. (On an old branch
+  whose `tools/agents.py` lacks `preflight`, check by hand.)
 - The repo root (`git rev-parse --show-toplevel`) is this role's worktree: its folder is named
   `explorer`, and `git rev-parse --git-dir` differs from `git rev-parse --git-common-dir` (a linked
   worktree, not the main checkout). By default it is `C:\w\explorer` on Windows and
@@ -35,6 +40,9 @@ PRs, and that is expected.
   would count and the records it would beat. If its issue lacks that, the first pass writes it
   into the notes before attacking. A pass yields only if it moves one of those, or finds a
   genuinely new route to one; more small cases do not count.
+- **Read its significance.** The three fields of "Significance" in `/prove` guide which strategies
+  count. If the moonshot lacks them, this pass writes them first, in the notes and the issue body
+  (`gh issue edit`), before attacking.
 
 ## 2. Load the journal
 
@@ -74,7 +82,11 @@ kinds: conventional, lateral, radical, computational or retrospective.
 - At least one is **new on this problem**: not in the journal before.
 - At most half are computational searches, unless a search is one pass from finishing.
 
-Run each in its own `general-purpose` subagent, in one message.
+Run each in its own `general-purpose` subagent, in one message. **Models** ("Subagent models" in
+`/prove`): a computational strategy's subagent, which writes and runs a search whose output is a
+certificate checked independently, runs on Sonnet (`model: "sonnet"`). The imagining subagent,
+conventional, lateral, radical and retrospective strategies, and every check of a claim keep your
+own model.
 
 **Brief each subagent with:**
 - the problem;
@@ -131,7 +143,8 @@ share of the pass and move on. Watching progress is not a strategy.
 Run `python tools/boredom.py explorer --slug <slug>`. If it reports `BORED`, park the problem.
 It does after three recent entries in a row that end `Yield: no`, or when the score reaches its
 threshold (a few days' rest clears either): every pass adds to the score, productive ones less, and it fades with time away. So
-even productive work wears off, and a long run on one problem gives way to another. To park:
+even productive work wears off, and a long run on one problem gives way to another. Park it too
+when its "Stop when" condition is met, and say so in the issue comment. To park:
 - add a short stocktake to the journal: what was learned, and what remains;
 - comment on the issue: `Parked <date>: <one-line state>. Resume with: <best next idea>. Running
   searches: <where their output will land>.`;

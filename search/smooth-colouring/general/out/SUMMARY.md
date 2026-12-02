@@ -5,8 +5,9 @@ Nothing a claim cites was lost: the summaries `g7_n195_hd243/ctl_splits.txt`,
 `g7_n195_hd243/ctl_checks.txt`, `g7_n195_hd625/ctl_splits.txt` and `m27_hd81_controls.txt` stay as
 plain files, and the archives hold the raw outputs and witnesses byte for byte. The 400 + 400
 `part_*.txt` files that `audit_finite_level.py` reads were packed later into one `parts.tar.gz`
-per folder (sections below); the audit reads them from the archives. `old_unsound_sym/` and
-`run2_slowleaf/` are kept because the notes say they are kept.
+per folder (sections below); the audit reads them from the archives. The superseded runs
+`old_unsound_sym/` and `run2_slowleaf/` were packed later into `old_unsound_sym.tar.gz` and
+`run2_slowleaf.tar.gz` (sections at the end).
 
 ### `g7_n195_hd243/ctl_splits/`
 
@@ -106,3 +107,59 @@ Each archive was made with
 removed files byte for byte. Unpack it from the repository root with `tar xzf <archive>`: the paths
 inside are repository-relative, so the files return to their old places. The files are also in the
 git history (`git checkout 2e03b438 -- <path>`).
+
+### `old_unsound_sym/`
+
+- Removed: `search/smooth-colouring/general/out/old_unsound_sym` (20 files, 29653 bytes).
+- What was searched: gtile run 1 of the |B| = 3 search (`m3_{cyc,nc}_*.txt`), whose leaf test tried only B itself, which is unsound when uB is not B + c; superseded and not used.
+- Result: no EXISTS line (notes/smooth-colouring.md, run history).
+- Archive: `search/smooth-colouring/general/out/old_unsound_sym.tar.gz` (20 files; SHA-256 of the archive `ba2f4289b4061ba3e640980a205a076d7f3600b6ddff1351430d4a55663f7fe0`), built from commit `92383b69`.
+- SHA-256 of the removed set (recipe below, with `C=92383b69`): `cddffcafe0dc1f3b31c8ccb1fe4ec22467c5aeed3d86693c43a48f8f830b2fba`.
+- Unpack from the repository root: `tar xzf search/smooth-colouring/general/out/old_unsound_sym.tar.gz`.
+
+## How the hash of `old_unsound_sym.tar.gz` was computed
+
+The removed set is hashed from the committed blobs at commit `92383b69` (the last commit that holds the
+files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash:
+
+```
+C=92383b69
+tar tzf search/smooth-colouring/general/out/old_unsound_sym.tar.gz | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/general/out/old_unsound_sym.tar.gz 92383b69 -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
+`tar xzf search/smooth-colouring/general/out/old_unsound_sym.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
+The files are also in the git history (`git checkout 92383b69 -- <path>`).
+
+### `run2_slowleaf/`
+
+- Removed: `search/smooth-colouring/general/out/run2_slowleaf` (20 files, 33266 bytes).
+- What was searched: gtile run 2 of the |B| = 3 search (`m3_{cyc,nc}_*.txt`), with uncounted leaf work; superseded by the kept `m3_{cyc,nc}_*.txt` and not used.
+- Result: no EXISTS line (notes/smooth-colouring.md, run history).
+- Archive: `search/smooth-colouring/general/out/run2_slowleaf.tar.gz` (20 files; SHA-256 of the archive `cc46e023940ebf846dda87d4c20aa87995727a6934874fa8f768da7eae08e3c5`), built from commit `92383b69`.
+- SHA-256 of the removed set (recipe below, with `C=92383b69`): `ca1a71875f56376058aaf37b840cfe2fd5786fea2d6c158071c4be499596bc1c`.
+- Unpack from the repository root: `tar xzf search/smooth-colouring/general/out/run2_slowleaf.tar.gz`.
+
+## How the hash of `run2_slowleaf.tar.gz` was computed
+
+The removed set is hashed from the committed blobs at commit `92383b69` (the last commit that holds the
+files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash:
+
+```
+C=92383b69
+tar tzf search/smooth-colouring/general/out/run2_slowleaf.tar.gz | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/general/out/run2_slowleaf.tar.gz 92383b69 -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
+`tar xzf search/smooth-colouring/general/out/run2_slowleaf.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
+The files are also in the git history (`git checkout 92383b69 -- <path>`).

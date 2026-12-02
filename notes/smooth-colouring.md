@@ -86,6 +86,19 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
 2. pass17_R_sat/README.md one-line result ran `summarize.py` on `out/n195_R`: **fixed**, adds
    "(after unpacking `out/n195_R.tar.gz`)".
 
+### PR #231, reviewer-loop on 5efd305 (answered 2026-11-30)
+
+1. PR title and head commit message gave the pre-fix counts (567 files, 22 archives): **fixed** for
+   the title, now "Pack 389 more smooth-colouring outputs into 16 archives (#180)". The commit
+   message of 5efd305 cannot change without a force-push, which is not allowed; the merge takes the
+   corrected PR title.
+
+### PR #255, reviewer-loop on 11dcc19 (answered 2026-12-01)
+
+1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` has 54 duplicate lines, so a naive count
+   gives 123967 tasks, not 123913: **fixed**, the SUMMARY now says so and to use `sort -u` first
+   (checked: 123967 lines, 123913 distinct).
+
 ## Exploration journal
 
 ### 2026-11-25: pass 1 (resumed after an interrupted start)
@@ -143,7 +156,7 @@ Strategies this pass:
      (97, 195] are placed by an exact cover of the holes. The symmetry is first-prime orbit-minimal
      under units fixing D0, with every uB tried at the leaf.
    - Bug caught and fixed mid-run: the first version tried only B itself at the leaf, which is
-     unsound when uB ≠ B + c. Old outputs are kept in `out/old_unsound_sym/` and are not used.
+     unsound when uB ≠ B + c. Old outputs are kept in `out/old_unsound_sym/` (in `out/old_unsound_sym.tar.gz`) and are not used.
    - Cross-check: with B = {0, 65, 130} (kper's class) gtile returns NONE after 2.1·10⁹ nodes in
      165 s, independently of kper. This is the second implementation for item 2.
    - Status at the end of this pass (third run, `gtile4`): **310 classes NONE, 4 TIMEOUT
@@ -158,7 +171,7 @@ Strategies this pass:
          is known to be NONE.
        - For these B, D0 is small and the pruning is weak. The search needs kper's full stabiliser
          chain instead of first-prime symmetry only.
-     - Run history: `out/old_unsound_sym/` (run 1, leaf bug) and `out/run2_slowleaf/` (run 2,
+     - Run history: `out/old_unsound_sym/` (in `out/old_unsound_sym.tar.gz`; run 1, leaf bug) and `out/run2_slowleaf/` (in `out/run2_slowleaf.tar.gz`; run 2,
        uncounted leaf work). Neither run found an EXISTS.
    - Labels: [numerical: single implementation, so far]. A NONE here is not evidence against 195
      (see item 4); only an EXISTS matters. `check_general.py` (independent, from the definition) is
@@ -746,7 +759,8 @@ violators, and extend the odd-p S′ sweep. There is no PR this pass.
      all three mutated certificates.
    - Reproduction commands are in `pass11_f/README.md`.
 2. **Odd-p S′ sweep: still no odd-p violation** [numerical: single implementation, lems.rs].
-   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt`.
+   Outputs are in `pass10_sweep/out_pass11/`, with resume commands in `RESUME.txt` (the checkpoints
+   of the finished cases are no longer tracked; see `pass10_sweep/SUMMARY.md`).
    - (60,5) is complete: 137,082,380 g, all with Γ_5 = 0.
    - (62,31), (69,23) and (74,37) are complete, with 0 violations.
    - Partial runs, all with 0 violations so far:
@@ -1210,7 +1224,7 @@ attack. The finite-level PR is opened this pass.
    - **No fatal error.** The three declared gaps are the only substantive ones.
    - CM Lemma 2.4's proof was checked against the paper, so gap 2 now covers only Theorem B2.
    - Five wording findings (W1–W5) are **not yet applied**.
-   - **Gap 1 (Z225) is still open.** There is an independent SAT checker in `pass19_review/z225/`
+   - **Gap 1 (Z225) is still open.** There is an independent SAT checker in `pass19_review/z225/` (partly packed in `pass19_review/outputs.tar.gz`)
      (`goodcheck.py`, with self-tests in `selftest.py`). Its negative control finds a bad Z72
      factorization, and Z36 is UNSAT. Four single-core Z225 runs, s1 and s2 with and without sym,
      all timed out after 1816–2401 s with no answer.

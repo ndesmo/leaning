@@ -1,4 +1,0 @@
-task 0 psi2=0,0,0 psi3=0,0,0 j3dfs=0 brute=0 fail=0
-task 2027 psi2=1,0,1 psi3=1,1,4 j3dfs=0 brute=0 fail=0
-task 5045 psi2=2,1,1 psi3=1,0,3 j3dfs=0 brute=0 fail=0
-task 6057 psi2=2,3,1 psi3=2,1,2 j3dfs=0 brute=0 fail=0

@@ -1,3 +1,0 @@
-﻿driver PID 34764 started 2026-11-29T08:00:57: sh run195.sh 8
-order-driver PID 23392 started 2026-11-29T08:02:00: sh run195_order.sh 2
-order-driver PID 6736 restarted 2026-11-29T08:05:30 (first start failed: mkdir not on PATH): sh run195_order.sh 2

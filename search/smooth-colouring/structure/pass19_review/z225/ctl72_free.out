@@ -1,3 +1,0 @@
-N=72 sa=6 sc=12 mode=plain solver=cadical153: vars=7550 clauses=33337 (built 0.0s)
-SAT (196.2s): A=[0, 2, 10, 18, 56, 64] C=[0, 4, 19, 24, 25, 28, 31, 48, 52, 55, 61, 67]; independent re-verification (factorization, sizes, both aperiodic): True
-exit 10 wall 197s

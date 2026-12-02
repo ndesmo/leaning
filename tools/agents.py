@@ -54,6 +54,8 @@ CHANGES_PRS = ("author", "explorer", "formalizer", "prospector")   # roles whose
 MERGE_EVERY = 1200                  # seconds between starts of the merge-policy workflow
 WATCH_EVERY = 300                   # seconds between checks of open PRs for conflicts and failing CI
 CI_FAILED = ("FAILURE", "TIMED_OUT", "STARTUP_FAILURE", "ERROR")
+REVIEW_MARKER = re.compile(r"<!--\s*reviewer-loop sha=([0-9a-f]{7,40})\s*-->")
+BLOCKING = re.compile(r"(\d+)\s+blocking finding", re.I)
 # Spending guards, in Claude Code's estimated USD. On a subscription these are not charges, but they
 # track how much of the shared plan allowance a role uses. All roles share one account, so the caps
 # keep the explorer from starving the author and reviewer. Override with --budgets.
@@ -393,11 +395,110 @@ def pr_owner(branch: str) -> str | None:
     return None
 
 
-def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
-    """(role, PR number, reason) for each agent PR that conflicts with main or fails CI.
+def blocking_review(pr: dict) -> bool:
+    """True if the reviewer's latest comment for the PR's head commit reports blocking findings."""
+    head = (pr.get("headRefOid") or "").lower()
+    verdicts = []
+    for c in pr.get("comments") or []:
+        body = c.get("body") or ""
+        m = REVIEW_MARKER.search(body.split("\n", 1)[0])
+        if m and head and head.startswith(m.group(1).lower()):
+            b = BLOCKING.search(body)
+            verdicts.append(bool(b and int(b.group(1)) > 0))
+    return bool(verdicts) and verdicts[-1]
 
-    `prs` is `gh pr list --json number,headRefName,mergeable,statusCheckRollup`. A mergeable state
-    of UNKNOWN is not yet computed (the query starts the computation); it is not read as either.
+
+def needs_review(prs: list[dict]) -> bool:
+    """True if some open PR's head commit has no reviewer-loop comment yet.
+    `prs` is `gh pr list --json headRefOid,comments`."""
+    for p in prs:
+        head = (p.get("headRefOid") or "").lower()
+        marks = (REVIEW_MARKER.search((c.get("body") or "").split("\n", 1)[0])
+                 for c in p.get("comments") or [])
+        if head and not any(m and head.startswith(m.group(1).lower()) for m in marks):
+            return True
+    return False
+
+
+WAITS_ON_PR = re.compile(r"\bPR\s*#(\d+)", re.I)
+
+
+def workable_lean_issues(issues: list[dict], open_prs: set[int]) -> list[int]:
+    """`lean` issues a formalizer pass could start: those not waiting on an open PR they name
+    as `PR #n` (the PR that brings the notes to formalize). `issues` is `gh issue list --json
+    number,title,body`."""
+    return [i["number"] for i in issues
+            if not any(int(n) in open_prs for n in
+                       WAITS_ON_PR.findall((i.get("title") or "") + "\n" + (i.get("body") or "")))]
+
+
+PRECHECKED = ("reviewer", "formalizer")   # roles whose idle passes a free check can skip
+NEEDS_MATHLIB = ("author", "explorer", "formalizer", "reviewer")
+
+
+def preflight_verdict(role: str, folder: str, linked: bool, mathlib: bool) -> str:
+    """The structural part of a loop's preflight: right worktree, linked, Mathlib cache present."""
+    why = []
+    if folder != role:
+        why.append(f"the repo root is folder '{folder}', not this role's worktree '{role}'")
+    if not linked:
+        why.append("this is the main checkout, not a linked worktree")
+    if role in NEEDS_MATHLIB and not mathlib:
+        why.append("no Mathlib cache; run `python tools/agents.py setup`")
+    return "OK" if not why else "STOP: " + "; ".join(why)
+
+
+def cmd_preflight(args) -> int:
+    """One call for a loop's preflight checks, so a pass doesn't spend a turn on each."""
+    role = args.role
+
+    def git(*a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8")
+
+    top = Path(git("rev-parse", "--show-toplevel").stdout.strip() or ".")
+    dirs = git("rev-parse", "--path-format=absolute", "--git-dir", "--git-common-dir").stdout.split()
+    linked = len(dirs) == 2 and Path(dirs[0]).resolve() != Path(dirs[1]).resolve()
+    fetch = git("fetch", "origin")
+    branch = git("branch", "--show-current").stdout.strip()
+    head = git("rev-parse", "--short=8", "HEAD").stdout.strip()
+    main = git("rev-parse", "--short=8", "origin/main").stdout.strip()
+    lines = git("status", "--porcelain").stdout.splitlines()
+    tracked = [l for l in lines if not l.startswith("??")]
+    untracked = [l[3:] for l in lines if l.startswith("??")]
+    mathlib = (top / "halfline_lt" / ".lake" / "packages" / "mathlib").exists()
+    print(f"worktree: {top} (folder {top.name}; {'linked worktree' if linked else 'MAIN CHECKOUT'})")
+    print(f"fetch: {'ok' if fetch.returncode == 0 else 'FAILED: ' + fetch.stderr.strip()[-200:]}")
+    print(f"head: {'branch ' + branch if branch else 'detached'} at {head}; origin/main {main}"
+          f"{' (same)' if head == main else ''}")
+    print(f"status: {len(tracked)} tracked changed, {len(untracked)} untracked")
+    for l in (tracked + ["?? " + u for u in untracked])[:15]:
+        print(f"  {l}")
+    print(f"mathlib: {'ok' if mathlib else 'missing'}")
+    print(f"verdict: {preflight_verdict(role, top.name, linked, mathlib)}")
+    return 0
+
+
+def wake_key(number: int, head, main: tuple, reason: str) -> tuple:
+    """What makes a PR problem new. A conflict depends on main, so a new main commit is a new
+    problem; failing CI and review findings depend only on the PR's head commit, so merges to
+    main must not re-wake the owner about them."""
+    return (number, head, main if "conflicts" in reason else None, reason)
+
+
+def closed_prs(before: dict, prs: list[dict]) -> list[tuple[str, int]]:
+    """(role, PR number) for each agent PR open in `before` ({number: branch}) and gone now."""
+    now = {p["number"] for p in prs}
+    return [(role, n) for n, branch in sorted(before.items())
+            if n not in now and (role := pr_owner(branch))]
+
+
+def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
+    """(role, PR number, reason) for each agent PR that conflicts with main, fails CI, or has
+    blocking review findings at its head commit.
+
+    `prs` is `gh pr list --json number,headRefName,headRefOid,mergeable,statusCheckRollup,comments`.
+    A mergeable state of UNKNOWN is not yet computed (the query starts the computation); it is not
+    read as either.
     """
     out = []
     for p in prs:
@@ -411,6 +512,8 @@ def pr_troubles(prs: list[dict]) -> list[tuple[str, int, str]]:
                   if (c.get("conclusion") or c.get("state")) in CI_FAILED]
         if failed:
             reasons.append("CI fails (" + ", ".join(sorted(set(failed))) + ")")
+        if blocking_review(p):
+            reasons.append("has blocking review findings")
         if reasons:
             out.append((role, p["number"], " and ".join(reasons)))
     return out
@@ -428,6 +531,7 @@ class Supervisor:
         if explorer_model:
             self.models["explorer"] = explorer_model
         self.models.update(models or {})
+        self._last_skip: dict = {}
         self.pass_budget = pass_budget or dict(PASS_BUDGET_USD)
         self.daily_budget = daily_budget or dict(DAILY_BUDGET_USD)
         self.claude = find_claude()
@@ -445,6 +549,33 @@ class Supervisor:
             return {p["number"]: p["headRefOid"] for p in json.loads(r.stdout or "[]")}
         except json.JSONDecodeError:
             return {}
+
+    def has_work(self, role: str) -> bool:
+        """A free check, with no model call, that a pass of a PRECHECKED role could do something.
+        Any error means yes: a wasted pass is cheaper than a missed one."""
+        try:
+            if role == "reviewer":
+                r = run(["gh", "pr", "list", "--state", "open", "--json", "headRefOid,comments"],
+                        cwd=REPO)
+                if r.returncode or needs_review(json.loads(r.stdout or "[]")):
+                    return True
+                r = run([console_python(), str(REPO / "tools" / "novelty_watch.py"), "due"], cwd=REPO)
+                return r.returncode != 0 or (r.stdout or "").startswith("due")
+            if role == "formalizer":
+                r = run(["gh", "pr", "list", "--state", "open", "--json", "number,headRefName"],
+                        cwd=REPO)
+                if r.returncode:
+                    return True
+                prs = json.loads(r.stdout or "[]")
+                if any(pr_owner(p.get("headRefName") or "") == "formalizer" for p in prs):
+                    return True
+                r = run(["gh", "issue", "list", "--state", "open", "--label", "lean", "--json",
+                         "number,title,body"], cwd=REPO)
+                return r.returncode != 0 or bool(workable_lean_issues(
+                    json.loads(r.stdout or "[]"), {p["number"] for p in prs}))
+        except Exception:
+            return True
+        return True
 
     def save_state(self, role: str, **fields) -> None:
         with self.state_lock:
@@ -555,6 +686,17 @@ class Supervisor:
                 self.save_state(role, status="budget-paused", resumes=resume.isoformat(timespec="minutes"))
                 self.wait_until(role, resume)
                 continue
+            if role in PRECHECKED and not self.dry_run and not self.has_work(role):
+                wait = max(DEFAULT_NEXT[role], IDLE_NEXT)
+                nxt_at = dt.datetime.now() + dt.timedelta(minutes=wait)
+                if self._last_skip.get(role) != "idle":
+                    log(f"{role}: nothing to do (checked without a pass); checking every {wait} min, "
+                        f"or sooner when woken")
+                self._last_skip[role] = "idle"
+                self.save_state(role, status="ok", next=nxt_at.isoformat(timespec="minutes"))
+                self.wait_until(role, nxt_at)
+                continue
+            self._last_skip[role] = None
             before = self.open_pr_heads() if role in CHANGES_PRS else None
             try:
                 outcome, nxt = self.run_pass(role)
@@ -586,22 +728,32 @@ class Supervisor:
         self.wake[role].clear()
 
     def watch_prs(self) -> None:
-        """Every WATCH_EVERY seconds, wake the owner of any agent PR that conflicts with main or
-        fails CI, so it is fixed now rather than at the owner's next scheduled pass. Each problem
-        wakes its owner once: a state is (PR, head commit, main commit, reason)."""
+        """Every WATCH_EVERY seconds, wake the owner of any agent PR that conflicts with main, fails
+        CI or has blocking review findings, so it is fixed now rather than at the owner's next
+        scheduled pass. Each problem wakes its owner once: a state is (PR, head commit, main
+        commit, reason). Also wake the author when one of its PRs is merged or closed: a slot under
+        its open-PR limit is free, and at the limit it sleeps long (`/author-loop` step 5)."""
         seen: set = set()
+        open_before: dict | None = None
         while not self.stop.wait(WATCH_EVERY):
             try:
                 r = run(["gh", "pr", "list", "--state", "open", "--json",
-                         "number,headRefName,headRefOid,mergeable,statusCheckRollup"], cwd=REPO)
+                         "number,headRefName,headRefOid,mergeable,statusCheckRollup,comments"],
+                        cwd=REPO)
                 prs = json.loads(r.stdout or "[]")
                 main = run(["git", "ls-remote", "origin", "refs/heads/main"], cwd=REPO).stdout.split()[:1]
             except Exception as e:  # a failed check just waits for the next one
                 log(f"watch: could not list pull requests: {e!r}")
                 continue
             heads = {p["number"]: p.get("headRefOid") for p in prs}
+            if open_before is not None:
+                for role, number in closed_prs(open_before, prs):
+                    if role == "author" and role in self.roles:
+                        log(f"PR #{number} was merged or closed; waking the author")
+                        self.wake[role].set()
+            open_before = {p["number"]: p.get("headRefName") or "" for p in prs}
             for role, number, reason in pr_troubles(prs):
-                key = (number, heads.get(number), tuple(main), reason)
+                key = wake_key(number, heads.get(number), tuple(main), reason)
                 if key in seen or role not in self.roles:
                     continue
                 seen.add(key)
@@ -612,11 +764,12 @@ class Supervisor:
             self.dispatch_merge_bot()
 
     def lazy_approve(self) -> None:
-        """On a maintainer node, approve proposals open WAIT_HOURS without objection
-        (tools/lazy_approve.py), under gh's own login."""
+        """On a maintainer node, approve proposals open WAIT_HOURS without objection, and add the
+        labels the reviewer's issues ask for (tools/lazy_approve.py), under gh's own login."""
         if not self.reviewer_login():
             return
-        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py")], cwd=REPO,
+        r = run([console_python(), str(REPO / "tools" / "lazy_approve.py"),
+                 "--reviewer", self.reviewer_login()], cwd=REPO,
                 env=child_env(dict(os.environ)))
         for line in (r.stdout or "").splitlines():
             log(f"lazy approval: {line}")
@@ -720,6 +873,15 @@ def supervisor_pid() -> int:
 
 # ---------- commands ----------
 
+PAUSED = ("usage-limit", "budget-paused")
+
+
+def shown_next(s: dict) -> str:
+    """When a role next runs, as `status` shows it: `resumes` only while paused, since a pause
+    leaves it behind once the role runs again."""
+    return (s.get("resumes") if s.get("status") in PAUSED else None) or s.get("next") or "-"
+
+
 def cmd_status(_args) -> None:
     path = LOGS / "state.json"
     state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -728,7 +890,7 @@ def cmd_status(_args) -> None:
     for role in ROLES:
         s = state.get(role, {})
         print(f"{role}: {s.get('status', 'never run')}; last {s.get('finished') or s.get('started', '-')}; "
-              f"next {s.get('resumes') or s.get('next', '-')}")
+              f"next {shown_next(s)}")
         if s.get("summary"):
             print(f"  {s['summary']}")
     r = run(["gh", "pr", "list", "--state", "open"], cwd=REPO)
@@ -966,6 +1128,8 @@ def main() -> None:
     once.add_argument("role", choices=ROLES)
     once.add_argument("--dry-run", action="store_true")
     sub.add_parser("status", help="show the last and next pass of each role")
+    pre = sub.add_parser("preflight", help="a loop's preflight checks in one call (run in a worktree)")
+    pre.add_argument("role", choices=ROLES)
     sub.add_parser("doctor", help="check the prerequisites (read-only)")
     sub.add_parser("setup", help="check prerequisites, create the worktrees, build Lean, self-test")
     sub.add_parser("teardown", help="remove the worktrees (never forces; refuses if work could be lost)")
@@ -987,6 +1151,8 @@ def main() -> None:
 
     if args.cmd == "status":
         return cmd_status(args)
+    if args.cmd == "preflight":
+        return cmd_preflight(args)
     if args.cmd == "usage":
         return cmd_usage(args)
     if args.cmd == "doctor":

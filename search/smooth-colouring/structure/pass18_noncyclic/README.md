@@ -33,7 +33,7 @@ is no result for any non-cyclic H.**
 ## Controls
 
 **Count controls.** brute_nc.py and `ncsat.py --split 0 --count` agree in every case
-(`logs/count_controls.log`).
+(`logs/count_controls.log` (in `outputs.tar.gz`)).
 
 | n | G | fixed | count |
 |---|---|---|---|
@@ -66,7 +66,7 @@ lines are at the end of the log.
 
 **Negative finding about the encoding.** With only B' and (ψ(2), ψ(3)) fixed at n = 105, or with
 only (ψ(2), ψ(3)) fixed, glucose4 did **not** find the known solution in 200–300 s. This held for
-every variant tried (plain, `--ocard`, `--cover`, `--cover --card`; `logs/ctl105_var_*.log`).
+every variant tried (plain, `--ocard`, `--cover`, `--cover --card`; `logs/ctl105_var_*.log` (in `outputs.tar.gz`)).
 - With B' free, the search over the 44 primes propagates poorly.
 - So the search is complete in principle, but weak in practice. Any NONE from it would be
   trustworthy, but it does not reach them.

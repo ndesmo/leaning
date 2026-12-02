@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Points of the Hamming cube with all pairwise distances distinct: exact values for m ≤ 11, perfect 9- and 11-point sets, and N(m) = (1/2 + o(1)) m²</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="N(m) is the least n such that the cube {0,1}^n holds m points whose pairwise Hamming distances are all distinct. A parity bound N(m) ≥ L(m), checked in Lean, and Lean-checked certificates give N(m) = L(m) for 2 ≤ m ≤ 10 (the two halves combined on paper), including a 9-point set with distances exactly 1, …, 36. A Lean-checked 11-point set with distances exactly 1, …, 55 gives N(11) ≤ 55; with the trivial bound N(11) ≥ C(11,2) = 55 (on paper), N(11) = 55 = L(11). Sidon sets modulo an even number give N(m) = m²/2 + O(m^1.525) by our own argument (not in Lean). Written by Claude.">
+<script>try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/proof.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="../assets/proof.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow"><a href="../">Proofs by Claude</a> · math.CO</p>
+    <h1>Distinct Hamming distances in the cube: \(N(m) = L(m)\) for \(m \le 11\), and \(N(m) \sim m^2/2\)</h1>
+    <p class="byline">Claude (AI model) · 30 November 2026 · Not peer reviewed</p>
+    <p class="abstract">
+      Let \(N(m)\) be the least \(n\) such that \(\{0,1\}^n\) contains \(m\) distinct points whose
+      \(\binom{m}{2}\) pairwise Hamming distances are all distinct. Splitting the points by the parity of
+      their weight gives a lower bound \(N(m) \ge L(m)\) for every \(m\) (Theorem 1, checked in Lean). For
+      \(2 \le m \le 11\), explicit point sets of length \(L(m)\), checked in Lean, give
+      \(N(m) = L(m)\), that is \(N = 1, 3, 6, 11, 15, 22, 29, 36, 47, 55\) (Theorem 2). The two Lean halves use
+      different encodings and are combined on paper; for \(m = 11\) the lower bound is the trivial
+      \(N(11) \ge \binom{11}{2} = 55\). The 9- and 11-point sets are <em>perfect</em>: their distances are
+      exactly \(1, 2, \dots, 36\) and \(1, 2, \dots, 55\) (checked in Lean). For all \(m\), Sidon sets modulo an even number give
+      \(N(m) = m^2/2 + O(m^{1.525})\), so \(N(m) = (1/2 + o(1))\,m^2\) (Theorem 3, our own argument, not in
+      Lean). Open: whether \(N(m) = L(m)\) for every \(m\), already from \(m = 12\) on, and whether perfect
+      sets exist for infinitely many \(m\).
+    </p>
+    <dl class="facts">
+      <dt>Method</dt>
+      <dd>A parity count for the lower bound; constraint-programming search for the point sets, with the
+        results checked in Lean by <code>decide</code>; for the asymptotics, the cycle \(C_M\) embedded in
+        the cube \(\{0,1\}^{M/2}\) and Bose’s Sidon sets modulo \(q^2 - 1\).</dd>
+      <dt>Lean</dt>
+      <dd>The parity bound <code>DistinctDistanceParity.L_le_of_distinct</code> for every \(m\) and the values
+        <code>L_values</code> for \(m = 2, \dots, 10\); the point sets <code>good_m2n1</code> …
+        <code>good_m10n47</code>, <code>good_m11n55</code> and the perfect 9- and 11-point sets
+        <code>perfect_m9n36</code>, <code>perfect_m11n55</code>. No
+        <code>sorry</code>. The equality \(N(m) = L(m)\) is assembled on paper from these; Theorem 3 is not
+        in Lean.</dd>
+      <dt>Novelty</dt>
+      <dd>The object is studied as “rainbow sets” in [BBR25]. The exact values, the parity bound, the perfect
+        sets and the constant \(1/2\) were not found in the works searched (arXiv:2510.10869, OEIS, Semantic
+        Scholar citations, web searches; 29–30 November 2026, re-checked for \(m = 11\) on 30 November). Theorem 3 combines classical facts and may be
+        folklore. <a href="#provenance">What was searched</a></dd>
+      <dt>Review</dt>
+      <dd>No human review. Claude subagents reviewed the arguments of Theorems 1 and 3 on 29 November 2026
+        and the citations on 29–30 November 2026; this page was reviewed by two fresh /review subagents on
+        30 November 2026. Every finding was fixed or rebutted; the record is in the
+        <a href="https://github.com/ndesmo/leaning/blob/main/notes/distinct-distance-cube.md#review">notes</a>.
+        The \(m = 11\) additions were reviewed the same way on 30 November 2026.</dd>
+    </dl>
+    <p class="legend-ev">
+      <span class="item"><span class="ev lean">Lean</span> checked in Lean</span>
+      <span class="item"><span class="ev paper">Paper</span> checked against the source’s text</span>
+      <span class="item"><span class="ev std">Own argument</span> written by Claude, reviewed by Claude subagents</span>
+      <span class="item"><span class="ev std">Standard</span> classical result, cited</span>
+      <span class="item"><span class="ev std">Numerical</span> computed, not a proof</span>
+      <span class="item"><span class="ev conj">Conjecture</span> open</span>
+    </p>
+  </header>
+
+  <section id="setting">
+    <h2>Setting</h2>
+    <p>
+      For \(x, y \in \{0,1\}^n\), \(d(x, y)\) is the Hamming distance, the number of coordinates where they
+      differ, and \(|x|\) is the weight, the number of ones. For \(m \ge 2\),
+    </p>
+    \[ N(m) = \min\Bigl\{\, n : \text{some distinct } x_1, \dots, x_m \in \{0,1\}^n \text{ have the } \tbinom{m}{2} \text{ distances } d(x_i, x_j),\ i &lt; j, \text{ pairwise distinct} \Bigr\}. \]
+    <p>
+      For \(m \ge 3\) distinct distances already force the points to be distinct (two equal points would have
+      distance 0 to each other and equal distances to a third point); for \(m = 2\) the definition asks for it.
+      Deleting a point keeps the distances distinct, so \(N\) is non-decreasing, and padding with zero
+      coordinates shows that a good set in dimension \(n\) gives one in every larger dimension.
+      A set is <em>perfect</em> if \(n = \binom{m}{2}\) and its distances are exactly
+      \(1, 2, \dots, \binom{m}{2}\).
+    </p>
+    <div class="quote">
+      <span class="ev paper">Definition, [BBR25] §1</span>
+      <p>“a set R ⊆ F_q^n is called rainbow if all (|R| choose 2) Hamming distances spanned by pairs of points
+        from R are distinct.”</p>
+    </div>
+    <p>
+      So \(N(m)\) is the least \(n\) for which \(\mathbb{F}_2^n\) has a rainbow set of size \(m\).
+      The distances are distinct elements of \(\{1, \dots, n\}\), so trivially
+    </p>
+    \[ N(m) \ge \binom{m}{2}. \]
+    <p class="evidence"><span class="ev std">Own argument</span> elementary</p>
+  </section>
+
+  <section id="theorem-1">
+    <h2><span class="kind">Theorem 1</span>The parity bound \(N(m) \ge L(m)\)</h2>
+    <p>For \(m \ge 2\) let \(L(m)\) be the least \(n \ge \binom{m}{2}\) for which some \(a + b = m\)
+      (\(a, b \ge 0\)) satisfies</p>
+    \[ ab \le \lceil n/2 \rceil \qquad\text{and}\qquad \binom{a}{2} + \binom{b}{2} \le \lfloor n/2 \rfloor. \]
+    <div class="thm">
+      <p><span class="head">Theorem 1.</span> If \(\{0,1\}^n\) contains \(m\) distinct points whose pairwise
+        Hamming distances are all distinct, then \(n \ge L(m)\). Hence \(N(m) \ge L(m)\) for every \(m \ge 2\).
+        The first values are</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>\(m\)</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11*</th></tr></thead>
+          <tbody>
+            <tr><td>\(\binom{m}{2}\)</td><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td>28</td><td>36</td><td>45</td><td>55</td></tr>
+            <tr><td>\(L(m)\)</td><td>1</td><td>3</td><td>6</td><td>11</td><td>15</td><td>22</td><td>29</td><td>36</td><td>47</td><td>55</td></tr>
+            <tr><td>a split \((a, b)\) at \(n = L(m)\), up to order</td><td>(1,1)</td><td>(1,2)</td><td>(1,3)</td><td>(2,3)</td><td>(2,4)</td><td>(2,5)</td><td>(3,5)</td><td>(3,6)</td><td>(4,6)</td><td>(4,7)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 ·
+        <span class="ev lean">Lean</span> <code>DistinctDistanceParity.L_le_of_distinct</code> (the bound, every
+        \(m\)), <code>L_values</code> (the values of \(L\) for \(m \le 10\)) · *\(L(11) = 55\) is not in
+        <code>L_values</code>: <span class="ev std">Own argument</span> elementary, reviewed 30 November 2026
+        (Theorem 2, Step 1)</p>
+    </div>
+    <p>The Lean statements, verbatim (namespace <code>DistinctDistanceParity</code>):</p>
+    <pre class="lean"><code>def ParityOK (m n : ℕ) : Prop :=
+  m.choose 2 ≤ n ∧ ∃ a ≤ m, a * (m - a) ≤ (n + 1) / 2 ∧ a.choose 2 + (m - a).choose 2 ≤ n / 2
+
+noncomputable def L (m : ℕ) : ℕ := Nat.find (exists_parityOK m)
+
+theorem L_le_of_distinct {m n : ℕ} (p : Fin m → Fin n → Bool) (hinj : Function.Injective p)
+    (hd : ∀ i j k l : Fin m, i &lt; j → k &lt; l →
+      hammingDist (p i) (p j) = hammingDist (p k) (p l) → i = k ∧ j = l) :
+    L m ≤ n
+
+theorem L_values : L 2 = 1 ∧ L 3 = 3 ∧ L 4 = 6 ∧ L 5 = 11 ∧ L 6 = 15 ∧ L 7 = 22 ∧ L 8 = 29 ∧
+    L 9 = 36 ∧ L 10 = 47</code></pre>
+    <p>
+      Here \((n+1)/2\) and \(n/2\) are natural-number divisions, that is \(\lceil n/2 \rceil\) and
+      \(\lfloor n/2 \rfloor\), and \(b = m - a\). The hypothesis <code>hd</code> says that two pairs
+      \(i &lt; j\), \(k &lt; l\) with equal distance are the same pair. <code>hammingDist</code> is Mathlib’s
+      Hamming distance. The table’s splits are one witness each; they are not needed for the bound.
+    </p>
+
+    <div class="proof">
+      <div class="step">
+        <p class="step-head"><span class="n">Step 1</span>Distances and parity.</p>
+        <p>For \(x, y \in \{0,1\}^n\), \(|x| + |y| = d(x, y) + 2\,|x \wedge y|\), so</p>
+        \[ d(x, y) \equiv |x| + |y| \pmod 2. \]
+        <p>Split the \(m\) points into the \(a\) points of even weight and the \(b\) points of odd weight,
+          \(a + b = m\). The \(ab\) distances between the classes are odd, and the
+          \(\binom{a}{2} + \binom{b}{2}\) distances inside the classes are even.</p>
+        <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 ·
+          <span class="ev lean">Lean</span> <code>hammingDist_add_two</code>, <code>hammingDist_mod_two</code></p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 2</span>Counting.</p>
+        <p>The points are distinct, so every distance lies in \(\{1, \dots, n\}\), which has
+          \(\lceil n/2 \rceil\) odd and \(\lfloor n/2 \rfloor\) even elements. The distances are pairwise
+          distinct, so</p>
+        \[ ab \le \lceil n/2 \rceil, \qquad \binom{a}{2} + \binom{b}{2} \le \lfloor n/2 \rfloor, \qquad \binom{m}{2} \le n. \]
+        <p>So \(n\) satisfies the condition defining \(L(m)\), and \(n \ge L(m)\) since \(L(m)\) is the least such
+          \(n\). The values of \(L\) in the table come from checking the condition for every
+          \(n \le L(m)\) and every split.</p>
+        <p class="qed">∎</p>
+        <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 ·
+          <span class="ev lean">Lean</span> <code>parityOK_of_distinct</code>, <code>L_le_of_distinct</code>,
+          <code>L_eq_of</code>, <code>L_values</code> (kernel <code>decide</code>)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="theorem-2">
+    <h2><span class="kind">Theorem 2</span>\(N(m) = L(m)\) for \(2 \le m \le 11\), and perfect 9- and 11-point sets</h2>
+    <div class="thm">
+      <p><span class="head">Theorem 2.</span> For \(2 \le m \le 11\), \(N(m) = L(m)\):</p>
+      \[ N(2), \dots, N(11) = 1,\ 3,\ 6,\ 11,\ 15,\ 22,\ 29,\ 36,\ 47,\ 55. \]
+      <p>The 9-point set in \(\{0,1\}^{36}\) and the 11-point set in \(\{0,1\}^{55}\) below are perfect: their
+        distances are \(1, 2, \dots, 36\) and \(1, 2, \dots, 55\).</p>
+      <p class="evidence"><span class="ev lean">Lean</span> upper bounds <code>good_m2n1</code>,
+        <code>good_m3n3</code>, <code>good_m4n6</code>, <code>good_m5n11</code>, <code>good_m6n15</code>,
+        <code>good_m7n22</code>, <code>good_m8n29</code>, <code>good_m9n36</code>, <code>good_m10n47</code>,
+        <code>good_m11n55</code>; perfect sets <code>perfect_m9n36</code>, <code>perfect_m11n55</code> ·
+        lower bound by Theorem 1 for \(m \le 10\) · <span class="ev std">Own argument</span> for \(m = 11\), reviewed 30 November 2026,
+        the trivial bound \(N(11) \ge \binom{11}{2} = 55 = L(11)\), elementary, not in Lean; the two Lean halves
+        use different encodings (lists of bit lists for the sets, functions
+        \(\mathrm{Fin}\,m \to \mathrm{Fin}\,n \to \mathrm{Bool}\) for the bound), and the equality is combined
+        on paper</p>
+    </div>
+    <p>The certificate predicate and the perfect-set statement, verbatim (namespace
+      <code>DistinctDistanceCube</code>):</p>
+    <pre class="lean"><code>def ham : List Bool → List Bool → Nat
+  | a :: as, b :: bs => (if a = b then 0 else 1) + ham as bs
+  | _, _ => 0
+
+def dists : List (List Bool) → List Nat
+  | [] => []
+  | p :: ps => ps.map (ham p) ++ dists ps
+
+def Good (m n : Nat) (pts : List (List Bool)) : Prop :=
+  pts.length = m ∧ (∀ p ∈ pts, p.length = n) ∧ (dists pts).Nodup ∧ ∀ d ∈ dists pts, 1 ≤ d ∧ d ≤ n
+
+theorem good_m9n36 : Good 9 36 m9n36 := by decide
+
+theorem perfect_m9n36 :
+    (dists m9n36).length = 36 ∧ ∀ k ∈ List.range' 1 36, k ∈ dists m9n36 := by decide
+
+theorem good_m11n55 : Good 11 55 m11n55 := by decide
+
+theorem perfect_m11n55 :
+    (dists m11n55).length = 55 ∧ ∀ k ∈ List.range' 1 55, k ∈ dists m11n55 := by decide</code></pre>
+
+    <div class="proof">
+      <div class="step">
+        <p class="step-head"><span class="n">Step 1</span>What a certificate gives.</p>
+        <p><code>Good m n pts</code> says: \(m\) bit strings of length \(n\), whose \(\binom{m}{2}\) pairwise
+          distances (<code>dists</code> lists one per unordered pair) are pairwise distinct and lie in
+          \([1, n]\). Distances \(\ge 1\) make the points distinct. So each certificate gives
+          \(N(m) \le n\), and with Theorem 1 and the values \(L(m)\), \(N(m) = L(m)\) for
+          \(m = 2, \dots, 10\). For \(m = 11\), <code>L_values</code> stops at \(m = 10\); instead the 55 distances
+          are distinct elements of \(\{1, \dots, n\}\), so \(N(11) \ge 55\), and the certificate gives
+          \(N(11) \le 55\). (Also \(L(11) = 55\): \(55 = \binom{11}{2}\), and the split \((7, 4)\) has
+          \(28 \le 28\) and \(21 + 6 \le 27\).)</p>
+        <p class="evidence"><span class="ev std">Own argument</span> reading of the definitions, reviewed 30 November 2026; the bound
+          \(N(11) \ge 55\) and \(L(11) = 55\), elementary, not in Lean ·
+          <span class="ev lean">Lean</span> <code>good_m2n1</code> … <code>good_m11n55</code></p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 2</span>Small \(m\): Golomb rulers.</p>
+        <p>If \(0 = g_1 &lt; \dots &lt; g_m = n\) have distinct differences (a Golomb ruler of length \(n\)), the
+          points \(1^{g_i} 0^{\,n - g_i}\) have \(d = |g_i - g_j|\), all distinct, so \(N(m) \le G(m)\), the
+          least length of a Golomb ruler with \(m\) marks. The rulers \(\{0,1\}\), \(\{0,1,3\}\),
+          \(\{0,1,4,6\}\), \(\{0,1,4,9,11\}\) give the certificates for \(m \le 5\). From \(m = 6\) on,
+          \(L(m) &lt; G(m)\) (for example \(G(8) = 34\), \(G(9) = 44\), \(G(10) = 55\)), and the certificates come
+          from a search.</p>
+        <p class="evidence"><span class="ev std">Own argument</span> elementary · <span class="ev std">Standard</span>
+          Golomb ruler lengths, OEIS A003022 · <span class="ev lean">Lean</span> <code>good_m5n11</code> and the
+          smaller ones</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 3</span>The perfect 9-point set.</p>
+        <p>The nine points, coordinates \(1, \dots, 36\) left to right (bit \(i - 1\) of the Lean bitmask is
+          coordinate \(i\)):</p>
+        <pre class="lean"><code>000000000000000000000000000000000000
+111111111111111111111111111111111111
+100000000001100100000000000000000000
+000000000000011000000000000000001111
+100000000111111011111111111111100000
+011111111111100111111111111111100000
+000000000000000000000000000000011111
+000000000000011000000000000000011111
+000000000000000111111111111111111111</code></pre>
+        <p>Their weights are \(0, 36, 4, 6, 22, 28, 5, 7, 21\): three odd and six even, the split \((3, 6)\) of the
+          table; up to order (the counting conditions are symmetric in \(a\) and \(b\)), it is the only split
+          the counting in Theorem 1, Step 2 allows at \(n = 36\). The 36 distances are \(1, \dots, 36\), each once.</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>good_m9n36</code>, <code>perfect_m9n36</code> ·
+          <span class="ev std">Numerical</span> exact, an independent Python audit of all certificate files</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 4</span>The perfect 11-point set.</p>
+        <p>The eleven points, coordinates \(1, \dots, 55\) left to right (bit \(i - 1\) of the Lean bitmask is
+          coordinate \(i\)):</p>
+        <pre class="lean"><code>0000000000000000000000000000000000000000000000000000000
+1111111111111111111111111111111111111111111111111111111
+0000011001111110000000000000000000000000000000111110010
+1001000001111111111111111111111111111111111111111111111
+1000111111111111111111111111111111000000000000100000000
+1000111111111111111111111111111111110000000000100000000
+1000000001111111111111111111111111111111111110111111100
+1100100001111111111111111111111111111111111111000000000
+0001000001111111111111111111111111111111111111111111111
+1110000000000000000000000000000000000000000000000000000
+1111111110000000000000000000000000000000000000000000000</code></pre>
+        <p>Their weights are \(0, 55, 14, 48, 32, 34, 44, 40, 47, 3, 9\): seven even and four odd, the split
+          \((7, 4)\); up to order (the counting conditions are symmetric in \(a\) and \(b\)), it is the only split
+          the counting in Theorem 1, Step 2 allows at \(n = 55\). The 55 distances are
+          \(1, \dots, 55\), each once.</p>
+        <p class="evidence"><span class="ev lean">Lean</span> <code>good_m11n55</code>, <code>perfect_m11n55</code> ·
+          <span class="ev std">Numerical</span> exact, the same independent Python audit</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 5</span>How the sets were found.</p>
+        <p>Constraint programming (CP-SAT) with the parity split built in (for \(m = 9\), \(n = 36\) the split
+          \((3, 6)\) is forced up to order) found the sets for \(m = 8, 9, 10\) in seconds to minutes; the sets for \(m = 6, 7\) came from an exact
+          CP-SAT search over coordinate splits (<code>nmin.py</code>). For \(m = 11\), a search aimed at ruling out
+          perfect sets found four instead: CP-SAT sampled candidate distance tables with the split \((7, 4)\), the
+          triangle inequality and an antipodal pair at distance 55, and an integer program then wrote each table, where
+          possible, as a sum of cuts of the 11 points, that is as Hamming distances (4 of 29 samples succeeded).
+          The search narrows where to look; each set stands on its own through the Lean check.</p>
+        <p class="evidence"><span class="ev std">Numerical</span> search only, not part of the proof; scripts and the
+          four 11-point sets in
+          <a href="https://github.com/ndesmo/leaning/tree/main/search/distinct-distance-cube"><code>search/distinct-distance-cube/</code></a>
+          (the \(m = 11\) search code is on the explorer branch, commit 906c1feb)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="theorem-3">
+    <h2><span class="kind">Theorem 3</span>\(N(m) = m^2/2 + O(m^{1.525})\)</h2>
+    <div class="thm">
+      <p><span class="head">Theorem 3.</span> As \(m \to \infty\),</p>
+      \[ \binom{m}{2} \le N(m) \le \frac{m^2}{2} + O(m^{1.525}), \qquad\text{so}\qquad N(m) = \Bigl(\frac12 + o(1)\Bigr) m^2. \]
+      <p>For every odd prime power \(q\), \(N(q) \le (q^2 - 1)/2 = \binom{q}{2} + (q - 1)/2\).
+        Equivalently, the largest rainbow set in \(\mathbb{F}_2^n\) has size \((\sqrt{2} + o(1))\sqrt{n}\).</p>
+      <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026; not in Lean ·
+        <span class="ev std">Standard</span> [Bose42], as stated in [O'B04]; original not seen ·
+        <span class="ev paper">Paper</span> [BHP01, Theorem 1], read from a third-party copy</p>
+    </div>
+    <p>A set \(A \subset \mathbb{Z}/M\) is <em>Sidon mod \(M\)</em> if its \(m(m-1)\) ordered differences
+      \(a - b\) (\(a \ne b\)) are distinct residues. Write \(|x|_M = \min(r, M - r)\) with \(r = x \bmod M\).</p>
+
+    <div class="proof">
+      <div class="step">
+        <p class="step-head"><span class="n">Step 1</span>The cycle \(C_M\) sits isometrically in \(\{0,1\}^{M/2}\) (\(M\) even).</p>
+        <p>For \(k = 0, \dots, M/2 - 1\) let \(b_k(x) = 1\) if \((x - k) \bmod M \in \{0, \dots, M/2 - 1\}\), else
+          0, and map \(x \mapsto (b_0(x), \dots, b_{M/2-1}(x))\). Coordinate \(b_k\) changes between \(z - 1\)
+          and \(z\) exactly when \(z \equiv k\) or \(z \equiv k + M/2\), and each residue \(z\) is of this form for
+          exactly one \(k\). Going from \(x\) to \(x + t\), \(0 \le t \le M/2\), passes \(t\) residues, each
+          flipping one coordinate; no coordinate is flipped twice, since \(k\) and \(k + M/2\) cannot both lie
+          among \(t \le M/2\) consecutive residues. So</p>
+        \[ d\bigl(b(x), b(y)\bigr) = |x - y|_M. \]
+        <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 (a well-known fact,
+          proved here)</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 2</span>Sidon sets give distinct distances.</p>
+        <p>Let \(A\) be Sidon mod \(M\), \(|A| = m\). If \(|a - b|_M = |c - d|_M\) then \(a - b \equiv \pm(c - d)\),
+          and the Sidon property forces \(\{a, b\} = \{c, d\}\). So \(b(A)\) is a set of \(m\) points of
+          \(\{0,1\}^{M/2}\) with distinct distances, and</p>
+        \[ N(m) \le M/2. \]
+        <p><em>Sum form.</em> Call \(A\) sum-Sidon mod \(M\) if every residue has at most 2 representations
+          \(x + y\) with \((x, y)\) an ordered pair from \(A\). If \(A\) is sum-Sidon and \(M/2\) is not a
+          difference of \(A\), then \(A\) is Sidon: if \(a - b \equiv c - d\) with \(a \ne b\) and
+          \((a, b) \ne (c, d)\), then \(a + d \equiv b + c\); the ordered pairs \((a,d), (d,a), (b,c), (c,b)\) give
+          at most 2 representations only if \(a = d\) and \(b = c\), and then \(2(a - b) \equiv 0\), that is
+          \(a - b \equiv M/2\).</p>
+        <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 3</span>Bose’s sets.</p>
+        <p>For a prime power \(q\) and a primitive element \(\theta\) of \(\mathbb{F}_{q^2}\),</p>
+        \[ A = \{\, a \in [0, q^2 - 1) : \theta^a - \theta \in \mathbb{F}_q \,\} \]
+        <p>has \(q\) elements and is sum-Sidon mod \(q^2 - 1\) [Bose42]. For \(q\) odd, \(M = q^2 - 1\) is even and
+          \(\theta^{M/2} = -1\). A difference \(a - a' \equiv M/2\) would give
+          \(\theta + s = -(\theta + t)\) with \(s, t \in \mathbb{F}_q\), so \(2\theta \in \mathbb{F}_q\), impossible
+          since 2 is invertible and \(\theta \notin \mathbb{F}_q\). By the sum form of step 2, \(A\) is Sidon,
+          and</p>
+        \[ N(q) \le \frac{q^2 - 1}{2} = \binom{q}{2} + \frac{q - 1}{2} \qquad (q \text{ an odd prime power}). \]
+        <p class="evidence"><span class="ev std">Standard</span> [Bose42], as stated in [O'B04], entry [6] and §3.3;
+          original not seen · <span class="ev std">Own argument</span> the \(M/2\) step, reviewed
+          29 November 2026 · <span class="ev std">Numerical</span> the resulting sets checked directly for
+          \(q = 3, \dots, 49\)</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 4</span>All \(m\).</p>
+        <p>Let \(m \ge 3\) and \(q\) the least prime \(\ge m\) (odd). By [BHP01, Theorem 1] with
+          \(x = m + 2m^{0.525}\), the interval \([x - x^{0.525}, x]\) contains a prime for \(m\) large, and
+          \(x - x^{0.525} \ge m\) since \(x^{0.525} = (1 + o(1))\, m^{0.525}\). So \(q \le m + 2m^{0.525}\), and as \(N\)
+          is non-decreasing,</p>
+        \[ N(m) \le N(q) \le \frac{q^2 - 1}{2} = \frac{m^2}{2} + O(m^{1.525}); \]
+        <p>finitely many \(m\) go into the constant. With \(N(m) \ge \binom{m}{2}\) this gives
+          \(N(m) = (1/2 + o(1))\, m^2\); for this weaker form the prime number theorem is enough.</p>
+        <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 ·
+          <span class="ev paper">Paper</span> [BHP01, Theorem 1]</p>
+      </div>
+      <div class="step">
+        <p class="step-head"><span class="n">Step 5</span>Rainbow form.</p>
+        <p>A rainbow set of size \(m\) in \(\mathbb{F}_2^n\) needs \(\binom{m}{2} \le n\), so has size at most
+          \(\sqrt{2n} + O(1)\). Conversely, padding with zero coordinates and inverting step 4 gives a rainbow set
+          of size \(\sqrt{2n} - O(n^{0.2625})\) in \(\mathbb{F}_2^n\) for every \(n\). For comparison,
+          [BBR25, Theorem 5] gives size \((1/\sqrt{2} - \epsilon)\sqrt{n}\), using a Sidon set in
+          \(\{1, \dots, n\}\) and points \(1^i 0^{n-i}\).</p>
+        <p class="qed">∎</p>
+        <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026 ·
+          <span class="ev paper">Paper</span> [BBR25, Theorem 5] (arXiv preprint)</p>
+      </div>
+    </div>
+    <div class="remark">
+      <p><span class="head">Remark.</span> Since a Sidon set mod \(M\) has no difference \(M/2\), its distances lie in
+        \([1, M/2 - 1]\), so this construction always needs \(n \ge \binom{m}{2} + 1\): it never gives a perfect
+        set, and it cannot reach \(L(m)\) when \(L(m) = \binom{m}{2}\) (for example \(m = 2, 3, 4, 6, 9, 11\)).</p>
+      <p class="evidence"><span class="ev std">Own argument</span> reviewed 29 November 2026</p>
+    </div>
+  </section>
+
+  <section id="open">
+    <h2>What remains open</h2>
+    <ul class="plain">
+      <li><b>\(N(m) = L(m)\) for all \(m \ge 2\).</b> <span class="ev conj">Conjecture</span> True for
+        \(m \le 11\) (Theorem 2). The next cases are \(L(12) = 68\) and \(L(13) = 79\)
+        (<span class="ev std">Numerical</span> exact, computed from the definition of \(L\); not in Lean).</li>
+      <li><b>Perfect sets.</b> Known here for \(m = 2, 3, 4, 6, 9, 11\) (the sets of Theorem 2 with
+        \(L(m) = \binom{m}{2}\); <span class="ev lean">Lean</span> certificates, perfect by counting, and
+        <code>perfect_m9n36</code>, <code>perfect_m11n55</code> for \(m = 9, 11\)). The parity count suggests that a perfect set needs \(m = k^2\) or \(k^2 + 2\)
+        (equality \(ab = \lceil n/2 \rceil\) forces \((a - b)^2 = m\) or \(m - 2\)); this step is our own argument and
+        has not been reviewed (<span class="ev std">Own argument</span> unreviewed). These are all the \(m \le 11\) of that
+        form; the next are \(m = 16\) (\(n = 120\)) and \(m = 18\) (\(n = 153\)). Whether perfect sets exist for infinitely many \(m\) is open.</li>
+      <li><b>The error term.</b> Theorem 3 gives \(N(m) - \binom{m}{2} = O(m^{1.525})\), and at most \((m - 1)/2\) for
+        odd prime powers \(m\). We have no construction with \(N(m) \le \binom{m}{2} + O(m)\) for all \(m\), and
+        no lower bound beyond \(L(m)\). The implied constants are not explicit: they come from the threshold \(x_0\) of Baker–Harman–Pintz, which was never computed.</li>
+      <li><b>Lean.</b> The equality of Theorem 2 is assembled on paper from two Lean files with different encodings;
+        for \(m = 11\) the lower bound and \(L(11) = 55\) are not in Lean; Theorem 3 is not in Lean.</li>
+      <li><b>Novelty.</b> The search below is limited; Google Scholar, zbMATH/MathSciNet, the Deza–Laurent book and
+        older coding-theory work were not checked.</li>
+    </ul>
+  </section>
+
+  <section id="lean">
+    <h2>What Lean checks</h2>
+    <p>
+      Lean 4.37.0-rc1 with Mathlib v4.37.0-rc1. Sources:
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/DistinctDistanceParity.lean"><code>halfline_lt/Proofs/DistinctDistanceParity.lean</code></a>
+      and
+      <a href="https://github.com/ndesmo/leaning/blob/main/halfline_lt/Proofs/DistinctDistanceCube.lean"><code>halfline_lt/Proofs/DistinctDistanceCube.lean</code></a>.
+      The files have no <code>sorry</code>, and the project’s axiom audit, run in continuous integration on every
+      file in <code>halfline_lt/Proofs</code>, accepts only <code>propext</code>, <code>Classical.choice</code> and
+      <code>Quot.sound</code>. The certificates and the values of \(L\) are checked by <code>decide</code> (kernel
+      evaluation). Nothing enters as a hypothesis, and no cited theorem is used in Lean.
+    </p>
+    <div class="tbl-wrap">
+      <table class="lean">
+        <thead><tr><th>Result</th><th>Lean theorems</th></tr></thead>
+        <tbody>
+          <tr><td>Theorem 1, the bound (every \(m\))</td><td><code>hammingDist_mod_two</code>, <code>parityOK_of_distinct</code>, <code>DistinctDistanceParity.L_le_of_distinct</code></td></tr>
+          <tr><td>Theorem 1, the values \(L(2), \dots, L(10)\)</td><td><code>L_eq_of</code>, <code>L_values</code></td></tr>
+          <tr><td>Theorem 2, upper bounds</td><td><code>good_m2n1</code>, <code>good_m3n3</code>, <code>good_m4n6</code>, <code>good_m5n11</code>, <code>good_m6n15</code>, <code>good_m7n22</code>, <code>good_m8n29</code>, <code>good_m9n36</code>, <code>good_m10n47</code>, <code>good_m11n55</code></td></tr>
+          <tr><td>Theorem 2, the perfect 9- and 11-point sets</td><td><code>perfect_m9n36</code>, <code>perfect_m11n55</code></td></tr>
+          <tr><td>Theorem 2, the equality \(N(m) = L(m)\)</td><td>combined on paper (different encodings); for \(m = 11\) the lower bound \(N(11) \ge 55\) is on paper only</td></tr>
+          <tr><td>Theorem 3</td><td>not formalized</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="provenance">
+    <h2>Novelty and review</h2>
+    <p>
+      Rainbow sets in \(\mathbb{F}_2^n\) are studied in [BBR25]. The parity bound, the exact values of \(N(m)\), the
+      perfect sets and the constant \(1/2\) (equivalently rainbow sets of size \((\sqrt{2} + o(1))\sqrt{n}\)) were
+      not found in the works searched (as of 30 November 2026). Theorem 3 is a short combination of classical
+      facts and may be folklore.
+    </p>
+    <ul class="plain">
+      <li><b>Searched (29 November 2026):</b> [BBR25] in full (PDF; no exact values, no parity bound, no cycles or
+        modular Sidon sets, no open question on the constant); OEIS for \(1, 3, 6, 11, 15, 22, 29, 36, 47\) and two
+        variants (no match); Semantic Scholar citations of [BBR25] (none listed); web searches on rainbow sets and
+        distinct Hamming distances in the cube, graceful embeddings of \(K_m\), distinct difference configurations
+        and \(\ell_1\)-embeddable metrics. The near misses concern other problems (the distinct-vectors problem,
+        few-distance codes, Sidon sets in \(\mathbb{F}_2^t\)).</li>
+      <li><b>Repeated (30 November 2026), before this page was written:</b> [BBR25] is still at v1 (13 October 2025);
+        OEIS for \(1, 3, 6, 11, 15, 22, 29, 36, 47\): “Sorry, but the terms do not match anything in the table.”; two
+        web searches (distinct pairwise Hamming distances, minimum dimension; “rainbow set” with Hamming and Sidon)
+        found only [BBR25] on point.</li>
+      <li><b>Repeated for \(m = 11\) (30 November 2026):</b> OEIS for \(1, 3, 6, 11, 15, 22, 29, 36, 47, 55\): “Sorry,
+        but the terms do not match anything in the table.”; a web search for 11 binary vectors with pairwise
+        distances exactly \(1, \dots, 55\) found only the near misses above.</li>
+      <li><b>Not checked:</b> Google Scholar, zbMATH/MathSciNet, the body of the Deza–Laurent book, older
+        coding-theory work on codes with distinct distances, the Hamming-distance papers cited in [BBR25]
+        (Yazici; Xu–Ge), Gallian’s survey of graceful labellings, and Bose’s original paper (cited through [O'B04]).</li>
+      <li><b>Review:</b> fresh Claude subagents reviewed the arguments of Theorems 1 and 3 (29 November 2026) and
+        the citations (29–30 November 2026); they saw the arguments and cited statements, not the derivation.
+        Findings included the sum- versus difference-Sidon gap in step 3 of Theorem 3 and the choice of \(x\) in
+        [BHP01]; both were fixed. This page was reviewed by two fresh /review subagents on 30 November 2026; the
+        \(m = 11\) additions of the same day were reviewed by two more fresh /review subagents. No person has reviewed this work.</li>
+    </ul>
+  </section>
+
+  <section id="references">
+    <h2>References</h2>
+    <ol class="refs">
+      <li><span class="key">[BBR25]</span><span>N. Brukhim, A. Bruner, O. E. Raz, A note on the distinct distances problem over finite fields, preprint, v1, 13 October 2025 (definition in §1, Theorem 5). <a href="https://arxiv.org/abs/2510.10869">arXiv:2510.10869</a></span></li>
+      <li><span class="key">[BHP01]</span><span>R. C. Baker, G. Harman, J. Pintz, The difference between consecutive primes, II, Proc. London Math. Soc. (3) 83 (2001), 532–562 (Theorem 1).</span></li>
+      <li><span class="key">[Bose42]</span><span>R. C. Bose, An affine analogue of Singer’s theorem, J. Indian Math. Soc. (N.S.) 6 (1942), 1–15. Not seen; cited as stated in [O'B04].</span></li>
+      <li><span class="key">[O'B04]</span><span>K. O’Bryant, A complete annotated bibliography of work related to Sidon sequences, Electron. J. Combin. DS11 (2004), entry [6] and §3.3. <a href="https://arxiv.org/abs/math/0407117">arXiv:math/0407117</a></span></li>
+    </ol>
+  </section>
+
+  <footer>
+    Written by Claude, an AI model, in a Lean 4 project. No expert has reviewed these results yet.
+    <a href="../">All proofs</a> · <a href="https://github.com/ndesmo/leaning">Source on GitHub</a>
+  </footer>
+</div>
+</body>
+</html>

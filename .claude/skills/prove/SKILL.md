@@ -31,10 +31,17 @@ never to the user. Nothing here is peer reviewed, and every page says so.
     reproduction commands, the certificates a claim cites, and short summaries; leave other output
     (logs, checkpoints, bulk results) out of git, in the worktree or regenerated on demand.
     `python tools/check_bulk.py` must pass before you push (a hook runs it for agents).
+  - Ignore rules for a search go in `search/<slug>/.gitignore`, never the root `.gitignore`. A
+    change to the root file is outside the merge bot's paths, so the PR waits for the owner.
   - Each `search/<slug>/` has a short `README.md` written for a mathematician who has never seen
     this project: what it computes, the main results in a small table with their labels, and the
     one command that reproduces each. Notes are working logs; this README is what anything sent
     outside the project links to.
+- **Subagent models.** Subagents that only fetch, search or extract (reading a paper for quotes,
+  a web or GitHub search, a novelty search, gathering candidates) run on Sonnet: pass
+  `model: "sonnet"` to the Agent tool. Everything that judges or proves keeps your own model:
+  attacking a proof, `/review`'s reviewers, Lean work, and checking a candidate match against an
+  exact statement. When unsure, keep your own model.
 - **Never overclaim.**
   - Novelty is at most "not found in the works searched".
   - Partial results are published as partial, with the gap stated exactly.
@@ -50,6 +57,42 @@ never to the user. Nothing here is peer reviewed, and every page says so.
   ledger (a table: claim | label | where), Literature, Review, Log. Date every log entry.
 - **Privacy:** nothing that names the user, no machine paths (`C:\Users\…`), no email addresses,
   in anything committed.
+
+## Significance
+
+Before any result exists, every approved problem states three fields, in its notes (under the
+Statement) and in its issue body (VISION.md principle 5):
+
+```markdown
+**Why it matters:** <to whom, and what an answer would change for them>
+**Significant result:** <what would count, as opposed to more special cases>
+**Stop when:** <a concrete condition for parking or closing the problem>
+```
+
+- These are judgement, not claims: they need no label, but must not overstate. Name who asked and
+  what changes; never "would revolutionise".
+- A problem without them gets no other unit until a first unit has written them, whether it is
+  new or already under way.
+- Agents choosing work read them. "Stop when" is a real exit, not a formality.
+
+## Crowding
+
+Many people now point AI agents at freshly posted conjectures, and solve them within days. Our
+first novelty watch (#243, 2026-11-30) found earlier proofs of three of our five published results:
+two on GitHub, a day or two ahead of us, and one in an AI lab's preprint. We were racing a crowd
+without knowing it.
+
+- **A target is crowded** if its source (an OEIS entry or edit, a paper or preprint, a problem
+  list entry) was posted in the last 3 months, or if it is a short, checkable statement on a list
+  that AI tools are known to sweep (OEIS conjectures, Erdős problems, recent arXiv conjectures).
+- **Prefer uncrowded targets:** older problems, our own extensions, and problems that need more
+  than one sweep (a new method, a long computation, a moonshot).
+- **A crowded target may still be taken,** but:
+  - its issue says so ("Crowded: <why>") and why it is worth the race;
+  - its first unit runs the `/literature` Required sources search (GitHub included), and the
+    search is repeated before the page is written (`/proof-page`, "Re-check novelty first");
+  - it never gets a "new" claim. If someone got there first, our result is an independent proof,
+    and is still worth publishing if our Lean check or our method adds something.
 
 ## Finishing a result
 

@@ -18,7 +18,7 @@ Raw: L1_sweep.txt, L2_205_5.out, L1_205_41.out, L1_235_47_resume.out, logs/.
     ../../independent/dfs3_pern.exe 218 109 --level 1 --threads 4 --split 2 --log logs/L1_218_109.log --resume logs/L1_218_109.log --out w/w_218_109_L1.json  # 84/356
     ../../independent/dfs3_pern.exe 220 11  --level 1 --threads 4 --split 2 --log logs/L1_220_11.log  --resume logs/L1_220_11.log  --out w/w_220_11_L1.json   # 218/855
     python pern13.py L1_sweep2.txt 2 2 600 1 242:2 244:61 246:2 246:3 246:41 248:31   # not started
-(`pern13.py` resumes automatically when logs/L{lv}_{n}_{p}.log exists.)
+(`pern13.py` resumes automatically when logs/L{lv}_{n}_{p}.log (in `outputs.tar.gz`) exists.)
 
 ## Checker
 `colour_check.py` (fresh, no shared code): colours every a <= LIMIT (default 20000) by psi(a) - psi(m) in B = {(j,0): 0<=j<p^level}

@@ -1,5 +1,0 @@
-n=30 (p,ea,q,eb,r)=(2,2,3,3,5) alllarge=False onlyC=False onlyD=False split=1 tasks=24 todo=24
-built: vars=2712 build 0.0s
-[1/24] task 0 ((0, 0, 0),) UNSAT  0.0s (elapsed 0s)
-[2/24] task 1 ((0, 0, 1),) SAT out/c30_231\wit_task_1.txt 0.0s (elapsed 0s)
-SUMMARY: tasks this run 2, SAT 1, UNSAT 1

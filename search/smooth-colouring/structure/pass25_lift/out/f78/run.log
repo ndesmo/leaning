@@ -1,3 +1,0 @@
-j3dfs n=78 (p,ea,q,eb,r,ec)=(2,2,3,2,13,2) N=6084 brick=78 vars=12 elems=69 large=9 alllarge=false covprune=true split=0 tasks=1 weightsum=1 done=0 todo=1
-task 0  done SAT nodes 33955 time 0.623 weight 1 out/f78/wit_task_0.txt (elapsed 0.6s)
-SUMMARY: tasks this run SAT 1 UNSAT/COUNT 0 TIMEOUT 0 wall 0.6s

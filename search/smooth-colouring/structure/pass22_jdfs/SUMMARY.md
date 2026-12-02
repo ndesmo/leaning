@@ -3,7 +3,8 @@
 The n = 30 and n = 105 positive-control run directories `out/f105_*/` and `out/v30_*/` were packed
 into `out/controls_n30_n105.tar.gz` and removed (issue #180). The n = 195 checkpoints
 `out/n195_*/ck.txt` and `out/neg195_111/ck.txt` that `audit_jalpha.py` reads, and all of `logs/`,
-are kept. The kept logs record these runs: `logs/f105_*.log` (every task line),
+were kept by that unit (a later unit removed some logs; see the last section). These logs record
+these runs: `logs/f105_*.log` (every task line; no longer tracked, see the last section),
 `logs/witness_checks_all.log` (790 PASS; read by `audit_jalpha.py`), `logs/val_counts.log`. Totals:
 n = 30, five alpha, 10834 tasks, 322 SAT; n = 105, four alpha, 66020 tasks, 4 x 117 SAT;
 322 + 468 = 790 witnesses.
@@ -161,3 +162,88 @@ Each archive was made with
 removed files byte for byte. Unpack it from the repository root with `tar xzf <archive>`: the paths
 inside are repository-relative, so the files return to their old places. The files are also in the
 git history (`git checkout 2e03b438 -- <path>`).
+
+## Removed without an archive (issue #180, fourth unit)
+
+A further 29 logs were removed from git (issue #180) without an archive, because a tar.gz of
+them would exceed 1 MB. They stay local: `.gitignore` lists them.
+
+- Removed: 29 files (15073195 bytes) under `search/smooth-colouring/structure/pass22_jdfs/`, no archive:
+  `logs/c105_32537.log`,
+  `logs/c105_32725.log`,
+  `logs/c105_33527.log`,
+  `logs/c105_52723.log`,
+  `logs/f105_32537.log`,
+  `logs/f105_32725.log`,
+  `logs/f105_33527.log`,
+  `logs/f105_52723.log`,
+  `logs/n195_122_run1.err`,
+  `logs/n195_122_run1.log`,
+  `logs/n195_122_run3.err`,
+  `logs/n195_122_run4.err`,
+  `logs/n195_212_run1.err`,
+  `logs/n195_212_run1.log`,
+  `logs/n195_212_run3.err`,
+  `logs/n195_212_run4.err`,
+  `logs/n195_231_run1.err`,
+  `logs/n195_231_run1.log`,
+  `logs/n195_231_run2.err`,
+  `logs/n195_231_run2.log`,
+  `logs/n195_231_run3.err`,
+  `logs/n195_231_run4.err`,
+  `logs/n195_321_run1.err`,
+  `logs/n195_321_run1.log`,
+  `logs/n195_321_run2.err`,
+  `logs/n195_321_run2.log`,
+  `logs/n195_321_run3.err`,
+  `logs/n195_321_run4.err`,
+  `logs/probe321.log`.
+- Kept as plain files: code and scripts; `README.md`; everything `audit_jalpha.py` reads
+  (`out/n195_<α>/ck.txt`, `out/neg195_111/ck.txt`, `logs/n195_<α>_run3.log`,
+  `logs/n195_<α>_run4.log`, `logs/val_counts.log`, `logs/witness_checks_all.log`); the logs the
+  README or J_ALPHA.md cite (`logs/brute30_*.log`, including the empty `brute30_115.log` of the
+  unfinished third brute run, `logs/cmp_jsat_pertask.log`, `logs/cmp_jsat_n195.log`,
+  `logs/witness_checks_controls.log`, `logs/neg195_111_run1.log`, `logs/pids_run*.txt`); the jsat
+  reference logs `logs/jsat30_*.log` (the only tracked record of the jsat side of the n = 30
+  comparison, since `out/jsat30_*` was never committed); `out/probe/ck321.txt`; the
+  positive-control checkpoints and witnesses `out/c105_*/`; `out/controls_n30_n105.tar.gz`.
+- What was searched and the result:
+  - `logs/f105_*.log` (4): console logs of the full n = 105 positive-control runs, whose
+    checkpoints and witnesses are in `out/controls_n30_n105.tar.gz`. Final lines:
+    `SAT 117 UNSAT/COUNT 28494` (32537, wall 121.3 s), `SAT 117 UNSAT/COUNT 7618` (32725, 1.1 s),
+    `SAT 117 UNSAT/COUNT 17532` (33527, 2.1 s), `SAT 117 UNSAT/COUNT 11908` (52723, 27.3 s), all
+    `TIMEOUT 0`. The README marks this remark "not used".
+  - `logs/c105_*.log` (4): console logs of the first-SAT positive controls; their checkpoints and
+    witnesses `out/c105_*/` are kept.
+  - `logs/n195_<α>_run1.log`, `logs/n195_<α>_run2.log` (6): console logs of the first n = 195
+    sweeps (killed, so no SUMMARY line). Every finished task is in `out/n195_<α>/ck.txt` (kept,
+    read by the audit).
+  - `logs/*.err` (14): all empty.
+  - `logs/probe321.log`: console log of a 3000-task probe of α = (3,2,1) at n = 195 (1658 tasks
+    done, all UNSAT, when it stopped). Its checkpoint `out/probe/ck321.txt` is kept, because
+    `logs/cmp_jsat_pertask.log` compares it with jsat.
+- Rerun (from this directory; build as in README §2): the f105 runs with the commands in the
+  sections above, stdout to `logs/f105_<tag>.log`; the n = 195 runs with
+  `.\run195.ps1` (README §5), which resumes from the kept checkpoints. On a fresh checkpoint the
+  n = 195 sweeps took many hours on a loaded machine, and none of these logs is byte-reproducible
+  (thread order, `--tlimit` timeouts, times). The probe command was not recorded.
+- SHA-256 of the removed set (recipe below, with `C=e9903d0a`): `18daae089faabc7214a73cb41a3ef6d10c20ed801769102451aa2a65bfa07632`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and `audit_mixed15.py` give byte-identical output before and after.
+
+### How the hash of this removed set was computed
+
+The removed set is hashed from the committed blobs at commit `e9903d0a` (the last commit that holds the
+files), so the result does not depend on `core.autocrlf`. Put the paths listed under "Removed" (with
+the prefix `search/smooth-colouring/structure/<folder>/`) one per line in `list.txt`, then from the
+repository root, in Git Bash:
+
+```
+C=e9903d0a
+LC_ALL=C sort list.txt | while IFS= read -r f; do
+  echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done | sha256sum
+```
+
+Each line hashed is `<sha256 of the file>  <repository-relative path>`, sorted bytewise by path.
+No archive was made: a tar.gz of these files would exceed the 1 MB per-file limit of
+`tools/check_bulk.py`. The files are in the git history; restore them with
+`git checkout e9903d0a -- <path>`.

@@ -31,6 +31,10 @@ Results:
 
 Proved: `one_step` (the conditional comonotone step of **Comparison**).
 
+**Superseded:** the multi-stage induction (item 1 below, stop-loss form) is proved as
+`OddCoveringMultiStage.multi_stage` in `Proofs/OddCoveringMultiStage.lean`, whose module docstring
+holds the current progress note.
+
 Left, in order (each a later unit):
 1. The multi-stage **Comparison** by induction on the last prime: a recursive prefix space
    (stage spaces, kernels with `κ(class at level j) ≤ M_q(j)`), families with at most `r`

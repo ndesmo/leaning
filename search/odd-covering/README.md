@@ -2,6 +2,33 @@
 
 Issue #193. Journal: `notes/odd-covering.md`.
 
+**What this computes.** Erdős #7 asks whether a covering system of ℤ with distinct moduli > 1 can
+have all moduli odd. Every tool here proves *lower bounds* on what such a covering would need:
+a measure on ℤ/L is built so that each congruence class removes a bounded amount of mass; if the
+total removable mass V is < 1, no covering of ℤ/L exists. The certificates are exact rationals,
+and each is checked by an independent script that shares no code with the search.
+
+## Main results
+
+Labels as in `LEDGER.md` (OC1–OC8). "Conditional" means the computation is sound only if the
+named lemma holds. Run each command in the result's folder.
+
+| # | Result | Label | Reproduce (check) |
+|---|---|---|---|
+| OC1 | Lemma A (product measure): V < 1 ⇒ no covering of ℤ/L | [own argument, unreviewed]; known (Öztürk 2026; Hackmon 2026) | `lp/`: `python lemma_check.py` (brute-force test, 3 min) |
+| OC2 | No odd distinct covering with lcm ≤ 11,486,474 | [numerical: certificate checked by an independent script], conditional on OC1; known | `lp/`: `python gen_certs.py 1.2e7 && mv certs_1.2e7.json bulk/ && python verify.py bulk/certs_1.2e7.json` |
+| OC3 | Lemma P; excludes every odd L ≤ 10⁶ except 675675 | [own argument, unreviewed] + [numerical: certificate checked by an independent script] | `fiber/`: `python product.py 1000000 && python check.py bulk/pchain_1000000.csv bulk/pcerts_1000000.csv 1000000` |
+| OC4 | Odd ⇒ 7 \| Q or 3³·5²·11·13 \| Q | [numerical: certificate checked by an independent script], with [own argument, unreviewed] adaptations of DLLY | `distortion/`: `python verify.py families/<name>.json` (see `distortion/SUMMARY.md`) |
+| OC5 | Lemma B′ (tree/cond adaptive measure) + profile reduction | [own argument, reviewed 2026-12-01] (two reviewers; not Lean) | `floor/SUMMARY.md` (statement); falsification tests in `review6/`, `review7a/`, `review7b/` |
+| OC6 | **No odd distinct covering with lcm ≤ 121,750,145,141,624**, conditional on OC5 | [numerical: certificate checked by an independent script] | `floor/`: `python check.py certs_all_floor.json.xz 121750145141624 all` (12 min); regenerate with `python -u search.py 1e15 all` then `cut.py` |
+| OC7 | Odd ⇒ 27 \| Q or 25 \| Q or ω(Q) ≥ 31 | [numerical: certificate checked by an independent script], conditional on DLLY and [own argument, unreviewed] A3-DP, A4-DP | `f1support/`: `python check_f1.py certs/F1_k30_3to127.json certs/no5_K30.json` |
+| OC8 | B′ on finite supports: ω ≥ 7; 27 ∤ Q ⇒ ω ≥ 12; 25 ∤ Q ⇒ ω ≥ 11 | [numerical: certificate checked by an independent script], conditional on OC5 and an [own argument, unreviewed] support step | `support/`: `python check.py certs/*.json` |
+
+Negative results (a method that cannot go further) are in `block/`, `adaptive/`, `core/`,
+`minmod/`, `caps/`, `joint/`, `fourier/`, `caps2/` and `ledger/`; each SUMMARY says why.
+
+## Folders (in the order they were made)
+
 - `lp/`: Lemma A (product measure) and certificates excluding every odd lcm ≤ 11,486,474. See `lp/SUMMARY.md`.
 - `fiber/`: Lemma P (coprime-split capacity), which excludes every odd L ≤ 10⁶ except 675675. See `fiber/SUMMARY.md`.
 - `distortion/`: the DLLY distortion method as exact certificates; odd ⇒ 7 | Q or 3³·5²·11·13 | Q. See `distortion/SUMMARY.md`.

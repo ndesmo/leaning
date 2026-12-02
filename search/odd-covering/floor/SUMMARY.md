@@ -93,7 +93,9 @@ cond at 3, then caps 2, 3, 4, 6, 8, 8, 12, 16. Lemma A alone gives 1.144 and fai
 - `bulk/certs_all_1e10.json`: b0bac72715d2ffedeaa55b126b8d223e77b79e836cb506500dd98cc1090bd4f7
 - `bulk/certs_all_1e13.json`: c5bf6da883edffa533f9fb740e3a02f96ebfdc9e5a24469c358830b1a3f3eff8
 - `bulk/certs_all_floor.json` (X = 121750145141624):
-  ba6d3f004b0690745a7a11e465345ea261620a967683b718339477866d5386b3
+  ba6d3f004b0690745a7a11e465345ea261620a967683b718339477866d5386b3. **Committed** as
+  `certs_all_floor.json.xz` (384 KB, xz; it decompresses to the file with this hash), so OC6 can
+  be checked from the repo without the 25-minute regeneration.
 
 ## Reproduce (in this folder)
 
@@ -106,9 +108,13 @@ cond at 3, then caps 2, 3, 4, 6, 8, 8, 12, 16. Lemma A alone gives 1.144 and fai
 own primes, exact Fractions and its own profile enumeration. It checks that V equals the
 claimed value and V < 1 for every entry, and that every abundant profile with N_e ≤ X is dominated by an
 entry.
-- `python check.py bulk/certs_all_1e13.json` (4.5 min) prints OK.
-- `python check.py bulk/certs_all_floor.json`: 27,887 entries, max V = 66019241791/66284064000, 0 uncovered, OK (about 12 min).
-- `python check.py cert_9704539845.json` prints OK.
+X and the mode are given on the command line and must equal those in the file; a mismatch
+fails. All checks are explicit (`raise`), not `assert`, so they also run under `python -O`.
+- **OC6:** `python check.py certs_all_floor.json.xz 121750145141624 all`: 27,887 entries, max V = 66019241791/66284064000, 0 uncovered, OK (about 12 min).
+- `python check.py bulk/certs_all_1e13.json 1e13 all` (4.5 min) prints OK.
+- `python check.py cert_9704539845.json 0 single` prints OK. This certificate has X = 0 and mode
+  `single`, so it checks **the value only** (V = 118297/283140 < 1 for L = 9704539845); no
+  profile coverage is claimed and "uncovered = 0" is automatic.
 - `python even_sanity.py`.
 
 ## Review (pass 6, 2026-12-01)

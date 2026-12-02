@@ -307,7 +307,7 @@ measures are strong. Taken: 1 (floor sweep), 2 (F1 on finite support), 3 (slack 
      with max V = 66019241791/66284064000 ≈ 0.996. [numerical: certificate checked by an
      independent script, conditional on Lemma B′ and the profile reduction.]
    - B′ and the reduction are an own argument; [own argument, unreviewed]: one adversarial subagent
-     check gave PASS with three presentation gaps, now fixed; the full `/review` has not run. The reviewer's exact falsification tests, in `review6/`, found 0
+     check gave PASS with three presentation gaps, now fixed; the full `/review` has not run (reviewed later the same day by two independent reviewers, see pass 7 below). The reviewer's exact falsification tests, in `review6/`, found 0
      violations, and V ≥ 1 on every genuine even covering.
    - Uses neither DLLY 45 | Q nor Schroeder ω ≥ 9. It would beat Wu's 1.53·10⁹ (Lean) and
      Schroeder's claimed 9.7·10⁹ by about 10⁴. A web search on 2026-12-01 found no larger bound.
@@ -410,13 +410,15 @@ Yield: yes
 - Product and adaptive measures exclude small lcm. Lemma A, rederived here and already known
   (Öztürk; Hackmon), walls at 1.15·10⁷.
 - **Lemma B′**, the tree/cond adaptive measure with the comonotone bound, was reviewed by two
-  independent reviewers and gives **lcm ≥ 1.2·10¹⁴** with no literature inputs. That is about 10⁴
+  independent reviewers [own argument, reviewed 2026-12-01; not Lean]. Conditionally on B′ it
+  gives [numerical: certificate checked by an independent script] **lcm > 121,750,145,141,624**
+  (≈ 1.2·10¹⁴) with no literature inputs. That is about 10⁴
   beyond the records (Wu, Lean, 1.53·10⁹; Schroeder, claimed, 9.7·10⁹). It is PR #256.
 - B′ on finite supports gives conditional structure (27 ∤ Q ⇒ ω ≥ 12) but no general ω ≥ 8.
 - B′'s floor is a limit of the bound, not of the optimiser.
 
 **What remains.**
-- Merge #256, then its finishing units: citations, Lean for B′ on `ZMod L`, and a page.
+- Merge #256 (conditionally on B′, [numerical: certificate checked by an independent script] lcm > 121,750,145,141,624), then its finishing units: citations, Lean for B′ on `ZMod L`, and a page.
 - Sharpen B′ on the 3^a·5^b core (exact block measure or LP); the failures are within 0.05–4%.
 - Review the support domination step.
 - "27 | Q or 25 | Q" is still open.

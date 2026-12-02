@@ -5,10 +5,14 @@
 # w=sum_{l<=e} p^-l. T_i: P(T_i>=l)=M_i(l), l<=e_i. D_i = prod_{j<i}(1+T_j) (independent).
 # V = sum_i sum_l M_i(l) E(D_i - c_{i,l})_+   (cond slot contributes 0).
 # Lemma B (tree/cond form): V<1 => no covering of Z/L by distinct moduli d>1, d|L, for every odd L whose
-# sorted profile is dominated by e. Checks: exact V<1 for every entry, and that every odd profile with
+# profile in prime order (slot i = i-th smallest prime of L) is dominated by e. Checks: exact V<1 for every entry, and that every odd profile with
 # N_e<=X and sigma(N_e)>=2N_e (and 9|N_e in mode 45) is dominated by a certified entry.
-import sys, json
+import sys, json, lzma
 from fractions import Fraction
+
+def need(cond, *msg):
+    # explicit check (not assert): survives python -O
+    if not cond: raise SystemExit("CHECK FAILED: " + " ".join(map(str, msg)))
 
 def primes_upto(n):
     ps = []
@@ -20,20 +24,20 @@ def bounds(p, e, sch):
     if sch == "cond":
         w = sum(Fraction(1, p**l) for l in range(1, e + 1))
         return [Fraction(1)] + [min(Fraction(1), Fraction(1, p**l) / (1 - w)) for l in range(1, e + 1)]
-    assert isinstance(sch, list) and len(sch) == e and all(isinstance(c, int) and 0 <= c < p for c in sch)
+    need(isinstance(sch, list) and len(sch) == e and all(isinstance(c, int) and 0 <= c < p for c in sch), "bad scheme", p, e, sch)
     out = [Fraction(1)]
     for c in sch: out.append(out[-1] / (p - c))
     return out
 
 def value(profile, schemes, ps):
-    assert len(profile) == len(schemes) and all(e >= 1 for e in profile)
+    need(len(profile) == len(schemes) and all(e >= 1 for e in profile), "bad entry", profile)
     dist = [(1, Fraction(1))]
     total = Fraction(0)
     for idx, e in enumerate(profile):
         p, sch = ps[idx], schemes[idx]
-        if sch == "cond": assert idx == 0, "cond only allowed at the first slot"
+        if sch == "cond": need(idx == 0, "cond only allowed at the first slot", profile)
         M = bounds(p, e, sch)
-        assert all(M[l + 1] <= M[l] for l in range(e))
+        need(all(M[l + 1] <= M[l] for l in range(e)), "non-monotone bounds", profile)
         if sch != "cond":
             for l in range(1, e + 1):
                 c = sch[l - 1]
@@ -44,7 +48,7 @@ def value(profile, schemes, ps):
                 pt = M[t] - (M[t + 1] if t < e else 0)
                 if pt: agg[d * (1 + t)] = agg.get(d * (1 + t), 0) + pr * pt
         dist = sorted(agg.items())
-        assert sum(pr for _, pr in dist) == 1
+        need(sum(pr for _, pr in dist) == 1, "distribution mass != 1", profile)
     return total
 
 def all_profiles(X, ps, need9):
@@ -66,21 +70,32 @@ def _exp(q, p):
     return e
 
 if __name__ == "__main__":
-    data = json.load(open(sys.argv[1]))
-    X = data["X"]; need9 = data["mode"] == "45"
+    # usage: python check.py <cert.json | cert.json.xz> <X> <mode: all|45|single>
+    # X and the mode come from the command line and must match the file, so a certificate for a
+    # smaller X or a weaker mode cannot print OK for the claimed one.
+    if len(sys.argv) != 4: raise SystemExit("usage: python check.py <cert> <X> <mode>")
+    path, X, mode = sys.argv[1], int(float(sys.argv[2])) if "e" in sys.argv[2] else int(sys.argv[2]), sys.argv[3]
+    data = json.load(lzma.open(path, "rt") if path.endswith(".xz") else open(path))
+    need(data["X"] == X, "file X", data["X"], "!= claimed X", X)
+    need(data["mode"] == mode, "file mode", data["mode"], "!= claimed mode", mode)
+    need(mode in ("all", "45", "single"), "unknown mode", mode)
+    need9 = mode == "45"
     ps = primes_upto(400)
     cert = {}
     worst = Fraction(0)
     for prof, schs, claimed in data["certs"]:
         v = value(prof, schs, ps)
-        assert v == Fraction(claimed), (prof, v, claimed)
-        assert v < 1, (prof, v)
+        need(v == Fraction(claimed), "value mismatch", prof, v, claimed)
+        need(v < 1, "V >= 1", prof, v)
         worst = max(worst, v); cert[tuple(prof)] = v
     certs = list(cert)
     missing = 0
+    if mode == "single":
+        print("mode single: checks the value V < 1 of each entry only; no profile coverage is claimed")
     for prof in all_profiles(X, ps, need9):
         if prof in cert: continue
         if not any(len(c) >= len(prof) and all(a <= b for a, b in zip(prof, c)) for c in certs):
             missing += 1; print("NOT COVERED", prof)
-    print("X =", X, "mode =", data["mode"], "entries =", len(certs), "max V =", worst, "~ %.6f" % float(worst), "uncovered =", missing)
+    print("X =", X, "mode =", mode, "entries =", len(certs), "max V =", worst, "~ %.6f" % float(worst), "uncovered =", missing)
     print("OK" if missing == 0 else "FAILED")
+    if missing: sys.exit(1)

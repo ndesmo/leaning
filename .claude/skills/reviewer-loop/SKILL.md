@@ -75,6 +75,10 @@ another session: it never changes what you review or how.
   - the changes are limited to what the PR says;
   - `python tools/check_bulk.py --base origin/main` passes on the PR head (run it after the
     checkout). A failure is a blocking finding;
+  - an agent PR that changes the root `.gitignore` is a blocking finding: its rules belong in
+    `search/<slug>/.gitignore` (`/prove`, "Search with anything"). The root file is outside the
+    merge bot's paths, so such a PR waits for the owner. Older rules already in the root file
+    don't excuse new ones;
   - if the PR adds or changes files under `search/<slug>/`, that folder has a `README.md` that a
     newcomer could follow (what it computes, the main results, how to rerun them); a missing or
     stale one is a FIX finding;

@@ -740,6 +740,8 @@ class Supervisor:
                 r = run(["gh", "pr", "list", "--state", "open", "--json",
                          "number,headRefName,headRefOid,mergeable,statusCheckRollup,comments"],
                         cwd=REPO)
+                if r.returncode:  # an empty list would read as every PR closed
+                    raise RuntimeError((r.stderr or "").strip()[-200:])
                 prs = json.loads(r.stdout or "[]")
                 main = run(["git", "ls-remote", "origin", "refs/heads/main"], cwd=REPO).stdout.split()[:1]
             except Exception as e:  # a failed check just waits for the next one

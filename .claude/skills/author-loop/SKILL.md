@@ -185,7 +185,9 @@ That is the whole iteration. Go to step 5.
   - each cited theorem's hypotheses are checked in the notes;
   - novelty is "not found in: …" with a dated search, and the re-check is recorded if a page
     changes;
-  - the Lean statement, if any, matches the notes' statement exactly.
+  - the Lean statement, if any, matches the notes' statement exactly;
+  - the PR doesn't change the root `.gitignore`: ignore rules go in `search/<slug>/.gitignore`
+    (create it if missing), even where older rules for the same search sit in the root file.
   Then answer the reviewer's findings when they come, as in step 2.
 - **If the attempt fails, still open the PR.** Record the honest negative result: the gap,
   stated precisely, and the failed approach in `LEDGER.md`. A failed attempt that is recorded is

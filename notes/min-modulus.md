@@ -33,7 +33,7 @@ mod 248 (N3 below), so "no valid set for N < 252" is false.
 n ≤ 7, and to the formal-conjectures project, which lists `min_modulus` as open. A proof would
 give the least valid modulus, 2^n − 2^⌊log₂ n⌋, exactly for every n. The problem is crowded:
 N ≥ 2^{n−1} (Inal), n ≤ 6 in Lean and a slightly better bound (Sun16z, 2026-11-27) were posted by
-others. Every bound known to us, ours included (T2, R1), is 2^{n−1} plus lower-order terms, and
+others (not re-checked here; L3, L4). Every bound known to us, ours included (T2, R1), is 2^{n−1} plus lower-order terms, and
 (ℤ/2)^{n−1} carries a valid family (A1), so a method must use cyclicity or odd order to get past
 2^{n−1}.
 
@@ -842,6 +842,10 @@ W ∩ 2D. Stronger necessary conditions (on W ∩ 4D, via G[4]) were not tried. 
   No finding was a mathematical error. U1 promoted to [own argument, reviewed 2026-11-30]. The
   failed approaches and the gap paragraph keep [own argument, unreviewed]: the mathematics reviewer
   checked them without finding an error, but they are left unpromoted as written.
+
+- **2026-12-02.** Reviewer-loop comment on PR #270 (sha 9469f2a).
+  - Significance, "Why it matters": the posted results of Inal and Sun16z were stated without the
+    table's "not re-checked" labels (MINOR): fixed; now "(not re-checked here; L3, L4)".
 
 ## Log
 

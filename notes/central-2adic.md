@@ -30,7 +30,7 @@ and to OEIS editors and readers of the entry: a proof turns the entry's comment 
 checked for n ≤ 1500 into a theorem. Since a(n) is also the largest antichain in a product of n
 chains of 16 elements (de Bruijn et al., cited in the entry), it fixes the 2-adic valuation of
 those numbers for even n. The interest is local to this entry and its q = 2^r relatives. It is
-done: proved in Lean for every q = 2^r (CA1, CA3), but not new: earlier proofs were posted from
+done: proved in Lean for every q = 2^r and every even n (CA1, CA3), but not new: earlier proofs were posted from
 2026-11-25 (G1, G2, G3; unrefereed).
 
 **Significant result:** the conjecture for all even n (done, not new: CA1), or a proven law for
@@ -623,6 +623,10 @@ Both reviewers re-checked the mathematics, the table, the Lean statements and na
 - C6. Corollary 2's credit list omitted [RM] (and [IG]), which also prove the A402341 case. **Fixed.**
 
 No theorem statement, proof step or Lean file changed, so no Lean rerun and no second round.
+
+### 2026-12-02: reviewer-loop comment on PR #270 (sha 9469f2a), 1 BLOCKER
+1. Significance, "Why it matters" said "proved in Lean for every q = 2^r", but CA3 covers even n
+   only (BLOCKER): fixed; now "for every q = 2^r and every even n (CA1, CA3)".
 
 ## Log
 

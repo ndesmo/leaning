@@ -37,6 +37,12 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
 
 ## Review
 
+### PR #269, reviewer-loop on b004e18 (answered 2026-12-02)
+
+1. `general/out/SUMMARY.md` Rerun bullet cites FINITE_LEVEL.md for `run_b.sh`, which gives only
+   `run.sh` (MINOR): **fixed.** The bullet now says FINITE_LEVEL.md gives `run.sh`, and that
+   `run_b.sh` is the same driver with a `SKIP` list (its header comment), from which `driver_b.log` came.
+
 ### PR #141, reviewer-loop on a163ef3 (answered pass 21, 2026-11-29)
 
 Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.

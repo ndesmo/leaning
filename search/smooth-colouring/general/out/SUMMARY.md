@@ -163,3 +163,44 @@ The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o
 deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
 `tar xzf search/smooth-colouring/general/out/run2_slowleaf.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
 The files are also in the git history (`git checkout 92383b69 -- <path>`).
+
+### Driver logs and empty files
+
+- Removed: 5 files (40 bytes), no archive: `search/smooth-colouring/general/out/` +
+  `g7_n195_hd243/driver_b.log`,
+  `g7_n195_hd243/run.out`,
+  `g7_n195_hd625/driver.err`,
+  `g7_n195_hd625/driver.log`,
+  `val_n200_c3.txt`.
+- What they held:
+  - `g7_n195_hd243/driver_b.log` and `g7_n195_hd625/driver.log`: the closing count line of
+    `run_b.sh` / `run.sh`, `400 result=NONE` (20 bytes each). The audit recounts this from
+    `parts.tar.gz` (400/400 NONE in each folder).
+  - `g7_n195_hd243/run.out`, `g7_n195_hd625/driver.err` and `val_n200_c3.txt` were empty (0 bytes).
+    `val_n200_c3.txt` was added in pass 3 (commit `72df329a`); no command for it was recorded and
+    nothing cites it.
+- Rerun (from `general/`): `sh out/g7_n195_hd243/run_b.sh 14 400` and `sh out/g7_n195_hd625/run.sh 14 400`.
+  FINITE_LEVEL.md gives `run.sh` for both folders; `run_b.sh` is the same driver with a third `SKIP`
+  argument listing parts to skip (its header comment: "pass 14: same as run.sh, but skips parts listed
+  in $SKIP"), and `driver_b.log` came from it. With the parts unpacked from `parts.tar.gz` either
+  driver only prints the count line. The redirections into these files, and the `SKIP` list given to
+  `run_b.sh`, were not recorded.
+- SHA-256 of the removed set (recipe at the end of this file, with `C=471f4a3d`): `50129173b26c73ada86766e7c24109ed2fd11f04b85fcfdc550bc0f34f2dbbd0`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.
+
+## How the hash of the console logs and empty files was computed
+
+The removed set is hashed from the committed blobs at commit `471f4a3d` (the last commit that holds
+the files), so the result does not depend on `core.autocrlf`. Put the repository-relative paths
+listed under "Removed" one per line in `list.txt`, then from the repository root, in Git Bash:
+
+```
+C=471f4a3d
+LC_ALL=C sort list.txt | while IFS= read -r f; do
+  echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done | sha256sum
+```
+
+Each line hashed is `<sha256 of the file>  <repository-relative path>`, sorted bytewise by path.
+No archive was made: the files are small and everything in them is in a kept file. They are in the
+git history; restore one with `git checkout 471f4a3d -- <path>`.

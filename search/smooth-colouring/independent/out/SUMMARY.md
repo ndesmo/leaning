@@ -3,7 +3,7 @@
 Witness folders of dfs2/dfs3 were packed into one `.tar.gz` each and removed (issue #180). They are
 existence certificates (FOUND colourings checked by `direct_check.py` / `direct_check3.py`), so they
 are kept in full inside the archives. Everything `audit_finite_level.py` reads
-(`dfs2_n195_p*.txt`, `dfs3_*.log.gz`, `nosym_n195_p3_coverage.txt`, `p8/`, `p9/`) is untouched.
+(`dfs2_n195_p*.txt`, `dfs3_*.log.gz`, `nosym_n195_p3_coverage.txt`, the `.log.gz` files in `p8/` and `p9/`) is untouched.
 The command `python lemmaK_witness.py ... ../../independent/out/dfs3_w/*.json` in
 `structure/pass8_level.md` needs `tar xzf search/smooth-colouring/independent/out/dfs3_w.tar.gz`
 first (from the repository root).
@@ -86,3 +86,49 @@ Each archive was made with
 removed files byte for byte. Unpack it from the repository root with `tar xzf <archive>`: the paths
 inside are repository-relative, so the files return to their old places. The files are also in the
 git history (`git checkout 2e03b438 -- <path>`).
+
+### Console logs of the pass-8 and pass-9 dfs3 runs
+
+- Removed: 6 files (1565 bytes), no archive: `search/smooth-colouring/independent/out/` +
+  `p8/dfs3_n195_p5_L3_s2.err`,
+  `p8/dfs3_n195_p5_L3_s2.out`,
+  `p8/nosymF_n195_p3_L2.err`,
+  `p8/nosymF_n195_p3_L2.out`,
+  `p9/run_p3_L4.stdout`,
+  `p9/run_p5_L3.stdout`.
+- What they held: the stderr/stdout of the runs whose logs stay (`p8/nosymF_n195_p3_L2.log.gz`,
+  `p8/dfs3_n195_p5_L3_s2.log.gz`, `p9/dfs3_n195_p3_L4_s2.log.gz`, `p9/dfs3_n195_p5_L3_s2.log.gz`, all
+  read by `audit_finite_level.py`). Every line is also in a kept file:
+  - the setup lines (|G|, |S|, constraints, |Gamma|, split, tasks, `resume: skipping 8994 tasks`,
+    `--first: var0 = prime 2 restricted to 9 values [...]`) are in `pass8_runs.txt` and
+    `pass9_runs.txt` and in the `START` line of each log;
+  - the final `dfs3 ... result=NONE ...` lines of `p8/nosymF_n195_p3_L2.out` and of the two `p9/`
+    `.stdout` files are the last lines of the corresponding `.log.gz` and are quoted in
+    `pass8_runs.txt` / `pass9_runs.txt`;
+  - `p8/dfs3_n195_p5_L3_s2.out` held only `exit=124`, which `pass8_runs.txt` records (killed by the
+    timeout at 2100 s, 8994/11149 tasks done).
+- Rerun (from `independent/`, commands from `out/pass8_runs.txt` and `out/pass9_runs.txt`): the
+  `dfs3.exe` lines there, for example
+  `timeout 2100 ./dfs3.exe 195 5 --level 3 --threads 21 --split 2 --log out/p8/dfs3_n195_p5_L3_s2.log`.
+  The redirections of stdout/stderr into these files (and the `exit=` line) were not recorded;
+  they are inferred from the file contents. The output is not byte-reproducible: it contains
+  wall-clock `secs=`, and the pass-8 p = 5 run was stopped by a timeout.
+- SHA-256 of the removed set (recipe at the end, with `C=471f4a3d`): `c49d60c6aa4c2cd001151e8ea4622d31ac38a15bfebe4519a6e7ff904d94ae8f`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.
+
+## How the hash of the console logs and empty files was computed
+
+The removed set is hashed from the committed blobs at commit `471f4a3d` (the last commit that holds
+the files), so the result does not depend on `core.autocrlf`. Put the repository-relative paths
+listed under "Removed" one per line in `list.txt`, then from the repository root, in Git Bash:
+
+```
+C=471f4a3d
+LC_ALL=C sort list.txt | while IFS= read -r f; do
+  echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done | sha256sum
+```
+
+Each line hashed is `<sha256 of the file>  <repository-relative path>`, sorted bytewise by path.
+No archive was made: the files are small and everything in them is in a kept file. They are in the
+git history; restore one with `git checkout 471f4a3d -- <path>`.

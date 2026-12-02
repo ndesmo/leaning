@@ -37,6 +37,9 @@ Proved: `OddCoveringComparison.one_step` (PR #271), `OddCoveringMultiStage.multi
 the arithmetic of the profile reduction (`OddCoveringProfile`, PR #276), the tree **Measure** and
 the conditional **Stage bound** (`OddCoveringStage`, PR #278), and here the **cond** first stage.
 
+**Superseded:** item 1 below is proved in `Proofs/OddCoveringConvex.lean`, whose module
+docstring holds the current progress note.
+
 Left, in order (each a later unit):
 1. The corollary of `multi_stage` for every convex nondecreasing `f` (see `OddCoveringMultiStage`).
 2. **Conclusion**: assemble the stages over the primes of `L` (CRT, digit expansion), take the

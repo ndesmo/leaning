@@ -87,7 +87,8 @@ without knowing it.
   that AI tools are known to sweep (OEIS conjectures, Erdős problems, `formal-conjectures`
   entries, recent arXiv conjectures). It is also crowded if others posted partial results on it
   in the last 3 months, or posted a result before we did.
-- **Mark it** with the label `crowded` and a comment `Crowded: <why>` on its issue. Whoever finds
+- **Mark it** with the label `crowded` and a comment `Crowded: <why>` on its issue. If the label
+  doesn't exist yet, create it first: `gh label create crowded --color FBCA04`. Whoever finds
   it crowded marks it: the scout or prospector when filing, the author or explorer just before
   taking a problem (so the backlog gets marked as it is picked),
   the author when it takes a `correction` from the novelty watch (the reviewer can't set labels).

@@ -158,7 +158,9 @@ monotonicity statement, the garbled checker sentence, an unchecked sanity figure
 ## Dependencies
 
 1. Lemma B′ and the profile reduction: [own argument, reviewed 2026-12-01] (two independent
-   reviewer subagents, above; earlier one adversarial check in pass 6). Not yet Lean. The key step is the induction with r classes
+   reviewer subagents, above; earlier one adversarial check in pass 6). Not yet Lean, except the one-step
+   comparison of **Comparison** for stop-loss `f(z) = (z − c)_+`, `c ≥ 0`
+   (`OddCoveringComparison.one_step` in `halfline_lt/Proofs/OddCoveringComparison.lean`, [Lean]). The key step is the induction with r classes
    per modulus, together with the comonotone bound applied conditionally on the prefix.
 2. Nothing from DLLY, Schroeder or Gokalp is used.
 

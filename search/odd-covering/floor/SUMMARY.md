@@ -162,7 +162,7 @@ monotonicity statement, the garbled checker sentence, an unchecked sanity figure
    for stop-loss `f(z) = (z − c)_+`, `c ≥ 0`: the one-step bound
    (`OddCoveringComparison.one_step` in `halfline_lt/Proofs/OddCoveringComparison.lean`, [Lean]) and
    the multi-stage induction `E(N − c)_+ ≤ E(r·D − c)_+`
-   (`OddCoveringMultiStage.multi_stage` in `halfline_lt/Proofs/OddCoveringMultiStage.lean`, [Lean]); and the arithmetic half of the **Profile reduction**, q_i ≥ p_i, Q ≥ N_e, σ(Q)/Q ≤ σ(N_e)/N_e and the abundant-profile implication (`OddCoveringProfile.oddPrime_le`, `profileN_le`, `sigma_ratio_le`, `profile_reduction` in `halfline_lt/Proofs/OddCoveringProfile.lean`, [Lean]). The key step is the induction with r classes
+   (`OddCoveringMultiStage.multi_stage` in `halfline_lt/Proofs/OddCoveringMultiStage.lean`, [Lean]); and the arithmetic half of the **Profile reduction**, q_i ≥ p_i, Q ≥ N_e, σ(Q)/Q ≤ σ(N_e)/N_e and the abundant-profile implication (`OddCoveringProfile.oddPrime_le`, `profileN_le`, `sigma_ratio_le`, `profile_reduction` in `halfline_lt/Proofs/OddCoveringProfile.lean`, [Lean]); and the **cond** first stage: with w = Σ_{l=1}^{e} p^{−l} < 1 (< 1/2 for p ≥ 3), the uniform measure on the complement of the pure classes is a probability, gives the pure classes mass 0, and gives every class mod p^l mass ≤ min(1, p^{−l}/(1 − w)) (`OddCoveringCond.cond_mass_le`, `condK_sum`, `condK_pure`, `wcond_lt_half` in `halfline_lt/Proofs/OddCoveringCond.lean`, [Lean], 2026-12-02). The key step is the induction with r classes
    per modulus, together with the comonotone bound applied conditionally on the prefix.
 2. Nothing from DLLY, Schroeder or Gokalp is used.
 

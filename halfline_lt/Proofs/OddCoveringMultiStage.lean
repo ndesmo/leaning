@@ -50,6 +50,9 @@ Apply the induction hypothesis."
 
 Proved: `OddCoveringComparison.one_step` (PR #271) and `multi_stage` (this file).
 
+**Superseded:** Measure and the conditional Stage bound (items 2–3 below, tree form) are proved
+in `Proofs/OddCoveringStage.lean`, whose module docstring holds the current progress note.
+
 Left, in order (each a later unit):
 1. The corollary of `multi_stage` for every convex nondecreasing `f` on `ℕ`, to match the notes'
    statement word for word: `f(z) = f(0) + Σ_{c ≥ 0} w_c (z − c)_+` with `w_c ≥ 0`; the constant

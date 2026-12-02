@@ -1,0 +1,7 @@
+m=6: part1 Delsarte+congruences ok=True; S_N square=True
+m=6: part2 split (4,2) N=15 LP status=0 (Optimization terminated successfully)
+m=6: part2 split (4,2) N=15 MILP status=0 (Optimization terminated successfully. (HiGHS Status 7: Optimal)); exact re-check of the 0/1 solution over all t: True; D_E = [2, 6, 8, 10, 12, 14]
+m=25: part1 Delsarte+congruences ok=True; S_N square=True
+m=25: part2 split (15,10) N=300 LP status=0 (Optimization terminated successfully)
+m=27: part1 Delsarte+congruences ok=True; S_N square=True
+m=27: part2 split (16,11) N=351 LP status=0 (Optimization terminated successfully)

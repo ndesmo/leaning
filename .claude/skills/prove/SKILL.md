@@ -88,7 +88,8 @@ without knowing it.
   entries, recent arXiv conjectures). It is also crowded if others posted partial results on it
   in the last 3 months, or posted a result before we did.
 - **Mark it** with the label `crowded` and a comment `Crowded: <why>` on its issue. Whoever finds
-  it crowded marks it: the scout or prospector when filing, the author when re-checking a problem,
+  it crowded marks it: the scout or prospector when filing, the author or explorer just before
+  taking a problem (so the backlog gets marked as it is picked),
   the author when it takes a `correction` from the novelty watch (the reviewer can't set labels).
 - **Crowded ranks lower.** When choosing what to start or continue, a `crowded` problem's priority
   counts one level lower: high as normal, normal as low, low after every uncrowded low. This

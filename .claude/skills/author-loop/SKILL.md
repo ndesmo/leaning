@@ -96,7 +96,10 @@ That is the whole iteration. Go to step 5.
   with `Prospecting:` too: it is the prospector's standing approval, not a task. Skip the issue
   titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are). Take the highest priority
   (`priority:high`, then normal, then low), counting a `crowded` problem one level lower
-  ("Crowding" in `/prove`; group 1 units below keep their priority). Within a priority, **finish before you start**, in
+  ("Crowding" in `/prove`; group 1 units below keep their priority). Before taking a problem
+  unit, check the problem against the crowding test if it has no `crowded` label; if it is
+  crowded, label it (`gh issue edit <n> --add-label crowded`), comment `Crowded: <why>`, and
+  choose again. Within a priority, **finish before you start**, in
   this order:
   1. units that finish a proved result (citations, page; "Finishing a result" in `/prove`);
   2. other units of problems already under way;

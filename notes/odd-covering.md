@@ -422,3 +422,6 @@ Yield: yes
 - Sharpen B′ on the 3^a·5^b core (exact block measure or LP); the failures are within 0.05–4%.
 - Review the support domination step.
 - "27 | Q or 25 | Q" is still open.
+
+**Log.**
+- 2026-12-02 (formalizer, #264): the one-step comparison of Lemma B′ (conditional on the prefix, stop-loss `f(z) = (z − c)_+`, the only `f` the conclusion uses) is [Lean] as `OddCoveringComparison.one_step` in `halfline_lt/Proofs/OddCoveringComparison.lean`, proved directly without the convex-order theorem. The multi-stage induction, the measure, the stage bound, the conclusion and the profile reduction are not Lean yet (progress note in that file).

@@ -16,6 +16,25 @@ author's homepage still lists it as a preprint (2026-11-25).
 such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i − j) then m ∣ σ(j). Then
 σ(1) = 1 or σ(k) = 1. [conjecture]
 
+### Significance (2026-12-02, #165)
+
+**Why it matters:** to Garrison, Seiler and Knowles, who posed Conjecture 5.2 in [GSK24] and wrote
+that they could not prove it from the definition, and to readers of OEIS A395372 (the counts N(k)).
+A proof tells them where the value 1 must sit in every WCS. That answer now exists: a proof for
+every k, with Lean, was posted on 2026-11-27 (K1, unrefereed, third-party build receipt ACCEPTED;
+WC1), before our page. Our proofs of classes of k (WC1a, WC1c) are independent and not new, so
+further classes change nothing for these readers.
+
+**Significant result:** for Conjecture 5.2, nothing that remains to us: the full statement is
+posted (WC1). What would still count is a proof or disproof of [GSK24] Conjecture 5.1 (every WCS
+is generated from 4 seeds by 3 rules), which would describe all WCS rather than one property of
+them. Another class of k for Conjecture 5.2 (189, 192, 26533, …) is a special case of a posted
+proof and does not count.
+
+**Stop when:** a complete proof of Conjecture 5.2 for every k is available, ours or one posted
+elsewhere whose Lean has been built by us or a third party. Then stop all work on classes of k for
+5.2 and close #21; Conjecture 5.1 would be a new problem needing its own approval.
+
 ## Setting
 
 - σ is a *WCS* ("weakly consecutive sequence") of length k. Only m ∈ [2, k] matter: m = 1 is
@@ -1649,3 +1668,4 @@ check-pages after the fixes: CLEAN.
   now describe our results as independent proofs of special cases, not new, and the conjecture as
   no longer open as far as we know; old novelty verdicts marked superseded; no claim added, no label
   of our own proofs changed (Literature, Re-check 2026-12-01).
+- 2026-12-02: added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.

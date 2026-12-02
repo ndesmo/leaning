@@ -158,9 +158,11 @@ monotonicity statement, the garbled checker sentence, an unchecked sanity figure
 ## Dependencies
 
 1. Lemma B′ and the profile reduction: [own argument, reviewed 2026-12-01] (two independent
-   reviewer subagents, above; earlier one adversarial check in pass 6). Not yet Lean, except the one-step
-   comparison of **Comparison** for stop-loss `f(z) = (z − c)_+`, `c ≥ 0`
-   (`OddCoveringComparison.one_step` in `halfline_lt/Proofs/OddCoveringComparison.lean`, [Lean]); and the arithmetic half of the **Profile reduction**, q_i ≥ p_i, Q ≥ N_e, σ(Q)/Q ≤ σ(N_e)/N_e and the abundant-profile implication (`OddCoveringProfile.oddPrime_le`, `profileN_le`, `sigma_ratio_le`, `profile_reduction` in `halfline_lt/Proofs/OddCoveringProfile.lean`, [Lean]). The key step is the induction with r classes
+   reviewer subagents, above; earlier one adversarial check in pass 6). Not yet Lean, except **Comparison**
+   for stop-loss `f(z) = (z − c)_+`, `c ≥ 0`: the one-step bound
+   (`OddCoveringComparison.one_step` in `halfline_lt/Proofs/OddCoveringComparison.lean`, [Lean]) and
+   the multi-stage induction `E(N − c)_+ ≤ E(r·D − c)_+`
+   (`OddCoveringMultiStage.multi_stage` in `halfline_lt/Proofs/OddCoveringMultiStage.lean`, [Lean]); and the arithmetic half of the **Profile reduction**, q_i ≥ p_i, Q ≥ N_e, σ(Q)/Q ≤ σ(N_e)/N_e and the abundant-profile implication (`OddCoveringProfile.oddPrime_le`, `profileN_le`, `sigma_ratio_le`, `profile_reduction` in `halfline_lt/Proofs/OddCoveringProfile.lean`, [Lean]). The key step is the induction with r classes
    per modulus, together with the comonotone bound applied conditionally on the prefix.
 2. Nothing from DLLY, Schroeder or Gokalp is used.
 

@@ -1,0 +1,7 @@
+m=11 r=2 ranges=(15, 40): UNKNOWN (60.1s) 
+m=11 r=2 ranges=(16, 39): UNKNOWN (60.4s) 
+m=11 r=2 ranges=(17, 38): UNKNOWN (60.2s) 
+m=11 r=2 ranges=(18, 37): UNKNOWN (60.2s) 
+m=11 r=2 ranges=(19, 36): UNKNOWN (60.2s) 
+m=11 r=2 ranges=(20, 35): UNKNOWN (60.4s) 
+m=11 r=2 ranges=(21, 34): UNKNOWN (60.0s) 

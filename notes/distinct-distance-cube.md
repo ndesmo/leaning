@@ -362,7 +362,10 @@ beyond mod 8) were not tested.
   C(N+1,t+1) − C(N,t) = C(N,t+1) ≡ 0 (mod 4); both are the lemma (s = t, resp. s = t + 1)
   [also checked numerically for every t, k = 3, 5, 7, 9]. For m = k² + 2 odd (m ≡ 3 mod 8, so
   (m − 3) C(N,t) ≡ 0), only t even matters and C(N+1, t+1) ≡ 0 (mod 4) is the lemma with N + 1
-  (4 | N + 1) in place of N; for m even, N, resp. N + 1, is even.
+  (4 | N + 1) in place of N. For m even the same works mod 2, with the lemma "2 | N, s odd ⇒
+  2 | C(N, s)": for m = k² even (N even, m − 2 ≡ 2 mod 4) the step needs C(N,t) + C(N+1,t+1)[t even]
+  even; for t odd this is C(N,t), for t even it is ≡ C(N,t+1) (mod 2), both even by the lemma
+  (s = t, resp. s = t + 1); for m = k² + 2 even, N + 1 is even and the lemma applies with N + 1.
 - *Two classes* [own argument, unreviewed]: for each t the matrix
   [[S_EE(t), S_EO(t)], [S_EO(t), S_OO(t)]], S_XY(t) = Σ_{|T|=t} X̂(T) Ŷ(T), is positive
   semidefinite. Cross distances are exactly the odd k ≤ N, so S_EO(t) = Σ_{k odd} K_t(k) is
@@ -469,7 +472,7 @@ either an m = 11 or m = 16 planar example with visible structure, or a proof tha
 sets stop (as Golomb rulers do in dimension 1).
 
 **Approaches that failed** (with reason): Delsarte LP, one class and two classes (one class
-and fractional two-class feasible for every admissible m, 0/1 two-class for m ≤ 18, part 1); mod-8 / mod-4 congruences of the MacWilliams sums (automatic,
+and fractional two-class feasible for every admissible m, 0/1 two-class for m = 6, 9, 11, 16, 18, part 1); mod-8 / mod-4 congruences of the MacWilliams sums (automatic,
 part 1); nested lift k² → k² + 2 with a diametral pair (impossible for m ≥ 5, part 2); pattern in
 the cut weights of the known sets (none found, part 3).
 
@@ -692,6 +695,14 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
    notes and README say the LP-only "feasible" for 25, 27 is floating point with slightly widened
    bounds, not exact.
 
+### PR #273, reviewer-loop on 720f018 (answered 2026-12-02)
+
+1. BLOCKER, PR title still unscoped: **fixed** (PR retitled to name the Delsarte, congruence and
+   parity-split constraints and m = k², k² + 2).
+2. MINOR, Kummer sketch terse for m even: **fixed**. The m even case is written out with the mod-2
+   lemma (2 | N, s odd ⇒ 2 | C(N, s)), as for the odd cases.
+3. MINOR, "m ≤ 18": **fixed**. LEDGER and notes now list m = 6, 9, 11, 16, 18 explicitly.
+
 ## Log
 
 - 2026-11-29: /review of DD1 (lower bound) and DD3 (#206); no blocker; findings 1, 2, 6 fixed,
@@ -724,7 +735,7 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
 - 2026-12-02: attack on DD4 (#170; journal "Attack on DD4"): the MacWilliams sums of a perfect
   set in closed form; Delsarte, congruence and fractional two-class (parity-split) conditions
   hold for every m = k², k² + 2, so no second obstruction from these (0/1 two-class system checked
-  for m ≤ 18 only); nested lift k² → k² + 2
+  for m = 6, 9, 11, 16, 18 only); nested lift k² → k² + 2
   impossible for m ≥ 5; a perfect 9-set in (Z², ℓ1) found; planar m = 11 undecided (min side ≤ 3 excluded, rest timed out). LEDGER DD4 row and
   "Approaches that failed" updated. All new claims [own argument, unreviewed] or [numerical].
 - 2026-12-02: answered reviewer-loop on PR #273 (6 findings, all fixed; Review, "PR #273"): the
@@ -732,3 +743,5 @@ Provenance; notes entry 2; FINDINGS; LEDGER DD1).
   conditions (0/1 system numerical, m = 6, 9, 11, 16, 18); "New" dropped from the closed form;
   general-k and Kummer sketches completed; planar m = 9 log provenance stated; `delsarte.py 6 25 27`
   output saved. No label strengthened.
+- 2026-12-02: answered reviewer-loop on PR #273 (720f018, 3 findings, all fixed): title scoped,
+  m even congruence step written out, "m ≤ 18" replaced by the explicit list. No label changed.

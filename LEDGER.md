@@ -337,7 +337,7 @@ Don't repeat these without a new ingredient.
 - **Delsarte / MacWilliams obstruction to perfect distinct-distance sets (DD4).** The MacWilliams
   sums of a perfect set have a closed form; all Delsarte inequalities, their mod-8 / mod-4
   congruences and the parity-split (two-class) fractional system hold for every m = k², k² + 2, so
-  these give no second obstruction (the 0/1 two-class system only checked for m ≤ 18; finer
+  these give no second obstruction (the 0/1 two-class system only checked for m = 6, 9, 11, 16, 18; finer
   count-based constraints untested); a nested lift k² → k² + 2 is impossible for
   m ≥ 5. (notes/distinct-distance-cube.md, Attack on DD4)
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test

@@ -13,3 +13,4 @@ import Proofs.DistinctDistanceParity
 import Proofs.MinModulusR1
 import Proofs.MinModulusU1
 import Proofs.SumfreePeriodic
+import Proofs.OddCoveringComparison

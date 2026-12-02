@@ -72,7 +72,9 @@ Lcl + L1 known?
 
 **Answer.** Not in anything I could find. The sharp Neumann constant is known only at
 γ = 1/2 (stated explicitly), at γ = 3/2 (immediate from (a) and (b)), and at γ = 1 (via (a),
-(b) and the Read–Schulz preprint; not stated anywhere). Published upper bounds for γ > 3/2
+(b) and the Read–Schulz preprint; not stated anywhere). (As of 2026-11-24; superseded on
+2026-12-02, see item 8: if the unrefereed OAI26 is correct, L^N_γ = 2L1(γ) on all of
+1/2 < γ < 3/2, and the anantgupta2/AI-hard note states this Neumann corollary.) Published upper bounds for γ > 3/2
 are 2L_γ = 2Lcl. Lcl + L1 is our combination of ELU (1.6) with the one-bound-state bound; no
 paper I read states it.
 
@@ -252,6 +254,8 @@ paper I read states it.
   Zia–Usman 2019 (fourth order), Mickelin 2016 (magnetic), Granovskyi–Malamud 2019.
 - Not accessed: Aljahili–Laptev, J. Math. Sci. (2023), DOI 10.1007/s10958-023-06386-1
   (paywalled, no abstract available).
+- Re-check, 2026-12-02 (correction #250): two sources only, not a repeat of the whole search:
+  [OAI26] (item 8) and the anantgupta2/AI-hard note `data/pilot/262/downstream.json`.
 
 ### Implications for later tasks
 
@@ -1065,6 +1069,22 @@ against the source on 2026-12-02. Changes, all weakening or qualifying:
 No label was strengthened, no Lean changed, and Theorems 1, 3 (γ ≥ 3/2), Corollaries 2 and 4
 and the conjecture for 3/2 ≤ γ ≤ 5/2 are unchanged. The site index blurb does not claim the
 range 1/2 < γ < 3/2 and was left as it is.
+
+### 2026-12-02: reviewer-loop on PR #272 (sha d02cf977)
+
+1. **BLOCKER — Task 1 "Answer" said "known only at" and "not stated anywhere".** Fixed: added a
+   dated qualifier pointing to item 8 (if OAI26 is correct, L^N_γ = 2L1(γ) on 1/2 < γ < 3/2,
+   and the anantgupta2/AI-hard note states the Neumann corollary).
+2. **FIX — page "Endpoints": L^N_1 rested on unrefereed [RS26] without a chip.** Fixed: "if
+   [RS26] is correct", a pointer to OAI26's range, and a Preprint chip [RS26, OAI26]; the Paper
+   chip now names [HLT98].
+3. **MINOR — third Remark said ½ ≤ γ but (b) needs γ > ½.** Fixed: "½ < γ", with γ = ½ cited
+   to [HLT98].
+4. **MINOR — "with (a) and (b)" for the upper bound.** Fixed in the Novelty re-check and the
+   Theorem 3 note: the bound needs only OAI26 and (a).
+5. **MINOR — "they are optimizers" for every half-soliton.** Fixed: for a given γ, only
+   ν = γ − ½.
+6. **MINOR — notes' Search scope lacked the 2026-12-02 check.** Fixed: added the re-check line.
 
 ## Log
 

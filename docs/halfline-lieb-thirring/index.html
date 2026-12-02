@@ -52,7 +52,7 @@
             only) and Aljahili–Laptev (2023), which was paywalled. Google Scholar’s citation lists were not
             reachable.</li>
           <li><b>Re-check, 2 December 2026 (correction #250):</b> the search above missed [OAI26], an
-            unrefereed preprint dated 23 September 2026 with a Lean formalization. With (a) and (b) it
+            unrefereed preprint dated 23 September 2026 with a Lean formalization. With (a) it
             implies Theorem 3’s bound for \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) for every \(V \ge 0\) (see the
             Remarks to Theorem 3). The same Neumann corollary is recorded in a third-party GitHub note,
             <a href="https://github.com/anantgupta2/AI-hard/blob/main/data/pilot/262/downstream.json">anantgupta2/AI-hard, <code>data/pilot/262/downstream.json</code></a>
@@ -128,8 +128,10 @@
       <li>Endpoints: \(L^{N}_{1/2} = 1\) [HLT98]; \(L^{N}_{3/2} = 3/8\),
         from (a) and (b); \(L^{N}_{1} = 2L_1(1)\),
         from (a), (b) and the identity \(L_\gamma = L_1(\gamma)\) at
-        \(\gamma = 1\), which comes from an unrefereed preprint [RS26].
-        <span class="evidence"><span class="ev paper">Paper</span> for \(L^{N}_{1/2} = 1\)</span></li>
+        \(\gamma = 1\), if the unrefereed preprint [RS26] that proves it is correct. The point
+        \(\gamma = 1\) also lies in the range \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) of the unrefereed preprint [OAI26]
+        (third remark to Theorem 3).
+        <span class="evidence"><span class="ev paper">Paper</span> for \(L^{N}_{1/2} = 1\) [HLT98] · <span class="ev paper">Preprint</span> for \(L^{N}_{1}\) [RS26, OAI26]</span></li>
       <li>(d) \(L^{N}_{\gamma} &gt; 2L_1(\gamma)\)
         for \(\gamma &gt; 5/2\). The half-soliton then has a second Neumann state, the even \(k = 2\)
         Pöschl–Teller state with eigenvalue \(-(\nu - 2)^2\), on top of a ground state that already gives
@@ -266,7 +268,7 @@
     <div>
       <p>
         For \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) the bound is superseded if the unrefereed preprint [OAI26] is
-        correct: with (a) and (b) it gives \(S_\gamma(V) \le 2L_1(\gamma)\, M_\gamma(V)\) for every
+        correct: with (a) it gives \(S_\gamma(V) \le 2L_1(\gamma)\, M_\gamma(V)\) for every
         \(V \ge 0\), not only under the envelope (see the Remarks). For \(\gamma \ge 3/2\) Theorem 3 is not affected.
       </p>
       <p class="evidence"><span class="ev paper">Preprint</span> [OAI26, Theorem 1.1] · <span class="ev paper">Paper</span> [DF15, Lemma 3], item (a)</p>
@@ -375,17 +377,18 @@
     <ul class="plain">
       <li>The class is invariant under \(V \mapsto \lambda^2 V(\lambda\,\cdot)\), as is
         \(S_\gamma/M_\gamma\). It contains every half-soliton
-        \(\nu(\nu + 1)\operatorname{sech}^2 x\) with \(0 &lt; \nu \le 2\). For \(3/2 \le \gamma \le 5/2\) these are
-        the conjectured optimizers; for \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) they are optimizers if the whole-line
-        result of the unrefereed preprint [OAI26] is correct (third remark).</li>
+        \(\nu(\nu + 1)\operatorname{sech}^2 x\) with \(0 &lt; \nu \le 2\). For a given \(\gamma\), the one with
+        \(\nu = \gamma - \tfrac{1}{2}\) is the conjectured optimizer when \(3/2 \le \gamma \le 5/2\), and is an
+        optimizer when \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) if the whole-line result of the unrefereed preprint
+        [OAI26] is correct (third remark).</li>
       <li>The envelope is critical. At \(6\operatorname{sech}^2\) the even sector has a zero-energy resonance:
         \(u = 1 - 3\tanh^2 x\) is bounded and tends to \(-2\). Every larger
         \(\mu(\mu + 1)\operatorname{sech}^2\) with \(\mu &gt; 2\) has a second Neumann state [PT33], and for
         \(\gamma &gt; 5/2\) the half-soliton itself beats \(2L_1(\gamma)\), by (d).
         <span class="evidence"><span class="ev std">Standard</span></span></li>
-      <li>For \(\tfrac{1}{2} \le \gamma &lt; 3/2\), \(L^{N}_{\gamma} =
+      <li>For \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\), \(L^{N}_{\gamma} =
         2L_1(\gamma)\) follows from the whole-line identity
-        \(L_\gamma = L_1(\gamma)\), by (a) and (b). For \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) that identity is
+        \(L_\gamma = L_1(\gamma)\), by (a) and (b); at \(\gamma = \tfrac{1}{2}\), \(L^{N}_{1/2} = 1\) is [HLT98]. For \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\) that identity is
         proved, for every \(0 \le W \in L^{\gamma+1/2}(\mathbb{R})\) with all negative eigenvalues counted,
         in the unrefereed preprint [OAI26], which has a Lean formalization and does not treat the
         half-line. So, if [OAI26] is correct, \(L^{N}_{\gamma} = 2L_1(\gamma)\) for every

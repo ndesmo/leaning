@@ -116,7 +116,7 @@ Here `κ` is the conditional law of `x_q` (any nonnegative weights), `I` the act
 the set of values of `x_q` in class `i`, `lev i ≤ J` its level, and `κ(C i) ≤ M (lev i)`. With
 `M (J+1) = 0`, `P(T = t) = M t − M (t+1)` for `t ≤ J`, the statement is
 `E[(N − c)_+ | y′] ≤ E_T (Σ_{j≤T} N_j(y′) − c)_+` for the stop-loss function with `c ≥ 0`. -/
-theorem one_step {X ι : Type*} [Fintype X] [DecidableEq ι]
+theorem one_step {X ι : Type*} [Fintype X] [DecidableEq X] [DecidableEq ι]
     (κ : X → ℝ) (hκ : ∀ x, 0 ≤ κ x)
     (I : Finset ι) (C : ι → Finset X) (lev : ι → ℕ) (M : ℕ → ℝ) (J : ℕ)
     (hlev : ∀ i ∈ I, lev i ≤ J) (hmass : ∀ i ∈ I, ∑ x ∈ C i, κ x ≤ M (lev i))
@@ -136,7 +136,9 @@ theorem one_step {X ι : Type*} [Fintype X] [DecidableEq ι]
     intro t
     simp only [hh, ha]
     rw [← Nat.cast_add, ← card_union_of_disjoint]
-    · congr 2; ext i; simp [Nat.lt_succ_iff_lt_or_eq]
+    · congr 2; ext i
+      simp only [mem_filter, mem_union, Nat.lt_succ_iff]
+      rw [← and_or_left, le_iff_lt_or_eq]
     · rw [disjoint_filter]; intro i _ h1 h2; omega
   have hh0 : h 0 = 0 := by simp [hh]
   have hg0 : g 0 = 0 := by simp [hg, hc]
@@ -155,7 +157,7 @@ theorem one_step {X ι : Type*} [Fintype X] [DecidableEq ι]
       simp only [hK, filter_filter]
       congr 2; ext i; simp [and_comm]
     · intro i hi
-      simp only [coe_filter, Set.mem_setOf_eq] at hi
+      simp only [coe_filter, Set.mem_ofPred_eq] at hi
       simp only [coe_range, Set.mem_Iio]
       exact Nat.lt_succ_of_le (hlev i hi.1)
   have hK0 : ∀ x t, 0 ≤ K x t := fun x t => Nat.cast_nonneg _
@@ -222,7 +224,7 @@ theorem one_step {X ι : Type*} [Fintype X] [DecidableEq ι]
   have hrhs : ∀ t, g (h (t + 1)) = max (((I.filter fun i => lev i ≤ t).card : ℝ) - c) 0 := by
     intro t
     simp only [hg, hh]
-    congr 3; ext i; simp [Nat.lt_succ_iff]
+    congr 3
   calc ∑ x, κ x * max (((I.filter fun i => x ∈ C i).card : ℝ) - c) 0
       = ∑ x, κ x * g ((I.filter fun i => x ∈ C i).card) := rfl
     _ ≤ _ := step1.trans step2

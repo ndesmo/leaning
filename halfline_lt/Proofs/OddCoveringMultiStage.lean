@@ -30,7 +30,11 @@ Apply the induction hypothesis."
   of the family have `v i k = w k` for all `k < n`. Classes may coincide (the family is indexed).
 - The levels are bounded, `v i k ≤ J k`, with `M k (J k + 1) = 0`, and `M k` is nonincreasing,
   so `P(T_k = t) = M k t − M k (t+1) ≥ 0` for `t ≤ J k` is the law with `P(T_k ≥ j) = M k j`
-  (a probability law when `M k 0 = 1`; the theorem does not need this).
+  (a probability law when `M k 0 = 1`; the theorem does not need this). Here `J k` is the exponent
+  `e_q` of the `k`-th prime `q` in `L_{<p}`, and `M k (J k + 1) = 0` is the notes' implicit
+  convention that no class mod `q^j` exists for `j > e_q` (the caps are `c_{q,1..e_q}`), so `T_q`
+  lives on `[0, e_q]`. The notes' formula `M_q(l) = ∏_{i≤l} 1/(q − c_{q,i})` never vanishes when
+  read literally; it is meant only for `l ≤ e_q`.
 - `rhs M J n r c` is `E (r·D − c)_+` with `D = ∏_{k<n} (1 + T_k)`, the `T_k` independent, written
   as the iterated expectation over `T_{n−1}`, then `T_{n−2}`, …:
   `rhs (n+1) r c = Σ_{t ≤ J n} P(T_n = t) · rhs n (r·(t+1)) c`, `rhs 0 r c = (r − c)_+`.
@@ -52,7 +56,11 @@ Left, in order (each a later unit):
    term needs the normalisation (`M k 0 = 1`, each `κ k y` a probability). Optionally, the closed
    form of `rhs` as a sum over `t ∈ ∏_k [0, J k]` with weight `∏_k P(T_k = t_k)`.
 2. **Measure**: the tree measure with caps `c_{p,l} ≤ p − 1` has class masses `≤ M_p(l)`; the
-   `cond` first stage has `M(l) = min(1, p^{−l}/(1 − w))`.
+   `cond` first stage has `M(l) = min(1, p^{−l}/(1 − w))`. Neither formula vanishes at
+   `l = e_q + 1`, so to apply `multi_stage` define `M' k l = M k l` for `l ≤ J k` and `0` above
+   (truncation `T' = min(T, J)`); `M'` is still nonincreasing, every class level is `≤ J k`, and
+   the right side with `M'` is at most the one with `M` because `(r·D − c)_+` is nondecreasing in
+   each `T_k`.
 3. **Stage bound**: `P(stage p covers at level l) ≤ M_p(l)·E(N_l − c_{p,l})_+`.
 4. **Conclusion**: `P(covered) ≤ V`, so `V < 1` ⇒ no covering of `ℤ/L`.
 5. **Profile reduction**: monotonicity of `V` in the primes, `V(Q) ≤ V_formal(e)`,

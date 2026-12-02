@@ -256,6 +256,13 @@ paper I read states it.
   (paywalled, no abstract available).
 - Re-check, 2026-12-02 (correction #250): two sources only, not a repeat of the whole search:
   [OAI26] (item 8) and the anantgupta2/AI-hard note `data/pilot/262/downstream.json`.
+- Re-check of Corollary 2, 2026-12-02 (#32): works citing DF15 (arXiv:1503.06915; Semantic
+  Scholar and OpenAlex, still one unrelated citer; OpenAlex citers dated from 2026-11-01: 0); 2026
+  Lieb–Thirring works on star, quantum or metric graphs and the Neumann half-line, through OpenAlex
+  (the arXiv API returned 403, so arXiv was covered only through OpenAlex); GitHub `gh search code
+  "Lieb-Thirring" "star graph"`, `gh search code "Lieb-Thirring" "half-line" Neumann` and `gh search
+  repos "lieb thirring"`. Nothing found that states Corollary 2. The AI-hard note (entry O2) calls
+  the odd-N star case open and gives no bound.
 
 ### Implications for later tasks
 
@@ -1039,7 +1046,13 @@ No label was strengthened; PR9-2 narrows a Lean label. No Lean changed.
 
 Review of 1b43c64 (reviewer-loop):
 
-1. **BLOCKER — conflicts with main.** Fixed: merged origin/main; kept main's G9 section, G9 row and G9 review entries; added this PR's G10 row, item 4a, results row and review entry. `## Log` moved to the end of the notes.
+1. **BLOCKER — conflicts with main.** Fixed: merged origin/main; kept main's G9 section, G9 row and G9 review entries; added this PR's G10 row, item 4a, results row and review entry. `### 2026-12-02: correction #32 (page, Corollary 2 and DF15 eq. (5))
+
+No `/review` run here; the reviewer agent reviews the PR. Self-check: the page now states DF15 eq. (5)
+for N ≥ 2 with the labels of LEDGER row G10 ([paper: DH10, Thm 2.5 + Rem. 2.6] + [standard: Dirichlet
+truncation limit] + [standard: Weyl asymptotics] for the lower bound), the same as item 4a; no new claim.
+
+## Log` moved to the end of the notes.
 2. **MINOR — quote sourced to the review.** Fixed: checked by text extraction from the arXiv v1 PDF; the phrase "which satisfy (1.2) at the vertices v of Γ" is in the proof of Thm 2.5, p. 9. Cited there.
 3. **MINOR — "no longer depends on eq. (5)".** Fixed: now "this is now unconditional, since eq. (5) holds for N ≥ 2 (above)".
 
@@ -1093,3 +1106,4 @@ range 1/2 < γ < 3/2 and was left as it is.
 - 2026-11-25 (author-loop): merged main (PR #9: G9 section, row and review entries kept) into PR #6; fixed the two minor findings of the review of 1b43c64 (DH10 quote now sourced to p. 9; "now unconditional" wording).
 - 2026-11-30 (author-loop): correction #41. The Labels line now lists [standard: ref] and the [own argument] labels and points to the shared rules in `/prove`, not `prompt.txt`.
 - 2026-12-02 (author-loop): correction #250. Cited OAI26 (unrefereed, with Lean), which with (a) and (b) gives L^N_γ = 2L1(γ) for 1/2 < γ < 3/2; Theorem 3 qualified as a special case on that range (γ ≥ 3/2 unaffected). See Literature item 8 and the Review entry.
+- 2026-12-02 (author-loop): correction #32. The page's Corollary 2 remark no longer leaves DF15 eq. (5) unchecked for odd N ≥ 3: it cites the item 4a check of DH10 (eq. (5) holds for N ≥ 2), so the improvement is for 3/2 < γ < 2. Novelty of Corollary 2 re-checked (Search scope).

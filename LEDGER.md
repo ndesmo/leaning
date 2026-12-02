@@ -24,7 +24,7 @@ Status words:
 |---|---|---|
 | Theorem 1 | L^N_γ ≤ Lcl(γ) + L1(γ) for γ ≥ 3/2 | `neumann_upper_ELU`, `even_extension_mass`, `r_lt_one` |
 | Corollary 2 | Star graphs, odd N, γ ≥ 3/2: L_{γ,N} ≤ Lcl + L1/N | `star_graph_bound`, `star_graph_bound_strict` |
-| Theorem 3 | 0 ≤ V ≤ 6a⁻² sech²(x/a) a.e. ⇒ S_γ ≤ 2L1·M_γ, all γ ≥ 1/2. Equality for half-solitons when 1/2 < γ ≤ 5/2, and only for V = 0 at γ = 1/2. "Only half-solitons" is conditional on G9. | `psi2_two_unique_zero`, `at_most_one_state_ok`, `half_soliton_fits_iff_gamma` |
+| Theorem 3 | 0 ≤ V ≤ 6a⁻² sech²(x/a) a.e. ⇒ S_γ ≤ 2L1·M_γ, all γ ≥ 1/2. Equality for half-solitons when 1/2 < γ ≤ 5/2, and only for V = 0 at γ = 1/2. "Only half-solitons" is conditional on G9. Not new for 1/2 < γ < 3/2 if the unrefereed preprint OAI26 (OpenAI, 23 Sep 2026, with Lean) is correct: with (a) and (b) it gives L^N_γ = 2L1(γ) for all V ≥ 0 there, [preprint: OAI26, Thm 1.1] + [paper: Demirel-Frank, Lemma 3] + [standard: LT76, PT33] (correction #250, 2026-12-02). γ ≥ 3/2 unaffected. | `psi2_two_unique_zero`, `at_most_one_state_ok`, `half_soliton_fits_iff_gamma` |
 | Corollary 4 | A counterexample needs ≥ 2 Neumann states, must exceed every envelope, and has e > 2 − 1/r(γ) | `beating_needs_big_ground_state`, `threshold_tendsto_one` |
 
 ## Reusable Lean lemmas

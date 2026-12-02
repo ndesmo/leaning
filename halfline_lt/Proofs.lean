@@ -17,3 +17,4 @@ import Proofs.OddCoveringComparison
 import Proofs.OddCoveringMultiStage
 import Proofs.OddCoveringCond
 import Proofs.OddCoveringProfile
+import Proofs.OddCoveringStage

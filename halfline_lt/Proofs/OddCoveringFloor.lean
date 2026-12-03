@@ -18,7 +18,8 @@ lcm ≤ X*".
   the tree scheme with caps `c i j < p_i` at every slot, or for the cond scheme at the first slot
   (caps `c i j < p_i` at the slots `i ≥ 1`, any `c0 ≥ 0`), computed with the slot primes
   `p_i = oddPrime i`.
-- `no_odd_covering` (OC6 from the certificates): if every profile `e` with `N_e ≤ X` and
+- `no_odd_covering` (OC6 from the certificates): if every profile `e` (all `e_i ≥ 1`, as the
+  checker enumerates them) with `N_e ≤ X` and
   `σ(N_e) ≥ 2N_e` is certified, then no finite family of classes with distinct odd moduli
   `> 1` and lcm `≤ X` covers `ℤ`.
 
@@ -84,23 +85,24 @@ lemma odd_lcm {ι : Type*} (I : Finset ι) (d : ι → ℕ) (hodd : ∀ i ∈ I,
 and σ(N_e) ≥ 2N_e"; issue #264: "every profile check passes ⇒ no odd distinct covering with
 lcm ≤ X".
 
-If every profile `e` (with any number `k` of slots) with `N_e ≤ X` and `σ(N_e) ≥ 2N_e` passes a
+If every profile `e` (with any number `k` of slots, every exponent `e i ≥ 1` for `i < k`, as in
+the notes' "e_i ≥ 1") with `N_e ≤ X` and `σ(N_e) ≥ 2N_e` passes a
 check, then every finite family of classes `r i mod d i` with distinct odd moduli `d i > 1` and
 lcm `≤ X` misses some integer. -/
 theorem no_odd_covering {X : ℕ}
-    (hcert : ∀ k e, profileN k e ≤ X → 2 * profileN k e ≤ sigma 1 (profileN k e) →
-      Certified k e)
+    (hcert : ∀ k e, (∀ i < k, 1 ≤ e i) → profileN k e ≤ X →
+      2 * profileN k e ≤ sigma 1 (profileN k e) → Certified k e)
     {ι : Type*} (I : Finset ι) (d : ι → ℕ) (r : ι → ℤ)
     (hd1 : ∀ i ∈ I, 1 < d i) (hodd : ∀ i ∈ I, Odd (d i)) (hdinj : Set.InjOn d I)
     (hX : I.lcm d ≤ X) :
     ∃ x : ℤ, ∀ i ∈ I, ¬ x ≡ r i [ZMOD (d i : ℤ)] := by
-  obtain ⟨n, q, e, hq, hqodd, hmono, -, hQ⟩ := odd_profile (odd_lcm I d hodd)
+  obtain ⟨n, q, e, hq, hqodd, hmono, he1, hQ⟩ := odd_profile (odd_lcm I d hodd)
   have hdQ : ∀ i ∈ I, d i ∣ ∏ j ∈ range n, q j ^ e j := fun i hi => hQ ▸ Finset.dvd_lcm hi
   by_contra hne
   push Not at hne
   obtain ⟨hN, hσ⟩ := covering_profile hq hqodd hmono (hQ ▸ hX) I d r hd1 hdQ hdinj hne
   obtain ⟨x, hx⟩ : ∃ x : ℤ, ∀ i ∈ I, ¬ x ≡ r i [ZMOD (d i : ℤ)] := by
-    rcases hcert n e hN hσ with ⟨c, hc, hV⟩ | ⟨c, c0, hc, hc0, hV⟩
+    rcases hcert n e he1 hN hσ with ⟨c, hc, hV⟩ | ⟨c, c0, hc, hc0, hV⟩
     · exact tree_profile_no_covering q e c n hq hqodd hmono hc hV I d r hd1 hdQ hdinj
     · exact cond_profile_no_covering q e c n hq hqodd hmono hc c0 hc0 hV I d r hd1 hdQ hdinj
   obtain ⟨i, hi, hxi⟩ := hne x

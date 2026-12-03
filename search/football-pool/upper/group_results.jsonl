@@ -1,0 +1,185 @@
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 3), (2, 2)))", "order": 12, "orbits": 81, "status": "FEASIBLE", "best": 111, "bound": 99.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 3), (1, 3), (2, 2)))", "order": 12, "orbits": 81, "status": "FEASIBLE", "best": 111, "bound": 96.0}
+{"key": "('cyc', ((1, 1), (1, 1), (4, 3)))", "order": 12, "orbits": 72, "status": "OPTIMAL", "best": 90, "bound": 90.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 3), (1, 3), (2, 2)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 105, "bound": 84.0}
+{"key": "('cyc', ((1, 1), (1, 2), (4, 3)))", "order": 12, "orbits": 69, "status": "OPTIMAL", "best": 87, "bound": 87.0}
+{"key": "('cyc', ((1, 1), (1, 3), (2, 1), (2, 2)))", "order": 12, "orbits": 72, "status": "OPTIMAL", "best": 87, "bound": 87.0}
+{"key": "('cyc', ((1, 1), (1, 3), (2, 2), (2, 3)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 81, "bound": 69.0}
+{"key": "('cyc', ((1, 1), (1, 3), (4, 3)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 84, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (2, 2), (3, 2)))", "order": 12, "orbits": 84, "status": "FEASIBLE", "best": 80, "bound": 72.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 3), (1, 3), (2, 2)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 99, "bound": 78.0}
+{"key": "('cyc', ((1, 2), (1, 2), (4, 3)))", "order": 12, "orbits": 68, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 2), (1, 3), (2, 1), (2, 2)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 96, "bound": 84.0}
+{"key": "('cyc', ((1, 2), (1, 3), (2, 2), (2, 3)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 81, "bound": 69.0}
+{"key": "('cyc', ((1, 2), (1, 3), (4, 3)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 78, "bound": 66.0}
+{"key": "('cyc', ((1, 2), (2, 2), (3, 2)))", "order": 12, "orbits": 83, "status": "FEASIBLE", "best": 81, "bound": 69.0}
+{"key": "('cyc', ((1, 3), (1, 3), (2, 1), (2, 2)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 87, "bound": 84.0}
+{"key": "('cyc', ((1, 3), (1, 3), (2, 2), (2, 3)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 84, "bound": 69.0}
+{"key": "('cyc', ((1, 3), (1, 3), (4, 3)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 3), (2, 2), (3, 2)))", "order": 12, "orbits": 68, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((2, 1), (4, 3)))", "order": 12, "orbits": 69, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((2, 2), (2, 3), (2, 3)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 84, "bound": 72.0}
+{"key": "('cyc', ((2, 3), (4, 1)))", "order": 12, "orbits": 69, "status": "OPTIMAL", "best": 93, "bound": 93.0}
+{"key": "('cyc', ((6, 2),))", "order": 12, "orbits": 63, "status": "OPTIMAL", "best": 77, "bound": 77.0}
+{"key": "('m', (12, ((3, 3), (6, 18), (12, 51))))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 99, "bound": 84.0}
+{"key": "('m', (12, ((3, 9), (6, 45), (12, 36))))", "order": 12, "orbits": 90, "status": "FEASIBLE", "best": 99, "bound": 78.0}
+{"key": "('cyc', ((1, 2), (5, 1)))", "order": 10, "orbits": 102, "status": "FEASIBLE", "best": 81, "bound": 66.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (3, 3)))", "order": 9, "orbits": 81, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (3, 3)))", "order": 9, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((3, 1), (3, 3)))", "order": 9, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('m', (9, ((9, 81),)))", "order": 9, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 2), (4, 2)))", "order": 8, "orbits": 96, "status": "FEASIBLE", "best": 93, "bound": 72.0}
+{"key": "('cyc', ((2, 1), (4, 2)))", "order": 8, "orbits": 96, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 2), (1, 2), (1, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 105, "bound": 78.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 2), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 90, "bound": 78.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 3), (2, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 99, "bound": 69.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 2), (1, 2), (1, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 99, "bound": 75.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 2), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 90, "bound": 75.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 3), (2, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (3, 1)))", "order": 6, "orbits": 198, "status": "FEASIBLE", "best": 87, "bound": 67.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 3), (1, 3), (2, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 105, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 3), (3, 2)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 93, "bound": 66.0}
+{"key": "('cyc', ((1, 1), (1, 1), (2, 3), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 66.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 2), (1, 3), (1, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 90, "bound": 75.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 3), (1, 3), (1, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 66.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 3), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (3, 2)))", "order": 6, "orbits": 150, "status": "FEASIBLE", "best": 84, "bound": 64.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 3), (1, 3), (2, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 3), (3, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 90, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 2), (2, 1), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (1, 3), (2, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (3, 2)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 84, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 3), (2, 1), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (2, 1), (3, 1)))", "order": 6, "orbits": 198, "status": "FEASIBLE", "best": 84, "bound": 65.0}
+{"key": "('cyc', ((1, 1), (2, 3), (3, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 93, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 2), (1, 2), (1, 3)))", "order": 6, "orbits": 122, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 2), (2, 3)))", "order": 6, "orbits": 122, "status": "FEASIBLE", "best": 93, "bound": 72.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 3), (2, 1)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 90, "bound": 69.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (3, 1)))", "order": 6, "orbits": 154, "status": "FEASIBLE", "best": 85, "bound": 66.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 3), (1, 3), (1, 3), (1, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 90, "bound": 66.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 3), (1, 3), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 84, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 3), (3, 2)))", "order": 6, "orbits": 122, "status": "FEASIBLE", "best": 93, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (1, 2), (2, 3), (2, 3)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 84, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (1, 3), (1, 3), (1, 3), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 93, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (1, 3), (1, 3), (3, 2)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 93, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 3), (2, 1), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 84, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (2, 1), (3, 1)))", "order": 6, "orbits": 165, "status": "FEASIBLE", "best": 84, "bound": 65.0}
+{"key": "('cyc', ((1, 2), (2, 3), (3, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 90, "bound": 63.0}
+{"key": "('cyc', ((1, 3), (1, 3), (1, 3), (1, 3), (2, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 90, "bound": 60.0}
+{"key": "('cyc', ((1, 3), (1, 3), (1, 3), (3, 2)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 87, "bound": 63.0}
+{"key": "('cyc', ((1, 3), (1, 3), (2, 1), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 78, "bound": 60.0}
+{"key": "('cyc', ((1, 3), (2, 1), (3, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 87, "bound": 63.0}
+{"key": "('cyc', ((1, 3), (2, 3), (3, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 93, "bound": 60.0}
+{"key": "('cyc', ((2, 1), (2, 1), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 81, "bound": 75.0}
+{"key": "('cyc', ((2, 3), (2, 3), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 87, "bound": 63.0}
+{"key": "('cyc', ((3, 2), (3, 2)))", "order": 6, "orbits": 125, "status": "FEASIBLE", "best": 91, "bound": 62.0}
+{"key": "('cyc', ((1, 1), (5, 1)))", "order": 5, "orbits": 153, "status": "FEASIBLE", "best": 88, "bound": 61.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 2), (2, 2)))", "order": 4, "orbits": 207, "status": "FEASIBLE", "best": 100, "bound": 65.0}
+{"key": "('cyc', ((1, 1), (1, 1), (2, 2), (2, 2)))", "order": 4, "orbits": 189, "status": "FEASIBLE", "best": 96, "bound": 64.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 2), (2, 2)))", "order": 4, "orbits": 204, "status": "FEASIBLE", "best": 92, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 2), (2, 2), (2, 2)))", "order": 4, "orbits": 186, "status": "FEASIBLE", "best": 98, "bound": 61.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 2), (2, 2)))", "order": 4, "orbits": 203, "status": "FEASIBLE", "best": 100, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 2), (2, 2), (2, 2)))", "order": 4, "orbits": 185, "status": "FEASIBLE", "best": 90, "bound": 60.0}
+{"key": "('cyc', ((2, 1), (2, 1), (2, 2)))", "order": 4, "orbits": 207, "status": "FEASIBLE", "best": 98, "bound": 65.0}
+{"key": "('cyc', ((2, 1), (4, 1)))", "order": 4, "orbits": 207, "status": "FEASIBLE", "best": 84, "bound": 59.0}
+{"key": "('cyc', ((2, 2), (4, 1)))", "order": 4, "orbits": 186, "status": "FEASIBLE", "best": 95, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 3), (3, 1)))", "order": 3, "orbits": 243, "status": "FEASIBLE", "best": 102, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (3, 1)))", "order": 3, "orbits": 243, "status": "FEASIBLE", "best": 102, "bound": 60.0}
+{"key": "('cyc', ((3, 1), (3, 1)))", "order": 3, "orbits": 249, "status": "FEASIBLE", "best": 103, "bound": 61.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 2), (1, 2), (1, 2)))", "order": 2, "orbits": 369, "status": "FEASIBLE", "best": 103, "bound": 59.0}
+{"key": "('cyc', ((1, 1), (1, 1), (2, 1), (2, 1)))", "order": 2, "orbits": 405, "status": "FEASIBLE", "best": 98, "bound": 58.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 2), (2, 1)))", "order": 2, "orbits": 369, "status": "FEASIBLE", "best": 101, "bound": 58.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 2), (2, 1)))", "order": 2, "orbits": 366, "status": "FEASIBLE", "best": 103, "bound": 58.0}
+{"key": "('cyc', ((2, 1), (2, 1), (2, 1)))", "order": 2, "orbits": 378, "status": "FEASIBLE", "best": 103, "bound": 59.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 3), (2, 2)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 105, "bound": 90.0}
+{"key": "('cyc', ((1, 1), (1, 1), (2, 2), (2, 3)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 105, "bound": 84.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 3), (2, 2)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 99, "bound": 78.0}
+{"key": "('cyc', ((1, 1), (1, 2), (2, 2), (2, 3)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 99, "bound": 84.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (1, 3), (2, 2)))", "order": 12, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 78.0}
+{"key": "('cyc', ((1, 1), (1, 3), (2, 2), (2, 2)))", "order": 12, "orbits": 63, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 1), (1, 3), (4, 1)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 99, "bound": 75.0}
+{"key": "('cyc', ((1, 1), (2, 2), (3, 1)))", "order": 12, "orbits": 99, "status": "FEASIBLE", "best": 81, "bound": 76.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 3), (2, 2)))", "order": 12, "orbits": 68, "status": "FEASIBLE", "best": 90, "bound": 81.0}
+{"key": "('cyc', ((1, 2), (1, 2), (2, 2), (2, 3)))", "order": 12, "orbits": 68, "status": "OPTIMAL", "best": 90, "bound": 90.0}
+{"key": "('cyc', ((1, 2), (1, 3), (1, 3), (1, 3), (2, 2)))", "order": 12, "orbits": 72, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 2), (1, 3), (2, 2), (2, 2)))", "order": 12, "orbits": 62, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 2), (1, 3), (4, 1)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 93, "bound": 81.0}
+{"key": "('cyc', ((1, 2), (2, 2), (3, 1)))", "order": 12, "orbits": 88, "status": "FEASIBLE", "best": 80, "bound": 74.0}
+{"key": "('cyc', ((1, 3), (1, 3), (1, 3), (1, 3), (2, 2)))", "order": 12, "orbits": 81, "status": "FEASIBLE", "best": 96, "bound": 78.0}
+{"key": "('cyc', ((1, 3), (1, 3), (2, 2), (2, 2)))", "order": 12, "orbits": 63, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 3), (1, 3), (4, 1)))", "order": 12, "orbits": 72, "status": "FEASIBLE", "best": 99, "bound": 84.0}
+{"key": "('cyc', ((1, 3), (2, 2), (3, 1)))", "order": 12, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 75.0}
+{"key": "('cyc', ((2, 1), (2, 2), (2, 3)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 96, "bound": 78.0}
+{"key": "('cyc', ((2, 2), (2, 2), (2, 3)))", "order": 12, "orbits": 62, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((2, 2), (4, 3)))", "order": 12, "orbits": 62, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((2, 3), (4, 3)))", "order": 12, "orbits": 69, "status": "FEASIBLE", "best": 81, "bound": 66.0}
+{"key": "('m', (12, ((1, 3), (2, 15), (4, 12), (6, 12), (12, 48))))", "order": 12, "orbits": 90, "status": "FEASIBLE", "best": 92, "bound": 81.0}
+{"key": "('m', (12, ((3, 3), (6, 24), (12, 48))))", "order": 12, "orbits": 75, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 1), (5, 2)))", "order": 10, "orbits": 78, "status": "FEASIBLE", "best": 83, "bound": 80.0}
+{"key": "('cyc', ((1, 2), (5, 2)))", "order": 10, "orbits": 77, "status": "FEASIBLE", "best": 93, "bound": 65.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 3), (3, 3)))", "order": 9, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 3), (1, 3), (1, 3), (3, 3)))", "order": 9, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((3, 3), (3, 3)))", "order": 9, "orbits": 81, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 1), (4, 2)))", "order": 8, "orbits": 99, "status": "OPTIMAL", "best": 81, "bound": 81.0}
+{"key": "('cyc', ((1, 2), (1, 2), (4, 2)))", "order": 8, "orbits": 95, "status": "FEASIBLE", "best": 90, "bound": 67.0}
+{"key": "('cyc', ((2, 2), (4, 2)))", "order": 8, "orbits": 93, "status": "FEASIBLE", "best": 92, "bound": 64.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 2), (1, 3), (1, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 108, "bound": 75.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 3), (2, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 108, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (3, 2)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 93, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 2), (1, 3), (1, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 105, "bound": 78.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 3), (1, 3), (1, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 3), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (3, 2)))", "order": 6, "orbits": 153, "status": "FEASIBLE", "best": 84, "bound": 68.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 3), (1, 3), (2, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 87, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 1), (2, 1), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 90, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 2), (1, 2), (1, 3)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 90, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 2), (2, 3)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 102, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 3), (2, 1)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (3, 1)))", "order": 6, "orbits": 165, "status": "FEASIBLE", "best": 81, "bound": 68.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 3), (1, 3), (1, 3), (1, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 93, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 3), (1, 3), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 3), (3, 2)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 84, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 2), (2, 3), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 87, "bound": 63.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (1, 3), (2, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 90, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 3), (2, 1), (2, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 93, "bound": 75.0}
+{"key": "('cyc', ((1, 1), (1, 3), (2, 3), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 78, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (2, 1), (3, 2)))", "order": 6, "orbits": 153, "status": "FEASIBLE", "best": 87, "bound": 65.0}
+{"key": "('cyc', ((1, 1), (2, 3), (3, 2)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 87, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 2), (1, 3), (1, 3)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 81, "bound": 72.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 3), (1, 3), (1, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (1, 3), (2, 3)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 2), (3, 2)))", "order": 6, "orbits": 149, "status": "FEASIBLE", "best": 84, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 3), (1, 3), (2, 1)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 105, "bound": 72.0}
+{"key": "('cyc', ((1, 2), (1, 2), (1, 3), (3, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 90, "bound": 66.0}
+{"key": "('cyc', ((1, 2), (1, 2), (2, 1), (2, 3)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 96, "bound": 69.0}
+{"key": "('cyc', ((1, 2), (1, 3), (1, 3), (1, 3), (2, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (1, 3), (1, 3), (3, 1)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 87, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 3), (2, 1), (2, 1)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 99, "bound": 72.0}
+{"key": "('cyc', ((1, 2), (1, 3), (2, 3), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 93, "bound": 60.0}
+{"key": "('cyc', ((1, 2), (2, 1), (3, 2)))", "order": 6, "orbits": 150, "status": "FEASIBLE", "best": 81, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (2, 3), (3, 2)))", "order": 6, "orbits": 122, "status": "FEASIBLE", "best": 81, "bound": 60.0}
+{"key": "('cyc', ((1, 3), (1, 3), (1, 3), (1, 3), (2, 3)))", "order": 6, "orbits": 162, "status": "FEASIBLE", "best": 93, "bound": 60.0}
+{"key": "('cyc', ((1, 3), (1, 3), (2, 1), (2, 1)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 102, "bound": 75.0}
+{"key": "('cyc', ((1, 3), (1, 3), (2, 3), (2, 3)))", "order": 6, "orbits": 135, "status": "FEASIBLE", "best": 87, "bound": 60.0}
+{"key": "('cyc', ((1, 3), (2, 1), (3, 2)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 90, "bound": 63.0}
+{"key": "('cyc', ((1, 3), (2, 3), (3, 2)))", "order": 6, "orbits": 123, "status": "FEASIBLE", "best": 93, "bound": 60.0}
+{"key": "('cyc', ((2, 1), (2, 3), (2, 3)))", "order": 6, "orbits": 126, "status": "FEASIBLE", "best": 90, "bound": 63.0}
+{"key": "('cyc', ((3, 1), (3, 2)))", "order": 6, "orbits": 130, "status": "FEASIBLE", "best": 85, "bound": 65.0}
+{"key": "('cyc', ((6, 1),))", "order": 6, "orbits": 130, "status": "FEASIBLE", "best": 91, "bound": 64.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 2), (2, 2)))", "order": 4, "orbits": 216, "status": "FEASIBLE", "best": 86, "bound": 67.0}
+{"key": "('cyc', ((1, 1), (1, 1), (2, 1), (2, 2)))", "order": 4, "orbits": 216, "status": "FEASIBLE", "best": 86, "bound": 66.0}
+{"key": "('cyc', ((1, 1), (1, 1), (4, 1)))", "order": 4, "orbits": 216, "status": "FEASIBLE", "best": 93, "bound": 61.0}
+{"key": "('cyc', ((1, 1), (1, 2), (2, 1), (2, 2)))", "order": 4, "orbits": 207, "status": "FEASIBLE", "best": 102, "bound": 64.0}
+{"key": "('cyc', ((1, 1), (1, 2), (4, 1)))", "order": 4, "orbits": 207, "status": "FEASIBLE", "best": 91, "bound": 59.0}
+{"key": "('cyc', ((1, 2), (1, 2), (2, 1), (2, 2)))", "order": 4, "orbits": 204, "status": "FEASIBLE", "best": 102, "bound": 63.0}
+{"key": "('cyc', ((1, 2), (1, 2), (4, 1)))", "order": 4, "orbits": 204, "status": "FEASIBLE", "best": 95, "bound": 58.0}
+{"key": "('cyc', ((2, 1), (2, 2), (2, 2)))", "order": 4, "orbits": 186, "status": "FEASIBLE", "best": 98, "bound": 61.0}
+{"key": "('cyc', ((2, 2), (2, 2), (2, 2)))", "order": 4, "orbits": 183, "status": "FEASIBLE", "best": 100, "bound": 60.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (3, 1)))", "order": 3, "orbits": 297, "status": "FEASIBLE", "best": 89, "bound": 62.0}
+{"key": "('cyc', ((1, 1), (1, 3), (1, 3), (1, 3), (1, 3), (1, 3)))", "order": 3, "orbits": 243, "status": "FEASIBLE", "best": 102, "bound": 57.0}
+{"key": "('cyc', ((1, 3), (1, 3), (1, 3), (3, 1)))", "order": 3, "orbits": 243, "status": "FEASIBLE", "best": 99, "bound": 57.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 1), (1, 2), (2, 1)))", "order": 2, "orbits": 405, "status": "FEASIBLE", "best": 96, "bound": 59.0}
+{"key": "('cyc', ((1, 1), (1, 1), (1, 2), (1, 2), (2, 1)))", "order": 2, "orbits": 378, "status": "FEASIBLE", "best": 98, "bound": 58.0}
+{"key": "('cyc', ((1, 1), (1, 2), (1, 2), (1, 2), (1, 2), (1, 2)))", "order": 2, "orbits": 366, "status": "FEASIBLE", "best": 97, "bound": 57.0}
+{"key": "('cyc', ((1, 1), (1, 2), (2, 1), (2, 1)))", "order": 2, "orbits": 378, "status": "FEASIBLE", "best": 97, "bound": 58.0}
+{"key": "('cyc', ((1, 2), (1, 2), (2, 1), (2, 1)))", "order": 2, "orbits": 369, "status": "FEASIBLE", "best": 101, "bound": 58.0}

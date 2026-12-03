@@ -342,3 +342,13 @@ Don't repeat these without a new ingredient.
   m ≥ 5. (notes/distinct-distance-cube.md, Attack on DD4)
 - **Brute-force numerics.** No counterexample for γ ≤ 5/2 in four families. Use numerics to test
   claims, not as a proof strategy.
+
+### football-pool: open (P20, #197)
+
+- Notes: [notes/football-pool.md](notes/football-pool.md)
+- Target: K₃(6,1) ∈ {71, 72, 73}: a checkable proof of ≥ 72, or a 72-word code.
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| FP1 | No G-invariant covering code of size ≤ 72 for 16 cyclic/abelian G of order 8–12 (best G-invariant code 77); 185 groups tried, most of order 2–6 unresolved | [numerical], CP-SAT optimality, uncertified | `search/football-pool/upper/SUMMARY.md` |
+| FP2 | Failed: local-configuration LPs and subcube/two-coordinate aggregation ILPs give at most 59–60 (explicit witness at 60 for the grid models) | [numerical] + [own argument, unreviewed] | `search/football-pool/local/`, `search/football-pool/twocoord/` |

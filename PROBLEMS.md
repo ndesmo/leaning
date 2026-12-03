@@ -47,7 +47,7 @@ Scores are 0–2:
 | P17 | Erdős–Szekeres ES(7) = 33 (Erdős #107, $500): certified classes (moonshot) | discrete geometry | 2 | 1 | 1 | 2 | candidate (#194) |
 | P18 | Šoltés's problem: Wiener index stable under every vertex deletion (moonshot) | chemical graph theory | 2 | 2 | 2 | 1 | candidate (#195) |
 | P19 | AME(8,4): absolutely maximally entangled state of 8 ququarts (moonshot) | quantum information | 2 | 1 | 1 | 2 | candidate (#196) |
-| P20 | Football pool problem K₃(6,1) ∈ {71, 72, 73} (moonshot) | coding theory | 2 | 2 | 1 | 1 | candidate (#197) |
+| P20 | Football pool problem K₃(6,1) ∈ {71, 72, 73} (moonshot) | coding theory | 2 | 2 | 1 | 1 | taken (#197) |
 | P21 | Busy Beaver BB(3,3): the 4 holdouts (moonshot) | theoretical computer science | 2 | 1 | 1 | 1 | candidate (#198), crowded |
 | P22 | Minimum Kochen–Specker set in ℝ³: lower bound 25 (moonshot) | quantum foundations | 2 | 1 | 0 | 2 | candidate (#199) |
 | P23 | Lebesgue's universal cover: certified lower bound beyond 0.8344 (moonshot) | convex geometry | 1 | 1 | 1 | 1 | candidate (#200) |
@@ -378,7 +378,8 @@ attempt would add little.
 - **First target:** reproduce 71 with a certificate, then attack 72 with SAT plus LRAT, using the
   known structural lemmas on how codewords distribute.
 - **Risks:** the bound 71 needed large computation in 2007, and 72 may be much harder.
-- **Status:** candidate (#197).
+- **Status:** taken (#197), slug `football-pool`. Openness re-checked 2026-12-03; notes in
+  `notes/football-pool.md`.
 
 ### P21. Busy Beaver BB(3,3): decide the remaining holdouts
 - **Field:** theoretical computer science (computability). **Kind:** moonshot.

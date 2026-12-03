@@ -1,0 +1,8 @@
+__pycache__/
+*.log
+*.ckpt
+*.cnf
+*.lrat
+*.drat
+*.proof
+bulk/

@@ -1,19 +1,22 @@
 # Floor sweep (2026-12-01)
 
-**Claim (conditional on Lemma B′ and the profile reduction, now [Lean]; see Labels).** An odd distinct
+**Claim (conditional only on the per-profile certificates: the implication from them is [Lean]; see Labels).** An odd distinct
 covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That is, no such covering has lcm ≤ 121,750,145,141,624.
 - Conditional on Lemma B′ and the profile reduction below (OC5), and on the density step named at the end of this bullet: [Lean] since 2026-12-03
   (`OddCoveringAssembly.tree_profile_no_covering`, `cond_profile_no_covering`), before that
   [own argument, reviewed 2026-12-01: two independent reviewers, see Review (pass 7)]. The
   restriction to abundant profiles also uses the density step (a covering by distinct moduli
   1 < d | Q forces σ(Q) ≥ 2Q), [Lean] since 2026-12-03 (`OddCoveringDensity.covering_sigma`,
-  `covering_profile`).
+  `covering_profile`). The whole implication "every abundant profile with N_e ≤ X passes a check
+  ⇒ no odd distinct covering with lcm ≤ X", including reading off the profile of an odd lcm, is
+  [Lean] since 2026-12-03 (`OddCoveringFloor.no_odd_covering`, `odd_profile`).
 - Uses **neither** DLLY's 45 | Q **nor** Schroeder's ω ≥ 9.
 - If B′ holds, this beats Wu's 1.53·10⁹ (Lean) and Schroeder's 9.70·10⁹ by about 4 orders of
   magnitude.
 
 Labels: OC5 (Lemma B′ and the profile reduction) [Lean] (`tree_profile_no_covering`,
-`cond_profile_no_covering`); the density step [Lean] (`OddCoveringDensity.covering_sigma`, `covering_profile`); per-profile checks [numerical: exact
+`cond_profile_no_covering`); the density step [Lean] (`OddCoveringDensity.covering_sigma`, `covering_profile`); the implication from the per-profile checks to the lcm bound [Lean]
+(`OddCoveringFloor.no_odd_covering`); per-profile checks [numerical: exact
 rationals, checked by an independent script].
 Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
 Re-checked 2026-12-03 (`../LITERATURE-pass8.md`): no public bound ≥ 1.2·10¹⁴ and no resolution

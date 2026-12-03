@@ -14,17 +14,52 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
 
 ## Literature (checked 2026-11-30)
 
+- **Literature (re-checked 2026-12-03, #292; quotes, verdicts and scope in
+  `search/odd-covering/LITERATURE-pass8.md`):**
+  - Citations behind OC5/OC6 and their credit and comparison lines: Wu (lcm ≥ 1,527,701,175,
+    Lean, 2 Nov 2026), Schroeder (ω ≥ 9 and lcm ≥ 9,704,539,845, published 13 Sep 2026),
+    Hackmon (four primes, Apr 2026), Mian–Siddique (lcm > 10000, Thm 4.4, the stragglers 10395,
+    12285, 17325), Dai–Li–Li–Yi (Thms 1.1, 1.2), McNew–Setty (Table 2: all 95 entries even; see
+    the Lemma 4.10 caveat below) and
+    the Berger–Felzenbaum–Fraenkel inequality in Guo–Sun §1 are **confirmed** against their texts.
+  - **Corrected:** the BFF inequality is the *exponent-free* limit of Lemma A (all exponents → ∞),
+    up to the strictness of the inequality: the limit gives ≥ 2, while BFF as quoted is strict
+    (> 2). Guo–Sun quote it for odd coverings with no squarefree assumption. The bullet below said
+    "squarefree limit".
+  - **Not accessed:** Öztürk's forum post and preprint (erdosproblems.com disallows Claude's
+    agents; ResearchGate not tried). The 11,486,475 claim is corroborated only at second hand
+    (Wu's `docs/references/O26.md`, Gokalp's Zenodo 24587641 v1 abstract). The text of Dhaene et
+    al. 2002 (paywalled; no open copy found), so the "Thm 3" in `floor/SUMMARY.md` is now marked
+    unchecked. The Lean `multi_stage`/`convex_comparison_real` no longer need it. Meilijson–Nádas
+    1979: abstract only.
+  - **Novelty of OC6:** an lcm bound ≥ 1.2·10¹⁴, or a resolution, was not found in the works
+    searched (`search/odd-covering/LITERATURE-pass8.md`), 2026-12-03: arXiv, Zenodo, GitHub repos
+    and issues, formal-conjectures, the teorth/erdosproblems mirror, web search, and the
+    AI-result announcements and trackers (DeepMind, OpenAI, Harmonic, Math Inc.; Wikipedia's AI
+    list, FrontierMath Erdős, Tao's AI-contributions wiki, which logs only an "Incorrect proof
+    found" for #7; survey preprints). erdosproblems.com itself was not read. New
+    since pass 4: Gokalp v2 (Zenodo 24739895, 2 Dec 2026) claims Q ≥ 10⁸ in Lean and Q ≥ 10¹⁰
+    conditional on unre-proved DLLY lemmas. Both are below OC6's 1.2·10¹⁴.
+
 - **Update, pass 2 (full quotes in `search/odd-covering/LITERATURE-pass2.md`):**
   - Lemma A and its wall at 11,486,475 are already public: Öztürk, erdosproblems.com #7 forum,
     18 Aug 2026.
-  - The method is also in Hackmon, Zenodo 10.5281/zenodo.19495464 (Apr 2026). Its squarefree
-    limit is the Berger–Felzenbaum–Fraenkel condition (quoted in Guo–Sun, math/0412217).
+  - The method is also in Hackmon, Zenodo 10.5281/zenodo.19495464 (Apr 2026). Its exponent-free
+    limit (all exponents → ∞) recovers the Berger–Felzenbaum–Fraenkel necessary condition for odd
+    coverings, ∏(p−1)/(p−2) − Σ1/(p−2) > 2, up to the strictness of the inequality: the limit
+    gives ≥ 2, while BFF as quoted is strict (> 2). BFF assumes no squarefreeness (quoted in
+    Guo–Sun, math/0412217, §1; corrected 2026-12-03, it said "squarefree limit"; strictness noted
+    in the review of #295).
   - **Claimed record:** Wu & Claude Fable 5.1, GitHub rw762-sketch/Open-Math-problem (Nov 2026),
     lcm ≥ 1,527,701,175, Lean, kernel only, via a "distorted tower". Not rebuilt by us.
   - Schroeder, Zenodo 10.5281/zenodo.22759614 (Sep 2026), claims lcm ≥ 9,704,539,845 and
     ω ≥ 9. Unchecked.
   - McNew–Setty, Table 2: every primitive covering number < 10⁶ is even, which implicitly
-    gives odd lcm ≥ 10⁶ (uncertified).
+    gives odd lcm ≥ 10⁶ (uncertified), per McNew–Setty Table 2, whose derivation uses Lemma 4.10
+    (§7 step 3 rejects n when c′(n) < 2, and c(n) ≤ c′(n) is Thm 4.11, proved from Lemma 4.10).
+    Gokalp 2026 (Zenodo 24739895 v2) reports a counterexample to Lemma 4.10; the paper does not
+    say which odd n were rejected at that step, so whether the odd case is affected is unknown
+    (qualified 2026-12-03; quotes in `LITERATURE-pass8.md` §1 item 8). Not used by OC5/OC6.
   - The problem is still open.
 
 - [preprint: Mian–Siddique, arXiv:2607.25628, abstract and §1] Lean 4 kernel-checked: "any
@@ -38,6 +73,30 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
   10⁶ with a solver pipeline. Read in pass 2 (Table 2 cited in the pass-2 update above).
 - Openness: web search 2026-11-30 ("odd covering system distinct moduli … 2026") found nothing
   beyond the two preprints above.
+
+## Review
+
+### Review of PR #295 (reviewer-loop, 2026-12-03)
+
+1. **BLOCKER, pass 8 scope omitted required sources** (AI-result announcements; trackers of AI
+   results). **Fixed.** Searched on 2026-12-03 and recorded in `LITERATURE-pass8.md` §2a, with
+   both kinds added to the Scope. Searched: DeepMind (AlphaProof Nexus results repo, which lists
+   `erdos_7` as attempted with no output; Aletheia), OpenAI (Astra "Ten advances": Erdős 146, 180
+   and 183 only), Harmonic, Math Inc., Wikipedia's AI-discoveries list, FrontierMath Erdős, Tao's
+   AI-contributions wiki (problem 7: "Incorrect proof found", Aristotle, 2 May 2026) and survey
+   preprints. None has an odd-covering lcm bound or a solution, so novelty is unchanged. The OC6
+   novelty wording (here and in `LEDGER.md`) is now "not found in the works searched
+   (`search/odd-covering/LITERATURE-pass8.md`), 2026-12-03".
+2. **FIX, Gokalp v2's counterexample to McNew–Setty Lemma 4.10.** **Fixed.** Gokalp's sentence
+   is quoted in pass 8 items 8 and 11. McNew–Setty §7 step 3 rejects n with c′(n) < 2, and
+   c(n) ≤ c′(n) is Theorem 4.11, proved from Lemma 4.10, so Table 2's classification depends on
+   the lemma. The "implicitly odd lcm ≥ 10⁶" bullet is qualified accordingly. OC5/OC6 do not use
+   it.
+3. **MINOR, strictness in the BFF limit.** **Fixed.** Both bullets now say the exponent-free limit
+   of Lemma A recovers BFF up to the strictness of the inequality (the limit gives ≥ 2; BFF as
+   quoted is > 2).
+
+No claim label changed.
 
 ## Exploration journal
 
@@ -435,3 +494,5 @@ Yield: yes
 - 2026-12-02 (formalizer, #264): the Conclusion is instantiated with the **tree** measure at every prime in `halfline_lt/Proofs/OddCoveringTree.lean`, on the digit model: stage k is x mod q_k^{e_k} as its base-q_k digits, a class with modulus ∏ q_k^{v_k} is the set of digit vectors whose first v_k digits at each stage are its residue's, and each node of depth l−1 at stage k zeroes c_{q_k,l} < q_k children, active ones first (`exists_zeroed`). The class masses come from `class_mass_le` (`mass_cls`), the conditional stage bound from `stage_bound` (`level_bound`), M is truncated above e_k, and `tree_no_covering` gives: distinct moduli and V < 1 ⇒ some digit vector is in no class. Left: the cond first stage in place of the tree at the first prime, the CRT link from digit vectors to ℤ, and the assembly V(Q) ≤ V_formal(e).
 - 2026-12-03 (formalizer, #264): the **cond** first stage is [Lean] in the digit-model instantiation, in `halfline_lt/Proofs/OddCoveringCondStage.lean`: a base-q digit vector of length n has value `digitVal` < q^n, a bijection onto [0, q^n) (`digitEquiv`), and lies in the digit class mod q^l iff its value is ≡ the residue's value mod q^l (`mem_digitCls_iff`). Stage 0 uses the cond measure on the complement of the pure classes (the family's classes of top stage 0, one per level by distinct moduli), M_0(l) = min(1, q^{−l}/(1 − w)) truncated above e_0, tree stages after it: `cond_no_covering` (w < 1, q_0 > 0, any caps c_0 ≥ 0) and `cond_no_covering_three` (q_0 ≥ 3) give V < 1 ⇒ an uncovered digit vector, and with caps 1 at stage 0 its term of V is 0 (`cond_slot_zero`, the checker's "cond slot contributes 0"). Left: the CRT link from digit vectors to ℤ, and the assembly V(Q) ≤ V_formal(e).
 - 2026-12-03 (formalizer, #264): the **link to ℤ** is [Lean] in `halfline_lt/Proofs/OddCoveringInt.lean`: for distinct primes q_0, …, q_{n−1} and L = ∏ q_k^{e_k}, a class r mod d with 1 < d | L becomes the digit-model class with levels ν_{q_k}(d), top stage the last k with q_k | d, and residue digits the base-q_k digits of r mod q_k^{e_k} (distinct moduli give distinct level vectors since d | L); by CRT an uncovered digit tuple gives an integer x ≡ its values mod each q_k^{e_k}, which lies in no class (`int_of_digits`). So V < 1 ⇒ no covering of ℤ by classes with distinct moduli 1 < d | L, with the tree measure at every prime (`tree_int_no_covering`) or the cond measure at the first prime, q_0 ≥ 3 (`cond_int_no_covering`). Left: the assembly V(Q) ≤ V_formal(e) with the profile reduction.
+- 2026-12-03 (author, #292): citations behind OC5/OC6 checked against their sources and a dated novelty search run (`search/odd-covering/LITERATURE-pass8.md`). Confirmed: Wu, Schroeder, Hackmon, Mian–Siddique, Dai–Li–Li–Yi, McNew–Setty, BFF via Guo–Sun. Corrected: BFF is the exponent-free (not squarefree) limit of Lemma A. Not accessed: Öztürk (secondary sources only), Dhaene et al. 2002 text (its theorem number in `floor/SUMMARY.md` marked unchecked). Novelty: no public lcm bound ≥ 1.2·10¹⁴ found. Labels unchanged.
+- 2026-12-03 (author, #295): answered review of #295. AI-result announcements and trackers searched (`search/odd-covering/LITERATURE-pass8.md` §2a): nothing changes OC6's novelty. Gokalp v2's counterexample to McNew–Setty Lemma 4.10 recorded; the McNew–Setty "odd lcm ≥ 10⁶" inference qualified. BFF limit wording made precise (≥ 2 vs > 2). OC6 novelty reworded to "not found in the works searched". Labels unchanged.

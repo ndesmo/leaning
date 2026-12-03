@@ -19,7 +19,7 @@ Labels: OC5 (Lemma B′ and the profile reduction) [Lean] (`tree_profile_no_cove
 (`OddCoveringFloor.no_odd_covering`); per-profile checks [numerical: exact
 rationals, checked by an independent script]; of these, the worst certificate (profile
 (5,4,2,2,1,1,1,1), V = 66019241791/66284064000) is [Lean] (`OddCoveringCerts.certified_worst`,
-2026-12-03), and the evaluator it uses is proved equal to V (`OddCoveringCerts.Vsum_eq_VsumQ`). The enumeration (every abundant profile with N_e ≤ X is dominated by one of the 6,524 listed maximal profiles, so that only their certificates are needed) is [Lean] (`OddCoveringEnum.no_odd_covering_enum`, 2026-12-03).
+2026-12-03), and the evaluator it uses is proved equal to V (`OddCoveringCerts.Vsum_eq_VsumQ`). The enumeration (every abundant profile with N_e ≤ X is dominated by a listed profile in `enumAb X`, so that only their certificates are needed) is [Lean] (`OddCoveringEnum.dominated_enumAb`, `OddCoveringEnum.no_odd_covering_enum`, 2026-12-03); that the list has 6,524 profiles, exactly the maximal certified ones, is checked in Python.
 Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
 Re-checked 2026-12-03 (`../LITERATURE-pass8.md`): no public bound ≥ 1.2·10¹⁴ and no resolution
 found. The largest other public claims are Gokalp's Q ≥ 10¹⁰ (Zenodo 24739895 v2, 2 Dec 2026,

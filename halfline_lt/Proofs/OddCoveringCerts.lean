@@ -34,12 +34,12 @@ certificate, the worst of the 27,887 (`worst_V` by kernel `decide` on `VsumMQ`; 
 pair-levels of work instead of 4,319); the whole file builds in about 20 s.
 
 Left, in order:
-1. **Monotonicity in the profile**: `V` does not decrease when an exponent is raised or a slot
-   is added (caps kept), so that only the maximal certified profiles (6,524 of the 27,887) need a
-   kernel check, as `check.py` accepts dominating certificates.
+1. Done in `OddCoveringDominate` (`no_odd_covering_dom`): a certificate covers every profile it
+   dominates, as `check.py` accepts, so only the maximal certified profiles (6,524 of the 27,887)
+   need a kernel check.
 2. **The enumeration**: a decidable check that every profile with `e_i ≥ 1`, `N_e ≤ X` and
    `σ(N_e) ≥ 2N_e` is dominated by a listed certificate, with its soundness, so that
-   `OddCoveringFloor.no_odd_covering` gives OC6. The certificates go in generated files of a few
+   `OddCoveringDominate.no_odd_covering_dom` gives OC6. The certificates go in generated files of a few
    hundred each, so that `lake` checks them in parallel; time a batch in CI before generating all.
 -/
 

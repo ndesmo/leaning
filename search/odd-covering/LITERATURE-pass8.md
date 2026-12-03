@@ -16,6 +16,10 @@ it; that was against the rule.)
 
 - **Citations:** 8 confirmed, 1 corrected (wording in the notes), 3 not accessed or only
   partly accessed. No change to any claim label.
+- **Added 2026-12-03 after the review of #295:** the McNew–Setty inference "odd lcm ≥ 10⁶" is
+  qualified, because Table 2's procedure uses Lemma 4.10 and Gokalp v2 reports a counterexample
+  to it (§1, items 8 and 11). The AI-result announcements and trackers required by
+  `/literature` were searched (§2a); none has an odd-covering lcm bound or a resolution.
 - **Novelty of OC6:** no public lcm bound ≥ 1.2·10¹⁴ and no resolution of the problem was found
   in the sources below. The largest other public claims are:
   - Gokalp, Q ≥ 10¹⁰ (Zenodo 24739895 v2, 2 Dec 2026), conditional on lemmas of Dai–Li–Li–Yi
@@ -37,10 +41,10 @@ it; that was against the rule.)
 | 5 | Berger–Felzenbaum–Fraenkel via Guo–Sun math/0412217 (notes: limit of the method) | confirmed; notes wording **corrected** |
 | 6 | Mian–Siddique arXiv:2607.25628: lcm > 10000, Thm 4.4, stragglers (notes) | confirmed |
 | 7 | Dai–Li–Li–Yi arXiv:2611.15110: Thms 1.1, 1.2, no numerical lcm bound (notes) | confirmed |
-| 8 | McNew–Setty arXiv:2507.23041: Table 2 all even, so implicitly odd lcm ≥ 10⁶ (notes) | confirmed |
+| 8 | McNew–Setty arXiv:2507.23041: Table 2 all even, so implicitly odd lcm ≥ 10⁶ (notes) | Table 2 confirmed; the inference now **qualified** (Table 2's procedure uses Lemma 4.10, to which Gokalp reports a counterexample; see item 8) |
 | 9 | Dhaene, Denuit, Goovaerts, Kaas, Vyncke 2002, "Thm 3", the comonotonic convex-order bound (OC5 Comparison, `floor/SUMMARY.md`) | could not access; theorem number now marked unchecked |
 | 10 | Meilijson–Nádas 1979 (OC5 Comparison) | abstract only; consistent, but the sum statement is not visible |
-| 11 | Gokalp, Zenodo 24587641 / 24739895 (records table, pass 4) | confirmed; v2 is new (see §2) |
+| 11 | Gokalp, Zenodo 24587641 / 24739895 (records table, pass 4) | confirmed; v2 is new (see §2); v2 also reports a counterexample to McNew–Setty Lemma 4.10 |
 
 **1. Wu.**
 - `gh api` README, verbatim: "*Ryan Wu and Claude Fable 5.1 · November 2026 · Status: problem
@@ -142,6 +146,35 @@ it; that was against the rule.)
   Status".
 - No explicit odd lower bound is stated, so "implicitly odd lcm ≥ 10⁶ (uncertified, MIP)" in the
   notes stands as our inference.
+- **Dependence on Lemma 4.10 (added 2026-12-03, review of #295).** Gokalp v2 (item 11) says:
+  "We also record a counterexample to Lemma 4.10 of McNew and Setty together with a corrected
+  form in the Shearer region". Gokalp's counterexample itself was not read (only the Zenodo
+  description). Read in 2507.23041v2 (fetch tool, verbatim fragments):
+  - Lemma 4.10 (§4.2): "Suppose that M={m1,m2,…mk} is any set (or multiset) of moduli." "Then
+    the proportion of integers covered by any residue system whose moduli are the elements of M
+    is at most" Σ over nonempty pairwise-coprime S ⊆ M of (−1)^{|S|+1}/lcm(S).
+  - It is used in §4.2 to prove Theorem 4.11: "We now apply Lemma 4.10 to the case where the
+    moduli are the set D>1(n)⊂D(n) of divisors, exceeding 1, of some integer n." and, in the
+    proof, "Applying Lemma 4.10 to the multiset M′ of moduli in C′, we find that".
+  - Theorem 4.11 (§4.2): "If an integer n factors as n = ℓb where ℓ and b are coprime and ℓ is
+    an almost-covering number, then" c(n) ≤ 1 + (ℓ−1)/ℓ + (1/ℓ) Σ_{d|b, d>1} B(τ(ℓ), ω(d))/d.
+  - §5.2: c′(n) is "the expression on the right-hand side of" that bound, and "by construction
+    (and Theorem 4.11) we have c(n) ≤ c′(n)."
+  - §7, step 3 of the procedure that produced Table 2: "We determine the Sun-almost-covering
+    divisor ℓ(n) which we use to compute c′(n). Likewise, if c′(n) < 2 then n is not a covering
+    number and we proceed to the next n."
+  - Step 2 ("If h(n) ≤ 2 then n is not a covering number") uses only the abundancy index
+    h(n) = σ(n)/n (§1.1) and Lemma 4.1 ("c(n) ≤ σ(n)/n = h(n)"), not Lemma 4.10. The MIP of step
+    5 does not use it either.
+  - Table 2's "Determination" column lists only how the *covering* numbers were found ("Theorem
+    1.1", "Theorem 2.5", "Corollary 4.8", "MIP Solver", "Jones and White", "Unknown Status");
+    it does not record which non-covering n were rejected at step 3.
+- **So:** the absence of odd entries in Table 2 rests, for any odd abundant n < 10⁶ rejected at
+  step 3, on Theorem 4.11 and hence on Lemma 4.10. The paper does not say which odd n were
+  rejected there, so we cannot tell whether the counterexample affects the odd case. The notes'
+  "implicitly odd lcm ≥ 10⁶" is now qualified accordingly. Gokalp v2 separately reports "the
+  absence of odd almost-covering numbers up to 7·10^6" (description only; not checked). OC5/OC6
+  do not use McNew–Setty.
 
 **9. Dhaene et al. 2002.**
 - Not accessed. The DOI is 10.1016/S0167-6687(02)00134-8, Insurance Math. Econ. 31, 3–33.
@@ -185,6 +218,12 @@ it; that was against the rule.)
   concludes `10 ^ 8 ≤ S.lcm id`.
 - The pass-4 records table entry "315 | Q or 2025 | Q or 3375 | Q" is superseded by v2's
   "16875". OC6 does not use it.
+- v2 also says, verbatim (Zenodo API description, read 2026-12-03): "We also record a
+  counterexample to Lemma 4.10 of McNew and Setty together with a corrected form in the Shearer
+  region, the absence of odd almost-covering numbers up to 7&middot;10^6, and two negative
+  findings on the limits of the fibre method. None of these results settles the problem."
+  (`&middot;` is in the source.) The counterexample was not read or checked; it is recorded as
+  Gokalp's claim. Its bearing on our use of McNew–Setty is at item 8.
 
 ## 2. Novelty search (2026-12-03)
 
@@ -226,6 +265,7 @@ it; that was against the rule.)
   - google-deepmind/formal-conjectures `ErdosProblems/7.lean`: `@[category research open, …]`,
     last change 2026-10-14 (a chore). A closed PR of 2026-03-03 mentions erdos_7 within erdos_707.
   - Mathlib was not searched (it is not a place for an lcm bound).
+- **AI-result announcements and trackers:** see §2a (added 2026-12-03 after the review of #295).
 - **Problem record:** the teorth/erdosproblems mirror (Apache-2.0) lists #7 as "verifiable"
   (open) with 23 forum posts, unchanged since 30 Nov. erdosproblems.com itself was not read.
 - **Web search** (US index):
@@ -237,11 +277,71 @@ it; that was against the rule.)
   - Google Scholar itself (no access; web search used instead);
   - ResearchGate;
   - the erdosproblems.com forum text;
-  - AI-lab announcement pages (DeepMind, OpenAI, Harmonic, Math Inc.). These were last checked in
-    passes 2 and 4 through web search and were not re-searched here; the Zenodo, GitHub and arXiv
-    searches would catch most such postings, but not all;
+  - AI-lab announcement pages were not in the first version of this scope; they are now
+    searched in §2a;
+  - erdosproblems.com's page for problem 7 and its forum (not fetched; `/literature` forbids it),
+    so forum posts since 30 Nov could be missed (the mirror's post count is unchanged at 23);
   - Grewal's restricted Zenodo files;
   - DongGe0917/odd-covering-bound-10m beyond its README head.
+
+## 2a. AI-result announcements and trackers (2026-12-03, added after the review of #295)
+
+`/literature` ("Required sources") requires these two kinds of source; the first version of this
+pass left them out. All searched on 2026-12-03 with "Erdős problem 7" and the problem's terms (odd
+covering system, distinct odd moduli, lcm bound). Web search is the US index; pages were read with
+a fetch tool, whose quotes are verbatim.
+
+**Answer: none of them has an lcm bound for odd coverings, or a solution of problem 7.** The only
+direct mention of problem 7 is an *incorrect* AI-assisted proof logged in Tao's wiki (below).
+
+**AI-result announcements and batches**
+- **Google DeepMind.**
+  - AlphaProof Nexus (arXiv 2605.22763; results repo google-deepmind/alphaproof-nexus-results,
+    last push 2026-07-21, read through `gh api`). Its `erdos_problems_attempted.txt` lists
+    `erdos_7` (line 345) and `erdos_7.variant.autoformalized` (line 307), but
+    `APNOutputs/ErdosProblems/` holds outputs only for problems 12, 26, 125, 138, 152, 741 and
+    846. So problem 7 was attempted, with no output.
+  - Aletheia (arXiv 2601.22401, 2602.10177): web search ("Aletheia Erdős problems … covering
+    system") found no covering-system result. The named autonomous resolutions are 652 and 1051.
+- **OpenAI.** "Ten advances in mathematics and theoretical computer science" (openai.com, Astra,
+  1 Aug 2026): the Erdős problems named are 183 ("resolving Erdős problem 183") and 146 and 180
+  ("resolving Erdős problems 146 and 180"). Problem 7 and covering systems are not mentioned. A
+  web search for OpenAI and odd covering found only a press item on Erdős #281, said to concern
+  covering systems (secondary source, not checked; not about odd moduli or an lcm bound).
+- **Harmonic (Aristotle).** Web searches ("Harmonic Aristotle Erdős problem covering system odd
+  lcm"; "Harmonic Aristotle Erdős problems solved announcement 2026") found the #124 episode and
+  others, nothing on problem 7 except the wiki entry below.
+- **Math Inc. (Gauss).** Web searches ("Math Inc Gauss Erdős problems odd covering"; "… Erdős
+  problems announcement 2026") found only formalization projects (strong PNT, sphere packing).
+  Nothing on Erdős problems.
+- Also searched: ""Erdős problem 7" odd covering system AI" and ""odd covering" lcm 10^12 OR
+  10^13 OR 10^14 OR 10^15 …" (extended mode). These returned only Mian–Siddique (lcm > 10000),
+  DLLY, Schaumann–Wong 2507.16135 and older papers. arXiv 2610.37739 (OpenFrontiers) lists
+  problem 7 as "status": "open" (search snippet).
+
+**Trackers of AI results**
+- **Wikipedia, "List of mathematical discoveries made with artificial intelligence"** ("last
+  edited on 2 December 2026, at 23:40 (UTC)"): no mention of covering systems, odd covering,
+  Erdős–Selfridge or problem 7. It names no Erdős problem numbers.
+- **FrontierMath Erdős (Epoch AI, epoch.ai/benchmarks/frontiermath-erdos;** its tracker section
+  "was last updated on October 29, 2026"): the solved problems listed are #1, #3, #74, #126,
+  #138, #172, #181, #184, #371, #431, #508, #548, #571, #821, #952, #970 and #1083. Problem 7 is
+  not among them. The page does not say whether 7 is among its 68 problems.
+- **Tao's wiki "AI contributions to Erdős problems"** (github.com/teorth/erdosproblems/wiki;
+  "The latest data is as of Jun 30, 2026"). In section 1(d), "AI collaborating with humans", the
+  row for problem 7 reads, verbatim: "| [7] | Jinook Lee | Aristotle | 2 May, 2026 | 🔴
+  Incorrect proof found |". So there is no valid AI result for problem 7 there.
+- **The erdosproblems.com page for problem 7 and its forum/comments:** not read (forbidden by
+  `/literature`). The mirror still lists it as "verifiable" (open) with 23 forum posts (§2).
+- **Survey preprints of AI mathematics:**
+  - arXiv 2607.07779 (Jiang et al., incl. Tao; v4 4 Nov 2026), "From Solvers to Research":
+    the abstract has no mention of problem 7 or covering systems. The body was not read.
+  - The Aletheia case study 2601.22401 (above).
+  - Press surveys from web search (Quanta, 3 Aug 2026; Scientific American; TechCrunch): none
+    mentions odd coverings.
+
+**Bearing on OC6:** none. No AI announcement or tracker has an odd-covering lcm bound, so the
+largest public bounds stay those in §2. OC6's novelty stays "not found in the works searched".
 
 ## 3. Changes made
 
@@ -254,3 +354,7 @@ it; that was against the rule.)
     Comparison directly;
   - a dated novelty line.
 - `LEDGER.md` OC6: a novelty note. The label is unchanged.
+- Review of #295 (2026-12-03): §2a and the scope lines added; items 8 and 11 extended (Gokalp's
+  counterexample to McNew–Setty Lemma 4.10; Table 2's dependence on it); the "odd lcm ≥ 10⁶"
+  inference in the notes qualified; the BFF limit wording made precise (≥ 2 vs > 2); OC6
+  novelty wording in `LEDGER.md` and the notes changed to "not found in the works searched".

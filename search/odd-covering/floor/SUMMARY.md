@@ -2,7 +2,7 @@
 
 **Claim (conditional on Lemma B′ and the profile reduction, now [Lean]; see Labels).** An odd distinct
 covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That is, no such covering has lcm ≤ 121,750,145,141,624.
-- Conditional only on Lemma B′ and the profile reduction below (OC5): [Lean] since 2026-12-03
+- Conditional on Lemma B′ and the profile reduction below (OC5), and on the density step named at the end of this bullet: [Lean] since 2026-12-03
   (`OddCoveringAssembly.tree_profile_no_covering`, `cond_profile_no_covering`), before that
   [own argument, reviewed 2026-12-01: two independent reviewers, see Review (pass 7)]. The
   restriction to abundant profiles also uses the density step (a distinct covering with lcm Q

@@ -184,3 +184,18 @@ search/smooth-colouring/structure/pass25_j222b/logs/val_counts_b.log
 search/smooth-colouring/structure/pass25_j222b/out/tasks*.txt
 search/smooth-colouring/structure/pass25_lift/out/*/run.err
 search/smooth-colouring/structure/pass25_lift/out/*/run.log
+
+# smooth-colouring, fifth unit of issue #180: console logs and empty files of independent/out/ and
+# general/out/ were removed; each folder's out/SUMMARY.md lists them, their SHA-256 and how to rerun.
+# Exact paths only, so no future file is hidden.
+search/smooth-colouring/independent/out/p8/dfs3_n195_p5_L3_s2.err
+search/smooth-colouring/independent/out/p8/dfs3_n195_p5_L3_s2.out
+search/smooth-colouring/independent/out/p8/nosymF_n195_p3_L2.err
+search/smooth-colouring/independent/out/p8/nosymF_n195_p3_L2.out
+search/smooth-colouring/independent/out/p9/run_p3_L4.stdout
+search/smooth-colouring/independent/out/p9/run_p5_L3.stdout
+search/smooth-colouring/general/out/g7_n195_hd243/driver_b.log
+search/smooth-colouring/general/out/g7_n195_hd243/run.out
+search/smooth-colouring/general/out/g7_n195_hd625/driver.err
+search/smooth-colouring/general/out/g7_n195_hd625/driver.log
+search/smooth-colouring/general/out/val_n200_c3.txt

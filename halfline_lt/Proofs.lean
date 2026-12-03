@@ -14,3 +14,10 @@ import Proofs.MinModulusR1
 import Proofs.MinModulusU1
 import Proofs.SumfreePeriodic
 import Proofs.OddCoveringComparison
+import Proofs.OddCoveringMultiStage
+import Proofs.OddCoveringCond
+import Proofs.OddCoveringProfile
+import Proofs.OddCoveringStage
+import Proofs.OddCoveringConvex
+import Proofs.OddCoveringMonotone
+import Proofs.OddCoveringConclusion

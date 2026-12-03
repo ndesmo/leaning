@@ -22,9 +22,9 @@ per-profile certificates … with a proved profile enumeration".
 - `no_odd_covering_enum` (OC6 from the listed profiles): if `X < 2^47` and every profile of
   `enumAb X` is `Certified`, then no finite family of classes with distinct odd moduli `> 1` and
   lcm `≤ X` covers `ℤ`.
-- `enumAb_floor_length`: for `X = 121,750,145,141,624` the list has 6,524 profiles (kernel
-  evaluation). They are exactly the maximal certified profiles of
-  `search/odd-covering/floor/certs_all_floor.json.xz` (checked in Python, 2026-12-03).
+- For `X = 121,750,145,141,624` the list has 6,524 profiles (of 6,555 tails). They are exactly
+  the maximal certified profiles of `search/odd-covering/floor/certs_all_floor.json.xz` (both
+  checked in Python, 2026-12-03, not in Lean: see the progress note).
 
 ## Progress note (issue #293)
 
@@ -35,8 +35,14 @@ P.length (profOf P)`, the 6,524 certificates.
 Left: **the certificates**. Each listed profile `P` needs `Certified P.length (profOf P)`, by
 kernel `decide` on `VsumMQ` as `OddCoveringCerts.certified_worst`, using the caps in
 `certs_all_floor.json.xz`. Generate them in files of a few hundred each (so that `lake` checks
-them in parallel), with one lemma per file of the form `∀ P ∈ chunk_j, Certified …` and
-`enumAb 121750145141624 = chunk_1 ++ … ++ chunk_m` by `decide`; time one file in CI first.
+them in parallel), with one lemma per file of the form `∀ P ∈ chunk_j, Certified …`.
+
+**Do not evaluate `enumAb 121750145141624` whole in the kernel.** A kernel `decide` of its length
+(about 3 min locally) was killed in CI twice (exit 143, about 70 s into this file, 2026-12-03), so
+it was removed. Instead split membership by the tail's first exponent (on slot 1, `p = 5`): prove
+`P ∈ enumAb X ↔ ∃ b, P ∈ enumAbFrom X b` with `enumAbFrom` the part of `enumAb` whose tail starts
+with `b` (or the empty tail), and evaluate one `enumAbFrom X b = chunk_b` per file; split further
+by the second exponent if a part is still large. Time one file in CI first.
 -/
 
 set_option linter.unusedSectionVars false
@@ -269,9 +275,5 @@ theorem no_odd_covering_enum {X : ℕ} (hX : X < 2 ^ 47)
   refine no_odd_covering_dom (fun n e' he1 hN hσ => ?_) I d r hd1 hodd hdinj hlcm
   obtain ⟨P, hP, hlen, hle⟩ := dominated_enumAb hX n e' he1 hN hσ
   exact ⟨P.length, profOf P, hlen.ge, hle, hcert P hP⟩
-
-/-- For the floor `X = 121,750,145,141,624` there are 6,524 listed profiles (of 6,555 tails). -/
-theorem enumAb_floor_length : (enumAb 121750145141624).length = 6524 := by
-  decide +kernel
 
 end OddCoveringEnum

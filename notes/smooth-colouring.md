@@ -138,7 +138,7 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
 
 ### PR #255, reviewer-loop on 11dcc19 (answered 2026-12-01)
 
-1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` has 54 duplicate lines, so a naive count
+1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` (now in `structure/pass25_j222b/cited.tar.gz`) has 54 duplicate lines, so a naive count
    gives 123967 tasks, not 123913: **fixed**, the SUMMARY now says so and to use `sort -u` first
    (checked: 123967 lines, 123913 distinct).
 
@@ -1574,7 +1574,7 @@ left alone.
    - j3dfs (jdfs generalised, with an exact-cover leaf for the large primes) passes 22 counts and
      the n = 30 per-task brute force; the n = 30/105 witnesses pass `check_j3.py`.
    - **n = 195: 86 962 / 123 913 tasks done, all UNSAT, 0 SAT, 46 TIMEOUT**. The run continues
-     detached (PIDs in `logs/pids.txt`), with a chained no-limit retry of the timeouts.
+     detached (PIDs in `logs/pids.txt`, in `structure/pass24_j222/cited.tar.gz`), with a chained no-limit retry of the timeouts.
 5. **rsat: 9420 / 9435, all UNSAT** (run 5 still going).
 
 Dead ends:
@@ -1635,7 +1635,7 @@ jdfs2b's reversed-order run.
        Witnesses pass both checkers, and corrupted witnesses are rejected.
      - Weak SAT-finding: the unfixed n = 105 positive control did not finish in 100 s.
      - n = 195: 20 981/123 913 done at 12:13, all UNSAT, 0 disagreements. The run is detached
-       (PID in `logs/pids.txt`), with an estimated 3–8 h left. Resume with `./run195.sh`; never run
+       (PID in `logs/pids.txt`, in `structure/pass25_j222b/cited.tar.gz`), with an estimated 3–8 h left. Resume with `./run195.sh`; never run
        two copies on the same ck file. Its checkpoints are untracked until the run finishes.
    - Phase 1, which assigns 5, 7, 11 and 13 in increasing order, is close to what j3dfs does.
 5. **Lift conjecture: stuck** (`structure/pass25_lift/LIFT.md`) [own argument, unreviewed].
@@ -1720,3 +1720,7 @@ Yield: no
 - 2026-12-03 (author, #180, PR #304): 100 cited witnesses in `independent/out/` and `general/out/`
   packed into `cpsat_w.tar.gz`, `m3_gtile4.tar.gz`, `x_gtile6.tar.gz`; pointers updated, audits
   byte-identical. No claim changed.
+- 2026-12-03 (author, #180): 107 cited outputs left loose in `structure/pass18_noncyclic`, `pass21_jalpha`,
+  `pass22_jdfs`, `pass23_jcheck`, `pass24_j222`, `pass25_j222b` and `pass25_lift` packed into one
+  `cited.tar.gz` per folder (files the audits read stay loose); tracked files under
+  `search/smooth-colouring/` 729 → 629; pointers updated, audits byte-identical. No claim changed.

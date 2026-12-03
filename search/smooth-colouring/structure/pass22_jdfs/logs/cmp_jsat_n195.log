@@ -1,4 +1,0 @@
-out/n195_321/ck.txt vs ../pass21_jalpha/out/n195_321: jsat tasks compared 124, agree 124, disagree 0, missing in jdfs 0, jdfs SAT total 0 / 1761
-out/n195_231/ck.txt vs ../pass21_jalpha/out/n195_231: jsat tasks compared 103, agree 103, disagree 0, missing in jdfs 0, jdfs SAT total 0 / 5630
-out/n195_212/ck.txt vs ../pass21_jalpha/out/n195_212: jsat tasks compared 3627, agree 3627, disagree 0, missing in jdfs 0, jdfs SAT total 0 / 3760
-out/n195_122/ck.txt vs ../pass21_jalpha/out/n195_122: jsat tasks compared 2674, agree 2674, disagree 0, missing in jdfs 0, jdfs SAT total 0 / 2720

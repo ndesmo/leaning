@@ -187,6 +187,9 @@ python check_reduce.py ../pass18_noncyclic/wit/lift_3x3_25.txt
 python whichcls.py ../pass18_noncyclic/wit/lift_3x3_25.txt pat/3x3_25.json
 ```
 
+`../pass18_noncyclic/wit/` is packed in `../pass18_noncyclic/cited.tar.gz` (issue #180); unpack it
+first, from the repository root: `tar xzf search/smooth-colouring/structure/pass18_noncyclic/cited.tar.gz`.
+
 ## Files
 
 - `common.py`: groups, character classes, exact vanishing, and the Aut action.

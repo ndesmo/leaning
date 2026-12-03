@@ -302,7 +302,9 @@ python qcomp.py > qcomp.out                     # ~10 s; prints 1575 / 1575 / eq
 python nc_descent.py ../pass18_noncyclic/wit/w30_*.txt ../pass18_noncyclic/wit/lift_*.txt > nc_descent.out
 ```
 
-(`bad_w30.txt` is the deliberately invalid witness and is excluded.)
+(`bad_w30.txt` is the deliberately invalid witness and is excluded.) `../pass18_noncyclic/wit/` is packed in
+`../pass18_noncyclic/cited.tar.gz` (issue #180); unpack it first, from the repository root:
+`tar xzf search/smooth-colouring/structure/pass18_noncyclic/cited.tar.gz`.
 
 Next steps:
 1. ~~Let rsat finish.~~ Done (pass 25: 9435/9435 UNSAT).

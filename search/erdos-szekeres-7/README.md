@@ -30,3 +30,12 @@ Pass 3 (2026-12-03):
 | `trans4/` | 4-point E-subset deletion rules for D7 (see `trans4/README.md`) | all fail (certificates in `trans4/certs/`, `python cert_check.py certs/<f>.json`); τ ≥ 5 with \|E\| = 5 UNSAT at N = 16 (no proof file) |
 | `holes/` | hole sets of 25-point M7(5,6) signotopes (`holeenum.py`, independent `check2.py`) | 1208 distinct hole sets: not rigid. Bulk output in `holes/bulk/` (gitignored; regenerate with `python holeenum.py enum 1 dump`) |
 
+Pass 4 (2026-12-03):
+
+| Folder | What | Result |
+|---|---|---|
+| `pop/` | max class sizes on C7-sets (SAT + cardinality), independent `check_pop.py` | \|X\| = 13 (N=24), min(\|N0\|,\|R\|) = 13 (N=30): ES7 route dead. `python check_pop.py certs/pop_X_N24_t13.json certs/pop_NR_N30_t13.json` |
+| `retro/` | audit of the claimed ES(7) ≤ 79 and the 16/17 cut lemma | no gap found; 15-point exclusion UNSAT (`python sat_checks.py all`); see `retro/README.md` |
+| `pivot/` | two mirror split variants, labelled capacity K7, n = 6 coupling | ES(7) ≤ K7 + 43, needs K7 ≤ 37; K7 ≥ 30 (`python kcheck.py K_n7_N30_b0_c0.json`) |
+| `c31/` | 31-point C7 signotope search (SAT, one-point extensions, LNS) | none found; 23 witnesses one-point maximal (pysat, no proof). Bulk in `c31/bulk/` (gitignored) |
+

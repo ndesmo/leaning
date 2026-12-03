@@ -10,3 +10,10 @@ upper/logs/
 upper/unthrottle.ps1
 lateral/log*.txt
 trans4/w/
+pop/certs/*
+!pop/certs/pop_X_N24_t13.json
+!pop/certs/pop_NR_N30_t13.json
+pop/logs/
+c31/bulk/
+pivot/klog_*.txt
+pivot/alog_*.txt

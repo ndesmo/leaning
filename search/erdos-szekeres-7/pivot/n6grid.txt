@@ -1,0 +1,37 @@
+N=16 plain Q6: ? 62.8s
+N=4 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:U
+N=5 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:U
+N=6 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:U
+N=7 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:U
+N=8 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:U
+N=9 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:U
+N=10 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:S 10:U
+N=11 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:S 10:S 11:U
+N=12 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:S 10:S 11:S 12:U
+N=13 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:S 10:S 11:S 12:U 13:U
+N=14 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:S 10:S 11:S 12:U 13:U 14:U
+N=15 |U1|=u feasibility: 0:U 1:S 2:S 3:S 4:S 5:S 6:S 7:S 8:S 9:S 10:S 11:S 12:U 13:U 14:U 15:U
+N=13 max U2 = 11 (next: U)
+N=13 max L2 = 12 (next: U)
+N=13 max a = 5 (next: U)
+N=13 max b = 10 (next: U)
+N=13 max c = 10 (next: U)
+N=13 max d = 10 (next: U)
+N=13 max ('U1', 'U2') = 18 (next: U)
+N=13 max ('L1', 'L2') = 23 (next: U)
+N=14 max U2 = 11 (next: U)
+N=14 max L2 = 13 (next: U)
+N=14 max a = 5 (next: U)
+N=14 max b = 10 (next: U)
+N=14 max c = 10 (next: U)
+N=14 max d = 10 (next: U)
+N=14 max ('U1', 'U2') = 19 (next: U)
+N=14 max ('L1', 'L2') = 24 (next: U)
+N=15 max U2 = 11 (next: U)
+N=15 max L2 = 14 (next: U)
+N=15 max a = 5 (next: U)
+N=15 max b = 10 (next: U)
+N=15 max c = 10 (next: U)
+N=15 max d = 10 (next: U)
+N=15 max ('U1', 'U2') = 19 (next: U)
+N=15 max ('L1', 'L2') = 25 (next: U)

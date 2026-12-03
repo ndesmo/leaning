@@ -44,7 +44,7 @@ Scores are 0–2:
 | P14 | WOWII graph conjectures 61, 133, 199 | graph theory | 1 | 2 | 1 | 0 | candidate (#39), crowded |
 | P15 | Distinct Hamming distances in the cube: N(m) = parity bound? (prospect) | combinatorics / coding | 2 | 2 | 1 | 1 | taken (#170) |
 | P16 | Odd covering problem (Erdős #7): certified lcm bound beyond 10⁴ (moonshot) | number theory | 2 | 2 | 2 | 2 | candidate (#193) |
-| P17 | Erdős–Szekeres ES(7) = 33 (Erdős #107, $500): certified classes (moonshot) | discrete geometry | 2 | 1 | 1 | 2 | taken (#194) |
+| P17 | Erdős–Szekeres ES(7) = 33 (Erdős #107, $500): certified classes (moonshot) | discrete geometry | 2 | 1 | 1 | 2 | parked 2026-12-03 (#194) |
 | P18 | Šoltés's problem: Wiener index stable under every vertex deletion (moonshot) | chemical graph theory | 2 | 2 | 2 | 1 | candidate (#195) |
 | P19 | AME(8,4): absolutely maximally entangled state of 8 ququarts (moonshot) | quantum information | 2 | 1 | 1 | 2 | candidate (#196) |
 | P20 | Football pool problem K₃(6,1) ∈ {71, 72, 73} (moonshot) | coding theory | 2 | 2 | 1 | 1 | candidate (#197) |
@@ -290,7 +290,7 @@ attempt would add little.
   structural class at 33 points, and measure how the cost scales.
 - **Risks:** the full case is probably orders of magnitude beyond 17k CPU hours. The value comes
   from certified classes and the verified encoding.
-- **Status:** taken (#194), slug `erdos-szekeres-7`. Openness re-checked 2026-12-02; notes in
+- **Status:** parked 2026-12-03 (#194), slug `erdos-szekeres-7`. Openness re-checked 2026-12-02; notes in
   `notes/erdos-szekeres-7.md`.
 
 ### P18. Šoltés's problem: graphs whose Wiener index survives every vertex deletion

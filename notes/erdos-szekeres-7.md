@@ -35,6 +35,10 @@ estimated for the next class), or ES(7) is settled elsewhere.
 | ES5 | No deletion rule using 4 points of E (the last points of 6-cups) kills every 6-cup in D7-type sets: for \|E\| = 6 every choice of 2 kept points fails at N = 16, and for \|E\| = 5 one 14-point set defeats all 5 choices. τ ≥ 5 is impossible at N = 16 when \|E\| = 5 | counterexamples [numerical: signotopes checked by two independent scripts] (abstract, realizability not checked); the \|E\| = 5 UNSAT is pysat CaDiCaL with no proof certificate | `search/erdos-szekeres-7/trans4/` |
 | ES6 | Extremal 25-point M7(5,6) signotopes have many hole sets (1208 distinct found); only states (0,0,0,0) and (1,0,0,0) are never holes | [numerical: hole sets recomputed by an independent script] | `search/erdos-szekeres-7/holes/` |
 | ES7 | The class-size bounds of Schroeder's Lemmas 5.3 and 5.4 and Cor. 5.5 give only C7 ≤ 50; to get C7 ≤ 49 without Prop. 5.6 needs e.g. through-cup ≤ 8 (now 13) or min(N0,N2) ≤ 11 (now 16), and in general T + N ≤ 24 | [own argument, unreviewed] (integer program) | `search/erdos-szekeres-7/lp/` |
+| ES8 | The class-size route to C7 ≤ 49 without Prop. 5.6 is dead: C7-sets exist with \|X\| = 13 (N = 24) and, separately, with min(\|N0\|,\|R\|) = 13 (N = 30), so (through-cup bound) + (5.4(iii) bound) ≥ 26 > 24 (ES7). The proved bound \|X\| ≤ 13 is tight | [numerical: models checked by three independent scripts] (`pop/check_pop.py`, `upper/check.py`, a separate class-size DP) | `search/erdos-szekeres-7/pop/certs/` |
+| ES9 | Audit of the claimed ES(7) ≤ 79 (jojo259, es7-79.tex): no gap found in the hand steps; its new 15-point exclusion re-encoded from the definitions is UNSAT (CaDiCaL and Glucose agree, 0.3 s, no proof log; each premise needed). The bound rests on Schroeder's M7(5,6) = 25 and C7 ≤ 49 (Lean native_decide). 16/17 cut lemma: correct modulo their unchecked corner-deletion theorem | [own argument, unreviewed]; SAT check without proof | `search/erdos-szekeres-7/retro/` |
+| ES10 | Using both mirror split variants: ES(7) ≤ M7(4,7) + K7 + M7(6,5) + 2 = K7 + 43, K7 a labelled-signotope capacity; K7 ≥ 30 (witness), so this beats 81 only if K7 ≤ 37. M7(4,7) = 16 (Glucose, no proof). At n = 6 every coupling is tight (K6 = C6 = 14, g6(b) = 15 − b) | [own argument, unreviewed]; [numerical: witness checked by an independent script] | `search/erdos-szekeres-7/pivot/` |
+| ES11 | No 31-point C7 signotope found: 23 distinct 30-point C7 witnesses, none extends by one point at any position (pysat UNSAT, no proof); N = 31 SAT times out at 25 min in 7 configurations | [numerical: pysat, no proof] | `search/erdos-szekeres-7/c31/` |
 
 ## Literature
 
@@ -205,3 +209,48 @@ Yield: no (the transversal limit and scheme floor are clarifications of known ro
 
 Yield: no (three clean negatives on new routes; no bound moved and no lead survived)
 
+### 2026-12-03: pass 4 (imagination, one computational check, retrospective, lateral, computational)
+
+**Imagined angles (pass 4), not taken:** anchored C7 (constraints U inherits from the pivot; test:
+can a 30-point C7 witness take an apex?); Greene–Kleitman k-widths of the Ferrers-state posets
+(seconds to test); empty-hexagon wedge structure from h(6) = 30 (Heule–Scheucher, Lean) as a class
+exclusion for 33-point sets; IP-guided cube-and-conquer for C7 ≤ 48 (cubes = feasible class-size
+vectors of `lp/ip.py`); cutting-planes proofs (RoundingSat/Exact, VeriPB) for the counting part;
+flip-distance neighbourhoods of the ES 32-point construction.
+
+**Strategies.**
+1. *Computational (journal's top idea): maximise the class sizes on C7-sets* (`pop/`). ES8: |X| = 13
+   and min(|N0|,|R|) = 13 are attained, so the population route of pass 3 is dead for good.
+2. *Retrospective (new): audit the claimed ES(7) ≤ 79* (`retro/`). ES9: no error found; it is a
+   T-split with |T| ≤ 28, Q ≤ C7 ≤ 49, so still inside our scheme floor (77). It is not ours and
+   rests on Schroeder's computations. The 16/17 cut lemma reduces to an unchecked corner-deletion
+   theorem of theirs.
+3. *Lateral (new): several split variants and coupling* (`pivot/`). ES10. Only two variants exist
+   per root (the y-reflection swaps cups and caps). The cell LP gives nothing beyond m + C7; the
+   labelled bound K7 + 43 needs K7 ≤ 37, conjecturally harder than C7 ≤ 49. Coupling at n = 6 is
+   just Q6 = 15. Dead.
+4. *Computational (new): is the abstract C7 above 30?* (`c31/`). ES11: no 31-point model; every
+   30-point witness tried is one-point maximal. Consistent with signotope C7 = 30; uninformative
+   for a proof.
+
+**Dead ends.** Population counting for C7 (ES8). Multi-variant splits and n = 6 coupling (ES10).
+Local extension and LNS for a 31-point C7 set (ES11, thin evidence, not a proof).
+
+**Next ideas, ranked.**
+1. Re-implement Schroeder's state-space (hole-set) formula (still the only encoding that reaches
+   these sizes) and use it for IP-guided cubes on C7 ≤ 48, with proofs (LRAT) or cutting-planes
+   proofs (VeriPB) for the counting part.
+2. Empty-hexagon wedge structure (h(6) = 30) as a certified class exclusion at 33 points.
+3. Greene–Kleitman widths of the state posets (a seconds-long kill test).
+
+Yield: no (four clean negatives or clarifications; no bound moved and no new lead survived)
+
+### 2026-12-03: stocktake (parked)
+
+Learned in four passes: ES(7) ≤ 81 (Schroeder) and the claimed ≤ 79 (no gap found) are both of the
+form C7 + X + 2 with C7 ≤ 49, and every such route is floored at 77 while C7 ≤ 49. C7 (conjectured
+30; no 31-point signotope found) is the bottleneck. Cheap routes around it are dead: decomposability
+(ES1), transversals (ES4, ES5), hole-set rigidity (ES6), class-size counting (ES7, ES8), multi-variant
+splits (ES10). Point-based SAT encodings with pysat cannot reproduce Schroeder's M7(5,6) ≤ 25.
+What remains: a state-space encoding with proof output for C7 ≤ 48 or lower, and class exclusions
+at 33 points (empty-hexagon wedges). Running searches: none.

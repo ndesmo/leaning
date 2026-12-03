@@ -1099,6 +1099,15 @@ No `/review` run here; the reviewer agent reviews the PR. Self-check: the page n
 for N ≥ 2 with the labels of LEDGER row G10 ([paper: DH10, Thm 2.5 + Rem. 2.6] + [standard: Dirichlet
 truncation limit] + [standard: Weyl asymptotics] for the lower bound), the same as item 4a; no new claim.
 
+Review of 70026ea9 (reviewer-loop):
+
+1. **BLOCKER — corrupted review entry.** Fixed: item 1 of the 1b43c64 entry restored; the correction #32 self-check is its own subsection above `## Log`, so there is one `## Log`.
+2. **FIX — odd-N scope.** Fixed: the page now says Corollary 2 improves on the bounds of [DF15, DH10] for odd N ≥ 3 only for 3/2 < γ < 2.
+3. **FIX — novelty re-check wording.** Fixed: "the only other source found that discusses odd N", and the GitHub searches named as the three queries.
+4. **MINOR — DH10 steps implicit.** Fixed: the page says Thm 2.5 is for γ = 2, Rem. 2.6 lifts it to γ ≥ 2 by Aizenman–Lieb, and density extends it from C_0^∞.
+5. **MINOR — no evidence for L_{γ,1} ≥ 2L_1 > L_cl.** Fixed: points to (b) for the first inequality; the second is r(γ) > 1/2, from (1 − 1/t)^{t−1} > e^{−1} for t > 1 [standard].
+6. **MINOR — DH10 not under Read.** Fixed: added ([DH10] §2, Thm 2.5, Rem. 2.6, read 2026-11-25).
+
 ## Log
 
 - 2026-11-25 (author-loop): literature check of DH10 for ledger gap G10. DF15 eq. (5) holds for star graphs with N ≥ 2 infinite edges, so Corollary 2's improving range, odd N ≥ 3 with 3/2 < γ < 2, is unconditional. The page edit is pending. See Literature item 4a.

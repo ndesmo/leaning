@@ -256,6 +256,13 @@ paper I read states it.
   (paywalled, no abstract available).
 - Re-check, 2026-12-02 (correction #250): two sources only, not a repeat of the whole search:
   [OAI26] (item 8) and the anantgupta2/AI-hard note `data/pilot/262/downstream.json`.
+- Re-check of Corollary 2, 2026-12-02 (#32): works citing DF15 (arXiv:1503.06915; Semantic
+  Scholar and OpenAlex, still one unrelated citer; OpenAlex citers dated from 2026-11-01: 0); 2026
+  Lieb–Thirring works on star, quantum or metric graphs and the Neumann half-line, through OpenAlex
+  (the arXiv API returned 403, so arXiv was covered only through OpenAlex); GitHub `gh search code
+  "Lieb-Thirring" "star graph"`, `gh search code "Lieb-Thirring" "half-line" Neumann` and `gh search
+  repos "lieb thirring"`. Nothing found that states Corollary 2. The AI-hard note (entry O2) calls
+  the odd-N star case open and gives no bound.
 
 ### Implications for later tasks
 
@@ -1086,6 +1093,21 @@ range 1/2 < γ < 3/2 and was left as it is.
    ν = γ − ½.
 6. **MINOR — notes' Search scope lacked the 2026-12-02 check.** Fixed: added the re-check line.
 
+### 2026-12-02: correction #32 (page, Corollary 2 and DF15 eq. (5))
+
+No `/review` run here; the reviewer agent reviews the PR. Self-check: the page now states DF15 eq. (5)
+for N ≥ 2 with the labels of LEDGER row G10 ([paper: DH10, Thm 2.5 + Rem. 2.6] + [standard: Dirichlet
+truncation limit] + [standard: Weyl asymptotics] for the lower bound), the same as item 4a; no new claim.
+
+Review of 70026ea9 (reviewer-loop):
+
+1. **BLOCKER — corrupted review entry.** Fixed: item 1 of the 1b43c64 entry restored; the correction #32 self-check is its own subsection above `## Log`, so there is one `## Log`.
+2. **FIX — odd-N scope.** Fixed: the page now says Corollary 2 improves on the bounds of [DF15, DH10] for odd N ≥ 3 only for 3/2 < γ < 2.
+3. **FIX — novelty re-check wording.** Fixed: "the only other source found that discusses odd N", and the GitHub searches named as the three queries.
+4. **MINOR — DH10 steps implicit.** Fixed: the page says Thm 2.5 is for γ = 2, Rem. 2.6 lifts it to γ ≥ 2 by Aizenman–Lieb, and density extends it from C_0^∞.
+5. **MINOR — no evidence for L_{γ,1} ≥ 2L_1 > L_cl.** Fixed: points to (b) for the first inequality; the second is r(γ) > 1/2, from (1 − 1/t)^{t−1} > e^{−1} for t > 1 [standard].
+6. **MINOR — DH10 not under Read.** Fixed: added ([DH10] §2, Thm 2.5, Rem. 2.6, read 2026-11-25).
+
 ## Log
 
 - 2026-11-25 (author-loop): literature check of DH10 for ledger gap G10. DF15 eq. (5) holds for star graphs with N ≥ 2 infinite edges, so Corollary 2's improving range, odd N ≥ 3 with 3/2 < γ < 2, is unconditional. The page edit is pending. See Literature item 4a.
@@ -1093,3 +1115,4 @@ range 1/2 < γ < 3/2 and was left as it is.
 - 2026-11-25 (author-loop): merged main (PR #9: G9 section, row and review entries kept) into PR #6; fixed the two minor findings of the review of 1b43c64 (DH10 quote now sourced to p. 9; "now unconditional" wording).
 - 2026-11-30 (author-loop): correction #41. The Labels line now lists [standard: ref] and the [own argument] labels and points to the shared rules in `/prove`, not `prompt.txt`.
 - 2026-12-02 (author-loop): correction #250. Cited OAI26 (unrefereed, with Lean), which with (a) and (b) gives L^N_γ = 2L1(γ) for 1/2 < γ < 3/2; Theorem 3 qualified as a special case on that range (γ ≥ 3/2 unaffected). See Literature item 8 and the Review entry.
+- 2026-12-02 (author-loop): correction #32. The page's Corollary 2 remark no longer leaves DF15 eq. (5) unchecked for odd N ≥ 3: it cites the item 4a check of DH10 (eq. (5) holds for N ≥ 2), so the improvement is for 3/2 < γ < 2. Novelty of Corollary 2 re-checked (Search scope).

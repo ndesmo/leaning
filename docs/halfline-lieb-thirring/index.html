@@ -44,7 +44,7 @@
       <dd>Theorem 1 and Corollary 2 were not found in the works searched.
         <ul class="plain">
           <li><b>Read:</b> [ELU14] and [Sch19] in full; [DF15] pp. 1–4 and 8–10, plus its Thm 1, Prop. 4 and
-            Remarks (3)–(4).</li>
+            Remarks (3)–(4); [DH10] §2, Thm 2.5 and Rem. 2.6 (25 November 2026).</li>
           <li><b>Citing works:</b> those of [ELU14] (13) and [Sch19] (3); for [DF15], Semantic Scholar and
             OpenAlex list one citing work, which is unrelated.</li>
           <li><b>Also:</b> web searches.</li>
@@ -57,6 +57,11 @@
             Remarks to Theorem 3). The same Neumann corollary is recorded in a third-party GitHub note,
             <a href="https://github.com/anantgupta2/AI-hard/blob/main/data/pilot/262/downstream.json">anantgupta2/AI-hard, <code>data/pilot/262/downstream.json</code></a>
             (committed 12 October 2026). This was a check of these two sources, not a repeat of the whole search.</li>
+          <li><b>Re-check of Corollary 2, 2 December 2026 (issue #32):</b> works citing [DF15] (Semantic
+            Scholar, OpenAlex; still one, unrelated), 2026 Lieb–Thirring works on star or quantum graphs
+            and the half-line (through OpenAlex; the arXiv search could not be reached), and GitHub searches
+            for “Lieb–Thirring” with “star graph” or “half-line”. Nothing found that states Corollary 2.
+            The only other source found that discusses odd \(N\), the AI-hard note above, calls the odd-\(N\) case open and gives no bound.</li>
         </ul></dd>
       <dt>Review</dt>
       <dd>No human review. On 25 November 2026 two independent Claude subagents reviewed the page,
@@ -64,7 +69,9 @@
         findings, and each one was fixed or answered; the record is in the
         <a href="https://github.com/ndesmo/leaning/blob/main/notes/halfline-lieb-thirring.md#review">notes</a>.
         On 2 December 2026 a correction (issue #250) cited [OAI26] and qualified Theorem 3 for
-        \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\).</dd>
+        \(\tfrac{1}{2} &lt; \gamma &lt; 3/2\). A second correction (issue #32) replaced the open
+        question about [DF15] eq. (5) for odd \(N \ge 3\) under Corollary 2 with the check of [DH10]
+        recorded in the notes on 25 November 2026.</dd>
     </dl>
     <p class="legend-ev">
       <span class="item"><span class="ev lean">Lean</span> checked in Lean</span>
@@ -218,10 +225,22 @@
       \(L_{\gamma,1} \le 2L_\gamma\) can be improved; Theorem 1 is such an
       improvement. Her eq. (5) states \(L_{\gamma,N} = L_\gamma\) for
       \(\gamma \ge 2\) and all \(N\), citing [DH10]. That cannot hold for \(N = 1\), since
-      \(L_{\gamma,1} \ge 2L_1(\gamma) &gt; L_{\mathrm{cl}}(\gamma)\), and
-      we have not checked it for odd \(N \ge 3\). If it holds there, the improvement for odd
-      \(N \ge 3\) matters only for \(3/2 &lt; \gamma &lt; 2\).
+      \(L_{\gamma,1} \ge 2L_1(\gamma) &gt; L_{\mathrm{cl}}(\gamma)\) (the first inequality is (b) above;
+      the second is \(r(\gamma) &gt; 1/2\), since \((1 - 1/t)^{t-1} &gt; e^{-1}\) for \(t &gt; 1\)
+      <span class="ev std">Standard</span>). For \(N \ge 2\) it does
+      hold. [DH10, Thm 2.5] gives \(L_{\mathrm{cl}}(2)\) as the bound on stars
+      with finite leaves and Dirichlet ends, and letting the leaves grow carries it to
+      \(\Gamma_N\). [DH10, Rem. 2.6] lifts this to all \(\gamma \ge 2\) by the Aizenman–Lieb
+      argument, and the proof, written for \(V \in C_0^\infty\), extends to general \(V\) by
+      density. The matching lower bound is the semiclassical (Weyl) limit. Our check of
+      [DH10], including why its argument gives nothing at \(N = 1\), is in the
+      <a href="https://github.com/ndesmo/leaning/blob/main/notes/halfline-lieb-thirring.md#task-1-literature-2026-11-24">notes</a>
+      (Task 1, item 4a). So for \(\gamma \ge 2\) eq. (5) is stronger than Corollary 2, and
+      Corollary 2 improves on the bounds of [DF15, DH10] for odd \(N \ge 3\) only for
+      \(3/2 &lt; \gamma &lt; 2\).
     </p>
+    <p class="evidence"><span class="ev paper">Paper</span> [DH10, Thm 2.5, Rem. 2.6]
+      <span class="ev std">Standard</span> Dirichlet truncation limit; Weyl asymptotics</p>
 
     <div class="proof">
       <p class="lead"></p>

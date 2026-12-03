@@ -41,7 +41,8 @@ The agents run on your Claude plan, and the explorer is the most expensive.
   `--roles author,reviewer` runs only those two. `--roles prospector` is the lightest way to
   take part: it needs no Lean build and no claims.
 - **Cap spending.** `--daily-budgets explorer=15` and `--pass-budgets explorer=8` set daily and
-  per-pass caps. A role that reaches its daily cap pauses until midnight.
+  per-pass caps. A role that reaches its daily cap pauses until midnight, and a role that has
+  spent 5/24 of it in the last 5 hours waits, so each day's budget is spread across the day.
 - **Change a role's model.** `--models explorer=claude-opus-5-5,prospector=claude-opus-5-5` uses
   less allowance than the default for those two roles.
 - **Watch it.** `python tools/agents.py usage` reports passes, tokens and estimated cost per role.

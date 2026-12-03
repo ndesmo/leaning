@@ -394,6 +394,23 @@ class PrTroubles(unittest.TestCase):
         self.assertEqual(agents.workable_lean_issues(issues, set()), [264, 270, 271])
         self.assertEqual(agents.workable_lean_issues([], {256}), [])
 
+    def test_window_resume(self):
+        now = dt.datetime(2026, 12, 3, 12, 0)
+        rec = lambda h, c, role="explorer": {"role": role, "cost_usd": c,
+                                             "started": (now - dt.timedelta(hours=h)).isoformat()}
+        # daily cap 24 -> 5 per 5-hour window
+        self.assertIsNone(agents.window_resume([], "explorer", 24, now))
+        self.assertIsNone(agents.window_resume([rec(1, 4.9)], "explorer", 24, now))
+        # over the share: wait until the oldest pass leaves the window
+        self.assertEqual(agents.window_resume([rec(4, 3), rec(1, 3)], "explorer", 24, now),
+                         now + dt.timedelta(hours=1))
+        # one big pass: wait until it leaves
+        self.assertEqual(agents.window_resume([rec(2, 9)], "explorer", 24, now),
+                         now + dt.timedelta(hours=3))
+        # passes older than the window and other roles don't count
+        self.assertIsNone(agents.window_resume([rec(6, 9), rec(1, 9, "reviewer")],
+                                               "explorer", 24, now))
+
     def test_shown_next(self):
         stale = {"status": "ok", "next": "2026-12-01T18:53", "resumes": "2026-11-30T09:02"}
         self.assertEqual(agents.shown_next(stale), "2026-12-01T18:53")

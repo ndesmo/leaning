@@ -10,6 +10,9 @@ covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That i
 
 Labels: per-profile checks [numerical: exact rationals, checked by an independent script].
 Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
+Re-checked 2026-12-03 (`../LITERATURE-pass8.md`): no public bound ≥ 1.2·10¹⁴ and no resolution
+found. The largest other public claims are Gokalp's Q ≥ 10¹⁰ (Zenodo 24739895 v2, 2 Dec 2026,
+conditional on lemmas of Dai–Li–Li–Yi that he does not re-prove) and his Q ≥ 10⁸ (Lean).
 
 ## Lemma B′ (the tree/cond form of `../adaptive` Lemma B)
 
@@ -41,7 +44,10 @@ E f(N) ≤ E f(r·D), where D = ∏_{q<p}(1 + T_q), the T_q are independent, and
 - *Proof*, by induction on the last prime q. Condition on y′ = x_{<q}. The level-j classes are
   classes mod q^j of conditional mass ≤ M_q(j).
 - The comonotonic upper bound in convex order (Meilijson–Nádas 1979; Dhaene et al. 2002,
-  Thm 3: for any random vector with marginals F_i and finite means, ΣX_i ≤_cx ΣF_i^{−1}(U))
+  Insurance Math. Econ. 31: for any random vector with marginals F_i and finite means,
+  ΣX_i ≤_cx ΣF_i^{−1}(U); the theorem number was not checked against the text, which was not
+  accessible on 2026-12-03, see `../LITERATURE-pass8.md`. The Lean proofs `multi_stage` and
+  `convex_comparison_real` prove the Comparison directly, without this theorem)
   gives Σ indicators ≤_cx Σ 1[U ≤ π′_i] with π′_i ≤ M_q(j_i) the conditional masses. Raising
   π′_i to M_q(j_i) is a pointwise increase, so the bound holds in increasing convex order.
 - Because M_q is nonincreasing, Σ 1[U ≤ M_q(j_i)] = Σ_{j≤T} N_j(y′) with P(T ≥ j) = M_q(j).

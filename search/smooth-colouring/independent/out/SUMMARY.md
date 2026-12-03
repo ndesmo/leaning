@@ -132,3 +132,48 @@ LC_ALL=C sort list.txt | while IFS= read -r f; do
 Each line hashed is `<sha256 of the file>  <repository-relative path>`, sorted bytewise by path.
 No archive was made: the files are small and everything in them is in a kept file. They are in the
 git history; restore one with `git checkout 471f4a3d -- <path>`.
+
+### CP-SAT witnesses `w_*.json`, `w30.json`, `r*.json`
+
+- Removed: 65 files (19552 bytes): `search/smooth-colouring/independent/out/` + the 61 files
+  `w_<n>_<p>.json` (27 with p = 3, 23 with p = 5, 11 with p = 13), `w30.json`, `r60.json`,
+  `r105.json`, `r130.json`.
+- What was searched: pass-4 CP-SAT positive controls (`cpsat_coset.py`), n = 3m for m ≤ 27,
+  n = 5m for m ≤ 29 with 5 ∤ m, n = 13m for m ≤ 11.
+- Result: the 61 `w_<n>_<p>.json` are the witnesses that notes/smooth-colouring.md (pass 4) counts
+  as "61 witnesses pass `direct_check.py` and `check_general.py`"; the per-case lines are in
+  `controls.txt` and `controls13.txt` (kept). `w30.json` is byte-identical to `w_30_3.json`.
+  `r60.json`, `r105.json` and `r130.json` are witnesses in the same format for n = 60, 105, 130
+  (p = 5), different from `w_60_5.json`, `w_105_5.json`, `w_130_5.json`; they were added with the
+  others in pass 4 (commit `7550978c`), no command for them was recorded and nothing cites them.
+- Rerun:
+
+```
+# from independent/
+sh controls.sh ; sh controls13.sh
+```
+
+- Archive: `search/smooth-colouring/independent/out/cpsat_w.tar.gz` (65 files, 5973 bytes; SHA-256 of the archive `6dd02f40323274dea4efcd5e34a505f31e9c280daa0d755053bd71c8a8da9041`), built from commit `9d43e23a`. Member paths are the old repository-relative paths, e.g. `search/smooth-colouring/independent/out/w_30_3.json`.
+- SHA-256 of the removed set (recipe below, with `C=9d43e23a`): `69bc25e950f47b4befadba6520ac48d3622e730da89c797db032c131ff427157`.
+- Unpack from the repository root: `tar xzf search/smooth-colouring/independent/out/cpsat_w.tar.gz`.
+  The unpacked files are listed in `search/smooth-colouring/.gitignore`, so they stay local.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.
+
+## How the hash of `cpsat_w.tar.gz` was computed
+
+The removed set is hashed from the committed blobs at commit `9d43e23a` (the last commit that holds the
+files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash:
+
+```
+C=9d43e23a
+tar tzf search/smooth-colouring/independent/out/cpsat_w.tar.gz | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/independent/out/cpsat_w.tar.gz 9d43e23a -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. The files are also in the git history
+(`git checkout 9d43e23a -- <path>`).

@@ -230,7 +230,7 @@ Next ideas, ranked:
 1. **Finish the m = 3 sweep.** Port kper's stabiliser-chain symmetry and its threading into
    gtile. Skip B that are subgroup cosets (the multiplicative case). Then rerun the TIMEOUT
    classes and the ones not reached.
-   - Collect `general/out/m3_*.txt`. If the processes died, rerun skipping the B already listed.
+   - Collect `general/out/m3_*.txt` (the gtile4 outputs `m3_{cyc,nc}_*.txt` are now in `general/out/m3_gtile4.tar.gz`). If the processes died, rerun skipping the B already listed.
    - Speed up generic B: replace the `put` loop over D0 with a bitset OR, or use the full kper
      stabiliser chain. Then rerun the TIMEOUT classes with no limit.
    - Any EXISTS goes to `check_general.py`, then a Lean check by `decide` on the finite tiling.
@@ -271,7 +271,7 @@ Three parallel strategies. No hit, so no PR this pass.
      - Validation: gtile5 agrees with gtile4 on existence for n = 3m with m ≤ 27 (except 18), in
        both groups. Its witnesses at n = 21, 39 and 120 pass `check_general.py` (pass −B).
    - This subsumes the 4 TIMEOUT and about 462 unreached classes of pass 1. The files
-     `general/out/m3_pass2_{cyc,nc}.txt` are abandoned gtile4 runs (TIMEOUT at 10⁸); ignore them.
+     `general/out/m3_pass2_{cyc,nc}.txt` (in `general/out/m3_gtile4.tar.gz`) are abandoned gtile4 runs (TIMEOUT at 10⁸); ignore them.
    - **Claim:** no periodic tiling with |G| = 585 exists. As item 4 of pass 1 says, this does not
      bear on non-existence for 195.
    - **Still needed:** a second, independent checker for the Z9 {0,1,2} NONE, and /review of the
@@ -482,7 +482,7 @@ formal /review, and the fixes it asks for have not been applied yet.
    - gtile6 agrees with dfs2 on every new case:
      - NONE for n = 162 and 189 (p = 3), and for n = 176 and 184 (p = 2);
      - EXISTS for n = 156, 159, 165, 186 and 192 (p = 3), and for n = 174 and 178 (p = 2).
-     - Outputs are in `general/out/x*_p*.txt`.
+     - Outputs are in `general/out/x*_p*.txt` (packed into `general/out/x_gtile6.tar.gz`).
    - Scan with symmetry (`scan_small.sh`): every n ≤ 160 is FOUND for every p ∈ {2,3,5,7,11,13}.
      The only NONE cases up to n = 200 are 162 and 189 (p = 3), 176 and 184 (p = 2), and 195.
    - Exhaustive **no-symmetry** runs are NONE at n = 162 (p = 3, 6.8·10⁷ nodes), n = 176 (p = 2)

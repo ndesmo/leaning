@@ -14,6 +14,24 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
 
 **Target:** is 195 satisfactory?
 
+### Significance (2026-12-03, #165)
+
+**Why it matters:** to the people who asked (MathOverflow 26358; Caicedo–Chartier–Pach, who
+settle every n < 195 by multiplicative colourings) and to Wang–Wang, who leave the least
+non-satisfactory n as 195 or 205. Deciding 195 fixes that least n. It also tests whether a
+non-multiplicative colouring can ever succeed where every multiplicative one fails, which these papers
+leave open at 195. The interest is specialist: one question in a small literature.
+
+**Significant result:** deciding 195, either by an explicit satisfactory colouring or by a proof
+that none exists, or a proof of the lift conjecture (a satisfactory colouring at 195 forces a
+multiplicative one), which decides it by CCP Thm 5.1. Excluding further m_π classes one at a time
+(the Frontier in the journal, pass 26) is a special case. It counts only as a step towards a complete finite-level
+exclusion, and only once its reduction and programs are reviewed.
+
+**Stop when:** 195 is decided, here or in the literature; or the ranked next units 1–2 (the
+m_π = 15 PR and the J_ALPHA PR, pass 26) have landed and the next two attack units on the open
+m_π cases or the lift conjecture's Case L yield nothing new.
+
 ## Known
 
 - A *multiplicative* colouring is a homomorphism (ℤ⁺, ·) → G, |G| = n, that is injective on
@@ -1673,3 +1691,7 @@ and audit them against j3dfs task by task.
 5. The lift conjecture's Case L.
 
 Yield: no
+
+## Log
+
+- 2026-12-03: added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.

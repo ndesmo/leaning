@@ -55,10 +55,10 @@ Helper scripts:
    - (1,1,1), (2,3,1), (2,1,2), (3,2,1), (1,2,2) in jdfs' `v30_*` naming;
    - 10834 tasks, **0 disagreements with jdfs** (which itself agrees with jsat on these);
    - this covers all **322 SAT tasks**. All 322 jcnf witnesses pass `../pass21_jalpha/check_j.py`
-     with X = 1000 (`logs/witcheck_v30.log`, `out/v30w.tar.gz`, which must be unpacked to give `out/v30w/`).
+     with X = 1000 (`logs/witcheck_v30.log` (in `cited.tar.gz`), `out/v30w.tar.gz`, which must be unpacked to give `out/v30w/`).
 3. **n = 105 positive control.**
    - (2,1,2) (`105 3 2 7 2 5`), task 1356, came out SAT in 69 s. The witness
-     `out/c105/wit_105_32725_task_1356.txt` passes check_j with X = 2000 (`logs/witcheck_c105.log`).
+     `out/c105/wit_105_32725_task_1356.txt` (in `cited.tar.gz`) passes check_j with X = 2000 (`logs/witcheck_c105.log` (in `cited.tar.gz`)).
    - Task 7409 also came out SAT (55 s) and its witness passes check_j too. Task 7464 was still running at hand-off.
    - **Weakness:** on the hardest n = 105 SAT tasks (1093, 38, 832, the first SAT ids in the
      pass-22 table), jcnf reached UNKNOWN after about 400 s on the starved machine. Also, the 70

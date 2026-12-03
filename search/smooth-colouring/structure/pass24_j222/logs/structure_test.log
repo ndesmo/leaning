@@ -1,8 +1,0 @@
-T1/T2: 20 random tilings + perturbations: 79 sets agree (Fourier = tiling = block hierarchy), 0 disagree
-       random tilings lying in no S_c: 0 of 20
-T3: 0/1 h on Z2xZ3xZ5 with h^=0 at all full-support chars: 146854; NOT disjoint unions of lines: 26640; smallest such: size 6 [(0, 2, 1), (0, 2, 2), (0, 2, 3), (0, 2, 4), (1, 0, 0), (1, 1, 0)]
-T4: mixed tiling, primes (2, 3, 5): {'tiling': True, 'size': 30, 'in_S': [False, False, False], 'K_periodic': [False, False, False], 'fourier_def': True}
-T4: mixed tiling, primes (3, 5, 13): {'tiling': True, 'size': 195, 'in_S': [False, False, False], 'K_periodic': [False, False, False]}
-T5: K_2-periodic tiling of Z4xZ9xZ25 with 0 in A in neither other S_a: UNSAT (claim holds here)
-T5: K_3-periodic tiling of Z4xZ9xZ25 with 0 in A in neither other S_a: UNSAT (claim holds here)
-T5: K_5-periodic tiling of Z4xZ9xZ25 with 0 in A in neither other S_a: UNSAT (claim holds here)

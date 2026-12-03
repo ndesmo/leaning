@@ -27,7 +27,8 @@ is no result for any non-cyclic H.**
   - that χ(a), …, χ(na) are distinct for every a ≤ X, where χ(x) is the m with
     ψ(x) − ψ(m) ∈ B. Primes > n get pseudo-random ψ values.
 - `lift.py`: lifts a case-(a) witness on Z3×Z5×Zr to H = G3×G5 using the Theorem-1 embeddings.
-- `wit/`: witnesses, plus `bad_w30.txt`, a perturbed witness that the checker must reject.
+- `wit/`: witnesses, plus `bad_w30.txt`, a perturbed witness that the checker must reject (packed in
+  `cited.tar.gz`, see SUMMARY.md).
 - `logs/`: logs. `out/`: checkpoints.
 
 ## Controls
@@ -54,9 +55,9 @@ lines are at the end of the log.
 **Positive controls, with non-cyclic H and aperiodic B'.**
 - `ncsat.py 30 --G <G> --split 1 --aper --first` is SAT in under 0.3 s for G = Z2²×Z9×Z5, Z4×Z3²×Z5
   and Z2²×Z3²×Z5.
-- All three witnesses (`wit/w30_*_aper.txt`) pass `check_nc.py` with X = 3000. They have aperiodic
+- All three witnesses (`wit/w30_*_aper.txt` (in `cited.tar.gz`)) pass `check_nc.py` with X = 3000. They have aperiodic
   B', 5 fibres of 6, and the colouring holds for a ≤ 3000.
-- `wit/bad_w30.txt` is REJECTED.
+- `wit/bad_w30.txt` (in `cited.tar.gz`) is REJECTED.
 
 **n = 105 (Z7 for K).**
 - A case-(a) witness was found on Z3×Z5×Z7 (0.5 s) and lifted with `lift.py` to all four H.

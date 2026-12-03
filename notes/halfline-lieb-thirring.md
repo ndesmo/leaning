@@ -1046,13 +1046,7 @@ No label was strengthened; PR9-2 narrows a Lean label. No Lean changed.
 
 Review of 1b43c64 (reviewer-loop):
 
-1. **BLOCKER — conflicts with main.** Fixed: merged origin/main; kept main's G9 section, G9 row and G9 review entries; added this PR's G10 row, item 4a, results row and review entry. `### 2026-12-02: correction #32 (page, Corollary 2 and DF15 eq. (5))
-
-No `/review` run here; the reviewer agent reviews the PR. Self-check: the page now states DF15 eq. (5)
-for N ≥ 2 with the labels of LEDGER row G10 ([paper: DH10, Thm 2.5 + Rem. 2.6] + [standard: Dirichlet
-truncation limit] + [standard: Weyl asymptotics] for the lower bound), the same as item 4a; no new claim.
-
-## Log` moved to the end of the notes.
+1. **BLOCKER — conflicts with main.** Fixed: merged origin/main; kept main's G9 section, G9 row and G9 review entries; added this PR's G10 row, item 4a, results row and review entry. `## Log` moved to the end of the notes.
 2. **MINOR — quote sourced to the review.** Fixed: checked by text extraction from the arXiv v1 PDF; the phrase "which satisfy (1.2) at the vertices v of Γ" is in the proof of Thm 2.5, p. 9. Cited there.
 3. **MINOR — "no longer depends on eq. (5)".** Fixed: now "this is now unconditional, since eq. (5) holds for N ≥ 2 (above)".
 
@@ -1098,6 +1092,12 @@ range 1/2 < γ < 3/2 and was left as it is.
 5. **MINOR — "they are optimizers" for every half-soliton.** Fixed: for a given γ, only
    ν = γ − ½.
 6. **MINOR — notes' Search scope lacked the 2026-12-02 check.** Fixed: added the re-check line.
+
+### 2026-12-02: correction #32 (page, Corollary 2 and DF15 eq. (5))
+
+No `/review` run here; the reviewer agent reviews the PR. Self-check: the page now states DF15 eq. (5)
+for N ≥ 2 with the labels of LEDGER row G10 ([paper: DH10, Thm 2.5 + Rem. 2.6] + [standard: Dirichlet
+truncation limit] + [standard: Weyl asymptotics] for the lower bound), the same as item 4a; no new claim.
 
 ## Log
 

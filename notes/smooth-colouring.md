@@ -1717,3 +1717,6 @@ Yield: no
 - 2026-12-03: answered the review of 9a99925: Significant result no longer misstates the lift conjecture.
 - 2026-12-03: answered the review of 0135ebe: the stronger conjecture's label now says only "not
   found in the works listed under Known".
+- 2026-12-03 (author, #180, PR #304): 100 cited witnesses in `independent/out/` and `general/out/`
+  packed into `cpsat_w.tar.gz`, `m3_gtile4.tar.gz`, `x_gtile6.tar.gz`; pointers updated, audits
+  byte-identical. No claim changed.

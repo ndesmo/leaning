@@ -50,6 +50,9 @@ Proved: `one_step` (PR #271), `multi_stage` (PR #274), `OddCoveringProfile` (PR 
 `OddCoveringMonotone` (PR #283), `OddCoveringConclusion` (PR #284), and here the Conclusion with
 the tree measure at every prime, on the digit model.
 
+**Superseded:** item 1 below is proved in `Proofs/OddCoveringCondStage.lean`, whose module
+docstring holds the current progress note.
+
 Left, in order:
 1. The **cond** first stage in place of the tree at `k = 0` (cost 0: at the first prime only pure
    moduli occur, and the cond measure gives the pure classes mass 0; masses from

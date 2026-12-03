@@ -28,3 +28,4 @@ import Proofs.OddCoveringAssembly
 import Proofs.OddCoveringDensity
 import Proofs.OddCoveringFloor
 import Proofs.OddCoveringCerts
+import Proofs.OddCoveringDominate

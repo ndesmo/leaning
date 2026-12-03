@@ -1,0 +1,9 @@
+# Issue #180: outputs removed from git. Exact paths only, so no future file is hidden.
+# What each held and where its content still is: the SUMMARY.md of its folder.
+structure/pass12_pern/L1_205_41.out
+structure/pass12_pern/L1_205_5.out
+structure/pass12_pern/phaseA.stdout
+structure/pass12_pern/phaseB.stdout
+structure/pass13_pern/L1_sweep.stdout
+structure/pass13_pern/L2_205_41.out
+structure/pass16_cpsat_c/out/n195_c22_split2_table.out

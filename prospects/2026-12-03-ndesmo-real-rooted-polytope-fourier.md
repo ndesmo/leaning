@@ -10,7 +10,7 @@ seed: a4266ca1f2d55c1d
 verdict: promising
 question: For a zonotope Z in R^n and every direction u, does the Fourier transform of the indicator of Z, restricted to the line through u and continued to complex z, have only real zeros?
 inspired_by: none
-led_to: none
+led_to: #290
 ---
 
 ## Question

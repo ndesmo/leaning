@@ -1,15 +1,23 @@
 # Floor sweep (2026-12-01)
 
-**Claim (conditional on Lemma B′ and the profile reduction, an own argument).** An odd distinct
+**Claim (conditional on Lemma B′ and the profile reduction, now [Lean]; see Labels).** An odd distinct
 covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That is, no such covering has lcm ≤ 121,750,145,141,624.
-- Conditional only on Lemma B′ and the profile reduction below [own argument, reviewed 2026-12-01: two independent reviewers, see Review (pass 7)]. They
-  rest on one standard theorem, the comonotonic convex-order bound.
+- Conditional only on Lemma B′ and the profile reduction below (OC5): [Lean] since 2026-12-03
+  (`OddCoveringAssembly.tree_profile_no_covering`, `cond_profile_no_covering`), before that
+  [own argument, reviewed 2026-12-01: two independent reviewers, see Review (pass 7)]. The
+  restriction to abundant profiles also uses the density step (a distinct covering with lcm Q
+  forces σ(Q) ≥ 2Q), which is not Lean.
 - Uses **neither** DLLY's 45 | Q **nor** Schroeder's ω ≥ 9.
 - If B′ holds, this beats Wu's 1.53·10⁹ (Lean) and Schroeder's 9.70·10⁹ by about 4 orders of
   magnitude.
 
-Labels: per-profile checks [numerical: exact rationals, checked by an independent script].
+Labels: OC5 (Lemma B′ and the profile reduction) [Lean] (`tree_profile_no_covering`,
+`cond_profile_no_covering`); the density step not Lean; per-profile checks [numerical: exact
+rationals, checked by an independent script].
 Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
+Re-checked 2026-12-03 (`../LITERATURE-pass8.md`): no public bound ≥ 1.2·10¹⁴ and no resolution
+found. The largest other public claims are Gokalp's Q ≥ 10¹⁰ (Zenodo 24739895 v2, 2 Dec 2026,
+conditional on lemmas of Dai–Li–Li–Yi that he does not re-prove) and his Q ≥ 10⁸ (Lean).
 
 ## Lemma B′ (the tree/cond form of `../adaptive` Lemma B)
 
@@ -41,7 +49,10 @@ E f(N) ≤ E f(r·D), where D = ∏_{q<p}(1 + T_q), the T_q are independent, and
 - *Proof*, by induction on the last prime q. Condition on y′ = x_{<q}. The level-j classes are
   classes mod q^j of conditional mass ≤ M_q(j).
 - The comonotonic upper bound in convex order (Meilijson–Nádas 1979; Dhaene et al. 2002,
-  Thm 3: for any random vector with marginals F_i and finite means, ΣX_i ≤_cx ΣF_i^{−1}(U))
+  Insurance Math. Econ. 31: for any random vector with marginals F_i and finite means,
+  ΣX_i ≤_cx ΣF_i^{−1}(U); the theorem number was not checked against the text, which was not
+  accessible on 2026-12-03, see `../LITERATURE-pass8.md`. The Lean proofs `multi_stage` and
+  `convex_comparison_real` prove the Comparison directly, without this theorem)
   gives Σ indicators ≤_cx Σ 1[U ≤ π′_i] with π′_i ≤ M_q(j_i) the conditional masses. Raising
   π′_i to M_q(j_i) is a pointwise increase, so the bound holds in increasing convex order.
 - Because M_q is nonincreasing, Σ 1[U ≤ M_q(j_i)] = Σ_{j≤T} N_j(y′) with P(T ≥ j) = M_q(j).

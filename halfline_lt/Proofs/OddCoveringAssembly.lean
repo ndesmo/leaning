@@ -135,6 +135,10 @@ theorem cond_V_le (p q e : ℕ → ℕ) (c : ℕ → ℕ → ℕ) (hc : ∀ k, 1
 /-- The actual primes `q k` for `k < n`, the slot primes `oddPrime k` above. -/
 noncomputable def extP (q : ℕ → ℕ) (n k : ℕ) : ℕ := if k < n then q k else oddPrime k
 
+/-- Facts about `extP q n`: it dominates the slot primes, is prime and injective below `n`, and its
+product of powers over `range n` is `Q = ∏ q_k ^ e_k`. The fallback `oddPrime k` for `k ≥ n` never
+enters `Vsum … n` or the product, so its choice does not matter; it only makes `extP ≥ oddPrime`
+hold at every `k`. The argument `e` is used only in the last conjunct. -/
 lemma ext_facts {q : ℕ → ℕ} {n : ℕ} (hq : ∀ i < n, (q i).Prime) (hodd : ∀ i < n, Odd (q i))
     (hmono : ∀ i j, i < j → j < n → q i < q j) (e : ℕ → ℕ) :
     (∀ k, oddPrime k ≤ extP q n k) ∧ (∀ k < n, (extP q n k).Prime) ∧

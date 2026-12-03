@@ -58,7 +58,7 @@ Linderoth–Margot–Thain's (10²–10³ CPU-years for 72), and the prescribed-
 
 ## Exploration journal
 
-### Entry 1, 2026-12-03: pass 1 (claim, literature, three strategies)
+### 2026-12-03: pass 1, entry 1 (claim, literature, three strategies)
 
 **Imagined angles** (subagent, ten). Taken: prescribed automorphism groups + hole landscape
 (computational), two-coordinate tetracode rigidity (lateral), automated discharging / local LP

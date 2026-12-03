@@ -32,6 +32,9 @@ estimated for the next class), or ES(7) is settled elsewhere.
 | ES2 | Signotope witnesses: M7(5,6) ≥ 25, M7(6,6) ≥ 30, M7(5,7) ≥ 26, D7 ≥ 26 (Schroeder's notation) | [numerical: models checked by an independent script]; match conjectured values, so not new | `search/erdos-szekeres-7/upper/certs/` |
 | ES3 | ES(7) ≤ C7 + M7(5,7) + 2 (U/L split) | correct [own argument, reviewed by an independent subagent], **not new**: implied by Schroeder's Thm 3.2 with his remark D_n ≤ M_n(n−2,n) (schroeder.txt l. 886); never beats C7 + D7 + 2 | notes, pass 2 |
 | ES4 | 6-cup transversals: some 18-point set with no 5-cap and no 7-gon needs 5 points to meet every 6-cup (τ = 5); some 16-point D7-set has τ = 4 | [numerical: witness checked by two independent scripts] (`upper/check.py`, brute-force `lateral/tauchk.py`) | `search/erdos-szekeres-7/lateral/tau_*.json` |
+| ES5 | No deletion rule using 4 points of E (the last points of 6-cups) kills every 6-cup in D7-type sets: for \|E\| = 6 every choice of 2 kept points fails at N = 16, and for \|E\| = 5 one 14-point set defeats all 5 choices. τ ≥ 5 is impossible at N = 16 when \|E\| = 5 | counterexamples [numerical: signotopes checked by two independent scripts] (abstract, realizability not checked); the \|E\| = 5 UNSAT is pysat CaDiCaL with no proof certificate | `search/erdos-szekeres-7/trans4/` |
+| ES6 | Extremal 25-point M7(5,6) signotopes have many hole sets (1208 distinct found); only states (0,0,0,0) and (1,0,0,0) are never holes | [numerical: hole sets recomputed by an independent script] | `search/erdos-szekeres-7/holes/` |
+| ES7 | The class-size bounds of Schroeder's Lemmas 5.3 and 5.4 and Cor. 5.5 give only C7 ≤ 50; to get C7 ≤ 49 without Prop. 5.6 needs e.g. through-cup ≤ 8 (now 13) or min(N0,N2) ≤ 11 (now 16), and in general T + N ≤ 24 | [own argument, unreviewed] (integer program) | `search/erdos-szekeres-7/lp/` |
 
 ## Literature
 
@@ -161,4 +164,44 @@ formula over the 35 states, not over points).
 4. Imagined angles 5 (wiring diagrams) and 8 (realizability gap at small sizes).
 
 Yield: no (the transversal limit and scheme floor are clarifications of known routes, not a new route; no bound moved)
+
+### 2026-12-03: pass 3 (imagination, one lateral, one radical, one computational)
+
+**Imagined angles (pass 3), not yet taken:**
+- two-sided incoming and outgoing Ferrers states, coupled by d + e ≤ (cup max, cap max): an exactly computable order-theoretic relaxation;
+- max-plus endpoint matrices (C(x,y) + K(x,y) ≤ 8) as an O(N³) heptagon encoding;
+- choosing the sweep direction per set, so that the residual |R| is small in some direction;
+- an abstraction ladder (do M7(5,6) and C7 already hold for 3-uniform ordered hypergraphs?);
+- computing Q6, C6 and D6 exactly to measure the cost of the additive split;
+- entropy or Shearer bounds on injective states;
+- hole-set cube-and-conquer for C7 (now weakened by ES6).
+
+**Strategies.**
+1. *Lateral (new): an integer program over Schroeder's class sizes* (`lp/ip.py`, `lp/grid.py`).
+   - All the junction facts behind Lemma 5.3 were re-derived from the definitions.
+   - At |S| = 50 the IP reproduces 9 ≤ t ≤ 13 and stays feasible, so Prop. 5.6's LRAT really is needed.
+   - With all the size constraints, the largest feasible |S| is 50.
+   - Sensitivity (ES7): |S| = 50 is excluded exactly when (through-cup bound) + (Lemma 5.4(iii) bound) ≤ 24. C7 ≤ 48 needs ≤ 22–23.
+   - Each tightening is a cut of 4–9 to a population certificate that already costs 3k–100k LRAT additions, and none is known to be true.
+   - Verdict: counting class sizes is far from enough; C7 needs structural reasoning.
+2. *Radical (new): D7 ≤ 29 by a 4-point transversal through a mirror anchoring lemma* (`trans4/`).
+   - Dead (ES5): no rule that deletes 4 points of E works, and using first points F instead does not help.
+   - The counterexamples have τ ≤ 2, so τ ≤ 4 for D7 itself is still open.
+   - New partial data: at N = 16, τ ≥ 5 with |E| = 5 is UNSAT (1677 s, no proof certificate). The |E| = 6 case timed out.
+3. *Computational (new): hole-set rigidity of extremal M7(5,6) sets* (`holes/`).
+   - Dead (ES6): 1208 distinct hole sets were found among about 1250 models, so there are no unit clauses for the C7 formula.
+   - The decisive "hole set differs from the witness" query is SAT in seconds.
+
+**Dead ends.**
+- Population-count tightening as a cheap route to C7 ≤ 48/49 (slack of 4–9 per bound).
+- Anchoring-lemma deletion rules built from E or F.
+- Hole-set rigidity.
+
+**Next ideas, ranked.**
+1. The cheap test left open by strategy 1: measure |X| and min(|N0|,|N2|) on C7 witnesses (30-point sets). If they reach 9 and 12, the population routes are dead for good.
+2. τ ≤ 4 for D7 without naming the deleted points: the |E| = 6 case at N = 16 with the e1→e2 6-cup fixed, and a longer budget.
+3. The two-sided coupled state relaxation (an imagined angle): the only new route seen that adds information Schroeder's one-sided states lack.
+4. The max-plus pair encoding, calibrated first on ES(6) = 17.
+
+Yield: no (three clean negatives on new routes; no bound moved and no lead survived)
 

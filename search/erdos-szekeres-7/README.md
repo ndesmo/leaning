@@ -21,3 +21,12 @@ Pass 2 (2026-12-02):
 | `upper/menc2.py`, `run2.py`, `cnc2.py` | point encoding + Schroeder Ferrers-state clauses + reflection lex-leader | sanity agrees with `menc.py`; M7(5,6) N=26 and M7(5,7) N=27 unfinished after ~64 min; see `upper/runs_pass2.md`. pysat cadical195 ignores `interrupt()`: wrap runs in a hard kill |
 | `lateral/` | `tau.py` (SAT: 6-cup transversal number ≥ k), `tauchk.py` (independent brute force), `bridge66.py` | M7(5,7)-type 18-point witness with τ = 5; D7 16-point witness with τ = 4. Check: `python ../upper/check.py tau_M_a5_b7_N18_k5_L6.json; python tauchk.py tau_M_a5_b7_N18_k5_L6.json` |
 | `review/ul_split_test.py` | random-set test of the U/L split claims | `python ul_split_test.py 1 1500`: 0 violations |
+
+Pass 3 (2026-12-03):
+
+| Folder | What | Result |
+|---|---|---|
+| `lp/` | IP over Schroeder's class sizes (Lemmas 5.3, 5.4, Cor. 5.5) | only C7 ≤ 50; C7 ≤ 49 needs (through-cup bound) + (5.4(iii) bound) ≤ 24. `python lp/ip.py`; `cd lp && python grid.py` |
+| `trans4/` | 4-point E-subset deletion rules for D7 (see `trans4/README.md`) | all fail (certificates in `trans4/certs/`, `python cert_check.py certs/<f>.json`); τ ≥ 5 with \|E\| = 5 UNSAT at N = 16 (no proof file) |
+| `holes/` | hole sets of 25-point M7(5,6) signotopes (`holeenum.py`, independent `check2.py`) | 1208 distinct hole sets: not rigid. Bulk output in `holes/bulk/` (gitignored; regenerate with `python holeenum.py enum 1 dump`) |
+

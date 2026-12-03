@@ -14,6 +14,27 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
 
 **Target:** is 195 satisfactory?
 
+### Significance (2026-12-03, #165)
+
+**Why it matters:** to the people who asked (MathOverflow 26358; Caicedo–Chartier–Pach, who
+settle every n < 195 by multiplicative colourings) and to Wang–Wang, who leave the least
+non-satisfactory n as 195 or 205. Deciding 195 fixes that least n. It also tests whether a
+non-multiplicative colouring can ever succeed where every multiplicative one fails, which these papers
+leave open at 195. The interest is specialist: one question in a small literature.
+
+**Significant result:** deciding 195, either by an explicit satisfactory colouring or by a proof
+that none exists. One route to "none" would be a proof that every satisfactory colouring at 195 is
+multiplicative, which with CCP Thm 5.1 shows 195 is not satisfactory [conjecture; not found in the
+works listed under Known]. Excluding further m_π classes one at a time (the Frontier in the journal, pass 26)
+is not by itself significant; it counts only as a step towards a complete finite-level exclusion,
+and only once its reduction and programs are reviewed. The same holds for the lift conjecture for
+(J_{2,2,2}) (`structure/pass25_lift/LIFT.md`: every (J_{2,2,2}) solution is a lift of a
+lower-level system (S_c)), which would settle the (2,2,2) case only.
+
+**Stop when:** 195 is decided, here or in the literature; or the ranked next units 1–2 (the
+m_π = 15 PR and the J_ALPHA PR, pass 26) have landed and the next two attack units on the open
+m_π cases or the lift conjecture's Case L yield nothing new.
+
 ## Known
 
 - A *multiplicative* colouring is a homomorphism (ℤ⁺, ·) → G, |G| = n, that is injective on
@@ -36,6 +57,22 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
   refereed in passes 6, 12 and 19; not Lean-checked]. It does not settle 195.
 
 ## Review
+
+### PR #288, reviewer-loop on 0135ebe (answered 2026-12-03)
+
+1. "[conjecture; nobody has posed or proved it]" claimed more than the searches recorded under
+   Known support (BLOCKER): **fixed**, now "[conjecture; not found in the works listed under
+   Known]", here and in the body of #31.
+
+### PR #288, reviewer-loop on 9a99925 (answered 2026-12-03)
+
+1. Significant result called the lift conjecture "a satisfactory colouring at 195 forces a
+   multiplicative one", which is not the project's lift conjecture (every (J_{2,2,2}) solution is a
+   lift of a lower-level (S_c); it settles the (2,2,2) case only) (BLOCKER): **fixed.** The stronger
+   statement is now named on its own terms and labelled [conjecture]; the lift conjecture is stated
+   correctly as a partial step.
+2. "is a special case" of what was unclear (MINOR): **fixed**, now "is not by itself significant;
+   it counts only as a step …".
 
 ### PR #269, reviewer-loop on b004e18 (answered 2026-12-02)
 
@@ -1673,3 +1710,10 @@ and audit them against j3dfs task by task.
 5. The lift conjecture's Case L.
 
 Yield: no
+
+## Log
+
+- 2026-12-03: added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.
+- 2026-12-03: answered the review of 9a99925: Significant result no longer misstates the lift conjecture.
+- 2026-12-03: answered the review of 0135ebe: the stronger conjecture's label now says only "not
+  found in the works listed under Known".

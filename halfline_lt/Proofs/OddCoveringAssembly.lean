@@ -133,25 +133,25 @@ theorem cond_V_le (p q e : ℕ → ℕ) (c : ℕ → ℕ → ℕ) (hc : ∀ k, 1
     (condMtr_anti p e c hc hp0) (hMJ q) (hMJ p) (condMtr_le p q e c hc hp0 hpq) _ n
 
 /-- The actual primes `q k` for `k < n`, the slot primes `oddPrime k` above. -/
-noncomputable def ext (q : ℕ → ℕ) (n k : ℕ) : ℕ := if k < n then q k else oddPrime k
+noncomputable def extP (q : ℕ → ℕ) (n k : ℕ) : ℕ := if k < n then q k else oddPrime k
 
 lemma ext_facts {q : ℕ → ℕ} {n : ℕ} (hq : ∀ i < n, (q i).Prime) (hodd : ∀ i < n, Odd (q i))
     (hmono : ∀ i j, i < j → j < n → q i < q j) (e : ℕ → ℕ) :
-    (∀ k, oddPrime k ≤ ext q n k) ∧ (∀ k < n, (ext q n k).Prime) ∧
-      (∀ k < n, ∀ k' < n, ext q n k = ext q n k' → k = k') ∧
-      ∏ k ∈ range n, ext q n k ^ e k = ∏ k ∈ range n, q k ^ e k := by
+    (∀ k, oddPrime k ≤ extP q n k) ∧ (∀ k < n, (extP q n k).Prime) ∧
+      (∀ k < n, ∀ k' < n, extP q n k = extP q n k' → k = k') ∧
+      ∏ k ∈ range n, extP q n k ^ e k = ∏ k ∈ range n, q k ^ e k := by
   refine ⟨fun k => ?_, fun k hk => ?_, fun k hk k' hk' h => ?_, ?_⟩
-  · unfold ext
+  · unfold extP
     split_ifs with h
     · exact oddPrime_le hq hodd hmono k h
     · exact le_rfl
-  · rw [ext, ite_eq_left hk]; exact hq k hk
-  · rw [ext, ite_eq_left hk, ext, ite_eq_left hk'] at h
+  · rw [extP, ite_eq_left hk]; exact hq k hk
+  · rw [extP, ite_eq_left hk, extP, ite_eq_left hk'] at h
     rcases lt_trichotomy k k' with h' | h' | h'
     · exact absurd h (hmono k k' h' hk').ne
     · exact h'
     · exact absurd h (hmono k' k h' hk).ne'
-  · exact prod_congr rfl fun k hk => by rw [ext, ite_eq_left (mem_range.1 hk)]
+  · exact prod_congr rfl fun k hk => by rw [extP, ite_eq_left (mem_range.1 hk)]
 
 /-- **Profile reduction with the tree measure (Lemma B′ on ℤ).** Notes: "So V(Q) ≤ V_formal(e),
 computed with slot primes p_i and Q's exponent profile e."
@@ -170,8 +170,8 @@ theorem tree_profile_no_covering (q e : ℕ → ℕ) (c : ℕ → ℕ → ℕ) (
     (hdinj : Set.InjOn d I) :
     ∃ x : ℤ, ∀ i ∈ I, ¬ x ≡ r i [ZMOD (d i : ℤ)] := by
   obtain ⟨hle, hq', hinj', hprod⟩ := ext_facts hq hodd hmono e
-  refine tree_int_no_covering (ext q n) e c n hq' hinj' (fun k j => (hc k j).trans_le (hle k))
-    ((tree_V_le oddPrime (ext q n) e c hc hle n).trans_lt hV) I d r hd1 ?_ hdinj
+  refine tree_int_no_covering (extP q n) e c n hq' hinj' (fun k j => (hc k j).trans_le (hle k))
+    ((tree_V_le oddPrime (extP q n) e c hc hle n).trans_lt hV) I d r hd1 ?_ hdinj
   intro i hi
   rw [hprod]; exact hdQ i hi
 
@@ -190,9 +190,9 @@ theorem cond_profile_no_covering (q e : ℕ → ℕ) (c : ℕ → ℕ → ℕ) (
     ∃ x : ℤ, ∀ i ∈ I, ¬ x ≡ r i [ZMOD (d i : ℤ)] := by
   obtain ⟨hle, hq', hinj', hprod⟩ := ext_facts hq hodd hmono e
   have h3 : 3 ≤ oddPrime 0 := oddPrime_zero.ge
-  refine cond_int_no_covering (ext q n) e c n hq' hinj'
+  refine cond_int_no_covering (extP q n) e c n hq' hinj'
     (fun k hk j => (hc k hk j).trans_le (hle k)) (h3.trans (hle 0)) c0 hc0
-    ((cond_V_le oddPrime (ext q n) e c hc h3 hle c0 n).trans_lt hV) I d r hd1 ?_ hdinj
+    ((cond_V_le oddPrime (extP q n) e c hc h3 hle c0 n).trans_lt hV) I d r hd1 ?_ hdinj
   intro i hi
   rw [hprod]; exact hdQ i hi
 

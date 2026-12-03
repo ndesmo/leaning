@@ -17,7 +17,9 @@ covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That i
 Labels: OC5 (Lemma B′ and the profile reduction) [Lean] (`tree_profile_no_covering`,
 `cond_profile_no_covering`); the density step [Lean] (`OddCoveringDensity.covering_sigma`, `covering_profile`); the implication from the per-profile checks to the lcm bound [Lean]
 (`OddCoveringFloor.no_odd_covering`); per-profile checks [numerical: exact
-rationals, checked by an independent script].
+rationals, checked by an independent script]; of these, the worst certificate (profile
+(5,4,2,2,1,1,1,1), V = 66019241791/66284064000) is [Lean] (`OddCoveringCerts.certified_worst`,
+2026-12-03), and the evaluator it uses is proved equal to V (`OddCoveringCerts.Vsum_eq_VsumQ`).
 Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
 Re-checked 2026-12-03 (`../LITERATURE-pass8.md`): no public bound ≥ 1.2·10¹⁴ and no resolution
 found. The largest other public claims are Gokalp's Q ≥ 10¹⁰ (Zenodo 24739895 v2, 2 Dec 2026,

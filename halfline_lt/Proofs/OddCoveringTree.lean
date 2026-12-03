@@ -22,8 +22,9 @@ exponents `e k`. Stage `k` is `x mod q_k^{e_k}`, written by its base-`q_k` digit
 significant. A point of `ℤ/L` over the first `n` primes is a prefix `Pre (St q e) n`.
 
 - A class `i` has a level vector `v i` (the exponents of its modulus `d = ∏_k q_k^{v i k}`) and
-  residue digits `a i k` at each stage; its stage set at `k` is `cls (a i k) (v i k) (e k)`, the
-  digit vectors whose first `v i k` digits are `a i k 0, a i k 1, …` (a class mod `q_k^{v i k}`).
+  residue digits `a i k` at each stage; its stage set at `k` is
+  `digitCls (a i k) (v i k) (e k)`, the digit vectors whose first `v i k` digits are
+  `a i k 0, a i k 1, …` (a class mod `q_k^{v i k}`).
 - `top i` is the largest prime of `d`: `v i (top i) ≥ 1`, and `v i k = 0` above it.
 - "Distinct moduli" is: two classes of the family with the same level vector are the same.
 - Caps: `c k j` is the notes' `c_{q_k, j+1}` (index shifted by one, as in `OddCoveringStage`),
@@ -54,7 +55,7 @@ Left, in order:
    moduli occur, and the cond measure gives the pure classes mass 0; masses from
    `OddCoveringCond.cond_mass_le`).
 2. The link to `ℤ`: by CRT and base-`q_k` digits every digit vector is `x mod L` for some
-   integer `x`, and `x ≡ a (mod d)` with `d | L` is the `cls` condition at every stage; so
+   integer `x`, and `x ≡ a (mod d)` with `d | L` is the `digitCls` condition at every stage; so
    `V < 1` ⇒ no covering of `ℤ` by classes with distinct moduli `d | L`, `d > 1`.
 3. The final assembly of the profile reduction: `V(Q) ≤ V_formal(e)` by `Vsum_mono`,
    `Mval_anti`, `condM_anti`, combined with `OddCoveringProfile.profile_reduction`.
@@ -84,7 +85,7 @@ def agree {b : ℕ} (a : ℕ → Fin b) (l : ℕ) : ∀ n, Pre (Dig b) n → Boo
       (decide (l ≤ n) || decide ((z : Pre (Dig b) n × Fin b).2 = a n))
 
 /-- The class mod `b^l` with residue digits `a`, as a set of digit vectors of length `E`. -/
-def cls {b : ℕ} (a : ℕ → Fin b) (l E : ℕ) : Finset (Pre (Dig b) E) :=
+def digitCls {b : ℕ} (a : ℕ → Fin b) (l E : ℕ) : Finset (Pre (Dig b) E) :=
   univ.filter fun z => agree a l E z = true
 
 lemma agree_le {b : ℕ} (a : ℕ → Fin b) (l : ℕ) :
@@ -111,10 +112,10 @@ lemma agree_iff {b : ℕ} (a : ℕ → Fin b) (l : ℕ) :
 `b^l` has mass `≤ M_b(l)`. -/
 lemma mass_cls {b : ℕ} (cc : ℕ → ℕ) (K : ∀ j, Pre (Dig b) j → Finset (Fin b))
     (hc : ∀ j, cc j < b) (hK : ∀ j u, (K j u).card = cc j) (a : ℕ → Fin b) {l E : ℕ}
-    (hl : l ≤ E) : ∑ x ∈ cls a l E, meas (treeK b cc K) E x ≤ Mval b cc l := by
+    (hl : l ≤ E) : ∑ x ∈ digitCls a l E, meas (treeK b cc K) E x ≤ Mval b cc l := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hl
   have h := class_mass_le b cc K (fun _ => Fintype.card_fin b) hc hK l m (ofFun a l)
-  rw [cls, sum_filter]
+  rw [digitCls, sum_filter]
   refine le_of_eq_of_le (sum_congr rfl fun z _ => ?_) h
   by_cases hz : trunc l m z = ofFun a l
   · rw [ite_eq_left ((agree_iff a l m z).2 hz), ite_eq_left hz, mul_one]
@@ -147,7 +148,7 @@ lemma level_bound {b : ℕ} (cc : ℕ → ℕ) (K : ∀ j, Pre (Dig b) j → Fin
           ofFun (a i) (l + 1) = ((u, d) : Pre (Dig b) l × Fin b)).card ≤
         (K l u ∩ univ.filter fun d => ∃ i ∈ F,
           ofFun (a i) (l + 1) = ((u, d) : Pre (Dig b) l × Fin b)).card) :
-    ∑ x, meas (treeK b cc K) E x * (if ∃ i ∈ F, x ∈ cls (a i) (l + 1) E then 1 else 0) ≤
+    ∑ x, meas (treeK b cc K) E x * (if ∃ i ∈ F, x ∈ digitCls (a i) (l + 1) E then 1 else 0) ≤
       Mval b cc (l + 1) * max ((F.card : ℝ) - cc l) 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hlE
   have h := stage_bound b cc K (fun _ => Fintype.card_fin b) hc hK F
@@ -160,11 +161,11 @@ lemma level_bound {b : ℕ} (cc : ℕ → ℕ) (K : ∀ j, Pre (Dig b) j → Fin
     · rw [Nat.sub_eq_zero_of_le h', Nat.cast_zero]; exact le_max_right _ _
   refine le_trans (le_of_eq (sum_congr rfl fun z _ => ?_)) (h.trans
     (mul_le_mul_of_nonneg_left hsub hM0))
-  have hiff : (∃ i ∈ F, z ∈ cls (a i) (l + 1) (l + 1 + m)) ↔
+  have hiff : (∃ i ∈ F, z ∈ digitCls (a i) (l + 1) (l + 1 + m)) ↔
       ∃ i ∈ F, ofFun (a i) (l + 1) = trunc (l + 1) m z := by
-    simp only [cls, mem_filter, mem_univ, true_and, agree_iff]
+    simp only [digitCls, mem_filter, mem_univ, true_and, agree_iff]
     exact exists_congr fun i => and_congr_right fun _ => eq_comm
-  by_cases hz : ∃ i ∈ F, z ∈ cls (a i) (l + 1) (l + 1 + m)
+  by_cases hz : ∃ i ∈ F, z ∈ digitCls (a i) (l + 1) (l + 1 + m)
   · rw [ite_eq_left hz, ite_eq_left (hiff.1 hz)]
   · rw [ite_eq_right hz, ite_eq_right (mt hiff.2 hz)]
 
@@ -176,7 +177,7 @@ variable {ι : Type*} [DecidableEq ι]
 `a i k`. -/
 def stages (q e : ℕ → ℕ) (v : ι → ℕ → ℕ) (a : ι → ∀ k, ℕ → Fin (q k)) (i : ι) :
     ∀ k, Finset (St q e k) :=
-  fun k => cls (a i k) (v i k) (e k)
+  fun k => digitCls (a i k) (v i k) (e k)
 
 open Classical in
 /-- The active children of the node `u` of depth `j` at stage `k`, given the prefix `y`: the
@@ -215,8 +216,9 @@ noncomputable def capR (c : ℕ → ℕ → ℕ) (k l : ℕ) : ℝ := (c k (l - 
 Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+. So V < 1 means no covering of ℤ/L."
 
 On the digit model of the module docstring, with caps `c k j < q k` at every prime: for a family
-`I` of classes with distinct moduli (level vectors) dividing `∏_{k<n} q_k^{e_k}`, if
-`V = Vsum (Mtr q e c) e (capR c) n < 1`, then some point `z` lies in no class of the family. -/
+`I` of classes with distinct moduli (level vectors) dividing `∏_k q_k^{e_k}`, if
+`V = Vsum (Mtr q e c) e (capR c) n < 1`, then some point `z` lies in no class of the family
+whose top stage is below `n`. -/
 theorem tree_no_covering {ι : Type*} [DecidableEq ι] (q e : ℕ → ℕ) (c : ℕ → ℕ → ℕ)
     (hc : ∀ k j, c k j < q k)
     (I : Finset ι) (v : ι → ℕ → ℕ) (a : ι → ∀ k, ℕ → Fin (q k)) (top : ι → ℕ)
@@ -294,7 +296,7 @@ theorem tree_no_covering {ι : Type*} [DecidableEq ι] (q e : ℕ → ℕ) (c : 
     rw [Mtr, ite_eq_left hlJ, capR, Nat.add_sub_cancel]
     refine le_trans (le_of_eq (sum_congr rfl fun x _ => ?_)) h
     have hiff : (∃ i ∈ I, top i = k ∧ v i k = l + 1 ∧ memb k y (stages q e v a i) = true ∧
-        x ∈ stages q e v a i k) ↔ ∃ i ∈ F, x ∈ cls (a i k) (l + 1) (e k) := by
+        x ∈ stages q e v a i k) ↔ ∃ i ∈ F, x ∈ digitCls (a i k) (l + 1) (e k) := by
       constructor
       · rintro ⟨i, hi, ht, hv, hm, hx⟩
         refine ⟨i, by simp [hF, hi, ht, hv, hm], ?_⟩

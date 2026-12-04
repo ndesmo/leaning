@@ -394,3 +394,4 @@ None yet.
   divergence theorem fits; Physlib has a box divergence lemma for charge conservation but no stress
   tensor; nothing found on GitHub or arXiv. Not accessed: Griffiths, Jackson, Landau–Lifshitz,
   Feynman (403), Born–Infeld 1934 (403), general web search.
+- 2026-12-03: unit 1 (notes and literature) opened as PR #314.

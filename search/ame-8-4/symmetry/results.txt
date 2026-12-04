@@ -1,0 +1,45 @@
+(8,) survives, allowed omega = ['0', '1/2']
+(7, 1) survives, allowed omega = ['0', '1/7', '2/7', '3/7', '4/7', '5/7', '6/7']
+(6, 2) survives, allowed omega = ['0']
+(6, 1, 1) EXCLUDED  pi^3 cut [0, 1, 3, 4]|[2, 5, 6, 7]: cycle counts differ
+(5, 3) EXCLUDED  pi^1 unbalanced cut [0, 1, 2, 3, 4]|[5, 6, 7]: spectrum does not embed
+(5, 2, 1) EXCLUDED  pi^1 unbalanced cut [0, 1, 2, 3, 4]|[5, 6, 7]: spectrum does not embed
+(5, 1, 1, 1) survives, allowed omega = ['0', '1/5', '2/5', '3/5', '4/5']
+(4, 4) survives, allowed omega = ['0']
+(4, 3, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(4, 2, 2) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(4, 2, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(4, 1, 1, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(3, 3, 2) EXCLUDED  pi^1 unbalanced cut [0, 1, 2, 3, 4, 5]|[6, 7]: spectrum does not embed
+(3, 3, 1, 1) survives, allowed omega = ['0']
+(3, 2, 2, 1) EXCLUDED  pi^1 cut [3, 4, 5, 6]|[0, 1, 2, 7]: cycle counts differ
+(3, 2, 1, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 5]|[3, 4, 6, 7]: cycle counts differ
+(3, 1, 1, 1, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(2, 2, 2, 2) survives, allowed omega = ['0']
+(2, 2, 2, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(2, 2, 1, 1, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+(2, 1, 1, 1, 1, 1, 1) EXCLUDED  pi^1 cut [0, 1, 2, 3]|[4, 5, 6, 7]: cycle counts differ
+
+== AME(4,3) |i,j,i+j,i+2j>: pure-permutation symmetry types (omega as fraction of 2pi):
+   (3, 1) [0.0] OK
+   Weyl-Pauli-twisted only (not pure) types, count: {}  [pure-excluded among them: [] ]
+== AME(4,4) GF(4) Latin: pure-permutation symmetry types (omega as fraction of 2pi):
+   Weyl-Pauli-twisted only (not pure) types, count: {}  [pure-excluded among them: [] ]
+== AME(6,2) graph state: pure-permutation symmetry types (omega as fraction of 2pi):
+   (2, 2, 1, 1) [0.0] OK
+   (2, 2, 2) [0.0] OK
+   (3, 3) [0.0] OK
+   (6,) [0.0] OK
+   Weyl-Pauli-twisted only (not pure) types, count: {}  [pure-excluded among them: [] ]
+== AME(6,3) graph state: pure-permutation symmetry types (omega as fraction of 2pi):
+== AME(6,4)=AME(6,2)^2: pure-permutation symmetry types (omega as fraction of 2pi):
+   (2, 2, 1, 1) [0.0] OK
+   (2, 2, 2) [0.0] OK
+   (3, 3) [0.0] OK
+   (6,) [0.0] OK
+ANY CONTRADICTION: False
+
+== twisted_calib.py (AME(4,3) part; AME(6,2) Pauli-twist part timed out at 500 s, not completed)
+AME(4,3), permutation-matrix twists symmetry types found (count): {(2, 1, 1): 108, (2, 2): 54, (3, 1): 144, (4,): 108}
+   pure-excluded types realised with twist: [(2, 1, 1)]
+   cut-trace identity holds in all 3888 checks: True

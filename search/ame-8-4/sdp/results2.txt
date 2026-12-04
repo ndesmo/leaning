@@ -1,0 +1,30 @@
+ame_sdp2.py runs, 2026-12-04 (pass 2). eps* = least shift making every normalised PSD block >= 0 (feasible => eps* ~ 0).
+comp = Schrijver/MNH complement matrix S-bar - Gamma-tilde >= 0 (Prop. 17/18, Eq. (121), K=1)
+marg = marginal-projector equalities sum_{b in S} Gamma_ab = d^{2s-n} Gamma_aa, all |S| = s >= n/2 (AME only)
+stabpos = all orbit sums N_m >= 0 (necessary for stabilizer states only)
+Clarabel tol 1e-12; chordal decomposition must be OFF for the probes (NumericalError otherwise).
+
+qubit calibration                     full        +comp       +comp+marg     known
+((3,1,2)) AME(3,2)                    7e-13       5e-12       5e-11          exists       OK
+((4,1,3)) AME(4,2)                    1.0         1.0         (solver fail)  not exist    refuted (already by full)
+((5,1,3)) AME(5,2)                    3e-12       1e-10       1e-10          exists       OK
+((6,1,4)) AME(6,2)                    4e-11       4e-10       3e-10          exists       OK (probe: every variable pinned to an integer)
+((7,1,4)) AME(7,2) full               0.0201      0.0201      0.1001         not exist    refuted; marg x5 margin [Clarabel+SCS agree 0.10006]
+((7,1,4)) lovasz (Eq.145)             2.25e-4     2.61e-4     n/a            not exist    refuted; comp raises margin [Clarabel+SCS agree 2.6137e-4]
+((8,1,5)) AME(8,2)                    2.37        2.37        linear eqs infeasible   not exist
+
+ququart calibration                   full        +comp       +marg       +comp+marg
+AME(4,4)                              5e-11       1e-10       8e-13       5e-11       exists OK
+AME(5,4)                              3e-10       5e-10       1e-11       3e-10       exists OK
+AME(6,4)                              8e-10       3e-10       2e-10       7e-10       exists OK  (+stabpos 5e-10)
+AME(7,4)                              1e-10       4e-9        6e-10       2e-9        exists OK
+AME(8,4)                              2e-10       2e-9        2e-10       1.3e-9      FEASIBLE  (+stabpos 2.4e-9 feasible)
+
+Rigidity (AME(8,4), full+comp+marg, 97 vars, probe_ququart_8_5_full_comp_marg.txt): NOT a point.
+  pinned (width < 1): x_0 = 1, A_5..A_8 = 840, 4620, 21000, 39075 (forced), N(0,0,3,3,0,2) = 67200 +- 0.13,
+  N(0,0,0,0,0,8) = 20006400 +- 8 (rel 8e-7). Median relative width 5.9%; 22 of 97 have relative width > 0.5;
+  8 intervals contain negative values. Widths with comp/marg/both are identical to 'full' to within 0.2 (orbit-sum units):
+  neither new family is active at AME(8,4).
+Stabilizer comparison: with N_m >= 0 imposed, still feasible; every interval of width > 1 contains integers and all pinned
+  values are integers -> no integrality contradiction visible at this level.
+SCS cross-check AME(8,4) full+comp+marg: eps* = -1.1e-9 (min block eigenvalue -1.8e-6 at SCS eps 1e-9), status optimal -> feasible [two solvers]

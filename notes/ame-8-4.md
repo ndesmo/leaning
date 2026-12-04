@@ -41,7 +41,7 @@ A₀ = 1, A₁ = … = A₄ = 0, A₅ = 840, A₆ = 4620, A₇ = 21000, A₈ = 3
 
 ## Exploration journal
 
-### Entry 1 (2026-12-04): first pass; literature, pair-refined shadow LP, SDP, numerics
+### 2026-12-04 — Entry 1: first pass; literature, pair-refined shadow LP, SDP, numerics
 
 **Literature and openness (subagent, quotes in its report; re-checked 2026-12-04).**
 - Still open: arXiv:2608.01011 (Aug 2026) "The first remaining open case is the existence of an
@@ -103,5 +103,77 @@ the Munné–Nemec–Huber level-3 index set: feasible. All stabilizer classes: 
 2. Numerics with a working calibration first: reproduce AME(5,4)/AME(6,4)/AME(7,4) (basin hopping,
    symmetric ansatz, or the polar iteration of Rather et al. with damping) before spending on (8,4).
 3. Union-stabilizer ansatz on top of the Ball–Moreno–Simoens classification code.
+
+Yield: no
+
+### 2026-12-04 — Entry 2: leg symmetry, SDP level 3 exhausted, polar-iteration numerics
+
+Imagining subagent: ten new angles (listed under "Imagined angles not taken" below). Three
+strategies were run in parallel.
+
+1. *Lateral (new): permutation-twisted constraints / leg-symmetry no-go* —
+   `search/ame-8-4/symmetry/` (`classify.py`, `calibrate.py`, `twisted_calib.py`, `results.txt`).
+   - **Cut-trace lemma** [own argument, unreviewed; checked by hand this pass and numerically
+     calibrated]: if ψ is AME(n,d), n even, gψ = ωψ with g = g_T ⊗ g_Tᶜ preserving an n/2-leg set
+     T, then writing ψ = Σ M_ij|i⟩|j⟩ with M a scaled unitary, g_T M g_Tᶜᵀ = ωM, so
+     tr(g_Tᶜᵏ) = ωᵏ·conj(tr g_Tᵏ) for all k. Unbalanced cuts give a spectral embedding.
+   - **Pure leg permutations of AME(8,d), any d:** 13 of the 21 nontrivial cycle types are
+     excluded (equal cycle counts across every invariant 4|4 cut, plus unbalanced cuts). Survivors:
+     (8) ω=±1, (7,1) ω⁷=1, (6,2), (5,1³) ω⁵=1, (4,4), (3,3,1,1), (2⁴) ω=1. These are all cycle
+     types of PSL(2,7) and AGL(1,8), so the symmetric ansätze stay open.
+   - Any g acting nontrivially on ≤ 4 legs only is excluded (⟨g⟩ = tr g_S/4^{|S|}).
+   - With local twists the lemma only gives |tr g_Tᵏ| = |tr g_Tᶜᵏ|; twists on fixed legs can
+     kill the traces (AME(4,3) realises the purely-excluded type (2,1,1) with a twist). So
+     **no twisted type is excluded**. Calibrated on AME(4,3), (4,4), (6,2), (6,3), (6,4): no
+     contradiction; 3888/3888 twisted-identity checks on AME(4,3).
+   - Verdict: elementary, likely folklore; not a standalone partial result. Overlaps the Zenodo
+     record's "dressed five-cycle" exclusion (type (5,1³)), which this pass could not locate.
+2. *Radical (SDP, new ingredients)* — `sdp/ame_sdp2.py`, `build_cache.py`, `probe_par.py`,
+   `results2.txt`, `probe_*.txt`. Added the Schrijver complement matrix (paper Prop. 17/18, K=1:
+   S̄ − Γ̃ ⪰ 0) and the marginal-projector equalities for every |S| ≥ n/2 (ρ_S² = ρ_S/d^{n−s}).
+   Calibration: both stay feasible on every existing case; the marginal equalities raise the
+   ((7,1,4))₂ margin 0.020 → 0.100 (SCS agrees), the complement raises its Lovász-mode margin
+   2.25e-4 → 2.61e-4. **AME(8,4): feasible with both** (Clarabel eps* 1.3e-9, SCS −1.1e-9)
+   [numerical, two solvers]. **Rigidity probe** (min/max of all 97 variables): not a point;
+   median relative width 5.9%, only two non-forced orbit sums pinned (N(0,0,3,3,0,2) = 67200,
+   N(0,0,0,0,0,8) = 20006400). Widths identical with or without the new families (they are
+   inactive at AME(8,4)). AME(6,2) by contrast is pinned to integers. Adding the stabilizer
+   sign condition N_m ≥ 0 stays feasible, every interval contains integers: the
+   Ball–Moreno–Simoens exclusion is invisible at this level. **Clean negative: the
+   orbit-symmetrised level-3 program is exhausted.**
+   Rerun: `python build_cache.py ququart 8`; `python ame_sdp2.py eps ququart 8 5 full comp marg [SCS]`;
+   `OPENBLAS_NUM_THREADS=1 python probe_par.py ququart 8 5 full comp marg workers=6`.
+3. *Computational (Sonnet; new): damped polar iteration from bilayer seeds* — `bilayer/`
+   (`polar.py`, `seeds.py`, `run84.py`, `hybrid.py`, independent `check_ame.py`).
+   Calibration fails at d = 4 beyond n = 4: AME(4,4) 8–11/40, AME(4,2) correctly 0/10,
+   AME(5,4) 0/40 (slow descent; polar+L-BFGS floor ≈ 1.3e-4 on 4 starts, the same floor as the
+   L-BFGS of entry 1), AME(6,4) 0/20 with a common floor 0.056. Bilayer seeds (two 3-uniform
+   8-qubit graph states, second layer permuted) score 0.106 vs ≈ 0.137 random: barely better,
+   because qubit-picture uniformity does not give ququart marginals. No (8,4) iteration
+   finished (35 SVDs of 256×256 per step; machine contended). **Uninformative.**
+
+**Imagined angles not taken:** (2) done above; (3) linear binary support of dim ≥ 9 on 16 bits
+with arbitrary phases — strictly generalises the stabilizer no-go; (5) warm start from the
+nearest stabilizer state, optimise diagonal non-Clifford phases; (6) Molien-series equivariant
+ansatz (PSL(2,7)/AΓL(1,8) on legs, local action via SL(2,3) or 2.A₅ 4-dim irreps) — now known
+not excluded by the cycle-type lemma; (7) trace-polynomial / 3-copy positivity (tr ρ_S³ fixed);
+(8) complexified variety + homotopy continuation on a small symmetric slice; (9) rigidity of the
+28 forced ((6,16,3))₄ subcodes; (10) circuits of 2-unitary 16×16 gates with gauge freedom.
+Side fact: a monomial (phase-permutation) AME(8,4) is impossible since its support 256 < 277
+(depends on the unreviewed support bound).
+
+**Dead ends.** Level-3 SDP with complement and projector constraints (exhausted, solutions far
+from unique). Pure leg-permutation symmetry for the PSL(2,7)/AGL(1,8)-type groups (not excluded).
+Generic polar/L-BFGS numerics at d = 4 (no working calibration at n ≥ 5).
+
+**Next ideas, ranked.**
+1. Angle 3: linear-support, arbitrary-phase classification (dim ≥ 9 binary codes of length 16
+   with ququart dual distance ≥ 5), then phases by exact algebra — the cleanest publishable
+   generalisation of the stabilizer no-go.
+2. Angle 6 + the cycle-type lemma: equivariant subspaces for PSL(2,7) / AGL(1,8) with twists;
+   numerics only where the subspace is small (≤ 30 dims), which may also fix calibration.
+3. SDP level 4 (triple index ⟨E_a⟩⟨E_b⟩⟨E_c⟩) or a separate moment matrix on 5-site marginals —
+   expensive; only if a cheaper reduction is found.
+4. Numerics: Riemannian / Gauss–Newton on the unitarity residual; must find AME(6,4) first.
 
 Yield: no

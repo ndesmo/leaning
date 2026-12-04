@@ -138,8 +138,17 @@ integrand): a background energy density Λ(x) present without any field pushes o
 **Example (dielectric background)** [own argument, unreviewed, elementary]. L = ε(x)s:
 ∫ρE_i = ∫ ½|E|² ∂_iε dx, under (C1), (C4), (C5) (here (C2′) holds and (C3′) holds if ε is bounded).
 A charged body near a prescribed dielectric gets a net force, balanced by momentum the dielectric
-background takes up. The expected textbook counterpart is the force density −½|E|²∇ε on a linear
-dielectric (Helmholtz); that formula was **not** checked against a source here.
+background takes up. **Textbook check (2026-12-04).** Pointwise, Theorem A1.1.1 gives
+∂_jT_ij = ρE_i − ½|E|²∂_iε, which is the Korteweg–Helmholtz force density for an incompressible,
+electrically linear dielectric with D = εE, F = ρ_f E − ½E²∇ε [standard: J. R. Melcher,
+*Continuum Electromechanics* (MIT Press, 1981), §3.7, eq. (3.7.22), quoted in Literature], and our
+T_ij = ε(E_iE_j − ½δ_ij|E|²) is his stress tensor T_ij = E_iD_j − δ_ijW′ with W′ = εE²/2 (§3.11,
+eq. (3.11.2)). So the momentum the background takes up is −∫½|E|²∇ε, the textbook force on the
+dielectric. Melcher derives (3.7.22) for an incompressible medium (the force density is then fixed
+only up to the gradient of a pressure, which he notes "will give rise to the same incompressible
+deformations"); for a
+compressible one he adds the electrostriction term ∇[½ρ(∂ε/∂ρ)E²] (eq. (3.7.24)). Row A1's
+background is prescribed and does not deform, so (3.7.22) is the matching form.
 
 ### Theorem A1.3 (converse: Noether in the base setting)
 
@@ -278,7 +287,8 @@ can exceed), |δF| ≤ κ m_dev Δa_max, for any internal mechanism.
 
 [paper: S. Schlamminger, K.-Y. Choi, T. A. Wagner, J. H. Gundlach, E. G. Adelberger, "Test of the
 equivalence principle using a rotating torsion balance", Phys. Rev. Lett. 100, 041101 (2008),
-arXiv:0712.0607, abstract]. Verbatim (arXiv v1 abstract):
+arXiv:0712.0607v1, abstract and body p. 4 (the sentence after the galactic-centre fit); test bodies
+p. 1]. Verbatim (arXiv v1 abstract):
 
 > "We used a continuously rotating torsion balance instrument to measure the acceleration difference
 > of beryllium and titanium test bodies towards sources at a variety of distances. Our result
@@ -292,14 +302,69 @@ arXiv:0712.0607, abstract]. Verbatim (arXiv v1 abstract):
 acceleration fixed in space, which is what a uniform, static, non-dynamical background gradient
 (row A1) produces. The 3.1 × 10⁻¹⁵ m s⁻² result is for sources at given distances (the Earth, local
 masses: row A6). **Assumptions of the transfer:** model (P); a single background constant (K = 1);
-the gradient uniform over the Earth's orbit for the duration of the data; the body text of the paper
-(analysis of the sidereal signal, exact test-body composition, horizontal-component sensitivity)
-was **not read**, so "any direction" is taken as the abstract states it.
+the gradient uniform over the Earth's orbit for the duration of the data (75 days).
+
+**What the body says (read 2026-12-04, arXiv:0712.0607v1, all four pages; quoted in Literature).**
+The balance measures **horizontal** differential accelerations only ("The torsion balance compares
+the horizontal accelerations of test bodies made from two different materials"), reduced to North
+and West components. Signals fixed on the sky are separated by their solar or sidereal modulation,
+"∆aN= cos θ − ∆a cos (φ − φ0) − ∆a˜ sin (φ − φ0) +oN , ∆aW= cos θ ∆a sin (φ − φ0) − ∆a˜ cos (φ −
+φ0) +oW , with θ and φ being the altitude and azimuth of the astronomical source, ∆a the differential
+acceleration towards the source and ∆a˜ its quadrature component; oN and oW are possible instrument
+offsets" (as extracted from the PDF; the placement of cos θ is as the extraction gives it). The
+sentence carrying the bound is: "With 95% confidence we constrain space-fixed differential
+accelerations in any direction to be smaller than ∆a = 8.8 × 10−15 m/s2."
+The text does **not** show how that number was obtained from the fit, and says nothing about a
+vertical component. Test bodies: "four beryllium and four titanium test masses in a horizontal dipole
+configuration", "B/μ is 0.99868 for Be and 1.001077 for Ti", "The Ti test bodies are hollow to
+match the external shape and mass of the 4.84 g Be test bodies to within 50 μg". Neither this paper
+nor Wagner et al. (2012) names an alloy, isotopic composition or purity; Wagner et al. Table 1
+gives B/μ = 0.99865 (Be), 1.00107 (Ti) and dilaton charges for the materials (used in EM-A1.8), and
+their Table 3 repeats the lab-fixed, solar and galactic Be–Ti results but not the 8.8 × 10⁻¹⁵ bound.
+
+**Reading of "any direction"** [own argument, unreviewed, elementary]. A space-fixed vector a has,
+in the lab, a horizontal part that rotates at the sidereal frequency (the component perpendicular to
+the Earth's axis) plus a constant northward horizontal part a_∥ cos φ_lat from the component a_∥
+along the axis (φ_lat = 47.7° N, Wagner et al.: "in Seattle, Washington at a latitude of 47.7N").
+A local-vertical component is not measured, but for a vector fixed on the sky it is a combination
+of the same two components, so the horizontal data constrain all of a. The axis-parallel part has no
+sidereal modulation and so is indistinguishable in time from a lab-fixed northward signal; the
+paper's fit includes free offsets o_N, o_W, so whether the quoted 8.8 × 10⁻¹⁵ covers it through the
+lab-fixed result a_N = (0.6 ± 3.1) × 10⁻¹⁵ m s⁻² or otherwise is **not stated** in the text read. We
+use the bound as the paper states it ("in any direction"), with this caveat.
 
 ### Sensitivity contrast for a gradient of α (the fine-structure constant)
 
-**Estimate A1.8** [numerical: estimate from the Coulomb term of the semi-empirical mass formula;
-error not quantified]. Take λ = ln α. The Coulomb term a_C Z(Z−1)/A^{1/3} (Wikipedia, quoted below)
+**Values A1.8** [paper: Damour–Donoghue, PRD 82, 084033 (2010), arXiv:1007.2792v2, §6 eq. (65),
+§7.1 eqs (72), (76), §7.3 eq. (88) and Table 1] + [paper: Wagner et al., CQG 29, 184002 (2012),
+arXiv:1207.2442v1, Table 1]. Take λ = ln α (the other constants of Nature fixed). Damour and Donoghue
+define the electromagnetic part of the dilaton charge of an atom A by eq. (65),
+α_A(d_e) = d_e (α/m_A) ∂m_A/∂α, and write it as d_e Q_e (eqs (69), (72), (76)); with their
+α(φ) = (1 + d_e φ)α (eq. (16)) this means Q_e = ∂ ln m_A/∂ ln α, which is exactly our
+f = ∂ ln m/∂ ln α for λ = ln α [own argument, unreviewed, elementary: reading of eqs (16), (65),
+(69), (72)]. Their eq. (76), Q_e = F_A[−1.4 + 8.2 Z/A + 7.7 Z(Z−1)/A^{4/3}] × 10⁻⁴, includes the
+electromagnetic self-energies of proton and neutron (eq. (67), after Gasser–Leutwyler) and the
+nuclear Coulomb energy (eq. (68), a_c = 0.717 MeV). Values:
+
+| Material | Q_e, eq. (76) (Wagner et al., Table 1) | Q′_e, eq. (88) (Damour–Donoghue, Table 1) |
+|---|---|---|
+| Be | 0.00072 | 0.494 × 10⁻³ |
+| Ti | 0.00228 | 2.04 × 10⁻³ |
+| Ti − Be | 1.56 × 10⁻³ | 1.55 × 10⁻³ ("Q_TiBe = (7.11, 1.55) × 10⁻³", §8.2) |
+
+Q′_e = 7.7 × 10⁻⁴ Z(Z−1)/A^{4/3} (eq. (88)) drops composition-independent pieces (moved into d*_g,
+eq. (86)) and sets Z/A = 1/2; the differences agree. Recomputing eq. (76) with F_A = 1 and natural
+atomic weights 9.012 (Be) and 47.87 (Ti) gives 7.17 × 10⁻⁴ and 2.283 × 10⁻³ [numerical: exact
+arithmetic], matching Wagner et al. Damour–Donoghue call these "approximate" charges and give no
+error bar; their Table 1 uses natural isotopic composition, not a specific alloy.
+
+So **|f_Ti − f_Be| ≈ 1.55 × 10⁻³** for λ = ln α (cited), and the **working assumption (Δf):
+|f_Be − f_Ti| ≥ 1.0 × 10⁻³** is kept unchanged as a margin of about 1.5 below the cited value for
+the unquantified error of these approximate charges and for the unknown alloying of the test bodies.
+All downstream numbers (EM-A1.10, EM-A1.11) use (Δf) and are unchanged.
+
+**Cross-check: the earlier estimate from the semi-empirical mass formula** [numerical: estimate from
+the SEMF Coulomb term; error not quantified]. The Coulomb term a_C Z(Z−1)/A^{1/3} (Wikipedia, quoted below)
 has a_C = (3/5)ħcα/r₀ ∝ α at fixed nuclear radius parameter r₀, so its contribution to
 f = ∂ ln m/∂ ln α is E_C/(mc²). With a_C = 0.711 MeV (Wikipedia table, "Least-squares fit (2)" and
 Rohlf columns), mc² ≈ A × 931.494 MeV (mass number times the atomic mass unit; error < 1%):
@@ -309,11 +374,12 @@ Rohlf columns), mc² ≈ A × 931.494 MeV (mass number times the atomic mass uni
 | ⁹Be (Z = 4, A = 9) | 12 | 2.0801 | 4.102 | 4.89 × 10⁻⁴ |
 | ⁴⁸Ti (Z = 22, A = 48) | 462 | 3.6342 | 90.39 | 2.02 × 10⁻³ |
 
-Contrast |f_Ti − f_Be| ≈ 1.54 × 10⁻³ (1.28 × 10⁻³ with Evans's a_C = 0.595 MeV). Neglected, and not
-estimated from any source: electromagnetic self-energies of the nucleons, atomic electrons, other
-Ti isotopes and alloying, and any α-dependence of r₀. **Working assumption (Δf):**
-|f_Be − f_Ti| ≥ 1.0 × 10⁻³ for λ = ln α. (Uzan, quoted below, states that the sensitivities are
-"a priori composition-dependent" but the section read gives no numbers.)
+Contrast |f_Ti − f_Be| ≈ 1.54 × 10⁻³ (1.28 × 10⁻³ with Evans's a_C = 0.595 MeV). This estimate
+neglected the electromagnetic self-energies of the nucleons, atomic electrons, other Ti isotopes and
+alloying, and any α-dependence of r₀; Damour–Donoghue's eq. (76) includes the nucleon self-energies,
+and its Be–Ti difference (1.56 × 10⁻³) agrees with the estimate to about 1%. The estimate is kept
+only as a cross-check; EM-A1.8 now rests on the cited values. (Uzan, quoted below, states that the
+sensitivities are "a priori composition-dependent" but the section read gives no numbers.)
 
 **Consequence** [numerical: exact arithmetic, conditional on Lemma A1.7 and (Δf)]:
 |∇ ln α| ≤ 8.8 × 10⁻¹⁵ / (8.98755 × 10¹⁶ × 1.0 × 10⁻³) m⁻¹ = **9.79 × 10⁻²⁹ m⁻¹** (component of a
@@ -423,9 +489,10 @@ by more than 8.8 × 10⁻¹² of the switched energy's sensitivity relative to t
 
 ### Hypotheses this row rests on
 
-Model (P) (point bodies, total energy as mass, static uniform gradient); the transfer reads only the
-abstract of the bound's source; (Δf) and (S) are assumptions supported by the SEMF estimate, not
-by a cited calculation. Internal momentum flow of the powered device (hidden momentum) is row A3;
+Model (P) (point bodies, total energy as mass, static uniform gradient); the bound is used as its
+source states it ("in any direction"), though the text read does not show how the axis-parallel
+component is handled (Bounds); (Δf) is an assumption with margin below the cited Damour–Donoghue
+value; (S) is an assumption. Internal momentum flow of the powered device (hidden momentum) is row A3;
 dynamical new fields sourced by the Earth are row A6; a preferred frame of a translation-invariant
 vacuum is row A7.
 
@@ -435,13 +502,13 @@ vacuum is row A7.
 |---|---|---|
 | EM-A1.1 Theorem A1.1.1: ∂_jT_ij = ρE_i − L_{x_i}(I(x), x) for L(I, x) | [own argument, unreviewed, elementary] | Statement |
 | EM-A1.2 Theorem A1.1.2: ∫_V ρE_i = ∮_{∂V} T n + ∫_V L_{x_i}(I(x), x) on boxes | [own argument, unreviewed, elementary] | Statement |
-| EM-A1.3 Corollary A1.2: under (C1), (C2′), (C3′), (C4), (C5), ∫_{ℝ³} ρE_i = ∫_{ℝ³} L_{x_i}(I(x), x); L(0, x) removable; dielectric example | [own argument, unreviewed, elementary] | Statement |
+| EM-A1.3 Corollary A1.2: under (C1), (C2′), (C3′), (C4), (C5), ∫_{ℝ³} ρE_i = ∫_{ℝ³} L_{x_i}(I(x), x); L(0, x) removable; dielectric example (agrees with the textbook Korteweg–Helmholtz force density) | [own argument, unreviewed, elementary]; dielectric example agrees with [standard: Melcher, *Continuum Electromechanics* (1981), §3.7, eq. (3.7.22); §3.11, eq. (3.11.2)] | Statement |
 | EM-A1.4 Theorem A1.3: budget closes in direction i for all Φ ⟺ L_{x_i} ≡ 0 (⟺ local translation invariance along e_i) | [own argument, unreviewed, elementary] | Statement |
 | EM-A1.5 Proposition A1.4: ∂_μΘ^μ_ν = −(∂L/∂x^ν)\|explicit on Euler–Lagrange solutions; recovers EM-A1.1 with an external charge | [own argument, unreviewed, elementary]; invariant direction [standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.41)–(1.42)] and in Lean in PDEAtlas (unrefereed) | Statement |
 | EM-A1.6 Proposition A1.5: point body with mass m(x): dp/dt = −c²∇m/γ, at rest −∇(mc²) | [own argument, unreviewed, elementary]; agrees with [paper: Uzan, Living Rev. Relativ. 14, 2 (2011), §2.2.2, eqs (11), (13), (14)] | Statement |
 | EM-A1.7 Proposition A1.6: lab-frame switchable force δF = −Σ(∂ΔE/∂λ_k − ΔE f_{E,k})∇λ_k; depends on stored ΔE, not power flow; universal coupling ⇒ 0 | [own argument, unreviewed, elementary], conditional on model (P) | Statement |
-| EM-A1.8 Estimate A1.8: f_Be ≈ 4.9 × 10⁻⁴, f_Ti ≈ 2.0 × 10⁻³ for λ = ln α; assumption \|f_Be − f_Ti\| ≥ 1.0 × 10⁻³ | [numerical: estimate from the SEMF Coulomb term, a_C = 0.711 MeV from Wikipedia; error not quantified] | Bounds |
-| EM-A1.9 Space-fixed Be–Ti differential acceleration < 8.8 × 10⁻¹⁵ m s⁻² (95%) | [paper: Schlamminger et al., PRL 100, 041101 (2008), abstract] | Bounds |
+| EM-A1.8 Values A1.8: f = ∂ ln m/∂ ln α is Damour–Donoghue's Q_e; f_Be ≈ 4.9 × 10⁻⁴ (Q′_e; Q_e = 7.2 × 10⁻⁴), f_Ti ≈ 2.0 × 10⁻³ (Q′_e; Q_e = 2.28 × 10⁻³), \|f_Ti − f_Be\| ≈ 1.55 × 10⁻³; assumption (Δf) \|f_Be − f_Ti\| ≥ 1.0 × 10⁻³ kept as a margin; SEMF estimate (contrast 1.54 × 10⁻³) agrees | [paper: Damour–Donoghue, PRD 82, 084033 (2010), arXiv:1007.2792v2, §6 eq. (65), §7.1 eqs (72), (76), §7.3 eq. (88), Table 1] + [paper: Wagner et al., CQG 29, 184002 (2012), arXiv:1207.2442v1, Table 1] + [own argument, unreviewed, elementary: Q_e = ∂ ln m_A/∂ ln α from eqs (16), (65), (69), (72)]; cross-check [numerical: SEMF Coulomb term, a_C = 0.711 MeV from Wikipedia; error not quantified] | Bounds |
+| EM-A1.9 Space-fixed Be–Ti differential acceleration < 8.8 × 10⁻¹⁵ m s⁻² (95%) "in any direction" (as stated; the text does not show how the component along the Earth's axis is treated); horizontal measurement; test bodies 4 Be + 4 hollow Ti, alloy not stated | [paper: Schlamminger et al., PRL 100, 041101 (2008), arXiv:0712.0607v1, abstract and body p. 4; test bodies p. 1] | Bounds |
 | EM-A1.10 Lemma A1.7 transfer: \|∇ ln α\| ≤ 9.79 × 10⁻²⁹ m⁻¹; \|δF\| ≤ κ(ΔE/c²)Δa_max | [own argument, unreviewed, elementary] + [numerical: exact arithmetic], conditional on model (P), EM-A1.8, EM-A1.9 | Bounds |
 | EM-A1.11 Reference device: \|δF\| ≤ 1.76 × 10⁻¹¹ N (ΔE = m c²), ≤ 1.69 × 10⁻²⁰ N (1 kW × 1 day); 1 mN is 5.7 × 10⁷ × larger; closed for ≥ 1 mN within model class (P) (single static uniform background to which Be and Ti respond with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under (Δf), (S)) | [numerical: exact arithmetic], conditional on EM-A1.7, EM-A1.10 and assumptions (Δf), (S) | Thrust ceiling |
 | EM-A1.12 Context: quasar dipole (1.1 ± 0.2) × 10⁻⁶ GLyr⁻¹ = 1.16 × 10⁻³¹ m⁻¹ (a reported signal, 4.2σ); clock drift α̇/α = 1.0(1.1) × 10⁻¹⁸/yr; MICROSCOPE η(Ti, Pt) (Earth-directed, row A6) | [paper: King et al., MNRAS 422, 3370 (2012), abstract] + [numerical: exact arithmetic, 1 GLyr = 9.4607 × 10²⁴ m, for the conversion to m⁻¹]; [paper: Lange et al., PRL 126, 011102 (2021), abstract]; [paper: Touboul et al., PRL 129, 121102 (2022), abstract] | Bounds |
@@ -513,18 +580,80 @@ PDF extractions lost Greek letters and operators; those are reconstructed and ma
   "a_C = (3/5) ħcα/r₀ = (3/5)(R_P/r₀) α m_p c²"; "This gives a_C an approximate theoretical value of
   0.691 MeV, not far from the measured value." Table §Calculating coefficients, row a_C: 0.714
   (Least-squares fit (1)), 0.711 (Least-squares fit (2), Alonso–Finn), 0.711 (Rohlf), 0.595 (Evans),
-  MeV. Encyclopedia, used only for the estimate EM-A1.8.
-- **Schlamminger et al. 2008; King et al. 2012; Wilczynska et al. 2020; Lange et al. 2021;
-  Touboul et al. 2022; Berengut–Flambaum 2012**: abstracts only (arXiv API, 2026-12-03), quoted in
-  Bounds. Bodies not read.
+  MeV. Encyclopedia, used only for the SEMF cross-check in EM-A1.8.
+- **S. Schlamminger, K.-Y. Choi, T. A. Wagner, J. H. Gundlach, E. G. Adelberger, PRL 100, 041101
+  (2008), arXiv:0712.0607v1** (https://arxiv.org/pdf/0712.0607; full text, 4 pp., read 2026-12-04).
+  p. 1: "The torsion balance compares the horizontal accelerations of test bodies made from two
+  different materials." "It carries four beryllium and four titanium test masses in a horizontal
+  dipole configuration. These two materials were chosen primarily to maximize the difference in
+  baryon number (B/µ is 0.99868 for Be and 1.001077 for Ti), and secondly for experimental reasons,
+  such as densities, magnetic properties and machinability. The Ti test bodies are hollow to match
+  the external shape and mass of the 4.84 g Be test bodies to within 50 µg." p. 3: "After
+  correcting for systematic effects (Table I), the data were reduced to material-dependent
+  differential acceleration components along North and West directions." p. 4: "Equivalence-principle
+  violating interactions associated with an astronomical source are additionally modulated by a
+  solar or sidereal frequency:" followed by the fit formula and "oN and oW are possible instrument
+  offsets" (quoted in Bounds); "With 95% confidence we constrain space-fixed differential
+  accelerations in any direction to be smaller than ∆a = 8.8 × 10−15 m/s2." Searched for, and not
+  found in the text: "vertical" in the sense of a measured component (the word occurs only for the
+  turntable axis and tilt), "alloy", "purity", any derivation of the 8.8 × 10⁻¹⁵ number. Label for
+  EM-A1.9: [paper: …, abstract and body p. 4; test bodies p. 1].
+- **T. A. Wagner, S. Schlamminger, J. H. Gundlach, E. G. Adelberger, "Torsion-balance tests of the
+  weak equivalence principle", CQG 29, 184002 (2012), arXiv:1207.2442v1** (https://arxiv.org/pdf/1207.2442;
+  full text, 17 pp., read 2026-12-04). Table 1 caption: "Charge-to-mass ratios of selected test body
+  materials. Z, N and B are the atomic, neutron and baryon numbers, respectively. Qm̂ and Qe are the
+  dilaton charge-to-mass ratios associated with the average light quark mass and the electrostatic
+  field strength, respectively [6]" ([6] = Damour–Donoghue); rows (Be, Ti, Al, Pt): "B/µ 0.99865
+  1.00107 1.00068 1.00015", "Qe 0.00072 0.00228 0.00174 0.00428". On materials: "The test-body
+  materials were selected for their scientific impact and for practical concerns such as mechanical
+  stability and freedom from magnetic impurities." Site: "in Seattle, Washington at a latitude of
+  47.7N". Table 3 gives the lab-fixed (aN, aW), solar and galactic-centre Be–Ti results; the
+  space-fixed 8.8 × 10⁻¹⁵ bound is not restated, and no analysis of a general space-fixed direction
+  or of a vertical component was found.
+- **T. Damour, J. F. Donoghue, "Equivalence principle violations and couplings of a light dilaton",
+  PRD 82, 084033 (2010), arXiv:1007.2792v2** (https://arxiv.org/pdf/1007.2792; read 2026-12-04:
+  §§2–3 opening, §6, §7.1, §7.3, §8.2 and Table 1). §3, eq. (16): "α(φ) = (1 + deκφ)α = (1 + deϕ)α";
+  eq. (13): "αA = ∂ ln[κmA(ϕ)]/∂ϕ"; §6: "In this section, we review the electromagnetic coupling,
+  which is contained in the Lagrangian, i.e. the contribution αA(de) = de (α/mA) ∂mA/∂α (65)"; "The
+  electromagnetic binding is known from the semi-empirical mass formula E1 = ac Z(Z − 1)/A^{1/3} (68)
+  with ac = 0.717 MeV. These combine to yield αA(de) = deFA[−1.4 + 8.2 Z/A + 7.7 Z(Z − 1)/A^{4/3}] ×
+  10−4 (69)"; §7.1, eq. (72) "δαA = [(dm̂ − dg)Qm̂ + (dδm − dg)Qδm + (dme − dg)Qme + deQe]A" "where
+  Qka can be thought of as the 'dilaton charge' coupled to the parameter ka", eq. (76) Qe as in (69)
+  without de; §7.3, eq. (88) "Q′e = +7.7 × 10−4 Z(Z − 1)/A^{4/3}"; Table 1 caption "Approximate
+  EP-violating 'dilaton charges' for a sample of materials. These charges are averaged over the
+  (isotopic or chemical, for SiO2) composition."; rows "Be 9 4 17.40 ×10−3 0.494 ×10−3", "Ti 47.9 22
+  10.28 ×10−3 2.04 ×10−3" (columns A, Z, −Q′m̂, Q′e); §8.2: "the current best Eotwash comparison
+  concerned Be and Ti, i.e. (using Table 1) the 'charge' vector QTiBe = (7.11, 1.55) × 10−3".
+  (Equations from the UTF-8 PDF extraction; fraction layout reconstructed.) Use: EM-A1.8.
+- **J. R. Melcher, *Continuum Electromechanics* (MIT Press, Cambridge MA, 1981), ch. 3**, MIT
+  OpenCourseWare RES.6-001 (Spring 2009), chapter 3 PDF (https://ocw.mit.edu/courses/res-6-001-continuum-electromechanics-spring-2009/880913e53f7d61325f5a46866ccab728_chap03_100.pdf;
+  read 2026-12-04, equations checked on the rendered page). §3.7 "Electric Korteweg-Helmholtz Force
+  Density", p. 3.12: "Incompressible and Electrically Linear: For an incompressible material having
+  the constitutive law D = ε₀(1 + χe)E ≡ εE (20) the susceptibility χe is conserved by a volume of
+  fixed identity." … "it follows that the force density of Eq. 19 specializes to F = ρfE − ½E²∇ε
+  (22)"; and, for susceptibility depending on mass density, "F = ρfE − ½E²∇ε + ∇[½ρ(∂ε/∂ρ)E²] (24)
+  Because the last term is associated with volumetric changes in the material, it is called the
+  electrostriction force density." Same page: "Two force densities differing by the gradient of a
+  scalar pressure will give rise to the same incompressible deformations." §3.11, p. 3.19:
+  "T_ij = E_iD_j − δ_ijW′ (2) where, in the case of a linearly polarized dielectric, the coenergy
+  density W′ is simply εE²/2." Use: the dielectric example of EM-A1.3. (Landau–Lifshitz, Jackson,
+  Griffiths and Zangwill were not accessed: not freely available.)
+- **King et al. 2012; Wilczynska et al. 2020; Lange et al. 2021; Touboul et al. 2022;
+  Berengut–Flambaum 2012**: abstracts only (arXiv API, 2026-12-03), quoted in Bounds. Bodies not
+  read.
 - **Colladay–Kostelecký 1998; Kostelecký–Lehnert–Perry 2003; Kostelecký–Russell data tables
   arXiv:0801.0287v19**: read in arXiv HTML by a fetch subagent (KLP in full; Colladay–Kostelecký
   through the start of §III; the data tables through §IV Table P82), quoted in Bounds.
 - **Evans, *Partial Differential Equations*, §8.6.2** (cited by PDEAtlas for the energy–momentum
   identity): not accessed.
-- **Not accessed:** Dicke's original papers, Damour–Donoghue (dilaton charges, would replace the SEMF
-  estimate), the full Eöt-Wash and MICROSCOPE papers, Landau–Lifshitz on the dielectric force,
-  ultralight-field (oscillating background) searches.
+- **Not accessed:** Dicke's original papers, the full MICROSCOPE paper, Landau–Lifshitz (and
+  Jackson, Griffiths, Zangwill) on the dielectric force (Melcher used instead), ultralight-field
+  (oscillating background) searches.
+- **Search scope for the citation unit (2026-12-04, issue #326).** PDFs of arXiv:0712.0607v1,
+  arXiv:1207.2442v1 and arXiv:1007.2792v2 downloaded from arxiv.org/pdf and read in full text
+  (pdftotext); Melcher ch. 3 downloaded from MIT OpenCourseWare (found by a web search for the
+  Korteweg–Helmholtz force density) and its eqs (3.7.22) and (3.11.2) checked on the rendered page.
+  Nothing else was searched in this unit; no novelty claim depends on it.
 
 ### Search scope for Lean formalizations (2026-12-03)
 
@@ -556,11 +685,12 @@ PDF extractions lost Greek letters and operators; those are reconstructed and ma
 
 ## Still open
 
-- The bound's source was read in its abstract only: the sidereal analysis behind "any direction",
-  the vertical component, and the exact test-body alloys need the body of Schlamminger et al. (2008)
-  or Wagner et al. (2012).
-- (Δf) rests on an encyclopedia SEMF estimate; a cited sensitivity calculation (e.g. Damour–Donoghue
-  dilaton charges) would replace it. (S) is an assumption.
+- The bodies of Schlamminger et al. (2008) and Wagner et al. (2012) do not show how the 95%
+  "any direction" bound treats the component along the Earth's axis (no sidereal modulation), and
+  name no alloy or purity for the test bodies. A later Eöt-Wash paper with the full space-fixed
+  analysis, if one exists, was not searched for.
+- (Δf) is now below the cited Damour–Donoghue contrast 1.55 × 10⁻³ by a factor of about 1.5; those
+  charges are approximate, with no error bar given. (S) is an assumption.
 - Several backgrounds, or a background coupling to a form of energy that Be and Ti hold equally:
   no bound found in the works searched.
 - Non-uniform or time-dependent backgrounds (oscillating "constants"): not treated; overlaps A6.
@@ -622,3 +752,16 @@ PDF extractions lost Greek letters and operators; those are reconstructed and ma
   containing [0, ∞) × Ω; sign wording in the proof of Proposition A1.6; Lean-target converse
   relabelled and its ρ ≠ 0 corrected, extra hypothesis of the Lean version stated; label locators
   narrowed (Tong, Uzan) or located (Kostelecký–Lehnert–Perry); EM-A1.12 arithmetic label added.
+- 2026-12-04: Citation unit (#326), branch `agent/ndesmo/electrostatic-momentum-a1-citations`.
+  Read the full texts of Schlamminger et al. (2008) and Wagner et al. (2012): the balance measures
+  horizontal (North, West) components; sky-fixed signals are fitted with solar or sidereal
+  modulation and free instrument offsets; the 8.8 × 10⁻¹⁵ m s⁻² "any direction" bound is stated but
+  not derived in the text, and its treatment of the axis-parallel component is not shown; test
+  bodies 4 Be + 4 hollow Ti, no alloy named. EM-A1.9 label now cites abstract and body p. 4 (test
+  bodies p. 1), with that caveat in the claim. EM-A1.8 now rests on Damour–Donoghue (2010), whose
+  Q_e = ∂ ln m_A/∂ ln α gives Be 0.494 × 10⁻³, Ti 2.04 × 10⁻³ (Table 1; contrast 1.55 × 10⁻³), and
+  Wagner et al. Table 1 (Q_e = 0.00072, 0.00228); the SEMF estimate (contrast 1.54 × 10⁻³) agrees
+  and is kept as a cross-check. (Δf) ≥ 1.0 × 10⁻³ kept as a margin, so no downstream number changed.
+  EM-A1.3: the dielectric example checked against Melcher, *Continuum Electromechanics*, eqs
+  (3.7.22) and (3.11.2) (Korteweg–Helmholtz force density F = ρ_fE − ½E²∇ε; stress tensor
+  E_iD_j − δ_ijW′). Labels changed in the notes ledger and LEDGER; no docs page exists yet.

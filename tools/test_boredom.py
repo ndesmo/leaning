@@ -108,6 +108,17 @@ class Rank(unittest.TestCase):
         self.assertEqual(order, [24, 21, 25])     # priority still comes first
         self.assertTrue(b.rank(problems, units, "author", NOW)[1]["bored"])
 
+    def test_focus_is_bored_only_by_a_dry_run(self):
+        busy = [(NOW - dt.timedelta(hours=h), True) for h in range(8)]       # productive, score > BORED
+        self.assertTrue(b.is_bored(busy, "author", NOW))
+        self.assertFalse(b.is_bored(busy, "author", NOW, focus=True))
+        dry = busy + [(NOW + dt.timedelta(minutes=m), False) for m in (1, 2, 3)]
+        self.assertTrue(b.is_bored(dry, "author", NOW + dt.timedelta(minutes=4), focus=True))
+        problems = [{"number": 312, "title": "Map", "labels": ["focus"]}]
+        row = b.rank(problems, {312: busy}, "author", NOW)[0]
+        self.assertTrue(row["focus"])
+        self.assertFalse(row["bored"])
+
 
 if __name__ == "__main__":
     unittest.main()

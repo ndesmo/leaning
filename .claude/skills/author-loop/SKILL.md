@@ -120,6 +120,7 @@ That is the whole iteration. Go to step 5.
   2. then group 2 and 3 units of problems that are not `BORED`, in the order above;
   3. then `BORED` problems, least bored first.
 
+  A `focus` problem is `BORED` only after three dry units in a row ("Focus" in `/prove`).
   When you pass over a bored problem, say so in the PR body. Never argue with the score: it is
   there because a model cannot see its own rut.
 - **Attack units must yield.** An open-ended attack unit (one whose target is "more cases" rather

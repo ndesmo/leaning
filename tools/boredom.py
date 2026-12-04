@@ -14,6 +14,7 @@ new, less for one that did (productive work stays interesting for longer, but no
 unit's weight halves every HALF_LIFE_DAYS, so a target becomes interesting again after a rest. A
 target never worked on has boredom 0, so it is the most interesting by default. At BORED or above
 the target is "bored": the role's rules then prefer anything else of the same or higher priority.
+A problem the owner labelled `focus` is bored only by a dry run (below), never by the score.
 DRY_RUN units in a row that yielded nothing also make it bored, however the score has decayed, while
 the latest of them is under HALF_LIFE_DAYS old: rest clears boredom of either kind.
 
@@ -70,8 +71,11 @@ def dry_run(units: list[tuple[dt.datetime, bool]], now: dt.datetime) -> bool:
             and (now - last[-1][0]).total_seconds() < HALF_LIFE_DAYS * 86400)
 
 
-def is_bored(units: list[tuple[dt.datetime, bool]], role: str, now: dt.datetime) -> bool:
-    return score(units, role, now) >= BORED or dry_run(units, now)
+def is_bored(units: list[tuple[dt.datetime, bool]], role: str, now: dt.datetime,
+             focus: bool = False) -> bool:
+    """A `focus` problem (the owner chose it) is bored only by a dry run: the score, which also
+    grows with productive work, does not park it. Its "Stop when" still does."""
+    return (not focus and score(units, role, now) >= BORED) or dry_run(units, now)
 
 
 def parse_yield(text: str) -> bool | None:
@@ -132,8 +136,10 @@ def rank(problems: list[dict], units: dict, role: str, now: dt.datetime) -> list
         labels = [l["name"] if isinstance(l, dict) else l for l in p.get("labels", [])]
         pri = min((PRIORITY_RANK[l] for l in labels if l in PRIORITY_RANK), default=1)
         u = units.get(p["number"], [])
+        focus = "focus" in labels
         rows.append({"number": p["number"], "title": p.get("title", ""), "priority": pri,
-                     "units": len(u), "boredom": score(u, role, now), "bored": is_bored(u, role, now)})
+                     "units": len(u), "boredom": score(u, role, now), "focus": focus,
+                     "bored": is_bored(u, role, now, focus)})
     return sorted(rows, key=lambda r: (r["priority"], r["bored"], r["boredom"], r["number"]))
 
 
@@ -197,7 +203,7 @@ def author_report(worker: str, now: dt.datetime) -> list[dict]:
     return rank(problems, author_units(prs, worker, make_problem_of()), "author", now)
 
 
-def explorer_report(slug: str, now: dt.datetime) -> dict:
+def explorer_report(slug: str, now: dt.datetime, focus: bool = False) -> dict:
     if not re.fullmatch(r"[a-z0-9-]{1,80}", slug):
         sys.exit("--slug: lower-case letters, digits and hyphens")
     try:
@@ -210,7 +216,7 @@ def explorer_report(slug: str, now: dt.datetime) -> dict:
     units = journal_units(text)
     b = score(units, "explorer", now)
     recent = [y for _, y in units[-5:]]
-    return {"slug": slug, "entries": len(units), "boredom": b, "bored": is_bored(units, "explorer", now),
+    return {"slug": slug, "entries": len(units), "boredom": b, "bored": is_bored(units, "explorer", now, focus),
             "last_yields": ["yes" if y else "no" for y in recent]}
 
 
@@ -225,6 +231,8 @@ def main() -> int:
     a.add_argument("--worker", required=True, help="your GitHub login")
     e = sub.add_parser("explorer", help="boredom with one moonshot")
     e.add_argument("--slug", required=True)
+    e.add_argument("--focus", action="store_true",
+                   help="the moonshot is labelled `focus`: only a dry run makes it bored")
     for p in (a, e):
         p.add_argument("--json", action="store_true")
     args = ap.parse_args()
@@ -236,11 +244,11 @@ def main() -> int:
             return 0
         print(f"boredom of {args.worker} (bored at {BORED}; half-life {HALF_LIFE_DAYS:g} days)")
         for r in rows:
-            mark = "BORED" if r["bored"] else ""
+            mark = "BORED" if r["bored"] else ("focus" if r["focus"] else "")
             print(f"  #{r['number']:<4} {['high', 'normal', 'low'][r['priority']]:6} "
                   f"{r['boredom']:5.2f} {r['units']:3} units {mark:5}  {r['title'][:70]}")
         return 0
-    r = explorer_report(args.slug, now)
+    r = explorer_report(args.slug, now, args.focus)
     if args.json:
         json.dump(r, sys.stdout, indent=1)
         return 0

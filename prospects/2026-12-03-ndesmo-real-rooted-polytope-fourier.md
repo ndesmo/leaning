@@ -5,6 +5,7 @@ worker: ndesmo
 model: claude-fable-5-2
 areas: 44, 52
 kind: bridge
+mode: invent
 drawn_at: 2026-12-03T07:50
 seed: a4266ca1f2d55c1d
 verdict: promising
@@ -82,7 +83,7 @@ Every symmetric planar convex body is a zonoid, so this agrees with (A).
 
 **Also dreamed, and why dropped.**
 1. Which symmetric convex bodies in R^3 are real-rooted? Became (A) and (B) after the data.
-2. Is the octahedron real-rooted? No: in direction e_1, F = 2(z - sin z)/z^3, with non-real zeros.
+2. Is the octahedron real-rooted? No: in direction e_1, F = 8(z - sin z)/z^3, with non-real zeros.
 3. Is the Hilbert transform of A_{K,u} positive on (0,∞)? Trivial: A is even and unimodal.
 4. Is φ^{-1/n} concave on the dual cone, φ the Laplace transform of the indicator of a convex
    cone (Koszul–Vinberg)? Trivial: reverse Minkowski inequality for the exponent -n.
@@ -153,6 +154,12 @@ test that fails visibly when set up wrongly. Not found in the works searched (sh
 it must be redone properly before any claim of novelty). How interesting it is, is my opinion:
 it would give a Fourier-analytic characterisation of zonoids among symmetric convex bodies,
 and a geometric family of Lee–Yang polynomials.
+
+**How a solution would be checked.** A proof of (A+) for m = n+1 generators (one multi-affine
+polynomial identity plus a Lee–Yang zero-freeness statement) is a Lean target. On the numerical
+side, a counterexample or a confirmed case is a certificate: zero counts in a box by the
+argument principle in interval arithmetic, against certified real sign changes. Neither was
+done in this pass.
 
 **Best first attack, and where it stops.** Prove (A+) by induction on the number of
 generators. For m = n the zonotope is a parallelepiped and P_u is a constant times

@@ -321,6 +321,46 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
 | EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
 
+### electrostatic-momentum-a2: row A2 of the loophole map (#316, part of #312; classical results)
+
+- Notes: [notes/electrostatic-momentum-a2.md](notes/electrostatic-momentum-a2.md)
+- Target: row A2 "Isolation: fields decay at infinity" of #312: drop the decay hypothesis and bound
+  the force an isolated device gets from fields reaching infinity (radiation). **Not new physics:**
+  classical; a Lean proof of EM-A2.4 (|Tv| ≤ u|v|), of EM-A2.6 over ℝ³ (|S| ≤ cu) or of EM-A2.10
+  (|⟨F⟩| ≤ P_rad/c) was not found in the works searched (Mathlib, Physlib, GitHub code and
+  repository search; 2026-12-04). Lean proofs of related statements exist (x-oai/ProjectAinos: local
+  momentum law, Poynting's theorem, box balances, and the variant of EM-A2.7; Eriksson repository:
+  integer-vector |S| ≤ u); notes, Search scope.
+- Result 2026-12-03, revised 2026-12-04 after review: under the stated hypotheses, including
+  isolation (no matter outside B_{R₀}, nothing expelled, no incoming radiation), Maxwell's equations
+  in flat space, internal non-electromagnetic forces summing to zero, a periodic steady state,
+  asymptotically outgoing radiation (H-rad) and energy conservation (E1)–(E4) (full list: notes,
+  Setting and Theorems A2.6, A2.9), the time-averaged electromagnetic force satisfies
+  |⟨F⟩| ≤ P_rad/c ≤ P_in/c; reference device (1 kW) ≤ 3.34 μN, about 300× below 1 mN. So row A2
+  would be closed as a loophole for ≥ 1 mN (pending review), conditional on [own argument,
+  unreviewed] EM-A2.10 and EM-A2.14; recoil of non-electromagnetic channels is not covered. Next:
+  `lean` sub-issue for EM-A2.4, EM-A2.6, EM-A2.7 (notes, Lean target; the EM-A2.7 variant already
+  exists in ProjectAinos in units c = 1).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| EM-A2.1 | Local law ∂_jT_ij − ∂_tg_i = ρE_i + (J×B)_i | [standard: Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eqs (5.46)–(5.48), p. 129, quoted in the notes] + [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia | notes, Theorem A2.1 |
+| EM-A2.2 | F(t) = ∮_{∂B_R} Tn dS − (d/dt)G_R for R > R₀, no decay assumed | [own argument, unreviewed, elementary] | notes, Theorem A2.1 |
+| EM-A2.3 | Static: F = lim ∮_{∂B_R} Tn; o(\|x\|⁻¹) decay ⇒ F = 0; F ≠ 0 ⇒ field energy in the shell R₀ < \|x\| < R is ≥ \|F\|(R − R₀) | [own argument, unreviewed, elementary] | notes, Corollary A2.2 |
+| EM-A2.4 | \|Tv\| ≤ u\|v\|, equality for v ⊥ E, B (‖T‖_op = u) | [own argument, unreviewed, elementary] | notes, Lemma A2.4 |
+| EM-A2.5 | Eigenvalues of T (multiset): −u, ±√(u² − \|S\|²/c²), on ℝ(E×B) and span{E, B} when E×B ≠ 0; {u, −u, −u} iff E×B = 0 | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia | notes, Lemma A2.4 |
+| EM-A2.6 | \|S\| ≤ cu, \|g\| ≤ u/c | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out] | notes, Lemma A2.4 |
+| EM-A2.7 | E·n = B·n = 0 ⇒ Tn = −un; with \|E\| = c\|B\|, E ⊥ B, S·n ≥ 0 ⇒ S = cun and Tn = −(S·n/c)n | [own argument, unreviewed, elementary] | notes, Lemma A2.4 |
+| EM-A2.8 | ⟨F⟩ = ⟨∮Tn⟩ − ΔG_R/τ, \|G_R\| ≤ U_R/c; periodic ⇒ ⟨F⟩ = ⟨∮Tn⟩ | [own argument, unreviewed, elementary] | notes, Theorem A2.3 |
+| EM-A2.9 | Poynting's theorem; P_rad independent of R | [standard: Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eq. (5.45), p. 128, quoted in the notes] + [own argument, unreviewed, elementary: derivation written out; P_rad independent of R] | notes, Lemma A2.5 |
+| EM-A2.10 | Periodic + (H-rad) ⇒ ⟨F⟩ = −(1/c)lim⟨∮(S·n)n⟩ and \|⟨F⟩\| ≤ P_rad/c | [own argument, unreviewed, elementary], conditional on (H-rad) | notes, Theorem A2.6 |
+| EM-A2.11 | Radiation-zone form of the fields (E^rad·n = 0, \|E^rad\| ≤ K/\|x\|, B^rad := c⁻¹n×E^rad, remainder ≤ K/\|x\|²) ⇒ (H-rad) | [own argument, unreviewed, elementary]; that real sources have this form is not proved or cited | notes, Proposition A2.7 |
+| EM-A2.12 | 1/c cannot be lowered by an argument using only the angular distribution of radiated power (realisability by Maxwell fields not proved); strict inequality when P_rad > 0 and ⟨R²\|E^rad(Rn,·)\|²⟩ converges uniformly in n to a continuous density | [own argument, unreviewed, elementary] | notes, Sharpness |
+| EM-A2.13 | DEC ⇒ \|Πn\| ≤ T⁰⁰; DEC alone does not give P/c; outgoing null-dust far field ⇒ P/c (massive dust, GW, neutrinos if of that form) | [own argument, unreviewed, elementary], the last parts conditional on the far-field form | notes, Lemma A2.8 |
+| EM-A2.14 | \|⟨F⟩\| ≤ P_rad/c ≤ P_in/c under (E1)–(E4), F the electromagnetic force only | [own argument, unreviewed, elementary], conditional on energy conservation (E1)–(E4) and (H-rad) | notes, Theorem A2.9 |
+| EM-A2.15 | Reference device: electromagnetic F ≤ 1000/299792458 N = 3.3356 μN; 1 mN is 299.79× larger; row A2 would be closed for ≥ 1 mN (pending review) | [numerical ± 0, exact arithmetic], conditional on [own argument, unreviewed] EM-A2.10 and EM-A2.14 and their hypotheses | notes, Thrust ceiling |
+| EM-A2.16 | Measured radiation recoil: Pioneer 10, a_th = η(Q/mc), η_rtg = 0.0104, η_elec = 0.406 | [preprint: Turyshev et al., arXiv:1204.2507v1, §II, eq. (1)] (read from the v1 HTML, the only arXiv version; abs page: "accepted to Phys. Rev. Letters", journal-ref Phys. Rev. Lett. 108, 241101 (2012); the published text was not compared) | notes, Literature |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

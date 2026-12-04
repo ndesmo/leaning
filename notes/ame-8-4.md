@@ -177,3 +177,92 @@ Generic polar/L-BFGS numerics at d = 4 (no working calibration at n ≥ 5).
 4. Numerics: Riemannian / Gauss–Newton on the unitarity residual; must find AME(6,4) first.
 
 Yield: no
+
+### 2026-12-04 — Entry 3: linear-support classes, mixed-Weyl stabilizers, real-state and derived-code LPs
+
+The imagining subagent proposed ten new angles (listed below). Three strategies ran in parallel.
+
+**Free result from the imagining step** [own argument, unreviewed]: the ℤ₄ caveat from entry 1 is
+closed. For a ℤ₄ stabilizer state with group image M ⊂ (ℤ₄²)⁸, |M| = 2¹⁶, weight ≥ 5, put
+M̄ = M mod 2 and N = {a mod 2 : 2a ∈ M}. Then 2M ≅ M̄, M̄ ⊆ N ⊆ M̄^⊥, and counting gives
+N = M̄^⊥: a pure [[8,k,≥5]]₂ normalizer, impossible. The argument does not assume M is a free
+ℤ₄-module, so the Hostens–Dehaene–De Moor caveat does not apply. This confirms the
+Ball–Moreno–Simoens remark; it is not new.
+
+1. *Retrospective (new): mixed-Weyl stabilizer states* — `search/ame-8-4/mixed/` (`check.py`,
+   `exist.py`). The subagent checked the argument above step by step and extended it
+   [own argument, unreviewed]. Take j legs with the ℤ₄ Weyl group and 8−j legs with the
+   two-qubit group. The same halving gives N = M̄_Q^⊥ on the j ℤ₄ legs, so N is an additive
+   GF(4) code of length j, |N| ≥ 2^j and distance ≥ 5.
+   - The classical Singleton bound forces j ≥ 8.
+   - j = 8 is a qubit AME(8,2), which does not exist.
+   - With Ball–Moreno–Simoens for j = 0, **every leg-by-leg mixture of the two abelian index
+     groups is excluded.**
+   - Klappenecker–Rötteler (recalled from memory, not re-fetched) say an abelian index group is
+     H×H, so for d = 4 these two are the only ones.
+   - Sanity checks: `python check.py` tests the counting identities on 28 random Lagrangians and
+     all pass. `python exist.py ZZ ZP PP ZZP` agrees with the argument at n = 2, 3. The all-ℤ₄
+     AME(4,4) case was checked by hand.
+   - **Not checked:** Ball–Zhang arXiv:2510.17231 (a mixed-system stabilizer formalism) may
+     already cover this. Read it before any novelty claim.
+   - Significance: low to moderate. It closes the stabilizer table, but nothing beyond it.
+2. *Lateral (new; imagined angle 1): linear support with arbitrary amplitudes* —
+   `search/ame-8-4/flat/` (README there). Let ψ = Σ_{x∈C} c_x|x⟩, with C ⊆ F₂¹⁶ linear of
+   dimension k and every c_x ≠ 0. All of the following is [own argument, unreviewed].
+   - ρ_A = I/256 forces π_A to be onto for every 4-set A, so dim C_A = k − 8. Equivalently,
+     D = C^⊥ is an additive (8, 2^{16−k}, ≥5) code over F₂².
+   - ρ_A splits into blocks c_{y+a+b}, with a ∈ C_A and b ∈ C_{A^c}, and each block must be a
+     scaled unitary.
+   - **k ≤ 8:** impossible. k = 8 is additive MDS (8,2⁸,5); MacWilliams gives A₆ < 0
+     (`python lp_dual.py 8 5`).
+   - **k = 9:** an exhaustive search for 8 lines in PG(6,2), no hyperplane containing 4,
+     **finds 0 configurations** (`python configs.py 7 8 3`, about 1 s).
+     - The independent cross-check `verify_k9.py` covered s = 1, 2, 3 (0 found); its s = 4 case
+       did not finish.
+     - Status: [numerical: one complete search, independent check partial].
+     - Likely a corollary of the Blokhuis–Brouwer tables (best d for an additive (8,2⁷) code
+       is 4?), which this pass could not access.
+   - So **no AME(8,4) has F₂-linear (or affine) support of dimension ≤ 9, with any amplitudes.**
+   - **k = 10:** (8,2⁶,5) codes exist; 8 invariant classes were found among the first 3000, not
+     a full classification. Blocks are 4×4 unitaries, complex Hadamard when amplitudes are flat.
+     Sparse L-BFGS on the 8 representatives stalls at a residual of about 2e-2. Calibration
+     reaches about 1e-17 on AME(4,4) at k = 5 and AME(6,4) at k = 7, 8. Not a proof.
+3. *Conventional (new ingredients; imagined angles 3, 4): real-state LP and derived-code LPs* —
+   `search/ame-8-4/lp2/`.
+   - Real ψ: the LP adds Y-parity and transpose-twisted positivity of ρ⊗ρ (per-qubit algebra
+     span{I, F, K}), with 1287 variables at qubit level.
+     - Validated against real instances: AME(4,4), 2-uniform 5-ququart, hexacode AME(6,4),
+       AME(5,2), AME(6,2).
+     - It refutes AME(4,2). **Real AME(8,4) is feasible** (HiGHS, cross-checked with Clarabel).
+   - Derived codes: pure ((7,K,4))₄ for K = 1..4 and pure ((6,K,3))₄ for K ≤ 16 are implied by
+     AME(8,4). All are LP-feasible. The LP reproduces the quantum Singleton bound exactly at the
+     boundary.
+   - Dead end: every two-copy positivity is now used. Further progress needs three copies (an SDP).
+   - Rerun: `python real_lp.py 8 2`, `python check_feasible.py 8 2`, `python code_lp.py 7 2 4`.
+
+**Imagined angles not taken:**
+- (2) flat λ = 4 on a linear support of size 1024: this is the k = 10 case of strategy 2, and an
+  exact pairing/SNF search is the next step;
+- (6) cubic Boolean "multi-bent" phase states (Walsh/propagation criterion) restricted to a
+  surviving leg symmetry;
+- (7) port the AME(7,6) coupled binary–odd construction (arXiv:2608.01011) to two binary layers;
+- (8) SDP with an explicit symmetry generator (SWAP Pauli expansion), involution type (2⁴);
+- (9) compress the Reed–Solomon AME(8,16) by local rank-4 projectors (calibrate on AME(6,4) from
+  RS[6,3,4]₁₆);
+- (10) cyclic MPS with bond 16 (calibrate on AME(6,4)).
+
+**Dead ends.** The real-state LP (Y-parity plus every two-copy positivity) is feasible. The
+derived-code ((7,K,4))₄ and ((6,K,3))₄ LPs are feasible up to Singleton. Generic L-BFGS on k = 10
+supports stalls at 2e-2, which is uninformative.
+
+**Next ideas, ranked.**
+1. k = 10 linear support exactly: classify the (8,2⁶,5) additive codes, then decide the 4×4
+   block-unitary system, starting with flat amplitudes (complex Hadamard blocks, finite pairing
+   choices). This is the natural next class beyond stabilizers.
+2. Write up "no stabilizer AME(8,4) over any abelian nice error basis, leg by leg" after reading
+   Ball–Zhang 2510.17231; then `/review`. Could become a small finding PR together with the k ≤ 9
+   linear-support exclusion once `verify_k9.py` s = 4 finishes (or the Blokhuis–Brouwer table
+   confirms it).
+3. Angle 9 (RS compression) as the one numerics route with a different landscape.
+
+Yield: yes (two new leads survived a first test: the mixed-Weyl exclusion and the linear-support k ≤ 9 exclusion)

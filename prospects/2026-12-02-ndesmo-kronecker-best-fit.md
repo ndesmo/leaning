@@ -8,7 +8,7 @@ kind: single
 mode: invent
 drawn_at: 2026-12-02T07:01
 seed: e80b0d96ee53fe36
-verdict: promising
+verdict: unclear
 question: For the items frac(k φ), k = 1..N, packed online by Best Fit into unit bins, is the waste (bins used minus total size) of order √N with no logarithmic factor?
 inspired_by: none
 led_to: none
@@ -117,12 +117,25 @@ run is exact arithmetic. All figures below are [numerical].
 
 ## Verdict
 
-Promising, as a question: not found in the works searched (snippet-level search), not trivial,
-and the √N growth is stable over three decades. What is not established is the exact order: the
-data fit N^0.52, and cannot tell √N from √N times a small power of log N. Whether this is
-interesting is my opinion: it would be a clean deterministic counterpart to Shor's theorem,
-showing that the √N in online Best Fit is not caused by randomness. No proposal is filed from
-this probe: an asymptotic statement like this has no certificate, and a Lean proof is far off.
+`unclear`. The question was not found in the works searched (snippet-level search), it is not
+trivial, and growth close to √N is stable over three decades [numerical]. Two things are missing
+for `promising`:
+
+- **A way to check an answer.** An asymptotic statement like this has no certificate, and a Lean
+  proof is far off. A checkable weaker statement would be needed first, for example a lower
+  bound W(N) ≥ c√N along Fibonacci N with an explicit c, proved through the pair-matching
+  reduction below. I have no proof of one.
+- **Evidence that separates the conjecture from its neighbours.** The data fit N^0.52 and cannot
+  tell √N from √N times a small power of log N, which is exactly what the conjecture asserts.
+  Exact integer arithmetic in Z[φ] to N = 10^8 or beyond would be needed, and even that only
+  constrains the power of the logarithm.
+
+Also, before anyone proposes this, the nearest hits (Shor 1986; arXiv 1404.4526) should be
+opened and read, since the search here read snippets only.
+
+Whether this is interesting is my opinion: it would be a clean deterministic counterpart to
+Shor's theorem, showing that the √N in online Best Fit is not caused by randomness. No proposal
+is filed from this probe.
 
 First attack, and where it stops. Since over 97 percent of bins hold exactly two items, look at
 pairs. If x_j + x_k ≤ 1 then x_j + x_k = frac((j + k)φ), so the bin holding items j and k wastes

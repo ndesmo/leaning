@@ -303,7 +303,7 @@ Assume Theorem A2.6 (Setting, periodic steady state, (H-rad)) and:
   time-averaged outgoing powers P_ch, Σ_ch P_ch = P_in, the electromagnetic channel being P_rad;
 - (E4) P_ch ≥ 0 for every channel other than the electromagnetic one (no channel brings energy in
   on time average). For the electromagnetic channel this is not an extra hypothesis: (H-rad) gives
-  P_rad = ⟨∮_{∂B_{R_k}} S·n⟩ ≥ ⟨∮_{∂B_{R_k}} u⟩ − ε_k ≥ −ε_k → 0, so P_rad ≥ 0.
+  P_rad = c·⟨∮_{∂B_{R_k}} S·n/c⟩ ≥ c(⟨∮_{∂B_{R_k}} u⟩ − ε_k) ≥ −c ε_k → 0, so P_rad ≥ 0.
 
 Then P_rad = P_in − Σ_{ch ≠ EM} P_ch ≤ P_in and, for the electromagnetic force F of the Setting,
 
@@ -638,6 +638,11 @@ rendered markup. Tong was re-fetched on 2026-12-04 (below).
     Tong (5.45), which was fetched. Other [own argument] labels are kept because they are statements
     in our exact form (e.g. with (H-rad)) that no fetched source contains.
 
+### Review of b304855f (and its merge aedaab52)
+
+1. **Theorem A2.9, (E4): missing factor c.** Fixed. The step now reads P_rad = c·⟨∮ S·n/c⟩ ≥
+   c(⟨∮ u⟩ − ε_k) ≥ −c ε_k → 0, so both sides are powers. The conclusion P_rad ≥ 0 is unchanged.
+
 ## Log
 
 - 2026-12-03: Row A2 unit (#316), branch `agent/ndesmo/electrostatic-momentum-a2-radiation`. Wrote
@@ -662,3 +667,5 @@ rendered markup. Tong was re-fetched on 2026-12-04 (below).
   found x-oai/ProjectAinos with Lean proofs of the local momentum law, Poynting's theorem and the
   variant of EM-A2.7, so the novelty scope was narrowed to EM-A2.4, EM-A2.6 (ℝ³) and EM-A2.10.
   Fixed the label grammar. Changes were made in the notes and LEDGER.
+- 2026-12-04: Answered the 1-finding review of b304855f/aedaab52: restored the missing factor c
+  in (E4) of Theorem A2.9 (see Review).

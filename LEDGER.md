@@ -338,19 +338,19 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
   Setting and Theorems A2.6, A2.9), the time-averaged electromagnetic force satisfies
   |⟨F⟩| ≤ P_rad/c ≤ P_in/c; reference device (1 kW) ≤ 3.34 μN, about 300× below 1 mN. So row A2
   would be closed as a loophole for ≥ 1 mN (pending review), conditional on [own argument,
-  unreviewed] EM-A2.10 and EM-A2.14; recoil of non-electromagnetic channels is not covered. Next:
-  `lean` sub-issue for EM-A2.4, EM-A2.6, EM-A2.7 (notes, Lean target; the EM-A2.7 variant already
-  exists in ProjectAinos in units c = 1).
+  unreviewed] EM-A2.10 and EM-A2.14; recoil of non-electromagnetic channels is not covered. EM-A2.4, EM-A2.6
+  (|S| ≤ cu) and EM-A2.7 are [Lean] (#322, `halfline_lt/Proofs/ElectrostaticMomentumA2.lean`; the
+  EM-A2.7 variant also exists in ProjectAinos in units c = 1).
 
 | Id | Item | Status | Where |
 |---|---|---|---|
 | EM-A2.1 | Local law ∂_jT_ij − ∂_tg_i = ρE_i + (J×B)_i | [standard: Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eqs (5.46)–(5.48), p. 129, quoted in the notes] + [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia | notes, Theorem A2.1 |
 | EM-A2.2 | F(t) = ∮_{∂B_R} Tn dS − (d/dt)G_R for R > R₀, no decay assumed | [own argument, unreviewed, elementary] | notes, Theorem A2.1 |
 | EM-A2.3 | Static: F = lim ∮_{∂B_R} Tn; o(\|x\|⁻¹) decay ⇒ F = 0; F ≠ 0 ⇒ field energy in the shell R₀ < \|x\| < R is ≥ \|F\|(R − R₀) | [own argument, unreviewed, elementary] | notes, Corollary A2.2 |
-| EM-A2.4 | \|Tv\| ≤ u\|v\|, equality for v ⊥ E, B (‖T‖_op = u) | [own argument, unreviewed, elementary] | notes, Lemma A2.4 |
+| EM-A2.4 | \|Tv\| ≤ u\|v\|, equality for v ⊥ E, B (‖T‖_op = u) | [own argument, unreviewed, elementary] + [Lean] `ElectrostaticMomentumA2.stress_bound`, `stress_apply_of_perp` (squared form, #322) | notes, Lemma A2.4 |
 | EM-A2.5 | Eigenvalues of T (multiset): −u, ±√(u² − \|S\|²/c²), on ℝ(E×B) and span{E, B} when E×B ≠ 0; {u, −u, −u} iff E×B = 0 | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia | notes, Lemma A2.4 |
-| EM-A2.6 | \|S\| ≤ cu, \|g\| ≤ u/c | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out] | notes, Lemma A2.4 |
-| EM-A2.7 | E·n = B·n = 0 ⇒ Tn = −un; with \|E\| = c\|B\|, E ⊥ B, S·n ≥ 0 ⇒ S = cun and Tn = −(S·n/c)n | [own argument, unreviewed, elementary] | notes, Lemma A2.4 |
+| EM-A2.6 | \|S\| ≤ cu, \|g\| ≤ u/c | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out] + [Lean] for \|S\| ≤ cu: `ElectrostaticMomentumA2.poynting_bound` (squared form, #322; \|g\| ≤ u/c not formalized) | notes, Lemma A2.4 |
+| EM-A2.7 | E·n = B·n = 0 ⇒ Tn = −un; with \|E\| = c\|B\|, E ⊥ B, S·n ≥ 0 ⇒ S = cun and Tn = −(S·n/c)n | [own argument, unreviewed, elementary] + [Lean] `ElectrostaticMomentumA2.outgoing_null_field`, variant `outgoing_null_field_of_eq_cross` (#322) | notes, Lemma A2.4 |
 | EM-A2.8 | ⟨F⟩ = ⟨∮Tn⟩ − ΔG_R/τ, \|G_R\| ≤ U_R/c; periodic ⇒ ⟨F⟩ = ⟨∮Tn⟩ | [own argument, unreviewed, elementary] | notes, Theorem A2.3 |
 | EM-A2.9 | Poynting's theorem; P_rad independent of R | [standard: Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eq. (5.45), p. 128, quoted in the notes] + [own argument, unreviewed, elementary: derivation written out; P_rad independent of R] | notes, Lemma A2.5 |
 | EM-A2.10 | Periodic + (H-rad) ⇒ ⟨F⟩ = −(1/c)lim⟨∮(S·n)n⟩ and \|⟨F⟩\| ≤ P_rad/c | [own argument, unreviewed, elementary], conditional on (H-rad) | notes, Theorem A2.6 |

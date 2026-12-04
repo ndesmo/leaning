@@ -365,10 +365,10 @@ not the recoil of non-electromagnetic radiation channels (Theorem A2.9).
 | EM-A2.1 Theorem A2.1.1, local law ∂_jT_ij − ∂_tg_i = ρE_i + (J×B)_i | [standard: Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eqs (5.46)–(5.48), p. 129, quoted in Literature] + [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia "Maxwell stress tensor" | Statement |
 | EM-A2.2 Theorem A2.1.2, F(t) = ∮_{∂B_R} T n dS − (d/dt)G_R for R > R₀, no decay assumed | [own argument, unreviewed, elementary] | Statement |
 | EM-A2.3 Corollary A2.2: static ⇒ F = lim ∮_{∂B_R} Tn; o(\|x\|⁻¹) decay ⇒ F = 0; F ≠ 0 ⇒ ∫_{R₀<\|x\|<R} u ≥ \|F\|(R − R₀) | [own argument, unreviewed, elementary] | Statement |
-| EM-A2.4 Lemma A2.4.1: \|Tv\| ≤ u\|v\|, equality for v ⊥ E, B (‖T‖_op = u) | [own argument, unreviewed, elementary] | Statement |
+| EM-A2.4 Lemma A2.4.1: \|Tv\| ≤ u\|v\|, equality for v ⊥ E, B (‖T‖_op = u) | [own argument, unreviewed, elementary] + [Lean] `ElectrostaticMomentumA2.stress_bound`, `stress_apply_of_perp` (squared form, #322) | Statement |
 | EM-A2.5 Lemma A2.4.2: eigenvalues (multiset) −u, ±√(u² − \|S\|²/c²), on ℝ(E×B) and span{E, B} when E×B ≠ 0; equal to {u, −u, −u} iff E×B = 0 | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia "Maxwell stress tensor", §Eigenvalue | Statement |
-| EM-A2.6 Lemma A2.4.3: \|S\| ≤ c u, \|g\| ≤ u/c | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out] | Statement |
-| EM-A2.7 Lemma A2.4.4: E·n = B·n = 0 ⇒ Tn = −un; with \|E\| = c\|B\|, E ⊥ B, S·n ≥ 0 ⇒ S = cun, Tn = −(S·n/c)n | [own argument, unreviewed, elementary] | Statement |
+| EM-A2.6 Lemma A2.4.3: \|S\| ≤ c u, \|g\| ≤ u/c | [standard: classical, source not fetched] + [own argument, unreviewed, elementary: derivation written out] + [Lean] for \|S\| ≤ cu: `ElectrostaticMomentumA2.poynting_bound` (squared form, #322; \|g\| ≤ u/c not formalized) | Statement |
+| EM-A2.7 Lemma A2.4.4: E·n = B·n = 0 ⇒ Tn = −un; with \|E\| = c\|B\|, E ⊥ B, S·n ≥ 0 ⇒ S = cun, Tn = −(S·n/c)n | [own argument, unreviewed, elementary] + [Lean] `ElectrostaticMomentumA2.outgoing_null_field`, variant `outgoing_null_field_of_eq_cross` (#322) | Statement |
 | EM-A2.8 Theorem A2.3: ⟨F⟩ = ⟨∮Tn⟩ − ΔG_R/τ, \|G_R\| ≤ U_R/c; periodic ⇒ ⟨F⟩ = ⟨∮Tn⟩ | [own argument, unreviewed, elementary] | Statement |
 | EM-A2.9 Lemma A2.5 (Poynting) and P_rad independent of R | [standard: Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eq. (5.45), p. 128, quoted in Literature] + [own argument, unreviewed, elementary: derivation written out; P_rad independent of R] | Statement |
 | EM-A2.10 Theorem A2.6: periodic + (H-rad) ⇒ ⟨F⟩ = −(1/c)lim⟨∮(S·n)n⟩, \|⟨F⟩\| ≤ P_rad/c | [own argument, unreviewed, elementary], conditional on (H-rad) | Statement |
@@ -669,3 +669,10 @@ rendered markup. Tong was re-fetched on 2026-12-04 (below).
   Fixed the label grammar. Changes were made in the notes and LEDGER.
 - 2026-12-04: Answered the 1-finding review of b304855f/aedaab52: restored the missing factor c
   in (E4) of Theorem A2.9 (see Review).
+- 2026-12-04 (formalizer, #322): the Lean target is proved in
+  `halfline_lt/Proofs/ElectrostaticMomentumA2.lean`, exactly as stated in "Lean target": item 1
+  `stress_bound`, `stress_apply_of_perp`; item 2 `poynting_bound`; item 3 `outgoing_null_field` and
+  the variant `outgoing_null_field_of_eq_cross` (from `B ⬝ᵥ n = 0`, `E = c • (B ×₃ n)` it derives
+  `E ⬝ᵥ n = 0` and the other three hypotheses). Standard axioms only. EM-A2.4, EM-A2.6 (the
+  |S| ≤ cu part) and EM-A2.7 are now labelled [Lean]. Side remark: the bound in item 1 holds
+  without the relation c²ε₀μ₀ = 1 (the proof uses only ε₀, μ₀ > 0).

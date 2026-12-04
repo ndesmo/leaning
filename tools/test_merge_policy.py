@@ -71,6 +71,24 @@ class Policy(unittest.TestCase):
         self.assertEqual(m.reasons_not(older, BOT, [], same_change=lambda r, h: True), [])
         self.assertTrue(m.reasons_not(older, BOT, [], same_change=lambda r, h: False))
 
+    def test_fix_findings(self):
+        body = ("<!-- reviewer-loop sha=abc1234 -->\n**Verdict: No blocking findings** (2 FIX).\n\n"
+                "**Findings**\n\n"
+                "1. `README.md`, OC6 row. It still says one certificate is [Lean].\n"
+                "   **FIX.** Bring the row in line with `LEDGER.md`.\n"
+                "2. `notes/x.md`: a typo. **MINOR.** Fixed wording suggested.\n"
+                "3. The script is not described. **FIX.** Add a line.\n\n"
+                "**Checks:** CI passed; statements match.\n")
+        got = m.fix_findings(body)
+        self.assertEqual(len(got), 2)
+        self.assertTrue(got[0].startswith("1. `README.md`") and "Bring the row" in got[0])
+        self.assertTrue(got[1].startswith("3. The script") and "Checks" not in got[1])
+        self.assertEqual(m.fix_findings("**Verdict: No blocking findings**\n1. Fine. **MINOR.**"), [])
+        title, text = m.fix_issue({"number": 308, "title": "fast check"}, got)
+        self.assertIn("#308", title)
+        self.assertIn("Bring the row", text)
+        self.assertIn("Add a line", text)
+
     def test_settle_mergeable(self):
         calls = []
         real = m.gh

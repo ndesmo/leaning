@@ -147,7 +147,8 @@ share of the pass and move on. Watching progress is not a strategy.
 
 ## 5a. Park a problem when bored
 
-Run `python tools/boredom.py explorer --slug <slug>`. If it reports `BORED`, park the problem.
+Run `python tools/boredom.py explorer --slug <slug>`, adding `--focus` if the moonshot is
+labelled `focus` ("Focus" in `/prove`). If it reports `BORED`, park the problem.
 It does after three recent entries in a row that end `Yield: no`, or when the score reaches its
 threshold (a few days' rest clears either): every pass adds to the score, productive ones less, and it fades with time away. So
 even productive work wears off, and a long run on one problem gives way to another. Park it too

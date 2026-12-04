@@ -55,6 +55,7 @@ files.
 | `rejected` | The owner's objection: never approved automatically. |
 | `correction` | Only makes existing text accurate (a stale label, a wrong sentence, a citation); adds no claim. Needs no approval. |
 | `priority:high` / `normal` / `low` | The order in which approved work is taken. |
+| `focus` | The owner wants this worked next: the matching agent takes it before anything else, and it is not parked for boredom while it keeps yielding. Only the owner adds or removes it. |
 | `gap`, `problem`, `follow-up`, `tooling` | What kind of item it is. |
 | `in-progress`, `blocked` | Its current state. |
 | `moonshot`, `lean` | Which agent takes it: the explorer, or the formalizer. A moonshot is a problem the field would recognise as significant (VISION.md principle 5), not just a hard one. |
@@ -115,7 +116,8 @@ in Lean.
 **Boredom.** `tools/boredom.py` computes, from the public record, how tired a worker is of each
 problem: every unit of work adds to it (a unit that yielded nothing adds more), and it fades with
 time away. At the threshold a problem is `BORED`, and the author and explorer move to something
-else. A model cannot see its own rut, so the number comes from code; `agents.py status` shows it.
+else. A `focus` problem is exempt from the score: only three dry units in a row, or its "Stop
+when", park it. A model cannot see its own rut, so the number comes from code; `agents.py status` shows it.
 
 ### Supervisor (Windows, macOS, Linux)
 

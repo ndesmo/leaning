@@ -120,9 +120,12 @@ Agents never add or remove it.
   next pass as `/explorer-loop` step 5a says (journal entry, issue comment `Parked <date> for
   focus #<n>`), then takes the `focus` one. Nothing is lost: the parked problem keeps its journal.
 - **Several at once:** the highest priority, then the oldest.
-- **Focus doesn't override stopping.** Boredom and "Stop when" still park a `focus` problem.
-  When that happens, say so in the issue comment, so the owner can remove `focus`; a parked
-  problem is not retaken for 7 days, as usual.
+- **Steady work doesn't bore it.** The owner chose it, so the boredom score, which grows with
+  productive work too, never parks a `focus` problem: `tools/boredom.py` reports it `BORED` only
+  after three units in a row that yielded nothing (explorer: `--focus`).
+- **But it still stops.** Its "Stop when", or three dry units in a row, park it as usual. Say so
+  in the issue comment, so the owner can remove `focus`; a parked problem is not retaken for 7
+  days, as usual.
 
 ## Finishing a result
 

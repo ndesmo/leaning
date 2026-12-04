@@ -26,6 +26,11 @@ A pull request is eligible only if all of these hold:
   - it touches only ALLOWED paths (results, notes, Lean and the site), and nothing that changes
     how the factory works (.claude/, tools/, .github/, the vision and the other root files);
   - it adds nothing the bulk check refuses (tools/check_bulk.py limits).
+
+A merged pull request's FIX findings are not lost: FIX means "true but misleading or incomplete,
+change it in this PR", yet the PR merges as soon as it has no BLOCKER, before its owner has a pass
+to act. So after merging, the findings marked FIX in the latest review become one issue labelled
+`follow-up` and `correction`, which the author takes without approval (/author-loop).
 """
 from __future__ import annotations
 
@@ -96,6 +101,36 @@ def reasons_not(pr: dict, reviewer: str, bulk_problems: list[str], behind: bool 
 
 
 BEHIND = "behind main"
+ITEM_RE = re.compile(r"(?m)^\s*\d+\.\s")
+FIX_RE = re.compile(r"\bFIX\b")          # the severity word; "Fix" or "fixed" never match
+SECTION_END_RE = re.compile(r"(?m)^\s*\*\*(?:Checks|Verdict)\b")
+
+
+def fix_findings(body: str) -> list[str]:
+    """The numbered findings of a review comment whose severity is FIX, each as written."""
+    starts = [m.start() for m in ITEM_RE.finditer(body)] + [len(body)]
+    out = []
+    for a, b in zip(starts, starts[1:]):
+        item = body[a:b]
+        end = SECTION_END_RE.search(item)
+        item = (item[:end.start()] if end else item).strip()
+        if FIX_RE.search(item):
+            out.append(item)
+    return out
+
+
+def fix_issue(pr: dict, findings: list[str]) -> tuple[str, str]:
+    """Title and body of the follow-up issue for a merged pull request's FIX findings."""
+    n = pr["number"]
+    title = f"FIX findings left by #{n}: {pr.get('title', '')}"[:120]
+    body = (f"#{n} merged with these FIX findings from its latest review still open. FIX means "
+            "true but misleading or incomplete, so the text should change.\n\n"
+            + "\n\n".join(findings)
+            + "\n\nCheck each against `main` first: skip any already fixed or withdrawn in a later "
+            "comment on the PR. As a `correction`, the fix may only correct, qualify or complete "
+            "existing wording; anything that would strengthen a claim needs its own issue.\n\n"
+            "Filed automatically by `tools/merge_policy.py` after the merge.")
+    return title, body
 
 
 def git(*args: str) -> str:
@@ -197,6 +232,15 @@ def main() -> int:
         if args.apply:
             gh("pr", "merge", str(pr["number"]), "--merge", "--match-head-commit", head)
             print(f"#{pr['number']}: merged" + (" (publishes to the site)" if needs_deploy(pr) else ""))
+            fixes = fix_findings(latest_review(pr["comments"], args.reviewer)["body"])
+            if fixes:
+                title, body = fix_issue(pr, fixes)
+                try:
+                    url = gh("issue", "create", "--title", title, "--body", body,
+                             "--label", "follow-up", "--label", "correction").strip()
+                    print(f"#{pr['number']}: {len(fixes)} FIX finding(s) filed as {url}")
+                except RuntimeError as e:          # the merge stands; say what was not filed
+                    print(f"#{pr['number']}: could not file its FIX findings: {e}")
             deploy = deploy or needs_deploy(pr)
             continue
         mark = TRIAL_MARK.format(sha=head)

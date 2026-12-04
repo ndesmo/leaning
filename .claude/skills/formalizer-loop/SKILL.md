@@ -36,6 +36,9 @@ If you did any of these, that is the pass. If 2 or more of your PRs are open, do
 
 ## 2. Pick, or resume, one Lean unit
 
+- **A `focus` issue first** ("Focus" in `/prove`): if an approved, unclaimed `lean` issue is
+  labelled `focus`, take it now. If you hold another unit, push its branch with the progress
+  note updated, release that claim, and claim the `focus` one.
 - **Resume** if you hold a claim on a `lean` issue: check out its branch from origin and continue
   from its progress note (below).
 - **Otherwise pick:** issues labelled `lean` that are approved, or are sub-issues of an approved
@@ -79,7 +82,12 @@ A proof often needs several passes. Before the pass ends:
 
 ## 5. Open the PR
 
-Open it when a unit builds and passes the audit. The PR body states:
+Open it when a unit builds and passes the audit, and when
+`.claude/skills/lean-check/check-pages.ps1` passes. Run the page check on every Lean PR, even one
+that touches no page: a new declaration can make a short name that a published page already cites
+ambiguous (a second `cls`, for example), and CI then fails. If it does, give your declaration a
+more specific name or put it in a namespace; don't change pages your PR is not about. The PR body
+states:
 - `Closes #<n>` if the issue's statement is now fully proved, otherwise `Part of #<n>`;
 - each theorem's Lean name next to the statement in the notes, so the reviewer can compare them;
 - the `#print axioms` result;
@@ -88,7 +96,7 @@ Open it when a unit builds and passes the audit. The PR body states:
 Then update the notes' claims ledger and `LEDGER.md` to label the proved parts `[Lean]`, and add a
 dated line to the notes' Log. If the result is on a published page (`grep` `docs/` for its id),
 update the page in the same PR, following `/proof-page`: its evidence lines, the verbatim Lean
-statement, the Lean table and the site index chip. Then run `check-pages.ps1` (`/lean-check`);
+statement, the Lean table and the site index chip. Then run `check-pages.ps1` again (`/lean-check`);
 the Lean popup index is built at deployment, so there is nothing to regenerate. A label is the same everywhere ("Shared rules" in `/prove`). Run `python tools/agents.py board-sync` if you changed anything on
 GitHub.
 

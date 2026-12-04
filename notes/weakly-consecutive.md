@@ -16,6 +16,25 @@ author's homepage still lists it as a preprint (2026-11-25).
 such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i − j) then m ∣ σ(j). Then
 σ(1) = 1 or σ(k) = 1. [conjecture]
 
+### Significance (2026-12-02, #165)
+
+**Why it matters:** to Garrison, Seiler and Knowles, who posed Conjecture 5.2 in [GSK24] and wrote
+that they could not prove it from the definition, and to readers of OEIS A395372 (the counts N(k)).
+A proof tells them where the value 1 must sit in every WCS. That answer now exists: a proof for
+every k, with Lean, was posted on 2026-11-27 (K1, unrefereed, third-party build receipt ACCEPTED;
+WC1), before our page. Our proofs of classes of k (WC1a, WC1c) are independent and not new, so
+further classes change nothing for these readers.
+
+**Significant result:** for Conjecture 5.2, nothing that remains to us: the full statement is
+posted (WC1). What would still count is a proof or disproof of [GSK24] Conjecture 5.1 (every WCS
+is generated from 4 seeds by 3 rules), which would describe all WCS rather than one property of
+them. Another class of k for Conjecture 5.2 (189, 192, 26533, …) is a special case of a posted
+proof and does not count.
+
+**Stop when:** a complete proof of Conjecture 5.2 for every k is available, ours or one posted
+elsewhere whose Lean has been built by us or a third party. Then stop all work on classes of k for
+5.2 and close #21; Conjecture 5.1 would be a new problem needing its own approval.
+
 ## Setting
 
 - σ is a *WCS* ("weakly consecutive sequence") of length k. Only m ∈ [2, k] matter: m = 1 is
@@ -75,7 +94,7 @@ such that for all i, j ∈ [k] and all integers m, if m ∣ σ(i) and m ∣ (i �
 | The hand certificates of A7.8 (candidate lists, hit and count witnesses) are arithmetically correct | [numerical, Python, not Lean] (`search/weakly-consecutive/wc_32r_cert.py`) | Attack ideas, A7.8 |
 | Conjecture 5.2 for the remaining k with two distinct prime factors: p^a q^b with a, b ≥ 2, or r·s^b with s ∣ r − 1, b ≥ 3, r < s^b, k not 8r, 16r or 32r and not 2^b·r with r ≡ 2 (mod 3) (189, 192, 351, 384, 448, …), or b = 2 with r ∣ s² − s + 1 not closed by A7.5 (e.g. 26533) | [conjecture] here (not proved by us); covered by K1's full proof (unrefereed, not built by us) | Attack ideas, A7.3, A7.5, A7.6, A7.7, A7.8 |
 | Conjecture 5.2 for k with at least three distinct prime factors | [conjecture] here (not proved by us for k > 29); covered by K1's full proof (unrefereed, not built by us) | Attack ideas, A6.5 |
-| No proof, disproof or partial result on Conjecture 5.2, for any k, found in the works searched (2026-11-25 to 2026-11-29) | literature search, scope as recorded; **superseded 2026-12-01**: GitHub was not searched; earlier proofs K1 (full, Lean, 2026-11-27) and R1 (prime powers, Lean, 2026-10-02), unrefereed; ours are independent, not new | Search scope; Re-check 2026-12-01 |
+| Apart from the computer check up to k = 500 reported in [GSK24, §5], no proof, disproof or partial result on Conjecture 5.2, for any k, found in the works searched (2026-11-25 to 2026-11-29) | literature search, scope as recorded; **superseded 2026-12-01**: GitHub was not searched; earlier proofs K1 (full, Lean, 2026-11-27) and R1 (prime powers, Lean, 2026-10-02), unrefereed; ours are independent, not new | Search scope; Re-check 2026-12-01 |
 
 ## Literature (2026-11-25)
 
@@ -180,7 +199,8 @@ scope did not include GitHub, where R1 (prime powers, 2026-10-02) already existe
   an author profile page; nothing on Conjecture 5.2.
 - Not re-run: arXiv author searches, zbMATH Open, Crossref (last run 2026-11-25). Still not
   accessed: Semantic Scholar, Google Scholar.
-- Verdict (superseded 2026-12-01): no proof, disproof or partial result on Conjecture 5.2 found; the
+- Verdict (superseded 2026-12-01): apart from the computer check up to k = 500 reported in [GSK24, §5],
+  no proof, disproof or partial result on Conjecture 5.2 found; the
   page's Novelty line states this scope, including the two indexes not accessed. GitHub was not
   searched; R1 (2026-10-02) and K1 (2026-11-27T18:17Z) existed by then (Re-check 2026-12-01).
 
@@ -368,7 +388,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
   p = pos(1), s_m = k mod m. The direction "WCS ⇒ classes" of Lemma 2.2 of [GSK24] and Rule 3
   (reversal) are used throughout; both are re-proved in A6.0, so A6.1–A6.3 and A7 do not rest on
   the preprint (citation check #80, A8).
-  - **A6.0. Class lemma and reversal.** [own argument, unreviewed]; [Lean] `WeaklyConsecutiveEnds.class_lemma`, `class_of_mem`, `reversal` (Added 2026-11-27, #80.)
+  - **A6.0. Class lemma and reversal.** [Lean] `WeaklyConsecutiveEnds.class_lemma`, `class_of_mem`, `reversal` (written argument: own argument, /review 2026-11-27 found no mathematical error, see Review) (Added 2026-11-27, #80.)
     Let σ be a WCS of length k ≥ 1 and m ∈ [k].
     - *(a) Class lemma.* T_m = {i ∈ [k] : i ≡ pos(m) (mod m)}, and |T_m| = ⌊k/m⌋. Consequently,
       for every i ∈ T_m, T_m is the class of i mod m inside [k]; any two points of T_m are
@@ -386,7 +406,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       so m ∣ σ(k + 1 − j) = R(σ)(j) by Def. 1.1. ∎ R maps position i to k + 1 − i, keeps the
       multiset of values, swaps σ(1) and σ(k), and keeps "1 < pos(1) < k". (This is [GSK24] Rule 3,
       re-proved.)
-  - **A6.1. Window lemma.** [own argument, unreviewed]; [Lean] `WeaklyConsecutiveEnds.window`, `first_dvd`, `last_dvd` Let σ be a WCS, i ∈ [k], m ∈ [2, k] with
+  - **A6.1. Window lemma.** [Lean] `WeaklyConsecutiveEnds.window`, `first_dvd`, `last_dvd` (written argument: own argument, /review 2026-11-27 found no mathematical error, see Review) Let σ be a WCS, i ∈ [k], m ∈ [2, k] with
     m ∣ σ(i). Then s_m < i and s_m < k + 1 − i. *Proof.* T_m is the class of i mod m inside [k]
     and has ⌊k/m⌋ = (k − s_m)/m points (A6.0 (a)). If i ≤ s_m, the class of i contains the ⌊k/m⌋ + 1
     points i + jm, j = 0, …, ⌊k/m⌋, all in [k] (the last is i + ⌊k/m⌋·m ≤ s_m + k − s_m = k), a
@@ -396,12 +416,12 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
     The proof above does not use Lemma 2.3; it is a remark on the relation only.)
     - *Corollary (end values).* σ(1) ∣ k and σ(k) ∣ k: every divisor m ≥ 2 of σ(1) has
       s_m < 1, i.e. m ∣ k; take m = σ(1) (if σ(1) ≥ 2). Same for σ(k).
-  - **A6.2. Coprime ends.** [own argument, unreviewed]; [Lean] `WeaklyConsecutiveEnds.coprime_ends`, `interior_ends` For every WCS, gcd(σ(1), σ(k)) = 1.
+  - **A6.2. Coprime ends.** [Lean] `WeaklyConsecutiveEnds.coprime_ends`, `interior_ends` (written argument: own argument, /review 2026-11-27 found no mathematical error, see Review) For every WCS, gcd(σ(1), σ(k)) = 1.
     *Proof.* Let h = gcd(σ(1), σ(k)). If h ≥ 2 (then h ≤ σ(1) ≤ k, so h ∈ [2, k]), positions 1 and
     k both lie in T_h, a single residue class mod h (A6.0 (a)), so h ∣ k − 1; and h ∣ σ(1) ∣ k by A6.1. So h ∣ gcd(k, k − 1) = 1. ∎
     - *Corollary.* If 1 < p < k, then σ(1) and σ(k) are both ≥ 2 (the value 1 occurs once), so
       d = σ(1) and d′ = σ(k) are **coprime divisors of k, both ≥ 2**, and d·d′ ∣ k.
-  - **A6.3. Prime powers.** [own argument, unreviewed]; [Lean] `WeaklyConsecutiveEnds.conjecture_5_2_prime_pow` *If k = q^a is a prime power (q prime,
+  - **A6.3. Prime powers.** [Lean] `WeaklyConsecutiveEnds.conjecture_5_2_prime_pow` (written argument: own argument, /review 2026-11-27 found no mathematical error, see Review) *If k = q^a is a prime power (q prime,
     a ≥ 1), or k = 1, every WCS of length k has σ(1) = 1 or σ(k) = 1.* *Proof.* k = 1 is trivial.
     Otherwise, if 1 < p < k, A6.2 gives coprime divisors d, d′ ≥ 2 of q^a; both are divisible by
     q, contradiction. If p ∈ {1, k} there is nothing to prove. ∎ This covers k = 2, 3, 4, 5, 7, 8,
@@ -470,7 +490,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
   for this slice) is a WCS of length k/d that *starts* with 1, so A6.1 applied to the slice constrains
   the value at the last point of T_d; A6.2's gcd argument then compares that point with
   position k.
-  - **A7.1. Slice lemma.** [own argument, unreviewed]; [Lean] `WeaklyConsecutiveSlice.slice`, `slice_mirror` (GSK24 Lemmas 2.2 and 2.4 re-proved: A6.0,
+  - **A7.1. Slice lemma.** [Lean] `WeaklyConsecutiveSlice.slice`, `slice_mirror` (written argument: own argument, /review 2026-11-27 found no mathematical error, see Review) (GSK24 Lemmas 2.2 and 2.4 re-proved: A6.0,
     (ii) below; see A8.) Let σ be a WCS of length k with
     1 < pos(1) < k, d = σ(1), d′ = σ(k) (coprime divisors of k, both ≥ 2, d·d′ ∣ k: A6.2), and
     K = k/d (so K ≥ d′ ≥ 2). Then σ(k − d + 1) = d·e with **e ∣ K, e ≥ 2 and gcd(e, d′) ∣ d − 1**.
@@ -486,12 +506,12 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
     d = k, cannot occur, since d·d′ ∣ k with d′ ≥ 2; and k − d + 1 ≠ k since d ≥ 2.)
     - *Mirror.* Applying A7.1 to the reversal (A6.0 (b); it swaps σ(1) and σ(k) and maps position
       k − d′ + 1 to d′): σ(d′) = d′·e′ with e′ ∣ k/d′, e′ ≥ 2, gcd(e′, d) ∣ d′ − 1.
-      [own argument, unreviewed]
+      [Lean] `WeaklyConsecutiveSlice.slice_mirror`
     - The general form (no interior 1 assumed: σ(1) = d ≥ 2 and k/d ≥ 2; then (i)–(iii) hold
       verbatim and (iv) reads gcd(σ(k − d + 1), σ(k)) ∣ d − 1), with its mirror, holds on every
       WCS with k ≤ 20. [numerical, Python, not Lean] (`search/weakly-consecutive/wc_slice_check.py`; for the
       interior case itself numerics are vacuous, since no WCS with k ≤ 23 has an interior 1.)
-  - **A7.2. Theorem.** [own argument, unreviewed]; [Lean] `WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow`, `conjecture_5_2_mul_primes` (no GSK24 lemma used beyond A6.0; see A8.) *Let k = r·s^b with r, s distinct primes,
+  - **A7.2. Theorem.** [Lean] `WeaklyConsecutiveSlice.conjecture_5_2_r_mul_s_pow`, `conjecture_5_2_mul_primes` (written argument: own argument, /review 2026-11-27 found no mathematical error, see Review) (no GSK24 lemma used beyond A6.0; see A8.) *Let k = r·s^b with r, s distinct primes,
     b ≥ 1 and s ∤ r − 1. Then every WCS of length k has σ(1) = 1 or σ(k) = 1.* *Proof.* Suppose
     1 < pos(1) < k. By A6.2, σ(1) and σ(k) are coprime divisors of k, both ≥ 2. Each value is ≥ 2
     and has only the primes r, s; by coprimality no prime divides both, so if one value were
@@ -545,7 +565,7 @@ inside [k], of size ⌊k/m⌋ (Lemma 2.2).
       (any b ≥ 1), and k = 24, 40, 56; so every k = 8r is covered. Still open in (b): s ∣ r − 1,
       b ≥ 3, r < s^b, k ≠ 8r, and the b = 2 exceptions such as 26533. The uncovered k ≤ 100 are
       now (a) 36, 72, 100 and (b) 48, 80, 96.
-    - *Update 2026-11-28 (later).* A7.7 (own argument, unreviewed) closes k = 2^b·r for every
+    - *Update 2026-11-28 (later).* A7.7 (label at that date; now [Lean] `conjecture_5_2_two_pow_mul_r`, `conjecture_5_2_sixteen_mul`, #124) closes k = 2^b·r for every
       odd prime r ≡ 2 (mod 3), and k = 48, 112, 208; so every k = 16r is covered. Still open in
       (b): s ∣ r − 1, b ≥ 3, r < s^b, k not 8r or 16r, and not 2^b·r with r ≡ 2 (mod 3) (e.g. 96,
       224, 416; odd s, e.g. 189 = 27·7), and the b = 2 exceptions such as 26533. The uncovered
@@ -1649,3 +1669,5 @@ check-pages after the fixes: CLEAN.
   now describe our results as independent proofs of special cases, not new, and the conjecture as
   no longer open as far as we know; old novelty verdicts marked superseded; no claim added, no label
   of our own proofs changed (Literature, Re-check 2026-12-01).
+- 2026-12-02: added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.
+- 2026-12-03: correction for #162, #155, #108 (no new claim). The old novelty verdict (claims ledger; Novelty re-check 2026-11-27) now names the prior partial result it omitted, the computer check up to k = 500 in [GSK24, §5]; the page's Novelty fact and section mention it too. The A7.3 update of 2026-11-28 (later) marks A7.7's label as the label at that date, now [Lean] (#124). Headers A6.0–A6.3, A7.1, A7.2 and the A7.1 mirror no longer lead with [own argument, unreviewed]: they are [Lean], with the written arguments covered by the 2026-11-27 /review (citation check, #80). LEDGER.md WC2 now says the direction WCS ⇒ classes of Lemma 2.2 is in Lean (A6.0) and Lemmas 2.3, 2.4 are not formalized. A7.4, A7.5 headers, their claims rows and LEDGER.md WC1a were already [Lean]; unchanged.

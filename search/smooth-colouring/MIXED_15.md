@@ -209,6 +209,9 @@ python class_check.py > class_check.log
 # FINITE_LEVEL rows: FINITE_LEVEL.md §5
 ```
 
+`../pass18_noncyclic/wit/` is packed in `structure/pass18_noncyclic/cited.tar.gz` (issue #180);
+unpack it first, from the repository root: `tar xzf search/smooth-colouring/structure/pass18_noncyclic/cited.tar.gz`.
+
 `audit_mixed15.py` checks (stdlib only):
 - C1: every rsat checkpoint parses, ids unique in 0..9434, its (ψ(2), ψ(3)) equals the task list
   recomputed independently, every result UNSAT, no witness file, orbit weights sum to 2925²; and

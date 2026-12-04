@@ -94,8 +94,14 @@ That is the whole iteration. Go to step 5.
   claimed (see "Claims" in `/prove`) or labelled `blocked`, `moonshot` or `lean`. The explorer
   works the moonshots and the formalizer works the Lean units. Skip the issue whose title starts
   with `Prospecting:` too: it is the prospector's standing approval, not a task. Skip the issue
-  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are). Take the highest priority
-  (`priority:high`, then normal, then low). Within a priority, **finish before you start**, in
+  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are).
+  **A `focus` issue first:** if one of yours to take is open and unclaimed, take it before
+  anything below ("Focus" in `/prove`). Otherwise take the highest priority
+  (`priority:high`, then normal, then low), counting a `crowded` problem one level lower
+  ("Crowding" in `/prove`; group 1 units below keep their priority). Before taking a problem
+  unit, check the problem against the crowding test if it has no `crowded` label; if it is
+  crowded, label it (`gh issue edit <n> --add-label crowded`), comment `Crowded: <why>`, and
+  choose again. Within a priority, **finish before you start**, in
   this order:
   1. units that finish a proved result (citations, page; "Finishing a result" in `/prove`);
   2. other units of problems already under way;
@@ -161,7 +167,9 @@ That is the whole iteration. Go to step 5.
     body) and comment why.
 - **Starting a new problem** (an issue labelled `problem`). First re-check that it is still open:
   search for solutions dated after the scout's check, with `/literature`'s Required sources
-  (GitHub included) if the problem is crowded ("Crowding" in `/prove`). A problem without the three fields of
+  (GitHub included) if the problem is crowded ("Crowding" in `/prove`). If the re-check finds it
+  crowded and it isn't marked, mark it (`crowded` label and a `Crowded: <why>` comment) and pick
+  again. A problem without the three fields of
   "Significance" in `/prove` gets no other unit until a first unit has written them (notes and
   issue body).
   - If it has been solved, open a PR that marks it `rejected: solved by <ref>` in `PROBLEMS.md`,
@@ -185,7 +193,9 @@ That is the whole iteration. Go to step 5.
   - each cited theorem's hypotheses are checked in the notes;
   - novelty is "not found in: …" with a dated search, and the re-check is recorded if a page
     changes;
-  - the Lean statement, if any, matches the notes' statement exactly.
+  - the Lean statement, if any, matches the notes' statement exactly;
+  - the PR doesn't change the root `.gitignore`: ignore rules go in `search/<slug>/.gitignore`
+    (create it if missing), even where older rules for the same search sit in the root file.
   Then answer the reviewer's findings when they come, as in step 2.
 - **If the attempt fails, still open the PR.** Record the honest negative result: the gap,
   stated precisely, and the failed approach in `LEDGER.md`. A failed attempt that is recorded is

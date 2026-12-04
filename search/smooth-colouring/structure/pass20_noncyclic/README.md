@@ -284,6 +284,9 @@ python lemma_d2.py                                 > lemma_d2_rerun.log  # case-
 python lemma_d.py                                  > lemma_d_rerun.log   # reified version; d=75 UNKNOWN at 600 s
 ```
 
+`../pass18_noncyclic/wit/` is packed in `../pass18_noncyclic/cited.tar.gz` (issue #180); unpack it first,
+from the repository root: `tar xzf search/smooth-colouring/structure/pass18_noncyclic/cited.tar.gz`.
+
 Do not overwrite `lemma_d.log` or `lemma_d2.log`. `lemma_d.log` is hand-transcribed throughout,
 and the last two lines of `lemma_d2.log` (in parentheses) were added by hand. The complete d = 75
 check is reproduced from `../pass21_lemmad75/`.

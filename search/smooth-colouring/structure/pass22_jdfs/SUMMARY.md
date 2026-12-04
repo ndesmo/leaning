@@ -9,6 +9,10 @@ these runs: `logs/f105_*.log` (every task line; no longer tracked, see the last 
 n = 30, five alpha, 10834 tasks, 322 SAT; n = 105, four alpha, 66020 tasks, 4 x 117 SAT;
 322 + 468 = 790 witnesses.
 
+Later still (issue #180, packing unit) the files that the earlier units left loose, other than
+those an audit reads and short summaries, were packed into `cited.tar.gz`; the section
+`cited.tar.gz` at the end lists them.
+
 ### `out/f105_32537/`
 
 - Removed: `search/smooth-colouring/structure/pass22_jdfs/out/f105_32537` (118 files, 1935794 bytes).
@@ -206,7 +210,8 @@ them would exceed 1 MB. They stay local: `.gitignore` lists them.
   `logs/witness_checks_controls.log`, `logs/neg195_111_run1.log`, `logs/pids_run*.txt`); the jsat
   reference logs `logs/jsat30_*.log` (the only tracked record of the jsat side of the n = 30
   comparison, since `out/jsat30_*` was never committed); `out/probe/ck321.txt`; the
-  positive-control checkpoints and witnesses `out/c105_*/`; `out/controls_n30_n105.tar.gz`.
+  positive-control checkpoints and witnesses `out/c105_*/`; `out/controls_n30_n105.tar.gz`. (All of
+  these except the audited files and the archive were packed later into `cited.tar.gz`, last section.)
 - What was searched and the result:
   - `logs/f105_*.log` (4): console logs of the full n = 105 positive-control runs, whose
     checkpoints and witnesses are in `out/controls_n30_n105.tar.gz`. Final lines:
@@ -214,13 +219,13 @@ them would exceed 1 MB. They stay local: `.gitignore` lists them.
     `SAT 117 UNSAT/COUNT 17532` (33527, 2.1 s), `SAT 117 UNSAT/COUNT 11908` (52723, 27.3 s), all
     `TIMEOUT 0`. The README marks this remark "not used".
   - `logs/c105_*.log` (4): console logs of the first-SAT positive controls; their checkpoints and
-    witnesses `out/c105_*/` are kept.
+    witnesses `out/c105_*/` are kept (now in `cited.tar.gz`).
   - `logs/n195_<α>_run1.log`, `logs/n195_<α>_run2.log` (6): console logs of the first n = 195
     sweeps (killed, so no SUMMARY line). Every finished task is in `out/n195_<α>/ck.txt` (kept,
     read by the audit).
   - `logs/*.err` (14): all empty.
   - `logs/probe321.log`: console log of a 3000-task probe of α = (3,2,1) at n = 195 (1658 tasks
-    done, all UNSAT, when it stopped). Its checkpoint `out/probe/ck321.txt` is kept, because
+    done, all UNSAT, when it stopped). Its checkpoint `out/probe/ck321.txt` is kept (now in `cited.tar.gz`), because
     `logs/cmp_jsat_pertask.log` compares it with jsat.
 - Rerun (from this directory; build as in README §2): the f105 runs with the commands in the
   sections above, stdout to `logs/f105_<tag>.log`; the n = 195 runs with
@@ -247,3 +252,85 @@ Each line hashed is `<sha256 of the file>  <repository-relative path>`, sorted b
 No archive was made: a tar.gz of these files would exceed the 1 MB per-file limit of
 `tools/check_bulk.py`. The files are in the git history; restore them with
 `git checkout e9903d0a -- <path>`.
+
+## `cited.tar.gz` (issue #180, packing unit: files earlier units left loose)
+
+- Removed: 30 files (1048902 bytes) under `search/smooth-colouring/structure/pass22_jdfs/`:
+  `logs/brute30_111.log`,
+  `logs/brute30_115.log`,
+  `logs/brute30_211.log`,
+  `logs/cmp_jsat_n195.log`,
+  `logs/cmp_jsat_pertask.log`,
+  `logs/jsat30_21315.log`,
+  `logs/jsat30_22335.log`,
+  `logs/jsat30_22523.log`,
+  `logs/jsat30_23325.log`,
+  `logs/jsat30_32522.log`,
+  `logs/neg195_111_run1.log`,
+  `logs/pids_run1.txt`,
+  `logs/pids_run2.txt`,
+  `logs/witness_checks_controls.log`,
+  `out/c105_32537/ck.txt`,
+  `out/c105_32537/wit_task_45.txt`,
+  `out/c105_32537/wit_task_46.txt`,
+  `out/c105_32537/wit_task_47.txt`,
+  `out/c105_32537/wit_task_48.txt`,
+  `out/c105_32725/ck.txt`,
+  `out/c105_32725/wit_task_1093.txt`,
+  `out/c105_33527/ck.txt`,
+  `out/c105_33527/wit_task_38.txt`,
+  `out/c105_33527/wit_task_39.txt`,
+  `out/c105_33527/wit_task_40.txt`,
+  `out/c105_33527/wit_task_41.txt`,
+  `out/c105_52723/ck.txt`,
+  `out/c105_52723/wit_task_832.txt`,
+  `out/c105_52723/wit_task_833.txt`,
+  `out/probe/ck321.txt`.
+- Kept as plain files: code, scripts, `README.md` and this file; everything `audit_jalpha.py` reads (`out/n195_<α>/ck.txt`, `out/neg195_111/ck.txt`, `logs/n195_<α>_run3.log`, `logs/n195_<α>_run4.log`, `logs/val_counts.log`, `logs/witness_checks_all.log`), and the earlier archive `out/controls_n30_n105.tar.gz`.
+- What was searched and the result (README §3 and §5; the earlier sections of this file):
+  - `logs/brute30_111.log` (`COUNT=105216`), `logs/brute30_211.log` (`COUNT=183168`): the
+    three-prime n = 30 brute-force counts of README §3.1; `logs/brute30_115.log` is the empty log
+    of the unfinished third brute run.
+  - `logs/cmp_jsat_pertask.log`, `logs/cmp_jsat_n195.log`: the per-task comparison with jsat of
+    README §3.2 (0 disagreements).
+  - `logs/jsat30_21315.log`, `logs/jsat30_22335.log`, `logs/jsat30_22523.log`,
+    `logs/jsat30_23325.log`, `logs/jsat30_32522.log`: the jsat reference runs at n = 30, the jsat
+    side of that comparison (final lines: tasks 140, 3710, 1850, 2618, 2516; SAT 40, 86, 54, 84, 58).
+  - `logs/witness_checks_controls.log`: the control witnesses checked with
+    `../pass21_jalpha/check_j.py`, X = 5000 (README §3.3).
+  - `logs/neg195_111_run1.log`: the (1,1,1) negative control at n = 195, final line
+    `SUMMARY: tasks this run SAT 0 UNSAT/COUNT 525 TIMEOUT 0 wall 1.3s` (README §3.4).
+  - `logs/pids_run1.txt`, `logs/pids_run2.txt`: the PIDs of the n = 195 runs (README §5).
+  - `out/c105_32537/`, `out/c105_32725/`, `out/c105_33527/`, `out/c105_52723/` (15 files: four
+    `ck.txt` and 11 `wit_task_<id>.txt`): checkpoints and witnesses of the n = 105 first-SAT
+    positive controls (README §3.3).
+  - `out/probe/ck321.txt`: checkpoint of a 3000-task probe of α = (3,2,1) at n = 195 (1658 tasks
+    done, all UNSAT, when it stopped), which `logs/cmp_jsat_pertask.log` compares with jsat.
+- Rerun (from this directory; build as in README §2): `jsat_v30.sh` (jsat reference runs),
+  `cmp_jsat.py` (comparisons), `./checkall.sh` (witness checks), `.\run195.ps1` (n = 195, README
+  §5). The exact brute-force, n = 105 control, negative-control and probe command lines were not
+  recorded; the logs are not byte-reproducible (thread order, times).
+- Archive: `search/smooth-colouring/structure/pass22_jdfs/cited.tar.gz` (30 files, 123728 bytes; SHA-256 of the archive `b8e153b87da2d679a2e82136c041c68e4d40cf841573d3619fcda374033c86a7`), built from commit `d754b079`. Member paths are the old repository-relative paths, e.g. `search/smooth-colouring/structure/pass22_jdfs/logs/brute30_111.log`.
+- SHA-256 of the removed set (recipe below, with `C=d754b079`): `4140b9878e934fd94a856bf6d2a336761b31439d0bc34b5f7afe6b54faaada5f`.
+- Unpack from the repository root: `tar xzf search/smooth-colouring/structure/pass22_jdfs/cited.tar.gz`.
+  The unpacked files are listed in `search/smooth-colouring/.gitignore`, so they stay local.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.
+
+### How the hash of `cited.tar.gz` was computed
+
+The removed set is hashed from the committed blobs at commit `d754b079` (the last commit that holds the
+files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash:
+
+```
+C=d754b079
+tar tzf search/smooth-colouring/structure/pass22_jdfs/cited.tar.gz | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o search/smooth-colouring/structure/pass22_jdfs/cited.tar.gz d754b079 -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. The files are also in the git history
+(`git checkout d754b079 -- <path>`).

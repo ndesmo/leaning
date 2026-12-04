@@ -219,6 +219,32 @@ def spent(records: list[dict], role: str, since: dt.datetime) -> float:
                if r.get("role") == role and dt.datetime.fromisoformat(r["started"]) >= since)
 
 
+WINDOW_HOURS = 5   # the plan's usage window: spread each day's budget across the day
+
+
+def window_resume(records: list[dict], role: str, daily_cap: float, now: dt.datetime,
+                  hours: float = WINDOW_HOURS) -> dt.datetime | None:
+    """When a role may start its next pass under the rolling-window cap, or None if it may now.
+
+    In any `hours` window a role may spend `hours/24` of its daily cap, so the day's budget is
+    spread over the day rather than spent in the first hours after midnight. A pass may start while
+    the role's spend on passes started in the last `hours` is under that share; one pass may
+    overshoot it. Otherwise the role waits until enough of that spend falls out of the window."""
+    cap = daily_cap * hours / 24
+    since = now - dt.timedelta(hours=hours)
+    recent = sorted((dt.datetime.fromisoformat(r["started"]), r.get("cost_usd") or 0)
+                    for r in records
+                    if r.get("role") == role and dt.datetime.fromisoformat(r["started"]) > since)
+    total = sum(c for _, c in recent)
+    if total < cap:
+        return None
+    for started, cost in recent:          # oldest first: wait for it to leave the window
+        total -= cost
+        if total < cap:
+            return started + dt.timedelta(hours=hours)
+    return recent[-1][0] + dt.timedelta(hours=hours)
+
+
 def summarize(records: list[dict], since: dt.datetime) -> dict:
     """Per role: passes, minutes, estimated USD, and tokens per model, since a time."""
     out: dict = {}
@@ -686,6 +712,17 @@ class Supervisor:
                 self.save_state(role, status="budget-paused", resumes=resume.isoformat(timespec="minutes"))
                 self.wait_until(role, resume)
                 continue
+            resume = window_resume(load_records(LOGS), role, self.daily_budget[role],
+                                   dt.datetime.now())
+            if resume:
+                if self._last_skip.get(role) != "window":
+                    log(f"{role}: {WINDOW_HOURS}-hour share of its daily budget spent; "
+                        f"paused until {resume:%H:%M}")
+                self._last_skip[role] = "window"
+                self.save_state(role, status="budget-paused",
+                                resumes=resume.isoformat(timespec="minutes"))
+                self.wait_until(role, resume)
+                continue
             if role in PRECHECKED and not self.dry_run and not self.has_work(role):
                 wait = max(DEFAULT_NEXT[role], IDLE_NEXT)
                 nxt_at = dt.datetime.now() + dt.timedelta(minutes=wait)
@@ -740,6 +777,8 @@ class Supervisor:
                 r = run(["gh", "pr", "list", "--state", "open", "--json",
                          "number,headRefName,headRefOid,mergeable,statusCheckRollup,comments"],
                         cwd=REPO)
+                if r.returncode:  # an empty list would read as every PR closed
+                    raise RuntimeError((r.stderr or "").strip()[-200:])
                 prs = json.loads(r.stdout or "[]")
                 main = run(["git", "ls-remote", "origin", "refs/heads/main"], cwd=REPO).stdout.split()[:1]
             except Exception as e:  # a failed check just waits for the next one

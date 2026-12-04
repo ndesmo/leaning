@@ -30,3 +30,23 @@ The archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o
 deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
 `tar xzf search/smooth-colouring/structure/pass13_pern/outputs.tar.gz`: the paths inside are repository-relative, so the files return to their old places.
 The files are also in the git history (`git checkout 92383b69 -- <path>`).
+
+### Console output of the L1 sweep and an empty `.out`
+
+- Removed: 2 files (303 bytes), no archive: `search/smooth-colouring/structure/pass13_pern/` +
+  `L1_sweep.stdout`,
+  `L2_205_41.out`.
+- What they held, and where it still is:
+  - `L1_sweep.stdout` (13 lines): the `RUN n=... p=... L1 <result>` lines that `pern13.py` prints.
+    Each is the start of a line of `L1_sweep.txt` (kept), which continues it with ` :: ` and the
+    `dfs3` result line.
+  - `L2_205_41.out`: empty (the run was killed while still in setup; `README.md` records this).
+- Rerun (from this directory, commands from `README.md`): the `python pern13.py L1_sweep.txt ...`
+  line prints the `RUN` lines. The redirection of stdout into `L1_sweep.stdout` was not recorded; it
+  is inferred from the file contents. The sweep is not byte-reproducible: it was stopped by hand and
+  used per-run timeouts.
+- SHA-256 of the removed set (recipe below, with `C=53ff0a63`, and in place of the `tar tzf ...`
+  file list the two paths listed under "Removed", repository-relative, one per line):
+  `68dda0f52a221132c51a8572c8e0b289e745c831c0acace78d879a1d740946e4`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.

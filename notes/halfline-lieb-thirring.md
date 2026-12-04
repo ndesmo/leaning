@@ -55,6 +55,7 @@ See `.claude/skills/prove/SKILL.md` (Shared rules) for definitions.
 | DF15 eq. (5) for star graphs with N ≥ 2 infinite edges, Kirchhoff centre: L_{γ,N} = L_γ = Lcl for γ ≥ 2. So, among the works searched (DF15, DH10), Corollary 2 improves on the known bounds for odd N ≥ 3 and 3/2 < γ < 2. | [paper: DH10 Thm 2.5 + Rem. 2.6] + [standard: Dirichlet truncation limit; Weyl asymptotics for the lower bound] (Rem. 2.10 as corroboration) | Literature item 4a |
 | u = 1 − 3 tanh² (zero-energy Neumann solution for 6 sech²) has exactly one zero on (0, ∞), at arsinh √(1/2) | [Lean] | `Spec.lean` §8 `psi2_two_unique_zero` |
 | V ≤ 6a⁻² sech²(x/a) ⇒ S_γ(V) ≤ 2L1(γ)M_γ(V) for all γ ≥ 1/2; for V ≢ 0, equality iff 1/2 < γ ≤ 5/2 and V = (γ² − 1/4)b⁻² sech²(x/b) for some b > 0 | Bound: [standard: PT33 (one state), Sim05 (Sturm cross-check), min–max] + [paper: DEL15 Lemma 1; Fra21 eq. (23) (one-bound-state bound)] + [Lean: §8 inputs]; "if": [standard: PT33 (single Neumann state)] + [paper: DEL15 Lemma 1 (attainment)] + [Lean: `half_soliton_fits_iff_gamma`]; "only if", γ > 1/2: [paper: CFL14 Thm 2.1 (uniqueness); DEL15 Lemma 1, Fra21 eq. (23) (sharp constant)] + [own argument, reviewed 2026-11-25: G9 steps 2–5] + [Lean: `half_soliton_fits_iff_gamma`]; γ = 1/2: [own argument, unreviewed: page Equality step]. The page still states the converse as conditional; page update pending | `RESULTS.md` Thm 3; G9 section |
+| L^N_γ = 2·L1(γ) for 1/2 < γ < 3/2, all V ≥ 0 (so Theorem 3 on this range is a special case; not new) | [preprint: OAI26, Thm 1.1] + [paper: Demirel-Frank, Lemma 3] (item (a)) + [standard: LT76, PT33] (item (b)); conditional on OAI26 | Literature item 8; Review, correction #250 |
 | The half-soliton (γ² − 1/4) b⁻² sech²(x/b) fits under some 6a⁻² sech²(x/a) iff γ ≤ 5/2 | [Lean] | `Spec.lean` §8 `half_soliton_fits_iff_gamma` |
 | A counterexample needs ≥ 2 Neumann states, must exceed every 6a⁻² sech²(x/a), and has e > 2 − 1/r(γ) | [Lean \| hyp: as above] | `RESULTS.md` Cor. 4 |
 | L^N_γ = 2·L1(γ) on [3/2, 3/2 + ε) for some ε > 0 | [conjecture: conditional on Task 5 Step 5, plus γ-uniformity in Step 3] | Task 5 |
@@ -71,7 +72,9 @@ Lcl + L1 known?
 
 **Answer.** Not in anything I could find. The sharp Neumann constant is known only at
 γ = 1/2 (stated explicitly), at γ = 3/2 (immediate from (a) and (b)), and at γ = 1 (via (a),
-(b) and the Read–Schulz preprint; not stated anywhere). Published upper bounds for γ > 3/2
+(b) and the Read–Schulz preprint; not stated anywhere). (As of 2026-11-24; superseded on
+2026-12-02, see item 8: if the unrefereed OAI26 is correct, L^N_γ = 2L1(γ) on all of
+1/2 < γ < 3/2, and the anantgupta2/AI-hard note states this Neumann corollary.) Published upper bounds for γ > 3/2
 are 2L_γ = 2Lcl. Lcl + L1 is our combination of ELU (1.6) with the one-bound-state bound; no
 paper I read states it.
 
@@ -213,6 +216,33 @@ paper I read states it.
 7. **Frank–Laptev–Weidl**, CUP 2022/23. Table of contents only; full text not accessed. No
    section title on the half-line, Neumann-Schrödinger or Robin LT inequalities. The
    "Comments" sections (5.6, 7.5, 8.5) were not checked.
+8. **[OAI26]** OpenAI, "Sharp one-dimensional Lieb–Thirring constants", OpenAI Math Release
+   preprint, dated September 23, 2026 (repository commit 2026-10-06),
+   https://github.com/openai/math/tree/main/preprints/Sharp-One-Dimensional-Lieb-Thirring-Constants-September-23-2026.
+   Added 2026-12-02 by correction #250; the 2026-11-24 search missed it. Read: abstract,
+   Theorem 1.1 and the introduction (LaTeX source in `build/`), and the Lean challenge and
+   solution statements. [preprint]
+   - Abstract, verbatim: "We resolve affirmatively the remaining cases of the scalar
+     one-dimensional Lieb–Thirring conjecture: for every $\frac12<\gamma<\frac32$, the optimal
+     constant is the one-bound-state constant. The estimate holds for every nonnegative
+     potential in $L^{\gamma+1/2}(\mathbb R)$, with all negative eigenvalues included."
+   - Theorem 1.1 (`thm:main`), verbatim except that the display environment and label are dropped: "For every $1/2<\gamma<3/2$ and every nonnegative
+     $W\in L^{\gamma+1/2}(\R)$, $\Tr(H_{-W})_-^\gamma \le 2\left(\frac{\gamma-1/2}{\gamma+1/2}\right)^{\gamma-1/2} L_{\gamma,1}^{\cl}\int_\R W^{\gamma+1/2}$.
+     The constant is optimal and equals $L_{\gamma,1}^{(1)}$." Equality at
+     W = (r+1) sech²(rx), r = (γ − 1/2)⁻¹.
+   - Normalization: H_{−W} = −d²/dx² − W on H¹(ℝ), moments Σ|λ_j|^γ, mass ∫W^{γ+1/2},
+     L^cl_{γ,1} = Γ(γ+1)/(2√π Γ(γ+3/2)). Its constant 2((γ−1/2)/(γ+1/2))^{γ−1/2} L^cl equals our
+     L1(γ) (since Γ(γ+3/2) = (γ+1/2)Γ(γ+1/2)); our L_γ is its L_{γ,1}. No normalization gap.
+   - Lean: `lean/OAI/Analysis/LiebThirring/` (62 files, no occurrence of the word `sorry`;
+     not built by us); theorem `OAI.SharpLiebThirring.sharp_lieb_thirring`, challenge statement
+     `lean/ComparatorChallenges/LiebThirring.lean`, permitted axioms propext, Quot.sound,
+     Classical.choice.
+   - The source (README, abstract, all section files) does not mention the half-line or Neumann.
+   - Consequence for us: with (a) and (b), L^N_γ = 2L1(γ) for 1/2 < γ < 3/2 if OAI26 is
+     correct. Theorem 3 is then a special case on that range; γ ≥ 3/2 is unaffected.
+   - Third party: anantgupta2/AI-hard, `data/pilot/262/downstream.json` (commits 2026-10-12),
+     verbatim: "Neumann (S = 0) is now a corollary of 262-S by even reflection with constant
+     2 L^(1)_{gamma,1}; Robin with S != 0 and Dirichlet are not." Not refereed.
 
 ### Search scope
 
@@ -224,6 +254,15 @@ paper I read states it.
   Zia–Usman 2019 (fourth order), Mickelin 2016 (magnetic), Granovskyi–Malamud 2019.
 - Not accessed: Aljahili–Laptev, J. Math. Sci. (2023), DOI 10.1007/s10958-023-06386-1
   (paywalled, no abstract available).
+- Re-check, 2026-12-02 (correction #250): two sources only, not a repeat of the whole search:
+  [OAI26] (item 8) and the anantgupta2/AI-hard note `data/pilot/262/downstream.json`.
+- Re-check of Corollary 2, 2026-12-02 (#32): works citing DF15 (arXiv:1503.06915; Semantic
+  Scholar and OpenAlex, still one unrelated citer; OpenAlex citers dated from 2026-11-01: 0); 2026
+  Lieb–Thirring works on star, quantum or metric graphs and the Neumann half-line, through OpenAlex
+  (the arXiv API returned 403, so arXiv was covered only through OpenAlex); GitHub `gh search code
+  "Lieb-Thirring" "star graph"`, `gh search code "Lieb-Thirring" "half-line" Neumann` and `gh search
+  repos "lieb thirring"`. Nothing found that states Corollary 2. The AI-hard note (entry O2) calls
+  the odd-N star case open and gives no bound.
 
 ### Implications for later tasks
 
@@ -1016,9 +1055,64 @@ Review of ebc1ba8 (reviewer-loop):
 1. **MINOR — dates.** Fixed: item 4a and the Log entry now say 2026-11-25 (local date), not 2026-11-26.
 2. **MINOR — formatting.** Fixed: rewrapped the long line in "Why N = 1 is excluded" and removed the stray blank line in `## Log`.
 
+### 2026-12-02: correction #250 (novelty watch, OAI26)
+
+The reviewer's novelty watch found [OAI26] (Literature item 8), which predates the page. Checked
+against the source on 2026-12-02. Changes, all weakening or qualifying:
+
+- Page, Remarks: "would follow from the whole-line conjecture … Theorem 3 proves it
+  unconditionally on the envelope class" → the identity is proved in the unrefereed [OAI26]
+  for 1/2 < γ < 3/2; if it is correct, L^N_γ = 2L1(γ) there and Theorem 3 is a special case.
+  "would be optimizers if the whole-line conjecture holds" → "are optimizers if the whole-line
+  result of the unrefereed preprint [OAI26] is correct".
+- Page, Theorem 3: a note that for 1/2 < γ < 3/2 the bound is superseded if [OAI26] is correct;
+  γ ≥ 3/2 is unaffected.
+- Page: [OAI26] added to References, a Preprint chip to the legend, a dated re-check to the
+  Novelty line (OAI26 and the anantgupta2/AI-hard note), a sentence to the Review line.
+- Claims ledger: new row for the consequence, labelled
+  [preprint: OAI26, Thm 1.1] + [paper: Demirel-Frank, Lemma 3] + [standard: LT76, PT33].
+- LEDGER.md: Theorem 3 row qualified the same way.
+
+No label was strengthened, no Lean changed, and Theorems 1, 3 (γ ≥ 3/2), Corollaries 2 and 4
+and the conjecture for 3/2 ≤ γ ≤ 5/2 are unchanged. The site index blurb does not claim the
+range 1/2 < γ < 3/2 and was left as it is.
+
+### 2026-12-02: reviewer-loop on PR #272 (sha d02cf977)
+
+1. **BLOCKER — Task 1 "Answer" said "known only at" and "not stated anywhere".** Fixed: added a
+   dated qualifier pointing to item 8 (if OAI26 is correct, L^N_γ = 2L1(γ) on 1/2 < γ < 3/2,
+   and the anantgupta2/AI-hard note states the Neumann corollary).
+2. **FIX — page "Endpoints": L^N_1 rested on unrefereed [RS26] without a chip.** Fixed: "if
+   [RS26] is correct", a pointer to OAI26's range, and a Preprint chip [RS26, OAI26]; the Paper
+   chip now names [HLT98].
+3. **MINOR — third Remark said ½ ≤ γ but (b) needs γ > ½.** Fixed: "½ < γ", with γ = ½ cited
+   to [HLT98].
+4. **MINOR — "with (a) and (b)" for the upper bound.** Fixed in the Novelty re-check and the
+   Theorem 3 note: the bound needs only OAI26 and (a).
+5. **MINOR — "they are optimizers" for every half-soliton.** Fixed: for a given γ, only
+   ν = γ − ½.
+6. **MINOR — notes' Search scope lacked the 2026-12-02 check.** Fixed: added the re-check line.
+
+### 2026-12-02: correction #32 (page, Corollary 2 and DF15 eq. (5))
+
+No `/review` run here; the reviewer agent reviews the PR. Self-check: the page now states DF15 eq. (5)
+for N ≥ 2 with the labels of LEDGER row G10 ([paper: DH10, Thm 2.5 + Rem. 2.6] + [standard: Dirichlet
+truncation limit] + [standard: Weyl asymptotics] for the lower bound), the same as item 4a; no new claim.
+
+Review of 70026ea9 (reviewer-loop):
+
+1. **BLOCKER — corrupted review entry.** Fixed: item 1 of the 1b43c64 entry restored; the correction #32 self-check is its own subsection above `## Log`, so there is one `## Log`.
+2. **FIX — odd-N scope.** Fixed: the page now says Corollary 2 improves on the bounds of [DF15, DH10] for odd N ≥ 3 only for 3/2 < γ < 2.
+3. **FIX — novelty re-check wording.** Fixed: "the only other source found that discusses odd N", and the GitHub searches named as the three queries.
+4. **MINOR — DH10 steps implicit.** Fixed: the page says Thm 2.5 is for γ = 2, Rem. 2.6 lifts it to γ ≥ 2 by Aizenman–Lieb, and density extends it from C_0^∞.
+5. **MINOR — no evidence for L_{γ,1} ≥ 2L_1 > L_cl.** Fixed: points to (b) for the first inequality; the second is r(γ) > 1/2, from (1 − 1/t)^{t−1} > e^{−1} for t > 1 [standard].
+6. **MINOR — DH10 not under Read.** Fixed: added ([DH10] §2, Thm 2.5, Rem. 2.6, read 2026-11-25).
+
 ## Log
 
 - 2026-11-25 (author-loop): literature check of DH10 for ledger gap G10. DF15 eq. (5) holds for star graphs with N ≥ 2 infinite edges, so Corollary 2's improving range, odd N ≥ 3 with 3/2 < γ < 2, is unconditional. The page edit is pending. See Literature item 4a.
 - 2026-11-25 (author-loop): answered the PR #6 review. The infinite-leaf step now goes through finite Dirichlet stars and R → ∞; equation references, the Weyl-step location and the novelty scope are corrected.
 - 2026-11-25 (author-loop): merged main (PR #9: G9 section, row and review entries kept) into PR #6; fixed the two minor findings of the review of 1b43c64 (DH10 quote now sourced to p. 9; "now unconditional" wording).
 - 2026-11-30 (author-loop): correction #41. The Labels line now lists [standard: ref] and the [own argument] labels and points to the shared rules in `/prove`, not `prompt.txt`.
+- 2026-12-02 (author-loop): correction #250. Cited OAI26 (unrefereed, with Lean), which with (a) and (b) gives L^N_γ = 2L1(γ) for 1/2 < γ < 3/2; Theorem 3 qualified as a special case on that range (γ ≥ 3/2 unaffected). See Literature item 8 and the Review entry.
+- 2026-12-02 (author-loop): correction #32. The page's Corollary 2 remark no longer leaves DF15 eq. (5) unchecked for odd N ≥ 3: it cites the item 4a check of DH10 (eq. (5) holds for N ≥ 2), so the improvement is for 3/2 < γ < 2. Novelty of Corollary 2 re-checked (Search scope).

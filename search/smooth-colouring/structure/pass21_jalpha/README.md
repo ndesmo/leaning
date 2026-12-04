@@ -108,18 +108,18 @@ compared.
 
 **Positive controls** (SAT, three primes). Every witness passes `check_j.py` with X = 5000:
 (D) max |Â| ≤ 2e-14 over all allowed characters, plus (I), (T) and (C). See
-`logs/witness_checks.log`.
+`logs/witness_checks.log` (in `cited.tar.gz`).
 
 | n | primes | α | command | witness |
 |---|---|---|---|---|
-| 30 | (2,3,5) | (3,2,1) | `python jsat.py 30 2 3 3 2 5 --split 1 --first --solver glucose4 --outdir out/c30_321` | `out/c30_321/wit_task_1.txt` |
-| 30 | | (2,3,1) | `python jsat.py 30 2 2 3 3 5 ...` | `out/c30_231/wit_task_1.txt` |
-| 30 | | (2,1,2) | `python jsat.py 30 2 2 5 2 3 ...` | `out/c30_212/wit_task_4.txt` |
-| 30 | | (1,2,2) | `python jsat.py 30 3 2 5 2 2 ...` | `out/c30_122/wit_task_4.txt` |
-| 105 | (3,5,7) | (3,2,1) | `python jsat.py 105 3 3 5 2 7 --split 1 --first --solver glucose4 --outdir out/c105_321` (115 s) | `out/c105_321/wit_task_1.txt` |
-| 105 | | (2,3,1) | `JSAT_TLIMIT=60 python jsat.py 105 3 2 5 3 7 --split 2 --first --solver glucose4 --outdir out/c105_231s2` | `out/c105_231s2/wit_task_46.txt` |
-| 105 | | (2,1,2) | `JSAT_TLIMIT=60 python jsat.py 105 3 2 7 2 5 --split 2 --first ... --outdir out/c105_212s2` | `out/c105_212s2/wit_task_1093.txt` |
-| 105 | | (1,2,2) | `JSAT_TLIMIT=60 python jsat.py 105 5 2 7 2 3 --split 2 --first ... --outdir out/c105_122s2` | `out/c105_122s2/wit_task_833.txt` |
+| 30 | (2,3,5) | (3,2,1) | `python jsat.py 30 2 3 3 2 5 --split 1 --first --solver glucose4 --outdir out/c30_321` | `out/c30_321/wit_task_1.txt` (in `cited.tar.gz`) |
+| 30 | | (2,3,1) | `python jsat.py 30 2 2 3 3 5 ...` | `out/c30_231/wit_task_1.txt` (in `cited.tar.gz`) |
+| 30 | | (2,1,2) | `python jsat.py 30 2 2 5 2 3 ...` | `out/c30_212/wit_task_4.txt` (in `cited.tar.gz`) |
+| 30 | | (1,2,2) | `python jsat.py 30 3 2 5 2 2 ...` | `out/c30_122/wit_task_4.txt` (in `cited.tar.gz`) |
+| 105 | (3,5,7) | (3,2,1) | `python jsat.py 105 3 3 5 2 7 --split 1 --first --solver glucose4 --outdir out/c105_321` (115 s) | `out/c105_321/wit_task_1.txt` (in `cited.tar.gz`) |
+| 105 | | (2,3,1) | `JSAT_TLIMIT=60 python jsat.py 105 3 2 5 3 7 --split 2 --first --solver glucose4 --outdir out/c105_231s2` | `out/c105_231s2/wit_task_46.txt` (in `cited.tar.gz`) |
+| 105 | | (2,1,2) | `JSAT_TLIMIT=60 python jsat.py 105 3 2 7 2 5 --split 2 --first ... --outdir out/c105_212s2` | `out/c105_212s2/wit_task_1093.txt` (in `cited.tar.gz`) |
+| 105 | | (1,2,2) | `JSAT_TLIMIT=60 python jsat.py 105 5 2 7 2 3 --split 2 --first ... --outdir out/c105_122s2` | `out/c105_122s2/wit_task_833.txt` (in `cited.tar.gz`) |
 
 - Caveat: by monotonicity, (J_α) ⇐ (J_β) for β ≤ α. So a control witness may be a lift of a
   lower-level solution. I did not test whether any of them is "genuine".
@@ -127,7 +127,7 @@ compared.
   Split 2 with a 60 s per-task limit found a witness in 146 s.
 
 **Checker negative control.** Two corrupted copies of a valid witness are both rejected by
-`check_j.py` (`wit/bad_c105_321.txt`: ψ(2) shifted; `wit/bad2_c105_321.txt`: ψ(193) shifted).
+`check_j.py` (`wit/bad_c105_321.txt` (in `cited.tar.gz`): ψ(2) shifted; `wit/bad2_c105_321.txt` (in `cited.tar.gz`): ψ(193) shifted).
 
 **Solver negative control: α = (1,1,1) at n = 195** (`python jsat.py 195 3 1 5 1 13 --split 2
 --procs 2 --solver glucose4 --outdir out/neg195_111`). This is the multiplicative case, already

@@ -182,7 +182,7 @@ are cases with a known answer of NONE.
 | level | gtile family | dfs family |
 |---|---|---|
 | p=3 L1 | gtile5 agrees with gtile4 on existence for n = 3m, m ≤ 27 (except 18); gtile6 agrees with gtile5 for m ≤ 64; witnesses pass `check_general.py` | 107 FOUND controls, all pass `direct_check.py` (`independent/out/dfs2_controls.txt`); counts match `brute_count.py` |
-| p=3 L1, negative | n = 162, 189 NONE (`general/out/x162_p3.txt`, `x189_p3.txt`) | NONE at n = 162 and 189, and NONE with `--nosym` at 162 (`symgap_summary.txt`) |
+| p=3 L1, negative | n = 162, 189 NONE (`general/out/x162_p3.txt`, `x189_p3.txt`, both in `general/out/x_gtile6.tar.gz`) | NONE at n = 162 and 189, and NONE with `--nosym` at 162 (`symgap_summary.txt`) |
 | p=5, p=13 L1 | positive for n = 5m (m ≤ 29, 5 ∤ m) and n = 13m (m ≤ 11); **no unrestricted NONE control at p = 5** | of the 107 dfs2 FOUND controls, 31 are p=5 and 14 are p=13 |
 | p=3 L2 | hd=27 EXISTS for n = 30–180, witnesses checked; n = 162 NONE (`x162_hd27_g7.txt`, 20/20) | 61 p=3 FOUND (of 101 level-2 FOUND, `dfs3_controls.txt`); n = 189 FOUND at L2 (genuine, NONE at L1); n = 162 NONE (`dfs3_controls_extra.txt`) |
 | p=5 L2 | hd=125 EXISTS for n = 50, 100, 145 (n = 100 witness checked). **Raw output not found in the repo; recorded only in `composite_B.md` §6** | 37 p=5 FOUND in `dfs3_controls.txt` |

@@ -14,6 +14,27 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
 
 **Target:** is 195 satisfactory?
 
+### Significance (2026-12-03, #165)
+
+**Why it matters:** to the people who asked (MathOverflow 26358; Caicedo–Chartier–Pach, who
+settle every n < 195 by multiplicative colourings) and to Wang–Wang, who leave the least
+non-satisfactory n as 195 or 205. Deciding 195 fixes that least n. It also tests whether a
+non-multiplicative colouring can ever succeed where every multiplicative one fails, which these papers
+leave open at 195. The interest is specialist: one question in a small literature.
+
+**Significant result:** deciding 195, either by an explicit satisfactory colouring or by a proof
+that none exists. One route to "none" would be a proof that every satisfactory colouring at 195 is
+multiplicative, which with CCP Thm 5.1 shows 195 is not satisfactory [conjecture; not found in the
+works listed under Known]. Excluding further m_π classes one at a time (the Frontier in the journal, pass 26)
+is not by itself significant; it counts only as a step towards a complete finite-level exclusion,
+and only once its reduction and programs are reviewed. The same holds for the lift conjecture for
+(J_{2,2,2}) (`structure/pass25_lift/LIFT.md`: every (J_{2,2,2}) solution is a lift of a
+lower-level system (S_c)), which would settle the (2,2,2) case only.
+
+**Stop when:** 195 is decided, here or in the literature; or the ranked next units 1–2 (the
+m_π = 15 PR and the J_ALPHA PR, pass 26) have landed and the next two attack units on the open
+m_π cases or the lift conjecture's Case L yield nothing new.
+
 ## Known
 
 - A *multiplicative* colouring is a homomorphism (ℤ⁺, ·) → G, |G| = n, that is injective on
@@ -36,6 +57,28 @@ numbers with n colors", EJC 28(1) (2021) #P1.34, arXiv:1902.00446; and MathOverf
   refereed in passes 6, 12 and 19; not Lean-checked]. It does not settle 195.
 
 ## Review
+
+### PR #288, reviewer-loop on 0135ebe (answered 2026-12-03)
+
+1. "[conjecture; nobody has posed or proved it]" claimed more than the searches recorded under
+   Known support (BLOCKER): **fixed**, now "[conjecture; not found in the works listed under
+   Known]", here and in the body of #31.
+
+### PR #288, reviewer-loop on 9a99925 (answered 2026-12-03)
+
+1. Significant result called the lift conjecture "a satisfactory colouring at 195 forces a
+   multiplicative one", which is not the project's lift conjecture (every (J_{2,2,2}) solution is a
+   lift of a lower-level (S_c); it settles the (2,2,2) case only) (BLOCKER): **fixed.** The stronger
+   statement is now named on its own terms and labelled [conjecture]; the lift conjecture is stated
+   correctly as a partial step.
+2. "is a special case" of what was unclear (MINOR): **fixed**, now "is not by itself significant;
+   it counts only as a step …".
+
+### PR #269, reviewer-loop on b004e18 (answered 2026-12-02)
+
+1. `general/out/SUMMARY.md` Rerun bullet cites FINITE_LEVEL.md for `run_b.sh`, which gives only
+   `run.sh` (MINOR): **fixed.** The bullet now says FINITE_LEVEL.md gives `run.sh`, and that
+   `run_b.sh` is the same driver with a `SKIP` list (its header comment), from which `driver_b.log` came.
 
 ### PR #141, reviewer-loop on a163ef3 (answered pass 21, 2026-11-29)
 
@@ -95,7 +138,7 @@ Patch: `search/smooth-colouring/structure/pass21_pr141/patch_pr141.py`.
 
 ### PR #255, reviewer-loop on 11dcc19 (answered 2026-12-01)
 
-1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` has 54 duplicate lines, so a naive count
+1. `pass25_j222b/SUMMARY.md`: the kept `out/map195.txt` (now in `structure/pass25_j222b/cited.tar.gz`) has 54 duplicate lines, so a naive count
    gives 123967 tasks, not 123913: **fixed**, the SUMMARY now says so and to use `sort -u` first
    (checked: 123967 lines, 123913 distinct).
 
@@ -187,7 +230,7 @@ Next ideas, ranked:
 1. **Finish the m = 3 sweep.** Port kper's stabiliser-chain symmetry and its threading into
    gtile. Skip B that are subgroup cosets (the multiplicative case). Then rerun the TIMEOUT
    classes and the ones not reached.
-   - Collect `general/out/m3_*.txt`. If the processes died, rerun skipping the B already listed.
+   - Collect `general/out/m3_*.txt` (the gtile4 outputs `m3_{cyc,nc}_*.txt` are now in `general/out/m3_gtile4.tar.gz`). If the processes died, rerun skipping the B already listed.
    - Speed up generic B: replace the `put` loop over D0 with a bitset OR, or use the full kper
      stabiliser chain. Then rerun the TIMEOUT classes with no limit.
    - Any EXISTS goes to `check_general.py`, then a Lean check by `decide` on the finite tiling.
@@ -228,7 +271,7 @@ Three parallel strategies. No hit, so no PR this pass.
      - Validation: gtile5 agrees with gtile4 on existence for n = 3m with m ≤ 27 (except 18), in
        both groups. Its witnesses at n = 21, 39 and 120 pass `check_general.py` (pass −B).
    - This subsumes the 4 TIMEOUT and about 462 unreached classes of pass 1. The files
-     `general/out/m3_pass2_{cyc,nc}.txt` are abandoned gtile4 runs (TIMEOUT at 10⁸); ignore them.
+     `general/out/m3_pass2_{cyc,nc}.txt` (in `general/out/m3_gtile4.tar.gz`) are abandoned gtile4 runs (TIMEOUT at 10⁸); ignore them.
    - **Claim:** no periodic tiling with |G| = 585 exists. As item 4 of pass 1 says, this does not
      bear on non-existence for 195.
    - **Still needed:** a second, independent checker for the Z9 {0,1,2} NONE, and /review of the
@@ -439,7 +482,7 @@ formal /review, and the fixes it asks for have not been applied yet.
    - gtile6 agrees with dfs2 on every new case:
      - NONE for n = 162 and 189 (p = 3), and for n = 176 and 184 (p = 2);
      - EXISTS for n = 156, 159, 165, 186 and 192 (p = 3), and for n = 174 and 178 (p = 2).
-     - Outputs are in `general/out/x*_p*.txt`.
+     - Outputs are in `general/out/x*_p*.txt` (packed into `general/out/x_gtile6.tar.gz`).
    - Scan with symmetry (`scan_small.sh`): every n ≤ 160 is FOUND for every p ∈ {2,3,5,7,11,13}.
      The only NONE cases up to n = 200 are 162 and 189 (p = 3), 176 and 184 (p = 2), and 195.
    - Exhaustive **no-symmetry** runs are NONE at n = 162 (p = 3, 6.8·10⁷ nodes), n = 176 (p = 2)
@@ -1531,7 +1574,7 @@ left alone.
    - j3dfs (jdfs generalised, with an exact-cover leaf for the large primes) passes 22 counts and
      the n = 30 per-task brute force; the n = 30/105 witnesses pass `check_j3.py`.
    - **n = 195: 86 962 / 123 913 tasks done, all UNSAT, 0 SAT, 46 TIMEOUT**. The run continues
-     detached (PIDs in `logs/pids.txt`), with a chained no-limit retry of the timeouts.
+     detached (PIDs in `logs/pids.txt`, in `structure/pass24_j222/cited.tar.gz`), with a chained no-limit retry of the timeouts.
 5. **rsat: 9420 / 9435, all UNSAT** (run 5 still going).
 
 Dead ends:
@@ -1592,7 +1635,7 @@ jdfs2b's reversed-order run.
        Witnesses pass both checkers, and corrupted witnesses are rejected.
      - Weak SAT-finding: the unfixed n = 105 positive control did not finish in 100 s.
      - n = 195: 20 981/123 913 done at 12:13, all UNSAT, 0 disagreements. The run is detached
-       (PID in `logs/pids.txt`), with an estimated 3–8 h left. Resume with `./run195.sh`; never run
+       (PID in `logs/pids.txt`, in `structure/pass25_j222b/cited.tar.gz`), with an estimated 3–8 h left. Resume with `./run195.sh`; never run
        two copies on the same ck file. Its checkpoints are untracked until the run finishes.
    - Phase 1, which assigns 5, 7, 11 and 13 in increasing order, is close to what j3dfs does.
 5. **Lift conjecture: stuck** (`structure/pass25_lift/LIFT.md`) [own argument, unreviewed].
@@ -1667,3 +1710,17 @@ and audit them against j3dfs task by task.
 5. The lift conjecture's Case L.
 
 Yield: no
+
+## Log
+
+- 2026-12-03: added the three significance fields (Why it matters, Significant result, Stop when) under the Statement (#165). Judgement only; no claim or label changed.
+- 2026-12-03: answered the review of 9a99925: Significant result no longer misstates the lift conjecture.
+- 2026-12-03: answered the review of 0135ebe: the stronger conjecture's label now says only "not
+  found in the works listed under Known".
+- 2026-12-03 (author, #180, PR #304): 100 cited witnesses in `independent/out/` and `general/out/`
+  packed into `cpsat_w.tar.gz`, `m3_gtile4.tar.gz`, `x_gtile6.tar.gz`; pointers updated, audits
+  byte-identical. No claim changed.
+- 2026-12-03 (author, #180): 107 cited outputs left loose in `structure/pass18_noncyclic`, `pass21_jalpha`,
+  `pass22_jdfs`, `pass23_jcheck`, `pass24_j222`, `pass25_j222b` and `pass25_lift` packed into one
+  `cited.tar.gz` per folder (files the audits read stay loose); tracked files under
+  `search/smooth-colouring/` 729 → 629; pointers updated, audits byte-identical. No claim changed.

@@ -1,0 +1,6 @@
+__pycache__/
+*.log
+*.ckpt
+bulk/
+sdp/ref/
+sdp/*.pkl

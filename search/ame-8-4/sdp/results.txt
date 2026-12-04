@@ -1,0 +1,11 @@
+ame_sdp.py runs, 2026-12-04 (Clarabel, tol 1e-12; eps* = least shift making every normalised block PSD; feasible => eps* ~ 0)
+test: block diagonalisation matches brute-force spectrum (qubit n=3, ququart n=2)
+qubit ((7,1,4)) lovasz(145): eps* 2.25e-4, feasibility INFEASIBLE   [paper Obs. 24: infeasible]  calibration OK
+qubit ((7,1,4)) full(68):    eps* 2.0e-2,  INFEASIBLE
+qubit ((4,1,3)) full:        eps* 1.0,     INFEASIBLE (LP without shadow is feasible here)
+qubit ((6,1,4)) full:        eps* 6e-12,   feasible (code exists)
+qubit ((5,1,3)) full:        eps* 3e-10,   feasible (code exists)
+ququart AME(4,4),(5,4),(6,4) lovasz/full: feasible (states exist)
+ququart AME(7,4) full:       eps* 3.9e-10, feasible
+ququart AME(8,4) full:       eps* 1.6e-10, feasible (97 vars, 95 blocks, max size 9)  -- Eq.(68)+pure+structure+projector+forced enumerator
+ququart AME(8,4) lovasz:     eps* 3.4e-6,  feasible to solver accuracy (weaker program; numerics poorer)

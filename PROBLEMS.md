@@ -46,7 +46,7 @@ Scores are 0–2:
 | P16 | Odd covering problem (Erdős #7): certified lcm bound beyond 10⁴ (moonshot) | number theory | 2 | 2 | 2 | 2 | parked 2026-12-01 (#193) |
 | P17 | Erdős–Szekeres ES(7) = 33 (Erdős #107, $500): certified classes (moonshot) | discrete geometry | 2 | 1 | 1 | 2 | candidate (#194) |
 | P18 | Šoltés's problem: Wiener index stable under every vertex deletion (moonshot) | chemical graph theory | 2 | 2 | 2 | 1 | candidate (#195) |
-| P19 | AME(8,4): absolutely maximally entangled state of 8 ququarts (moonshot) | quantum information | 2 | 1 | 1 | 2 | candidate (#196) |
+| P19 | AME(8,4): absolutely maximally entangled state of 8 ququarts (moonshot) | quantum information | 2 | 1 | 1 | 2 | taken (#196) |
 | P20 | Football pool problem K₃(6,1) ∈ {71, 72, 73} (moonshot) | coding theory | 2 | 2 | 1 | 1 | candidate (#197) |
 | P21 | Busy Beaver BB(3,3): the 4 holdouts (moonshot) | theoretical computer science | 2 | 1 | 1 | 1 | candidate (#198), crowded |
 | P22 | Minimum Kochen–Specker set in ℝ³: lower bound 25 (moonshot) | quantum foundations | 2 | 1 | 0 | 2 | candidate (#199) |
@@ -350,7 +350,7 @@ attempt would add little.
 - **First target:** check whether stabilizer AME(8,4) states are already classified (graph-state
   searches over GF(4)). If not, run that classification with certificates.
 - **Risks:** an active 2026 area; the stabilizer case may already be settled in a paper not found.
-- **Status:** candidate (#196).
+- **Status:** taken (#196), slug `ame-8-4`. Notes in `notes/ame-8-4.md`.
 
 ### P20. The football pool problem K₃(6,1)
 - **Field:** coding theory (covering codes). **Kind:** moonshot.

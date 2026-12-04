@@ -321,6 +321,16 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
 | EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
 
+### ame-8-4: open (P19, #196, moonshot; crowded)
+
+- Notes: [notes/ame-8-4.md](notes/ame-8-4.md)
+- Target: does AME(8,4) (pure ((8,1,5))₄) exist? Stabilizer cases already excluded (Ball–Moreno–Simoens 2025).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| AM1 | Pair-refined 16-qubit shadow LP for AME(8,4) is feasible (also with integrality) | [numerical: HiGHS, one solver], dead end | `search/ame-8-4/pair_shadow_lp.py` |
+| AM2 | Munné–Nemec–Huber level-3 SDP (16-qubit Pauli index, Sp(4,2)^8 ⋊ S₈ reduced) is feasible for AME(8,4); refutes ((7,1,4))₂ as calibration | [numerical: Clarabel, one solver], dead end at this level | `search/ame-8-4/sdp/` |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

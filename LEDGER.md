@@ -297,6 +297,30 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | OC7 | Odd distinct covering ⇒ 27 \| Q or 25 \| Q or ω(Q) ≥ 31 (density DP with caps) | [numerical: certificate checked by an independent script], conditional on DLLY and [own argument, unreviewed] A3-DP, A4-DP | `search/odd-covering/f1support/` |
 | OC8 | B′ with unbounded exponents on finite supports: odd distinct covering ⇒ ω(Q) ≥ 7; 27 ∤ Q ⇒ ω ≥ 12; 25 ∤ Q ⇒ ω ≥ 11; 27 ∤ Q and 25 ∤ Q ⇒ ω ≥ 27 | [numerical: certificate checked by an independent script], conditional on OC5 and an [own argument, unreviewed] support/domination step; no DLLY | `search/odd-covering/support/SUMMARY.md` |
 
+### electrostatic-momentum: open (#312, owner-proposed; standard results)
+
+- Notes: [notes/electrostatic-momentum.md](notes/electrostatic-momentum.md)
+- Target: the momentum budget (force on the charges in a box = stress flux through its faces) and
+  the stress ceiling for nonlinear electrostatics, L ∈ C², E = −∇Φ, T_ij = L′(I)E_iE_j − δ_ij L(I),
+  I = ½|E|², ρ = ∇·(L′(I)E), in Lean. **Not new mathematics:** standard result; a Lean proof was not
+  found in the works searched (Mathlib, Physlib, GitHub, arXiv; 2026-12-03, notes, Search for
+  existing Lean formalizations).
+- Notes and literature 2026-12-03 (#312, unit 1). Mathlib's box divergence theorem
+  (`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'`) fits Theorem 1 part 2; next
+  unit: `lean` sub-issue.
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| EM1 | Theorem 1.1, Maxwell: ∂_jT_ij = ρE_i | [standard: Tong, *Electromagnetism*, §5.6.1, eqs (5.47)–(5.48)] | notes, Statement |
+| EM1′ | Theorem 1.1, general L ∈ C²: ∂_jT_ij = ρE_i on Ω | [own argument, unreviewed, elementary]; no fetched source writes T_ij for general L | notes, Statement |
+| EM2 | Theorem 1.2: ∫_V ρE_i = ∮_∂V T_ij n_j dS for every box V ⊂ Ω | [own argument, unreviewed, elementary], from EM1′ and the box divergence theorem | notes, Statement |
+| EM3 | Theorem 1b: sup_{\|n\|=1} \|Tn\| = max(\|2IL′(I) − L(I)\|, \|L(I)\|), attained (sharp) | [own argument, unreviewed, elementary] | notes, Statement |
+| EM4 | Maxwell: \|Tn\| = ½ε₀\|E\|² for every unit n | [own argument, unreviewed, elementary] | notes, Statement |
+| EM4′ | For L ∈ C¹: \|Tn\| independent of the unit n at every I > 0 ⟺ L constant or L = κI | [own argument, unreviewed, elementary] | notes, Statement |
+| EM5 | For L ∈ C¹, E continuous on a compact piecewise-flat S of area A: force through S ≤ A · sup max(\|2IL′ − L\|, \|L\|) | [own argument, unreviewed, elementary] | notes, Statement |
+| EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
+| EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
+
 ### electrostatic-momentum-a1: row A1 of the loophole map (#315, part of #312; classical results)
 
 - Notes: [notes/electrostatic-momentum-a1.md](notes/electrostatic-momentum-a1.md)

@@ -287,3 +287,18 @@ cost story is structure plus proof logging (PB + VeriPB, or tailored branching w
 4. Angle 4 (8 cosets of a [6,2] code): cheap clean negative.
 
 Yield: no
+
+### 2026-12-04: stocktake (parked, boredom)
+
+**Learned in four passes.** Upper side: SA, prescribed groups, slice symmetry and LNS reach 73 easily
+and never a 72-code; the SA-reachable near-optimal landscape is rigid (≥ 2 holes at 72 words, hole
+distances only 1 or 5), but SA misses concentrated-overlap classes (shown at n = 5), so this is weak
+evidence. Lower side: every relaxation that does not fix positions in the 5-dimensional slices caps at
+≤ 61 (Delsarte/local LPs, grid models, signed/lattice relaxation 59, orbital shrinking 59); plain CDCL
+and CP-SAT cannot even redo n = 5; HiGHS with slice constraints redoes n = 5 in 12 min but does not
+finish LMT's cheapest n = 6 case in 30 min.
+
+**What remains.** A checkable ≥ 71/72 needs LMT's positional route with proof logging: PB solving with
+VeriPB (dominance-certified symmetry breaking) or exact SCIP/VIPR with orbital fixing, calibrated on
+K₃(5,1) = 27 first. On the upper side, the distance-5 near-miss automorphism groups as prescribed
+symmetry, and an overlap-biased sampler. Ranked list: entry 4.

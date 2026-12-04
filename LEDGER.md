@@ -321,6 +321,41 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
 | EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
 
+### electrostatic-momentum-a1: row A1 of the loophole map (#315, part of #312; classical results)
+
+- Notes: [notes/electrostatic-momentum-a1.md](notes/electrostatic-momentum-a1.md)
+- Target: row A1 "Physics the same at every point (no explicit position dependence)" of #312: let
+  the Lagrangian depend explicitly on position, L(I, x) (a prescribed, non-dynamical background),
+  prove the extra term in the momentum budget, and bound it. **Not new physics:** classical; a Lean
+  proof of the identity with the explicit term was not found in the works searched (Mathlib,
+  Physlib, GitHub; 2026-12-03); the translation-invariant Noether direction is in Lean in PDEAtlas
+  (unrefereed).
+- Result 2026-12-03: ∂_jT_ij = ρE_i − ∂L/∂x_i|explicit, so the budget gains ∫ ∂L/∂x_i (momentum
+  from the background), and it closes for all fields iff L has no explicit x_i dependence. With
+  the Eöt-Wash space-fixed bound (Be–Ti, < 8.8 × 10⁻¹⁵ m s⁻², 95%) and a gradient of α, the
+  reference device's switchable force is ≤ 1.76 × 10⁻¹¹ N even if its whole rest energy switched
+  (≤ 1.69 × 10⁻²⁰ N for 1 kW stored for a day): closed as a loophole
+  for ≥ 1 mN within model class (P) (single static uniform background to which Be and Ti respond
+  with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under (Δf), (S)); no bound found in the works
+  searched outside it. Next:
+  `lean` sub-issue for EM-A1.1 and EM-A1.4 (notes, Lean target).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| EM-A1.1 | ∂_jT_ij = ρE_i − L_{x_i}(I(x), x) for L(I, x) | [own argument, unreviewed, elementary] | notes, Theorem A1.1 |
+| EM-A1.2 | ∫_V ρE_i = ∮_{∂V} T n + ∫_V L_{x_i}(I(x), x) on boxes | [own argument, unreviewed, elementary] | notes, Theorem A1.1 |
+| EM-A1.3 | Whole space: ∫ρE_i = ∫L_{x_i}(I(x), x) under (C1), (C2′), (C3′), (C4), (C5); L(0, x) removable; dielectric example | [own argument, unreviewed, elementary] | notes, Corollary A1.2 |
+| EM-A1.4 | Budget closes in direction i for all Φ ⟺ L_{x_i} ≡ 0 (⟺ local translation invariance along e_i) | [own argument, unreviewed, elementary] | notes, Theorem A1.3 |
+| EM-A1.5 | ∂_μΘ^μ_ν = −(∂L/∂x^ν)\|explicit on Euler–Lagrange solutions; recovers EM-A1.1 with an external charge | [own argument, unreviewed, elementary]; invariant direction [standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.41)–(1.42)] and in Lean in PDEAtlas (unrefereed) | notes, Proposition A1.4 |
+| EM-A1.6 | Point body with mass m(x): dp/dt = −c²∇m/γ, at rest −∇(mc²) | [own argument, unreviewed, elementary]; agrees with [paper: Uzan, Living Rev. Relativ. 14, 2 (2011), §2.2.2, eqs (11), (13), (14)] | notes, Proposition A1.5 |
+| EM-A1.7 | Lab-frame switchable force δF = −Σ(∂ΔE/∂λ_k − ΔE f_{E,k})∇λ_k; stored ΔE, not power flow; universal coupling ⇒ 0 | [own argument, unreviewed, elementary], conditional on model (P) | notes, Proposition A1.6 |
+| EM-A1.8 | f_Be ≈ 4.9 × 10⁻⁴, f_Ti ≈ 2.0 × 10⁻³ for λ = ln α; assumption \|f_Be − f_Ti\| ≥ 1.0 × 10⁻³ | [numerical: estimate from the SEMF Coulomb term, a_C = 0.711 MeV from Wikipedia; error not quantified] | notes, Bounds |
+| EM-A1.9 | Space-fixed Be–Ti differential acceleration < 8.8 × 10⁻¹⁵ m s⁻² (95%) | [paper: Schlamminger et al., PRL 100, 041101 (2008), abstract] | notes, Bounds |
+| EM-A1.10 | \|∇ ln α\| ≤ 9.79 × 10⁻²⁹ m⁻¹; \|δF\| ≤ κ(ΔE/c²)Δa_max | [own argument, unreviewed, elementary] + [numerical: exact arithmetic], conditional on model (P), EM-A1.8, EM-A1.9 | notes, Lemma A1.7 |
+| EM-A1.11 | Reference device: \|δF\| ≤ 1.76 × 10⁻¹¹ N (ΔE = m c²), ≤ 1.69 × 10⁻²⁰ N (1 kW × 1 day); closed for ≥ 1 mN within model class (P) (single static uniform background to which Be and Ti respond with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under (Δf), (S)) | [numerical: exact arithmetic], conditional on EM-A1.7, EM-A1.10 and assumptions (Δf), (S) | notes, Thrust ceiling |
+| EM-A1.12 | Context: quasar dipole 1.16 × 10⁻³¹ m⁻¹ (reported signal); clock drift of α; MICROSCOPE (Earth-directed, row A6) | [paper: King et al., MNRAS 422, 3370 (2012), abstract] + [numerical: exact arithmetic, 1 GLyr = 9.4607 × 10²⁴ m, for the conversion to m⁻¹]; [paper: Lange et al., PRL 126, 011102 (2021), abstract]; [paper: Touboul et al., PRL 129, 121102 (2022), abstract] | notes, Bounds |
+| EM-A1.13 | Constant SME coefficients conserve energy–momentum (row A7, not A1); varying couplings break translations | [paper: Colladay–Kostelecký, PRD 58, 116002 (1998), §I]; [paper: Kostelecký–Lehnert–Perry, PRD 68, 123511 (2003), arXiv:astro-ph/0212003v1, abstract and unnumbered opening text of the body (no section or theorem numbers in the arXiv HTML; located 2026-12-04)] | notes, Bounds |
+
 ### electrostatic-momentum-a2: row A2 of the loophole map (#316, part of #312; classical results)
 
 - Notes: [notes/electrostatic-momentum-a2.md](notes/electrostatic-momentum-a2.md)

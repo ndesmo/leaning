@@ -94,7 +94,9 @@ That is the whole iteration. Go to step 5.
   claimed (see "Claims" in `/prove`) or labelled `blocked`, `moonshot` or `lean`. The explorer
   works the moonshots and the formalizer works the Lean units. Skip the issue whose title starts
   with `Prospecting:` too: it is the prospector's standing approval, not a task. Skip the issue
-  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are). Take the highest priority
+  titled `Novelty watch`: it is the reviewer's log, not a task (its `correction` issues are).
+  **A `focus` issue first:** if one of yours to take is open and unclaimed, take it before
+  anything below ("Focus" in `/prove`). Otherwise take the highest priority
   (`priority:high`, then normal, then low), counting a `crowded` problem one level lower
   ("Crowding" in `/prove`; group 1 units below keep their priority). Before taking a problem
   unit, check the problem against the crowding test if it has no `crowded` label; if it is

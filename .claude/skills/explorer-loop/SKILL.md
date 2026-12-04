@@ -27,6 +27,9 @@ PRs, and that is expected.
 ## 1. Pick the moonshot
 
 - Run `gh issue list --state open --label approved --label moonshot --json number,title,labels`.
+- **A `focus` moonshot first** ("Focus" in `/prove`). If an approved, unclaimed moonshot is
+  labelled `focus` and you hold a different one, park yours now (step 5a, commenting
+  `Parked <date> for focus #<n>`), then claim and work the `focus` one this pass.
 - **One at a time, while it holds your interest.** If you hold a claim on a moonshot, keep working
   it until it is bored (step 5a). Depth is earned pass by pass, not owed, and wears off.
 - **Otherwise take** the highest priority, oldest unclaimed moonshot, counting a `crowded` one a

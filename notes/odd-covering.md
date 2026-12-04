@@ -14,17 +14,52 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
 
 ## Literature (checked 2026-11-30)
 
+- **Literature (re-checked 2026-12-03, #292; quotes, verdicts and scope in
+  `search/odd-covering/LITERATURE-pass8.md`):**
+  - Citations behind OC5/OC6 and their credit and comparison lines: Wu (lcm ≥ 1,527,701,175,
+    Lean, 2 Nov 2026), Schroeder (ω ≥ 9 and lcm ≥ 9,704,539,845, published 13 Sep 2026),
+    Hackmon (four primes, Apr 2026), Mian–Siddique (lcm > 10000, Thm 4.4, the stragglers 10395,
+    12285, 17325), Dai–Li–Li–Yi (Thms 1.1, 1.2), McNew–Setty (Table 2: all 95 entries even; see
+    the Lemma 4.10 caveat below) and
+    the Berger–Felzenbaum–Fraenkel inequality in Guo–Sun §1 are **confirmed** against their texts.
+  - **Corrected:** the BFF inequality is the *exponent-free* limit of Lemma A (all exponents → ∞),
+    up to the strictness of the inequality: the limit gives ≥ 2, while BFF as quoted is strict
+    (> 2). Guo–Sun quote it for odd coverings with no squarefree assumption. The bullet below said
+    "squarefree limit".
+  - **Not accessed:** Öztürk's forum post and preprint (erdosproblems.com disallows Claude's
+    agents; ResearchGate not tried). The 11,486,475 claim is corroborated only at second hand
+    (Wu's `docs/references/O26.md`, Gokalp's Zenodo 24587641 v1 abstract). The text of Dhaene et
+    al. 2002 (paywalled; no open copy found), so the "Thm 3" in `floor/SUMMARY.md` is now marked
+    unchecked. The Lean `multi_stage`/`convex_comparison_real` no longer need it. Meilijson–Nádas
+    1979: abstract only.
+  - **Novelty of OC6:** an lcm bound ≥ 1.2·10¹⁴, or a resolution, was not found in the works
+    searched (`search/odd-covering/LITERATURE-pass8.md`), 2026-12-03: arXiv, Zenodo, GitHub repos
+    and issues, formal-conjectures, the teorth/erdosproblems mirror, web search, and the
+    AI-result announcements and trackers (DeepMind, OpenAI, Harmonic, Math Inc.; Wikipedia's AI
+    list, FrontierMath Erdős, Tao's AI-contributions wiki, which logs only an "Incorrect proof
+    found" for #7; survey preprints). erdosproblems.com itself was not read. New
+    since pass 4: Gokalp v2 (Zenodo 24739895, 2 Dec 2026) claims Q ≥ 10⁸ in Lean and Q ≥ 10¹⁰
+    conditional on unre-proved DLLY lemmas. Both are below OC6's 1.2·10¹⁴.
+
 - **Update, pass 2 (full quotes in `search/odd-covering/LITERATURE-pass2.md`):**
   - Lemma A and its wall at 11,486,475 are already public: Öztürk, erdosproblems.com #7 forum,
     18 Aug 2026.
-  - The method is also in Hackmon, Zenodo 10.5281/zenodo.19495464 (Apr 2026). Its squarefree
-    limit is the Berger–Felzenbaum–Fraenkel condition (quoted in Guo–Sun, math/0412217).
+  - The method is also in Hackmon, Zenodo 10.5281/zenodo.19495464 (Apr 2026). Its exponent-free
+    limit (all exponents → ∞) recovers the Berger–Felzenbaum–Fraenkel necessary condition for odd
+    coverings, ∏(p−1)/(p−2) − Σ1/(p−2) > 2, up to the strictness of the inequality: the limit
+    gives ≥ 2, while BFF as quoted is strict (> 2). BFF assumes no squarefreeness (quoted in
+    Guo–Sun, math/0412217, §1; corrected 2026-12-03, it said "squarefree limit"; strictness noted
+    in the review of #295).
   - **Claimed record:** Wu & Claude Fable 5.1, GitHub rw762-sketch/Open-Math-problem (Nov 2026),
     lcm ≥ 1,527,701,175, Lean, kernel only, via a "distorted tower". Not rebuilt by us.
   - Schroeder, Zenodo 10.5281/zenodo.22759614 (Sep 2026), claims lcm ≥ 9,704,539,845 and
     ω ≥ 9. Unchecked.
   - McNew–Setty, Table 2: every primitive covering number < 10⁶ is even, which implicitly
-    gives odd lcm ≥ 10⁶ (uncertified).
+    gives odd lcm ≥ 10⁶ (uncertified), per McNew–Setty Table 2, whose derivation uses Lemma 4.10
+    (§7 step 3 rejects n when c′(n) < 2, and c(n) ≤ c′(n) is Thm 4.11, proved from Lemma 4.10).
+    Gokalp 2026 (Zenodo 24739895 v2) reports a counterexample to Lemma 4.10; the paper does not
+    say which odd n were rejected at that step, so whether the odd case is affected is unknown
+    (qualified 2026-12-03; quotes in `LITERATURE-pass8.md` §1 item 8). Not used by OC5/OC6.
   - The problem is still open.
 
 - [preprint: Mian–Siddique, arXiv:2607.25628, abstract and §1] Lean 4 kernel-checked: "any
@@ -38,6 +73,30 @@ covering whose lcm divides L. A necessary condition is Σ_{d|L, d>1} 1/d ≥ 1, 
   10⁶ with a solver pipeline. Read in pass 2 (Table 2 cited in the pass-2 update above).
 - Openness: web search 2026-11-30 ("odd covering system distinct moduli … 2026") found nothing
   beyond the two preprints above.
+
+## Review
+
+### Review of PR #295 (reviewer-loop, 2026-12-03)
+
+1. **BLOCKER, pass 8 scope omitted required sources** (AI-result announcements; trackers of AI
+   results). **Fixed.** Searched on 2026-12-03 and recorded in `LITERATURE-pass8.md` §2a, with
+   both kinds added to the Scope. Searched: DeepMind (AlphaProof Nexus results repo, which lists
+   `erdos_7` as attempted with no output; Aletheia), OpenAI (Astra "Ten advances": Erdős 146, 180
+   and 183 only), Harmonic, Math Inc., Wikipedia's AI-discoveries list, FrontierMath Erdős, Tao's
+   AI-contributions wiki (problem 7: "Incorrect proof found", Aristotle, 2 May 2026) and survey
+   preprints. None has an odd-covering lcm bound or a solution, so novelty is unchanged. The OC6
+   novelty wording (here and in `LEDGER.md`) is now "not found in the works searched
+   (`search/odd-covering/LITERATURE-pass8.md`), 2026-12-03".
+2. **FIX, Gokalp v2's counterexample to McNew–Setty Lemma 4.10.** **Fixed.** Gokalp's sentence
+   is quoted in pass 8 items 8 and 11. McNew–Setty §7 step 3 rejects n with c′(n) < 2, and
+   c(n) ≤ c′(n) is Theorem 4.11, proved from Lemma 4.10, so Table 2's classification depends on
+   the lemma. The "implicitly odd lcm ≥ 10⁶" bullet is qualified accordingly. OC5/OC6 do not use
+   it.
+3. **MINOR, strictness in the BFF limit.** **Fixed.** Both bullets now say the exponent-free limit
+   of Lemma A recovers BFF up to the strictness of the inequality (the limit gives ≥ 2; BFF as
+   quoted is > 2).
+
+No claim label changed.
 
 ## Exploration journal
 
@@ -432,3 +491,17 @@ Yield: yes
 - 2026-12-02 (formalizer, #264): **Comparison** of Lemma B′ for every convex nondecreasing `f` is [Lean] in `halfline_lt/Proofs/OddCoveringConvex.lean`: `convex_comparison_real` (f : ℝ → ℝ convex and nondecreasing on [0, ∞)) and `convex_comparison` (f : ℕ → ℝ with nondecreasing increments) give E f(N) ≤ E f(r·D), r ∈ ℕ, in the model of `multi_stage`, when each stage kernel sums to 1 and M_q(0) = 1 (the constant term f(0) needs both expectations to be of probability laws). Proof: f agrees on [0, |I|] with f(0) + Σ_{c<K} w_c (z − c)_+, w_c ≥ 0, which is ≤ f on ℕ; apply `multi_stage` to each stop-loss term. Left: the Stage bound's expectation over the prefix, Conclusion, and the monotonicity half of the profile reduction.
 - 2026-12-02 (formalizer, #264): the monotonicity steps of the profile reduction are [Lean] in `halfline_lt/Proofs/OddCoveringMonotone.lean`: if the survival vectors satisfy M ≤ M′ componentwise (both nonincreasing, vanishing above e_q), then E(r·D − c)_+ (`rhs_mono_M`, r ≥ 0, by summation by parts) and V = Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+ (`Vsum_mono`) do not decrease; the tree bound M_p(l) = ∏_{i≤l} 1/(p − c_{p,i}) with fixed caps c_{p,i} < p (`Mval_anti`) and the cond bound min(1, p^{−l}/(1 − w_p)) for p ≥ 3 (`condM_anti`) do not increase in p. Left: the expectation over the prefix, the Conclusion, and the assembly V(Q) ≤ V_formal(e).
 - 2026-12-02 (formalizer, #264): the **Conclusion** of Lemma B′ over the stages is [Lean] in `halfline_lt/Proofs/OddCoveringConclusion.lean`, in the abstract stage model of `multi_stage`: given probability stage kernels, classes with distinct level vectors (distinct moduli), each with a top stage (its largest prime) and level ≥ 1 there, the class-mass hypothesis below the top stage, and the Stage bound conditional on the prefix (P(x_p in an active class of level l) ≤ M_p(l)·(N_l − c_{p,l})_+), `conclusion` gives P(covered) ≤ V = Σ_p Σ_l M_p(l)·E(D_{<p} − c_{p,l})_+ (expectation of the stage bound over the prefix, then `multi_stage` with r = 1), and `no_covering` gives V < 1 ⇒ some point is uncovered. Left: the instantiation on ℤ/L (CRT, digit expansion, tree/cond kernels with the active-first zeroing, deriving the two hypotheses from `class_mass_le`/`cond_mass_le` and `stage_bound`), and the assembly V(Q) ≤ V_formal(e).
+- 2026-12-02 (formalizer, #264): the Conclusion is instantiated with the **tree** measure at every prime in `halfline_lt/Proofs/OddCoveringTree.lean`, on the digit model: stage k is x mod q_k^{e_k} as its base-q_k digits, a class with modulus ∏ q_k^{v_k} is the set of digit vectors whose first v_k digits at each stage are its residue's, and each node of depth l−1 at stage k zeroes c_{q_k,l} < q_k children, active ones first (`exists_zeroed`). The class masses come from `class_mass_le` (`mass_cls`), the conditional stage bound from `stage_bound` (`level_bound`), M is truncated above e_k, and `tree_no_covering` gives: distinct moduli and V < 1 ⇒ some digit vector is in no class. Left: the cond first stage in place of the tree at the first prime, the CRT link from digit vectors to ℤ, and the assembly V(Q) ≤ V_formal(e).
+- 2026-12-03 (formalizer, #264): the **cond** first stage is [Lean] in the digit-model instantiation, in `halfline_lt/Proofs/OddCoveringCondStage.lean`: a base-q digit vector of length n has value `digitVal` < q^n, a bijection onto [0, q^n) (`digitEquiv`), and lies in the digit class mod q^l iff its value is ≡ the residue's value mod q^l (`mem_digitCls_iff`). Stage 0 uses the cond measure on the complement of the pure classes (the family's classes of top stage 0, one per level by distinct moduli), M_0(l) = min(1, q^{−l}/(1 − w)) truncated above e_0, tree stages after it: `cond_no_covering` (w < 1, q_0 > 0, any caps c_0 ≥ 0) and `cond_no_covering_three` (q_0 ≥ 3) give V < 1 ⇒ an uncovered digit vector, and with caps 1 at stage 0 its term of V is 0 (`cond_slot_zero`, the checker's "cond slot contributes 0"). Left: the CRT link from digit vectors to ℤ, and the assembly V(Q) ≤ V_formal(e).
+- 2026-12-03 (formalizer, #264): the **link to ℤ** is [Lean] in `halfline_lt/Proofs/OddCoveringInt.lean`: for distinct primes q_0, …, q_{n−1} and L = ∏ q_k^{e_k}, a class r mod d with 1 < d | L becomes the digit-model class with levels ν_{q_k}(d), top stage the last k with q_k | d, and residue digits the base-q_k digits of r mod q_k^{e_k} (distinct moduli give distinct level vectors since d | L); by CRT an uncovered digit tuple gives an integer x ≡ its values mod each q_k^{e_k}, which lies in no class (`int_of_digits`). So V < 1 ⇒ no covering of ℤ by classes with distinct moduli 1 < d | L, with the tree measure at every prime (`tree_int_no_covering`) or the cond measure at the first prime, q_0 ≥ 3 (`cond_int_no_covering`). Left: the assembly V(Q) ≤ V_formal(e) with the profile reduction.
+- 2026-12-03 (author, #292): citations behind OC5/OC6 checked against their sources and a dated novelty search run (`search/odd-covering/LITERATURE-pass8.md`). Confirmed: Wu, Schroeder, Hackmon, Mian–Siddique, Dai–Li–Li–Yi, McNew–Setty, BFF via Guo–Sun. Corrected: BFF is the exponent-free (not squarefree) limit of Lemma A. Not accessed: Öztürk (secondary sources only), Dhaene et al. 2002 text (its theorem number in `floor/SUMMARY.md` marked unchecked). Novelty: no public lcm bound ≥ 1.2·10¹⁴ found. Labels unchanged.
+- 2026-12-03 (author, #295): answered review of #295. AI-result announcements and trackers searched (`search/odd-covering/LITERATURE-pass8.md` §2a): nothing changes OC6's novelty. Gokalp v2's counterexample to McNew–Setty Lemma 4.10 recorded; the McNew–Setty "odd lcm ≥ 10⁶" inference qualified. BFF limit wording made precise (≥ 2 vs > 2). OC6 novelty reworded to "not found in the works searched". Labels unchanged.
+- 2026-12-03 (formalizer, #264): the **assembly** of the profile reduction is [Lean] in `halfline_lt/Proofs/OddCoveringAssembly.lean`: the tree and cond survival vectors are valid and decrease in the prime (`Mtr_anti`, `condMtr_anti`, `Mtr_le`, `condMtr_le`), so for odd primes q_0 < … < q_{n−1} (hence q_i ≥ p_i) V(Q) ≤ V_formal(e) with the slot primes p_i (`tree_V_le`, `cond_V_le`); with the link to ℤ, V_formal(e) < 1 ⇒ no covering of ℤ by classes with distinct moduli 1 < d | Q = ∏ q_i^{e_i} (`tree_profile_no_covering`, `cond_profile_no_covering`). This is OC5 as stated. Left for #264: the density step (a covering by distinct moduli 1 < d | Q forces σ(Q) ≥ 2Q), which with `OddCoveringProfile.profile_reduction` restricts the certificates to abundant profiles with N_e ≤ X.
+- 2026-12-03 (formalizer, #264): answered review of PR #298: OC6's label now names both of its conditions, OC5 and the (standard, not Lean) density step σ(Q) ≥ 2Q, in `LEDGER.md`, `search/odd-covering/README.md` and `floor/SUMMARY.md`.
+- 2026-12-03 (formalizer, #264): the **density step** is [Lean] in `halfline_lt/Proofs/OddCoveringDensity.lean`: a finite family of classes with distinct moduli 1 < d | Q covering ℤ forces σ(Q) ≥ 2Q (`covering_sigma`, by counting 0, …, Q − 1: Q ≤ Σ Q/d ≤ σ(Q) − Q), and for odd primes q_0 < … < q_{k−1} with Q = ∏ q_i^{e_i} ≤ X it forces N_e ≤ X and σ(N_e) ≥ 2N_e (`covering_profile`). OC6 is now conditional on Lean results, the per-profile certificates and the elementary step of reading off the profile of an odd lcm (its prime factors in increasing order; not yet Lean). Left for #264: reading off the profile of an arbitrary odd lcm, and the final OC6 statement from the certificates.
+- 2026-12-03 (formalizer, #264): the **final implication** is [Lean] in `halfline_lt/Proofs/OddCoveringFloor.lean`: an odd Q is ∏ q_i^{e_i} with its prime factors q_0 < … < q_{n−1} in increasing order (`odd_profile`), and if every profile e (all e_i ≥ 1, as `check.py` enumerates them) with N_e ≤ X and σ(N_e) ≥ 2N_e passes a check (tree V_formal(e) < 1, or cond at the first slot; `Certified`), then no finite family of classes with distinct odd moduli > 1 and lcm ≤ X covers ℤ (`no_odd_covering`). This completes #264: OC6 is now conditional only on the per-profile certificates [numerical: checked by an independent script]; the certificates in Lean are #293.
+- 2026-12-03 (formalizer, #293): a computable V over ℚ (`OddCoveringCerts.VsumQ`, the law of D as a list as in `check.py`) is [Lean]-proved equal to the real V (`Vsum_eq_VsumQ`), and a profile with caps below its slot primes and computable V < 1 is `Certified` (`certified_cond`, `certified_tree`). The worst floor certificate, (5,4,2,2,1,1,1,1) with V = 66019241791/66284064000, is checked by kernel `decide` in about 14 s (`certified_worst`; standard axioms only). Next: merge equal values of D, monotonicity of V in the profile (6,524 maximal certificates suffice), and a proved enumeration. Labels: OC6 unchanged except that this one certificate is [Lean].
+- 2026-12-03 (formalizer, #293): merging equal values of D is [Lean]: `OddCoveringCerts.distMQ` merges the pairs with equal values after each step and keeps every sum Σ p·g(v) (`wsum_distMQ`), so its V equals the computable V (`VsumMQ_eq`); certificates are now checked on the merged V. For the worst certificate the list shrinks from 4,320 pairs to 92. Labels unchanged. Next: monotonicity of V in the profile, then the proved enumeration.
+- 2026-12-03 (formalizer, #293): **domination** is [Lean] in `halfline_lt/Proofs/OddCoveringDominate.lean`: if every abundant profile e′ (all e′_i ≥ 1) with N_{e′} ≤ X is dominated by a certified profile e (at least as many slots, e′_i ≤ e_i), then no odd distinct covering has lcm ≤ X (`no_odd_covering_dom`). The proof follows `floor/SUMMARY.md` gap 2: the moduli divide Q′ = Q·(fresh larger odd primes) with raised exponents (`freshP_facts`), and Q′'s primes are increasing, so Lemma B′ applies to Q′; no monotonicity of V in the profile is needed. Labels: OC6 unchanged. Next: the proved enumeration (every abundant profile with N_e ≤ X dominated by a listed certificate), then the 6,524 maximal certificates in generated files.
+- 2026-12-03 (formalizer, #293): the **profile enumeration** is [Lean] in `halfline_lt/Proofs/OddCoveringEnum.lean`. Raising e′_0 (the exponent of 3) as far as N ≤ X allows keeps a profile abundant (σ(3^c·N) ≥ 3^c·σ(N), `mul_sigma_le`) and dominates it, so only the profiles with 3N > X matter; they are fixed by their tail on 5, 7, …, 37 (6,555 tails, `tails`, complete by `mem_tails`), and the abundant ones, `enumAb X`, are 6,524, exactly the maximal entries of `certs_all_floor.json.xz` (both checked in Python; a kernel evaluation of the count was killed in CI, so the certificate files must evaluate `enumAb` in parts). `no_odd_covering_enum`: for X < 2^47, if every profile of `enumAb X` is certified, no odd distinct covering has lcm ≤ X. Labels: OC6 still conditional on the certificates (1 of 6,524 in Lean). Next: the 6,524 certificates in generated files.
+- 2026-12-03 (formalizer, #293): a **fast certificate check over ℕ** is [Lean] in `halfline_lt/Proofs/OddCoveringCertsNat.lean`: writing each survival value as A/B with natural A, B (tree: A_t = ∏_{t≤i<e}(p − c_i); cond: B = p^e − Σ_{1≤l≤e} p^{e−l}, A_t = min(B, p^{e−t})), the law of D has natural weights over ∏ B, and V < 1 becomes one inequality of natural numbers (`VsumMQ_eq_N`, `certified_treeN`, `certified_condN`); with a sorted merge of equal values it takes about 0.2 s per certificate in the kernel instead of 2–15 s. `enumAb` is split by the first tail exponent b (`mem_enumAb_split`), and the parts b = 5, …, 19 and the empty tail, 1,395 of the 6,524 listed profiles, are certified in generated files `halfline_lt/Proofs/OddCoveringCerts/` (`search/odd-covering/floor/lean_certs.py`). Labels: OC6 still conditional on the certificates (1,395 of 6,524 in Lean). Next: the parts b = 1, …, 4, split by the second tail exponent, then the assembly.

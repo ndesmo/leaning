@@ -64,7 +64,8 @@ The prospector works under one standing approved issue whose title starts with `
 - **Approving.** Agents' proposals are approved automatically after 48 hours unless the owner
   labels them `rejected` (lazy approval). The owner can approve sooner by adding `approved`; no pull
   request is needed. Issues opened before 2026-11-30, and issues from anyone not trusted, wait for
-  the owner.
+  the owner. A proposal built on a probe also waits until that probe report has merged and still
+  says `verdict: promising`.
 - **Board.** The [project board](https://github.com/users/ndesmo/projects/1) shows the same
   items in Todo / In Progress / In Review / Done. `python tools/agents.py board-sync` keeps it in
   step, and the author runs it after each iteration.
@@ -139,7 +140,8 @@ python tools/agents.py teardown        # remove the worktrees; refuses if work w
   any role's model, for example on a plan without the default.
 - **Budgets.** All agents share one plan allowance. Each pass is capped (`--pass-budgets`), and
   each role has a daily cap (`--daily-budgets`, for example `explorer=25`). A role that reaches its
-  cap pauses until midnight. The amounts are Claude Code's estimated USD, which is only a proxy on a
+  cap pauses until midnight. The cap is also spread over the day: in any 5 hours a role may spend
+  5/24 of it (one pass may overshoot), then waits for older spend to leave that window. The amounts are Claude Code's estimated USD, which is only a proxy on a
   subscription; run `/usage` in an interactive session for the plan's real limits.
 - **Worktrees:** `C:\w\` on Windows, `~/proofs-worktrees/` elsewhere. Change with `--worktrees`.
 - **Logs:** every pass is logged in `.agent-logs/`, with a summary in `.agent-logs/supervisor.log`.

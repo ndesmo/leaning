@@ -139,7 +139,7 @@ The files are also in the git history (`git checkout 92383b69 -- <path>`).
 ### `run2_slowleaf/`
 
 - Removed: `search/smooth-colouring/general/out/run2_slowleaf` (20 files, 33266 bytes).
-- What was searched: gtile run 2 of the |B| = 3 search (`m3_{cyc,nc}_*.txt`), with uncounted leaf work; superseded by the kept `m3_{cyc,nc}_*.txt` and not used.
+- What was searched: gtile run 2 of the |B| = 3 search (`m3_{cyc,nc}_*.txt`), with uncounted leaf work; superseded by `m3_{cyc,nc}_*.txt` (now in `m3_gtile4.tar.gz`) and not used.
 - Result: no EXISTS line (notes/smooth-colouring.md, run history).
 - Archive: `search/smooth-colouring/general/out/run2_slowleaf.tar.gz` (20 files; SHA-256 of the archive `cc46e023940ebf846dda87d4c20aa87995727a6934874fa8f768da7eae08e3c5`), built from commit `92383b69`.
 - SHA-256 of the removed set (recipe below, with `C=92383b69`): `ca1a71875f56376058aaf37b840cfe2fd5786fea2d6c158071c4be499596bc1c`.
@@ -204,3 +204,80 @@ LC_ALL=C sort list.txt | while IFS= read -r f; do
 Each line hashed is `<sha256 of the file>  <repository-relative path>`, sorted bytewise by path.
 No archive was made: the files are small and everything in them is in a kept file. They are in the
 git history; restore one with `git checkout 471f4a3d -- <path>`.
+
+### gtile4 outputs of the |B| = 3 search: `m3_{cyc,nc}_*.txt`, `m3_pass2_{cyc,nc}.txt`, `todo_{cyc,nc}.txt`
+
+- Removed: 24 files (50139 bytes): `search/smooth-colouring/general/out/` + `m3_cyc_<i>.txt` and
+  `m3_nc_<i>.txt` for i = 0..9, `m3_pass2_cyc.txt`, `m3_pass2_nc.txt`, `todo_cyc.txt`, `todo_nc.txt`.
+- What was searched: pass 1, run 3 of the |B| = 3 search with gtile4 (`m3_{cyc,nc}_<i>.txt`, slice
+  i/10, dims 9,5,13 for `cyc` and 3,3,5,13 for `nc`, one line per B class); pass 2, the abandoned
+  gtile4 driver `pass2.py` (`m3_pass2_{cyc,nc}.txt`). `todo_{cyc,nc}.txt` are B-class lists (one
+  `B=` line each, 178 and 288 lines) in the `<classfile>` format `pass2.py` reads; they were added
+  with `m3_pass2_{cyc,nc}.txt` in pass 2 (commit `4bb0db8d`), and nothing cites them.
+- Result: run 3, 310 result=NONE and 4 result=TIMEOUT (132 + 1 in `cyc`, 178 + 3 in `nc`), no
+  EXISTS, as notes/smooth-colouring.md (pass 1) states; `m3_pass2_{cyc,nc}.txt`, TIMEOUT at 10⁸
+  (`cyc`: 12 TIMEOUT lines; `nc`: 34 TIMEOUT lines and one SKIP-subgroup line), to be ignored
+  (notes, pass 2). Superseded by the
+  gtile5 reduction; the cited `m3_pass2_gtile5_Z9_012.txt`, `m3_pass2_gtile5_Z33_nc.txt` and
+  `m3_gtile6_crosscheck_Z9_012.txt` stay as plain files (the first and third are read by
+  `audit_finite_level.py`).
+- Rerun:
+
+```
+# from general/ (README.md); dims=3,3,5,13 for the nc files
+gtile4 n=195 dims=9,5,13 B=all3 dil=1 limit=1000000000 slice=i/10
+python pass2.py <tag> <dims> <classfile> <limit> <jobs> <exe>
+```
+
+  The redirections into `m3_{cyc,nc}_<i>.txt` and the arguments given to `pass2.py` were not recorded.
+- Archive: `search/smooth-colouring/general/out/m3_gtile4.tar.gz` (24 files, 4870 bytes; SHA-256 of the archive `5428bed5147facaabf4408d10a3878952433732221e5b26b292266d775040197`), built from commit `9d43e23a`. Member paths are the old repository-relative paths, e.g. `search/smooth-colouring/general/out/m3_cyc_0.txt`.
+- SHA-256 of the removed set (recipe below, with `C=9d43e23a`): `eb4d1a61ff006594ca2e7595e25c333322865ab040eee59ff2f860656a0a4052`.
+- Unpack from the repository root: `tar xzf search/smooth-colouring/general/out/m3_gtile4.tar.gz`
+  (also before rerunning `pass2.py`, which resumes from `m3_pass2_<tag>.txt`).
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.
+
+### gtile6 symmetry-gap cross-checks `x<n>_p<p>.txt`
+
+- Removed: 11 files (71123 bytes): `search/smooth-colouring/general/out/` + `x156_p3.txt`,
+  `x159_p3.txt`, `x162_p3.txt`, `x165_p3.txt`, `x174_p2.txt`, `x176_p2.txt`, `x178_p2.txt`,
+  `x184_p2.txt`, `x186_p3.txt`, `x189_p3.txt`, `x192_p3.txt`.
+- What was searched: pass 6, gtile6 coset mode (H = Z9 for p = 3, Z4 for p = 2), 20 splits each, at
+  the n where dfs2 needed the symmetry-gap check (`independent/out/symgap_summary.txt`).
+- Result: 20/20 NONE at n = 162, 189 (p = 3) and 176, 184 (p = 2); EXISTS in some split at
+  n = 156, 159, 165, 186, 192 (p = 3) and 174, 178 (p = 2) (notes/smooth-colouring.md, pass 6;
+  FINITE_LEVEL.md cites `x162_p3.txt` and `x189_p3.txt`). `x162_hd27_g7.txt` (gtile7, level 2) is a
+  different run and stays as a plain file.
+- Rerun (inferred from the header lines; the limit was not recorded):
+
+```
+# from general/, e.g.
+sh run6.sh x162_p3 20 "n=162 p=3 hd=9 mode=coset"
+sh run6.sh x174_p2 20 "n=174 p=2 hd=4 mode=coset"
+```
+
+- Archive: `search/smooth-colouring/general/out/x_gtile6.tar.gz` (11 files, 17152 bytes; SHA-256 of the archive `767237bfa5ca591bf5ae563ed940ee51c7ea1fecdc4d9b459062d612f39ee7cd`), built from commit `9d43e23a`. Member paths are the old repository-relative paths, e.g. `search/smooth-colouring/general/out/x162_p3.txt`.
+- SHA-256 of the removed set (recipe below, with `C=9d43e23a`): `f246d8e2414a3ab7b6952cbf787a241d1d645352059eaf82b300b6653ad20348`.
+- Unpack from the repository root: `tar xzf search/smooth-colouring/general/out/x_gtile6.tar.gz`.
+- Audits: no audit reads these files; `audit_finite_level.py`, `audit_jalpha.py` and
+  `audit_mixed15.py` give byte-identical output before and after.
+
+## How the hashes of `m3_gtile4.tar.gz` and `x_gtile6.tar.gz` were computed
+
+Each removed set is hashed from the committed blobs at commit `9d43e23a` (the last commit that holds
+the files), taking the file list from the archive, so the result does not depend on `core.autocrlf`.
+From the repository root, in Git Bash, with `A` the archive:
+
+```
+C=9d43e23a
+tar tzf $A | grep -v '/$' | LC_ALL=C sort \
+  | while IFS= read -r f; do echo "$(git cat-file blob "$C:$f" | sha256sum | cut -c1-64)  $f"; done \
+  | sha256sum
+```
+
+Each archive was made with `git -c core.autocrlf=false archive --format=tar.gz -o $A 9d43e23a -- <files>`
+(the files are the members listed by `tar tzf`); a rebuild gave the same SHA-256, so the build is
+deterministic. It holds the removed files byte for byte. Unpack it from the repository root with
+`tar xzf $A`: the paths inside are repository-relative, so the files return to their old places, and
+they are listed in `search/smooth-colouring/.gitignore`, so they stay local. The files are also in
+the git history (`git checkout 9d43e23a -- <path>`).

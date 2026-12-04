@@ -1,9 +1,0 @@
-out/v30_23325/ck.txt vs out/jsat30_23325: jsat tasks compared 2618, agree 2618, disagree 0, missing in jdfs 0, jdfs SAT total 84 / 2618
-out/v30_22335/ck.txt vs out/jsat30_22335: jsat tasks compared 3710, agree 3710, disagree 0, missing in jdfs 0, jdfs SAT total 86 / 3710
-out/v30_22523/ck.txt vs out/jsat30_22523: jsat tasks compared 1850, agree 1850, disagree 0, missing in jdfs 0, jdfs SAT total 54 / 1850
-out/v30_32522/ck.txt vs out/jsat30_32522: jsat tasks compared 2516, agree 2516, disagree 0, missing in jdfs 0, jdfs SAT total 58 / 2516
-out/v30_21315/ck.txt vs out/jsat30_21315: jsat tasks compared 140, agree 140, disagree 0, missing in jdfs 0, jdfs SAT total 40 / 140
-out/f105_32537/ck.txt vs ../pass21_jalpha/out/c105_231s2: jsat tasks compared 46, agree 46, disagree 0, missing in jdfs 0, jdfs SAT total 117 / 28611
-out/f105_32725/ck.txt vs ../pass21_jalpha/out/c105_212s2: jsat tasks compared 1094, agree 1094, disagree 0, missing in jdfs 0, jdfs SAT total 117 / 7735
-out/f105_52723/ck.txt vs ../pass21_jalpha/out/c105_122s2: jsat tasks compared 833, agree 833, disagree 0, missing in jdfs 0, jdfs SAT total 117 / 12025
-out/probe/ck321.txt vs ../pass21_jalpha/out/n195_321: jsat tasks compared 124, agree 124, disagree 0, missing in jdfs 0, jdfs SAT total 0 / 1658

@@ -30,9 +30,9 @@ because of a background that is prescribed, not dynamical. The extra term in the
 x_i dependence (Theorem A1.3). Physically, this is momentum exchanged with the background. For an
 isolated device, the background must be one that experiment has not seen: a spatial gradient of a
 "constant" of nature. Equivalence-principle torsion balances bound exactly such gradients
-(Proposition A1.6, Bounds), and for the reference device the thrust they allow is ≤ 1.8 × 10⁻¹¹ N
-even under the most generous assumption on the device's internal energy, about 6 × 10⁷ times below
-the 1 mN threshold. **Row A1 is closed as a loophole for ≥ 1 mN within the model class stated in
+(Proposition A1.6, Bounds), and for the reference device and a gradient of α, under assumptions
+(Δf) and (S) (Thrust ceiling), the thrust they allow is ≤ 1.8 × 10⁻¹¹ N even under the most generous
+assumption on the device's internal energy, about 6 × 10⁷ times below the 1 mN threshold. **Row A1 is closed as a loophole for ≥ 1 mN within the model class stated in
 "Verdict"; for backgrounds outside it, no bound was found in the works searched.**
 
 ### Setting (base setting of #312 with explicit position dependence)
@@ -41,9 +41,12 @@ the 1 mN threshold. **Row A1 is closed as a loophole for ≥ 1 mN within the mod
   repeated j, k ∈ {1, 2, 3}; δ_ij the Kronecker delta.
 - **Ω ⊂ ℝ³ open. L : [0, ∞) × Ω → ℝ**, (s, x) ↦ L(s, x). Write L_s := ∂L/∂s and
   L_{x_i} := ∂L/∂x_i, the **explicit** partial derivative: the derivative of L in its second
-  argument, with s held fixed. Hypothesis (L): L extends to a function in C²(ℝ × Ω) (as in the base
-  notes, a C² function on [0, ∞) × Ω extends by the second-order Taylor polynomial in s; only
-  values with s ≥ 0 are used). What the proofs actually use: L ∈ C¹ and L_s ∈ C¹ jointly in (s, x).
+  argument, with s held fixed. Hypothesis (L): L is the restriction of a C² function on an open
+  set U ⊂ ℝ × ℝ³ containing [0, ∞) × Ω (for example, L extends to C²(ℝ × Ω)); only values with
+  s ≥ 0 are used. This is taken as a hypothesis: with explicit x-dependence, a C² function on
+  [0, ∞) × Ω need not extend this way by a Taylor polynomial in s, since the term ½L_ss(0, x)s² need
+  not be C² in x. What the proofs actually use: L ∈ C¹ and L_s ∈ C¹ jointly in (s, x) near
+  [0, ∞) × Ω.
 - **Field.** Φ ∈ C²(Ω), E := −∇Φ ∈ C¹(Ω, ℝ³), I(x) := ½|E(x)|².
 - **Explicit-derivative notation along the field.** For a function g(s, x), write
   g|(x) := g(I(x), x). So L|(x) = L(I(x), x), L_s|(x) = L_s(I(x), x), and
@@ -177,12 +180,14 @@ Euler–Lagrange equations ∂_μ π^μ_a = ∂L/∂z_a| on U, then for each ν
 ∂_ν[L|] = (∂L/∂z_a)| ∂_νφ_a + π^μ_a ∂_ν∂_μφ_a + (∂L/∂x^ν)|. Subtract and use ∂_μ∂_ν = ∂_ν∂_μ. ∎
 
 The translation-invariant direction (∂L/∂x^ν ≡ 0 ⇒ ∂_μΘ^μ_ν = 0) is the textbook Noether statement
-[standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.39)–(1.42), which explicitly excludes
-explicit x-dependence; quoted below] and is formalized for general first-order Lagrangians in the
+[standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.41)–(1.42), quoted below; Tong's §1.1
+explicitly excludes explicit x-dependence] and is formalized for general first-order Lagrangians in the
 PDEAtlas Lean library (`divergence_energyMomentum_of_translation`, unrefereed; Literature).
 
 **Consistency with Theorem A1.1** [own argument, unreviewed, elementary]. Static electrostatics with
-an external charge density is the case n = 3, m = 1, φ = Φ, L_tot(p, z, x) = L(½|p|², x) − ρ(x) z.
+an external charge density ρ ∈ C²(Ω) (so that L_tot is C², as Proposition A1.4 assumes; EM-A1.1
+itself needs no regularity of ρ beyond its definition) is the case n = 3, m = 1, φ = Φ,
+L_tot(p, z, x) = L(½|p|², x) − ρ(x) z.
 Then π^j = L_s| ∂_jΦ = −L_s| E_j, the Euler–Lagrange equation is ∂_j(L_s|E_j) = ρ (the definition of
 ρ), Θ^j_i = T_ij + δ_ij ρΦ, and the explicit derivative is L_{x_i}| − Φ ∂_iρ. Proposition A1.4 gives
 ∂_jT_ij + ∂_i(ρΦ) = −L_{x_i}| + Φ∂_iρ, i.e. ∂_jT_ij = ρE_i − L_{x_i}|, which is Theorem A1.1.1. So
@@ -203,9 +208,9 @@ dp/dt = −c² m Σ_k f_k ∇λ_k with f_k := ∂ ln m̃/∂λ_k (the "sensitivi
 **Proof** [own argument, unreviewed, elementary]. ∂L/∂v = m c² γ v/c² = γmv;
 ∂L/∂x = −c²√(1 − |v|²/c²) ∇m = −c²∇m/γ; Euler–Lagrange: d/dt(∂L/∂v) = ∂L/∂x. Chain rule for
 the last line. ∎ This is the point-body form of Theorem A1.1/A1.4: momentum is not conserved, and
-its rate of change is the explicit derivative. It agrees with Uzan's eqs (11)–(14) (quoted below) in
+its rate of change is the explicit derivative. It agrees with Uzan's eqs (11), (13), (14) (quoted below) in
 the slow-velocity limit, a_A = −c² Σ_i f_{A,i} ∇α_i [paper: Uzan, Living Rev. Relativ. 14, 2 (2011),
-§2.2.2, eqs (11)–(14)].
+§2.2.2, eqs (11), (13), (14)].
 
 ### Proposition A1.6 (the force that switches with the device's state, in the lab)
 
@@ -242,8 +247,10 @@ with s_k := ∂ ln ΔE/∂λ_k (for ΔE > 0). Consequences:
    whether or not the device is powered; it is a fixed anomalous weight, not a thrust.
 
 **Proof.** Proposition A1.5 at v = 0 gives the device's acceleration from the background as
-−c² Σ f_{dev,k}∇λ_k; the force a support must supply in the frame of the Earth (acceleration a_E)
-is m_dev(a_E − a_dev) for the background part, which is the formula, using
+a_dev = −c² Σ f_{dev,k}∇λ_k; with a_E from (P3) (ordinary gravity cancels in the difference and
+is the ordinary weight), the background part of the apparent force on the device in the frame of
+the Earth is m_dev(a_dev − a_E) = m_dev c² Σ_k (f_{E,k} − f_{dev,k})∇λ_k, which is the formula
+(the force the device exerts on the balance; the support supplies its negative), using
 c² m_dev f_{dev,k} = ∂(m_dev c²)/∂λ_k. Replace m_dev c² by m_dev c² + ΔE and subtract. ∎ (The
 ordinary weight of ΔE, (ΔE/c²)g, is ≈ 9.4 × 10⁻⁹ N for ΔE = 86.4 MJ: ordinary physics, not a
 thrust; included for scale.)
@@ -355,8 +362,9 @@ uniform, static, space-fixed gradient), with c² = 8.987551787 × 10¹⁶ m² s�
   the fundamental theory are spacetime-position independent." So the constant-coefficient bounds of
   the data tables (e.g. a_μ, b_μ, k_F) constrain a vacuum with a preferred frame and conserved
   momentum, which is row A7, not row A1. Position-dependent couplings do break translations:
-  [paper: V. A. Kostelecký, R. Lehnert, M. J. Perry, PRD 68, 123511 (2003), arXiv:astro-ph/0212003v1]
-  "Spacetime-varying coupling constants can be associated with violations of local Lorentz
+  [paper: V. A. Kostelecký, R. Lehnert, M. J. Perry, PRD 68, 123511 (2003), arXiv:astro-ph/0212003v1,
+  abstract (first sentence) and the unnumbered opening text of the body (the other two; the arXiv
+  HTML has no numbered sections)] "Spacetime-varying coupling constants can be associated with violations of local Lorentz
   invariance and CPT symmetry." … "translation invariance is broken in a theory with
   spacetime-varying couplings" … "If ξ varies smoothly, ∂μξ has a piece that behaves in a local
   inertial frame as a coefficient kμ for Lorentz and CPT violation." The data tables [V. A.
@@ -410,8 +418,8 @@ by more than 8.8 × 10⁻¹² of the switched energy's sensitivity relative to t
   are not uniform over the Earth's orbit or not static (time-dependent: overlap with A6 and with
   ultralight-field searches, not searched here). "Not excluded by the experiments found" is not
   "possible": these are gaps in the search, not evidence of a force.
-- Universal backgrounds (all energy alike) give zero lab force (Proposition A1.6.2), whatever their
-  size.
+- Universal backgrounds (all energy alike) give zero lab force in model (P) (Proposition A1.6.2),
+  whatever their size.
 
 ### Hypotheses this row rests on
 
@@ -429,34 +437,39 @@ vacuum is row A7.
 | EM-A1.2 Theorem A1.1.2: ∫_V ρE_i = ∮_{∂V} T n + ∫_V L_{x_i}(I(x), x) on boxes | [own argument, unreviewed, elementary] | Statement |
 | EM-A1.3 Corollary A1.2: under (C1), (C2′), (C3′), (C4), (C5), ∫_{ℝ³} ρE_i = ∫_{ℝ³} L_{x_i}(I(x), x); L(0, x) removable; dielectric example | [own argument, unreviewed, elementary] | Statement |
 | EM-A1.4 Theorem A1.3: budget closes in direction i for all Φ ⟺ L_{x_i} ≡ 0 (⟺ local translation invariance along e_i) | [own argument, unreviewed, elementary] | Statement |
-| EM-A1.5 Proposition A1.4: ∂_μΘ^μ_ν = −(∂L/∂x^ν)\|explicit on Euler–Lagrange solutions; recovers EM-A1.1 with an external charge | [own argument, unreviewed, elementary]; invariant direction [standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.39)–(1.42)] and in Lean in PDEAtlas (unrefereed) | Statement |
-| EM-A1.6 Proposition A1.5: point body with mass m(x): dp/dt = −c²∇m/γ, at rest −∇(mc²) | [own argument, unreviewed, elementary]; agrees with [paper: Uzan, Living Rev. Relativ. 14, 2 (2011), §2.2.2, eqs (11)–(14)] | Statement |
+| EM-A1.5 Proposition A1.4: ∂_μΘ^μ_ν = −(∂L/∂x^ν)\|explicit on Euler–Lagrange solutions; recovers EM-A1.1 with an external charge | [own argument, unreviewed, elementary]; invariant direction [standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.41)–(1.42)] and in Lean in PDEAtlas (unrefereed) | Statement |
+| EM-A1.6 Proposition A1.5: point body with mass m(x): dp/dt = −c²∇m/γ, at rest −∇(mc²) | [own argument, unreviewed, elementary]; agrees with [paper: Uzan, Living Rev. Relativ. 14, 2 (2011), §2.2.2, eqs (11), (13), (14)] | Statement |
 | EM-A1.7 Proposition A1.6: lab-frame switchable force δF = −Σ(∂ΔE/∂λ_k − ΔE f_{E,k})∇λ_k; depends on stored ΔE, not power flow; universal coupling ⇒ 0 | [own argument, unreviewed, elementary], conditional on model (P) | Statement |
 | EM-A1.8 Estimate A1.8: f_Be ≈ 4.9 × 10⁻⁴, f_Ti ≈ 2.0 × 10⁻³ for λ = ln α; assumption \|f_Be − f_Ti\| ≥ 1.0 × 10⁻³ | [numerical: estimate from the SEMF Coulomb term, a_C = 0.711 MeV from Wikipedia; error not quantified] | Bounds |
 | EM-A1.9 Space-fixed Be–Ti differential acceleration < 8.8 × 10⁻¹⁵ m s⁻² (95%) | [paper: Schlamminger et al., PRL 100, 041101 (2008), abstract] | Bounds |
 | EM-A1.10 Lemma A1.7 transfer: \|∇ ln α\| ≤ 9.79 × 10⁻²⁹ m⁻¹; \|δF\| ≤ κ(ΔE/c²)Δa_max | [own argument, unreviewed, elementary] + [numerical: exact arithmetic], conditional on model (P), EM-A1.8, EM-A1.9 | Bounds |
-| EM-A1.11 Reference device: \|δF\| ≤ 1.76 × 10⁻¹¹ N (ΔE = m c²), ≤ 1.69 × 10⁻²⁰ N (1 kW × 1 day); 1 mN is 5.7 × 10⁷ × larger; closed for ≥ 1 mN within model class (P), single background, κ < 1.14 × 10¹¹ | [numerical: exact arithmetic], conditional on EM-A1.7, EM-A1.10 and assumptions (Δf), (S) | Thrust ceiling |
-| EM-A1.12 Context: quasar dipole (1.1 ± 0.2) × 10⁻⁶ GLyr⁻¹ = 1.16 × 10⁻³¹ m⁻¹ (a reported signal, 4.2σ); clock drift α̇/α = 1.0(1.1) × 10⁻¹⁸/yr; MICROSCOPE η(Ti, Pt) (Earth-directed, row A6) | [paper: King et al., MNRAS 422, 3370 (2012), abstract]; [paper: Lange et al., PRL 126, 011102 (2021), abstract]; [paper: Touboul et al., PRL 129, 121102 (2022), abstract] | Bounds |
-| EM-A1.13 Constant SME coefficients conserve energy–momentum (row A7, not A1); varying couplings break translations | [paper: Colladay–Kostelecký, PRD 58, 116002 (1998), §I]; [paper: Kostelecký–Lehnert–Perry, PRD 68, 123511 (2003)] | Bounds |
+| EM-A1.11 Reference device: \|δF\| ≤ 1.76 × 10⁻¹¹ N (ΔE = m c²), ≤ 1.69 × 10⁻²⁰ N (1 kW × 1 day); 1 mN is 5.7 × 10⁷ × larger; closed for ≥ 1 mN within model class (P) (single static uniform background to which Be and Ti respond with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under (Δf), (S)) | [numerical: exact arithmetic], conditional on EM-A1.7, EM-A1.10 and assumptions (Δf), (S) | Thrust ceiling |
+| EM-A1.12 Context: quasar dipole (1.1 ± 0.2) × 10⁻⁶ GLyr⁻¹ = 1.16 × 10⁻³¹ m⁻¹ (a reported signal, 4.2σ); clock drift α̇/α = 1.0(1.1) × 10⁻¹⁸/yr; MICROSCOPE η(Ti, Pt) (Earth-directed, row A6) | [paper: King et al., MNRAS 422, 3370 (2012), abstract] + [numerical: exact arithmetic, 1 GLyr = 9.4607 × 10²⁴ m, for the conversion to m⁻¹]; [paper: Lange et al., PRL 126, 011102 (2021), abstract]; [paper: Touboul et al., PRL 129, 121102 (2022), abstract] | Bounds |
+| EM-A1.13 Constant SME coefficients conserve energy–momentum (row A7, not A1); varying couplings break translations | [paper: Colladay–Kostelecký, PRD 58, 116002 (1998), §I]; [paper: Kostelecký–Lehnert–Perry, PRD 68, 123511 (2003), arXiv:astro-ph/0212003v1, abstract and unnumbered opening text of the body (no section or theorem numbers in the arXiv HTML; located 2026-12-04)] | Bounds |
 | Novelty | classical result; a Lean proof of EM-A1.1–EM-A1.4 was not found in the works searched (2026-12-03); the invariant direction of EM-A1.5 is in Lean in PDEAtlas (unrefereed) | Search scope |
 
 ## Lean target
 
 Pure calculus, an extension of the base notes' EM1′ target: Theorem A1.1.1 (EM-A1.1) and the
-converse (c) ⇒ (a) of Theorem A1.3 in its pointwise form (EM-A1.4). Suggested statement on
+converse of Theorem A1.3 in a pointwise form: (b) restricted to affine Φ ⇒ (a) (EM-A1.4). Suggested statement on
 `Fin 3 → ℝ` (names indicative; same conventions as the base Lean plan):
 
 - Data: `L : ℝ → (Fin 3 → ℝ) → ℝ` with `ContDiff ℝ 2 (fun p : ℝ × (Fin 3 → ℝ) ↦ L p.1 p.2)`;
-  `Φ : (Fin 3 → ℝ) → ℝ` with `ContDiff ℝ 2 Φ` (or `ContDiffOn` on an open `Ω`).
+  `Φ : (Fin 3 → ℝ) → ℝ` with `ContDiff ℝ 2 Φ` (or `ContDiffOn` on an open `Ω`). **Extra hypothesis
+  of this version:** it takes Ω = ℝ³ and L of class C² on all of ℝ × ℝ³, which is stronger than
+  hypothesis (L) (C² on an open set containing [0, ∞) × Ω). A version faithful to (L) uses
+  `ContDiffOn ℝ 2` on an open `U ⊆ ℝ × (Fin 3 → ℝ)` with `Set.Ici 0 ×ˢ Ω ⊆ U`.
 - Definitions: `E x i := -fderiv ℝ Φ x (Pi.single i 1)`; `I x := (1/2) * ∑ k, (E x k)^2`;
   `Ls s y := deriv (fun t ↦ L t y) s`; `ℓ x := Ls (I x) x`;
   `ρ x := ∑ j, fderiv ℝ (fun y ↦ ℓ y * E y j) x (Pi.single j 1)`;
   `T i j x := ℓ x * E x i * E x j - (if i = j then L (I x) x else 0)`;
   `Lx i s y := fderiv ℝ (fun z ↦ L s z) y (Pi.single i 1)` (the explicit derivative).
 - **Theorem (EM-A1.1):** `∀ x i, ∑ j, fderiv ℝ (T i j) x (Pi.single j 1) = ρ x * E x i - Lx i (I x) x`.
-- **Converse (EM-A1.4, pointwise form):** if for every affine `Φ` (equivalently, for every constant
-  `E`) the identity `∑ j, ∂_j T i j = ρ * E i` holds at every point, then `∀ s ≥ 0, ∀ y, Lx i s y = 0`.
-  (Proof: with `E ≡ e`, `ρ = 0` and the divergence equals `-Lx i (|e|²/2) y`.)
+- **Converse (EM-A1.4, pointwise form, (b) for affine Φ ⇒ (a)):** if for every affine `Φ`
+  (equivalently, for every constant `E`) the identity `∑ j, ∂_j T i j = ρ * E i` holds at every
+  point, then `∀ s ≥ 0, ∀ y, Lx i s y = 0`. (Proof: with `E ≡ e` and `|e|²/2 = s`, the theorem gives
+  divergence `= ρ y * e i - Lx i s y`, where in general `ρ y = ∑ j, e j * ∂_{y_j} Ls s y ≠ 0`; the
+  hypothesis says the divergence equals `ρ y * e i`, so `Lx i s y = 0`.)
 
 Optional: Theorem A1.1.2 on boxes via Mathlib's box divergence theorem, as in the base Lean plan
 (the extra volume term is a continuous function on a compact box).
@@ -557,7 +570,35 @@ PDF extractions lost Greek letters and operators; those are reconstructed and ma
 
 ## Review
 
-None yet.
+**2026-12-04, reviewer's review of PR #329** (nine findings; each fixed or rebutted):
+
+1. BLOCKER, LEDGER headline dropped the κ and (Δf), (S) conditions. Fixed: LEDGER result summary,
+   EM-A1.11 (notes ledger and LEDGER) and the first Log entry now say "single static uniform
+   background to which Be and Ti respond with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under
+   (Δf), (S)". Significance refers to the Verdict, which already carried both conditions.
+2. Lean-target converse sketch said ρ = 0 for constant E. Fixed (checked: with E ≡ e,
+   ρ = Σ_j e_j ∂_{x_j}[L_s(|e|²/2, x)], nonzero when L depends on x): the divergence is
+   ρe_i − L_{x_i}; the hypothesis says it equals ρe_i, so L_{x_i} = 0.
+3. Converse mislabelled "(c) ⇒ (a)"; Lean data assume C² on ℝ × ℝ³. Fixed: relabelled "(b)
+   restricted to affine Φ ⇒ (a)"; the Lean target now states that Ω = ℝ³ and L ∈ C²(ℝ × ℝ³) is an
+   extra hypothesis of that version and gives the `ContDiffOn` form faithful to (L), for #325.
+4. Hypothesis (L) relied on a Taylor extension in s that need not be C² in x. Fixed: (L) is now
+   "C² on an open set containing [0, ∞) × Ω", taken as a hypothesis. Downstream checked: the
+   proofs use only joint C¹ of L, L_s near the points (I(x), x) with s ≥ 0 (Theorem A1.1, Corollary
+   A1.2 on s ∈ [0, δ], Theorem A1.3 with s ≥ 0); none used the extension argument.
+5. Sign in the proof of Proposition A1.6. Fixed (checked: a_E − a_dev = c²Σ(f_dev − f_E)∇λ): the
+   formula is the apparent force on the device in the Earth frame, m_dev(a_dev − a_E); the support
+   supplies its negative. The stated formula and all consequences are unchanged.
+6. Significance's 1.8 × 10⁻¹¹ N lacked its conditions. Fixed: "for the reference device and a
+   gradient of α, under assumptions (Δf) and (S)".
+7. Verdict's universal-background bullet. Fixed: "in model (P)".
+8. Consistency check needs L_tot ∈ C². Fixed: stated for ρ ∈ C²(Ω).
+9. Labels. Fixed: EM-A1.12 gains [numerical: exact arithmetic, 1 GLyr = 9.4607 × 10²⁴ m]
+   (rechecked: 1.1 × 10⁻⁶ / 9.4607 × 10²⁴ = 1.163 × 10⁻³¹ m⁻¹; ratio to 9.79 × 10⁻²⁹ is 842);
+   Tong narrowed to eqs (1.41)–(1.42); Uzan narrowed to eqs (11), (13), (14); Kostelecký–Lehnert–Perry
+   locator found in the arXiv HTML (2026-12-04): first quote from the abstract, the other two from
+   the unnumbered opening text of the body (the HTML has no numbered sections or theorems). Changed
+   in the notes (text and claims ledger) and LEDGER.
 
 ## Log
 
@@ -570,8 +611,14 @@ None yet.
   Eöt-Wash space-fixed Be–Ti differential acceleration < 8.8 × 10⁻¹⁵ m s⁻² (95%), transferred to
   |∇ ln α| ≤ 9.79 × 10⁻²⁹ m⁻¹ with an SEMF sensitivity estimate; reference device ≤ 1.76 × 10⁻¹¹ N
   (whole rest energy switching) or ≤ 1.69 × 10⁻²⁰ N (1 kW for a day); closed for ≥ 1 mN within
-  model class (P), no bound found outside it. Context: quasar dipole, clock drift, MICROSCOPE, SME
+  model class (P) (single static uniform background with Be–Ti contrast κ < 1.14 × 10¹¹; α numbers
+  under (Δf), (S); qualifier added 2026-12-04 after review), no bound found outside it. Context: quasar dipole, clock drift, MICROSCOPE, SME
   (constant coefficients conserve momentum: row A7). Fetch subagents were blocked from arxiv.org,
   damtp and wikipedia except for the SME papers; abstracts and two PDFs were read directly. Lean
   search: Mathlib, Physlib, GitHub; PDEAtlas has the invariant Noether direction in Lean.
 - 2026-12-03: Filed #325 (Lean: EM-A1.1, EM-A1.4) and #326 (citations) under #312; follow-ups #327 (other backgrounds) and #328 (/literature fetch fallback).
+- 2026-12-04: Answered the reviewer's review of PR #329 (nine findings, all fixed; Review): headline
+  qualifiers (κ, (Δf), (S)) restored in LEDGER and Significance; hypothesis (L) now C² on an open set
+  containing [0, ∞) × Ω; sign wording in the proof of Proposition A1.6; Lean-target converse
+  relabelled and its ρ ≠ 0 corrected, extra hypothesis of the Lean version stated; label locators
+  narrowed (Tong, Uzan) or located (Kostelecký–Lehnert–Perry); EM-A1.12 arithmetic label added.

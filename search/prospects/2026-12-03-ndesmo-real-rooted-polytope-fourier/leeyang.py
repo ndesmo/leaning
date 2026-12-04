@@ -6,9 +6,10 @@ P_u(w) = sum_s c_s prod_{i: s_i = +1} w_i   (multi-affine in w_1..w_m), generato
 If P_u has no zero with all |w_i| < 1 (and, by symmetry, none with all |w_i| > 1) then every zero
 of z -> FT(1_Z)(zu) is real.  We sample: fix w_1..w_{m-1} in the open disc, solve the affine
 equation for w_m, record min |w_m|.  A value < 1 refutes the Lee-Yang property.
-Run:  python leeyang.py
+Run:  python leeyang.py              (the test)
+      python leeyang.py --unoriented (control: generators left unoriented, so the minimum should fall below 1)
 """
-import itertools
+import itertools, sys
 import numpy as np
 from scipy.spatial import ConvexHull
 
@@ -44,11 +45,12 @@ def min_last_modulus(signs, c, rng, samples=200000):
 
 if __name__ == '__main__':
     rng = np.random.default_rng(11)
+    oriented = '--unoriented' not in sys.argv
     for m in (3, 4, 5, 6, 7):
         worst = np.inf
         for trial in range(6):
             G = rng.normal(size=(m, 3)); u = rng.normal(size=3)
-            G = G * np.sign(G @ u)[:, None]      # orient generators so <u,g_i> > 0: then Im z > 0 <=> all |w_i| < 1
+            if oriented: G = G * np.sign(G @ u)[:, None]      # orient generators so <u,g_i> > 0: then Im z > 0 <=> all |w_i| < 1
             signs, c, c0 = vertex_coeffs(G, u)
             assert abs(c0) < 1e-6 * np.abs(c).max(), c0
             worst = min(worst, min_last_modulus(signs, c, rng))

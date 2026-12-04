@@ -43,7 +43,7 @@ def count_box(H, C, R, Hh, n=400000):
                           R + 1j*Hh - 2*R*t, -R + 1j*Hh - 2j*Hh*t])
     w = g(pts, H, C)
     ang = np.unwrap(np.angle(w))
-    return int(round((np.angle(w[0]) + 0 - ang[0] + ang[-1] - ang[0] + (np.angle(w[0]/w[-1]))) / (2*np.pi))) if False else int(round((ang[-1] - ang[0] + np.angle(w[0]/w[-1])) / (2*np.pi)))
+    return int(round((ang[-1] - ang[0] + np.angle(w[0]/w[-1])) / (2*np.pi)))
 
 def real_zeros(H, C, R, n=2000001):
     x = np.linspace(-R, R, n)

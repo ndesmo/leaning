@@ -18,5 +18,13 @@ python leeyang.py
 python siblings.py
 ```
 
-Each prints its results to the terminal. The random seeds are fixed in the scripts. Runtimes
-were not recorded in the probe.
+`python leeyang.py --unoriented` is the control for `leeyang.py`: the generators are left
+unoriented and the least modulus falls well below 1.
+
+Each prints its results to the terminal. The random seeds are fixed in the scripts. Measured on
+a laptop: `leeyang.py` about 20 seconds, `zonotopes.py` about 6 minutes; `probe.py` takes
+longer than 10 minutes.
+
+Results in one line: no zonotope tested had a non-real zero (4 named, 20 random, 5 or 6
+directions each); every non-zonotope tested had one in some direction (7 named, 6 random); the
+Lee–Yang test (A+) held on all samples and its control failed as it should.

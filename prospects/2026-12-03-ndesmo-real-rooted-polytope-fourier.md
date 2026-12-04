@@ -58,11 +58,37 @@ announcements. Neighbours found, none stating the claim according to the snippet
   restriction of a Lee-Yang polynomial" (so (A) and (A+) should be equivalent for generic u);
 - surveys of Pólya-type results: Csordas arXiv 1309.0055; Dimitrov–Rusev 2011.
 
-Novelty: **not found in the works searched**, and that search was shallow.
+**Second search, 2026-12-04 (subagent; abstract pages opened).** The abstract pages of three
+neighbours were fetched and read; the fetch tool returned excerpts, and no introduction or full
+text was read.
+- Kolountzakis–Spyridakis, arXiv 2404.03405: every finite union of interior-disjoint polytopes
+  in R^d has the Pompeiu property ("We prove that any finite union P of interior-disjoint
+  polytopes in R^d has the Pompeiu property"). Nothing on zonotopes or on real zeros along
+  lines.
+- Alon–Cohen–Vinzant, arXiv 2303.03201: "any real-rooted exponential polynomial of the form
+  f(x) = sum_{j=0}^s c_j e^{lambda_j x} can be written as the restriction" of a Lee–Yang
+  polynomial to a positive line in the torus. Nothing on convex bodies. It is a tool: it would
+  give (A) ⇒ (A+)-type statements for the exponential polynomial (iz)^n F, and I have not
+  checked its hypotheses against that function.
+- Benguria–Levitin–Parnovski, arXiv 0801.1617: the distance κ(Ω) from the origin to the null
+  variety of the transform of a convex balanced domain; conjectures and planar partial results.
+  Nothing on zonotopes or on zeros along lines.
+- Ryadovkin–Filonov, J. Math. Sci. 198 (2014) 747–760: **not opened** (login wall). By a search
+  snippet it is about planar domains.
+- Three more searches for the claim (zonotope with Fourier transform, real zeros, Lee–Yang,
+  Laguerre–Pólya; box spline with Lee–Yang, quasicrystal), snippets only: nothing stating (A),
+  (A+) or (B). Seen and **not opened**, the likeliest places for a related statement:
+  arXiv 2407.11184 (Fourier quasicrystals from Lee–Yang varieties) and arXiv 2507.16029
+  (periodic hypersurfaces and Lee–Yang polynomials); also Vergne, arXiv 1302.6599 (box splines).
+
+Novelty: **not found in the works searched**. The scope is what is listed above: three abstracts
+read, everything else snippets; no full text, no arXiv listing search, no check of the
+formal-conjectures repository or of AI-result announcements.
 
 **The plane is classical in spirit.** For n = 2 every symmetric convex body is real-rooted: A is
-even and concave, one integration by parts turns F into a sine transform of -A', which is
-positive and increasing, the hypothesis of Pólya's theorem on trigonometric integrals with only
+even and concave, one integration by parts turns F into a sine transform of the measure -dA
+(which includes a point mass at the end of the support when K has an edge perpendicular to u);
+its density is positive and increasing, the hypothesis of Pólya's theorem on trigonometric integrals with only
 real zeros. [my derivation; the citation to Pólya 1918/1927 was not confirmed from a source.]
 Every symmetric planar convex body is a zonoid, so this agrees with (A).
 
@@ -127,33 +153,44 @@ K in direction u is normalised to 2. A surplus is a non-real zero, then located 
 | icosahedron | no | 5/6 |
 | dodecahedron | no | 4/6 |
 | hexagonal bipyramid | no | 5/6 |
+| cube with small octahedral caps ("rhombohedron+cap" in the script) | no | 4/6 |
+
+The last row was rerun on 2026-12-04 (zeros near 24.11666 + 1.82468 i); it was missing from
+the first version of this table.
 
 Example: octahedron, a non-real zero near 30.84174 + 1.45001 i.
 
 **`python zonotopes.py`** (R = 40, five random directions each). Random zonotopes with 4, 5,
 6, 8 and 12 Gaussian generators, four of each: **0 bad directions in all 100 (zonotope,
 direction) pairs**, about 25 zeros each. Random symmetric non-zonotopes (convex hull of ±5 to
-±10 Gaussian points): the two trials whose lines were kept in the log had 4/5 bad directions
-each; the earlier four lines were not saved (rerun to see them).
+±10 Gaussian points): six trials, rerun on 2026-12-04 with the fixed seed (about 6 minutes for the whole script): bad
+directions 4/5, 5/5, 2/5, 5/5, 4/5, 4/5 (8 to 14 vertices).
 
 **`python leeyang.py`**, the test of (A+). For m = 3..7 generators, six random (zonotope,
 direction) pairs each, 200000 points per pair with w_1..w_{m-1} in the open disc (half of them
 within 10^-1..10^-6 of the torus): the solved w_m always has |w_m| ≥ 1; the minimum over each
-batch is 1.000000 to six digits. With the generators *not* oriented (some a_i < 0) the minimum
-drops to 0.0002, as it should, which shows the test can fail.
+batch is between 1.000000 and 1.000004. For m = 3 the zonotope is a parallelepiped, P_u is a
+constant times Π (w_i - 1) and |w_m| = 1 holds automatically, so only m = 4..7 is informative:
+24 pairs, 4.8 million sample points. Control, **`python leeyang.py --unoriented`** (generators
+left as drawn, some a_i < 0): the minima for m = 4..7 are 0.0020, 0.0031, 0.0006, 0.0002, as
+they should be, which shows the test can fail. (About 20 seconds per run.)
 
 **Limits of the evidence.** Zeros are only examined for |Re z| < 40 or 60 and |Im z| < 6; a
 double real zero would be miscounted (none arose); nothing is certified in interval arithmetic;
-only n = 3 was run. (B) rests on eight non-zonotopes failing and is not tested on smooth bodies.
+only n = 3 was run. (B) rests on thirteen non-zonotopes failing (seven named bodies and six random ones) and is not
+tested on smooth bodies.
 
 ## Verdict
 
-**Promising.** The statement is exact, the split between zonotopes and non-zonotopes was clean
-in every case run, and the stronger form (A+) held on about 6 million sample points with a
-test that fails visibly when set up wrongly. Not found in the works searched (shallow search;
-it must be redone properly before any claim of novelty). How interesting it is, is my opinion:
-it would give a Fourier-analytic characterisation of zonoids among symmetric convex bodies,
-and a geometric family of Lee–Yang polynomials.
+**Promising**, on a thin margin. The statement is exact, the split between zonotopes and
+non-zonotopes was clean in every case run, and the stronger form (A+) held on 4.8 million
+informative sample points with a control that fails visibly. Not found in the works searched:
+the abstracts of the three nearest neighbours were read on 2026-12-04 and none states the
+claim, but no full text was read and two Lee–Yang variety papers remain unopened (see Triage).
+Proposal #290 was filed from this probe; it makes a full literature pass the first step, and
+that pass could still turn the verdict to `known`. How interesting it is, is my opinion: (A) and (B) together, if both hold, would
+characterise zonotopes among centrally symmetric polytopes in R^3 by the zeros of a Fourier
+transform, and (A+) would give a geometric family of Lee–Yang polynomials.
 
 **How a solution would be checked.** A proof of (A+) for m = n+1 generators (one multi-affine
 polynomial identity plus a Lee–Yang zero-freeness statement) is a Lean target. On the numerical
@@ -167,7 +204,8 @@ generators. For m = n the zonotope is a parallelepiped and P_u is a constant tim
 stability-preserving operation on P for Z' (an Asano-type contraction, or a linear operator
 covered by Borcea–Brändén). I did not find the recursion: adding a segment sweeps Z' and does
 not act on the indicator by a convolution, so the coefficients c_s(u) of Z are not a simple
-function of those of Z'. The next things to try are the zonotopal tiling formula
+function of those of Z'. The next things to try are the zonotopal tiling formula (up to
+normalisation and translations)
 F_Z = Σ_B |det B| exp(i<ξ,t_B>) Π_{i in B} sinc<ξ,g_i> over bases B, and the identity relating
 the directional derivative of the indicator of Z along g to facet measures. A checkable target
 short of the full proof: (A+) for m = n + 1 (in R^3, the rhombic dodecahedron family), where

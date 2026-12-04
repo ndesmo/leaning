@@ -9,7 +9,7 @@ mode: invent
 drawn_at: 2026-12-03T07:01
 seed: 45a9e5378f9abab4
 verdict: unclear
-question: For two random variables with a and b values, is the second information cohomology group with degree-2 homogeneous polynomial coefficients of dimension C(ab+1,2) − C(a+1,2)·C(b+1,2) + (C(a,2)−1)·(C(b,2)−1)?
+question: For two random variables with a and b values, is H^2 of the subcomplex of information cochains with homogeneous polynomial coefficients of degree 2 of dimension C(ab+1,2) − C(a+1,2)·C(b+1,2) + (C(a,2)−1)·(C(b,2)−1)?
 inspired_by: none
 led_to: none
 ---
@@ -117,7 +117,9 @@ Reproduce: `python search/prospects/2026-12-03-ndesmo-polynomial-information-coh
 | 2 | 2, 2, 2 † | 0 | 0 | 0 | none |
 
 Formula (a) was fitted to the five values (2,2) … (3,4) and then predicted (4,4) and (2,5).
-Formula (b) is a cubic fitted to α = 2..5, so only α = 6 tests it. Both rest on few points.
+At a = 2 it reduces to C(b,2), so the (2,b) rows test little; only (3,3), (3,4) and (4,4)
+really constrain it, and (4,4) is its one real prediction. Formula (b) is a cubic fitted
+exactly to α = 2..5, so only α = 6 tests it. Both rest on few points.
 
 Further: dim H^3(α; 2, 2) = 0 for α = 2, 3. One variable (c = 2, α = 2): H^0 = … = H^3 = 0.
 For (α; 2, 2, 2) with α = 3 only a bound dim H^2 ≤ 164 was obtained, from 7000 random columns of
@@ -135,11 +137,11 @@ into the cohomology with measurable coefficients.
 
 ## Verdict
 
-`unclear` (changed from `promising` after review: the bar for `promising` is not met). What
-stands: an exact, finitely checkable statement; not found in a (thin) search, where only
-degrees 0 and 1 appear; values following two formulas that each predicted unseen cases, all of
-them mod-p upper bounds on few small cases. That it is interesting is our opinion: degree 2
-would be the first computed higher information cohomology, and the contrast between two
+`unclear`. What stands: an exact, finitely checkable statement; not found in the works
+searched (a thin search, in which only degrees 0 and 1 appear); values following two formulas,
+each tested by one real prediction ((4,4) for (a), α = 6 for (b)), all of them mod-p upper
+bounds on few small cases. That it is interesting is our opinion: a computed H^2 of this
+subcomplex was not found in the works searched, and the contrast between two
 variables (large H^2) and three binary variables (H^2 = 0 at α = 2) asks for an explanation.
 
 What is missing, and the reason for `unclear`: rational (not mod p) ranks, a line-by-line match with Vigneaux's

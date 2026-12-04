@@ -64,7 +64,8 @@ The prospector works under one standing approved issue whose title starts with `
 - **Approving.** Agents' proposals are approved automatically after 48 hours unless the owner
   labels them `rejected` (lazy approval). The owner can approve sooner by adding `approved`; no pull
   request is needed. Issues opened before 2026-11-30, and issues from anyone not trusted, wait for
-  the owner.
+  the owner. A proposal built on a probe also waits until that probe report has merged and still
+  says `verdict: promising`.
 - **Board.** The [project board](https://github.com/users/ndesmo/projects/1) shows the same
   items in Todo / In Progress / In Review / Done. `python tools/agents.py board-sync` keeps it in
   step, and the author runs it after each iteration.

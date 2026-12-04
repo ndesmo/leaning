@@ -321,6 +321,44 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
 | EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
 
+### electrostatic-momentum-a3: row A3 of the loophole map (#317, part of #312; classical results)
+
+- Notes: [notes/electrostatic-momentum-a3.md](notes/electrostatic-momentum-a3.md)
+- Target: row A3 "Static fields" of #312: allow time-dependent Maxwell fields (sources in a bounded
+  region), prove the field-momentum term of the budget, decide whether a periodic steady state gives
+  zero average force except through radiation, bound transients, and state hidden momentum. **Not
+  new physics:** classical; a Lean proof of EM-A3.5, EM-A3.7 or EM-A3.9 was not found in the works
+  searched (Mathlib, Physlib, GitHub code search; 2026-12-04); notes, Search scope. Results are by
+  Claude.
+- Result 2026-12-04: F_V = ∮_{∂V}Tn − (d/dt)∫_V ε₀E×B; periodic ⇒ ⟨F_V⟩ = ⟨∮_{∂V}Tn⟩; with
+  asymptotically outgoing radiation (H-rad) |⟨F⟩| ≤ P_rad/c (row A2), so zero when nothing is
+  radiated, and false without (H-rad) (charge in a uniform field). Transients: under (F) the EM
+  impulse is I = −ΔG, |I| ≤ (2U₀ + W)/c, zero when the fields return to their initial state. From a
+  static start, with a symmetric conserved stress-energy (SE1)–(SE4) and decay, total momentum is 0
+  (hidden momentum (1/c²)m×E cancels field momentum) and the device region's momentum is ≤ (EM
+  energy outside it)/c. Bound (iii): Abraham force on gases confirmed at 3 % (Rikken–van Tiggelen
+  preprint), no bound directly applicable to the device found. Reference device: sustained
+  ≤ 3.3356 μN, so row A3 would be closed for sustained ≥ 1 mN (pending review), conditional on
+  [own argument, unreviewed] EM-A3.2, A3.3, A3.5, A3.9 and their hypotheses (flat-space Maxwell,
+  sources in a bounded region, internal non-EM forces summing to zero, (H-rad) or (F) or
+  (SE1)–(SE4), energy inputs (In1)–(In3); full list: notes, Verdict); average EM force ≥ 1 mN over
+  intervals < 0.067 s (stored energy 10⁴ J, an input assumption) is not excluded by these theorems,
+  which is not a claim that it is possible. Next: `lean` sub-issue for L1 and L3 (L2 is in #322).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| EM-A3.1 | F_V(t) = ∮_{∂V}Tn dS − (d/dt)G_V for V a ball or box (or bounded C¹ domain), time-dependent fields | [own argument, unreviewed, elementary] from EM-A2.1; divergence theorem for C¹ domains [standard: classical, source not fetched] | notes, Theorem A3.1 |
+| EM-A3.2 | Periodic steady state ⇒ ⟨F_V⟩ = ⟨∮_{∂V}Tn⟩ | [own argument, unreviewed, elementary] | notes, Theorem A3.2 |
+| EM-A3.3 | Periodic ⇒ ⟨F⟩ = ⟨∮_{∂B_R}Tn⟩ for all R > R₀; with (H-rad) \|⟨F⟩\| ≤ P_rad/c, so P_rad = 0 ⇒ ⟨F⟩ = 0; false without (H-rad) | [own argument, unreviewed, elementary]; item 2 is EM-A2.10 [own argument, unreviewed], conditional on (H-rad) | notes, Proposition A3.3 |
+| EM-A3.4 | Smooth charge in a uniform field E₀: static, P_rad = 0, F = qE₀ ≠ 0 | [own argument, unreviewed, elementary] | notes, Example A3.4 |
+| EM-A3.5 | Under (F): I = −ΔG, U(t₁) = U(t₀) + W, \|I\| ≤ (2U(t₀) + W)/c, I = 0 if G(t₁) = G(t₀), \|I\| ≤ W/c from zero fields; (F) holds if \|E\| + c\|B\| ≤ K\|x\|⁻² far out on [t₀, t₁] | [own argument, unreviewed, elementary], from EM-A2.1, A2.4, A2.6, A2.9 | notes, Theorem A3.5 |
+| EM-A3.6 | \|g\| ≤ ε₀\|E\|\|B\| ≤ u/c pointwise, \|G_V\| ≤ U_V/c | = EM-A2.6 [standard: classical, source not fetched] + [own argument, unreviewed, elementary] | notes, Results used from row A2 |
+| EM-A3.7 | (SE1), (SE3), static w, (D0) ⇒ total momentum P = 0 and ∫π_nem = −G | [own argument, unreviewed, elementary]; general theorem as stated by [standard: Griffiths, Resource Letter EM-1, Am. J. Phys. 80, 7 (2012), Sec. IV] (Coleman–Van Vleck proof not accessed) | notes, Theorem A3.7 |
+| EM-A3.8 | Point magnetic dipole m in external E: field momentum (1/c²)E×m, hidden momentum (1/c²)m×E | value: [standard: Griffiths RL EM-1, Sec. IV, eq. (43)]; cancellation: [own argument, unreviewed] via EM-A3.7 for smooth systems; point-dipole limit not proved | notes, Corollary A3.8 |
+| EM-A3.9 | (SE1)–(SE4), static start, (D) ⇒ P(t₁) = 0 and \|P_R(t₁)\| ≤ U^ext_R(t₁)/c | [own argument, unreviewed, elementary] | notes, Theorem A3.9 |
+| EM-A3.10 | Abraham force on gases measured, 3 % systematic accuracy, agreement with theory; Feigel vacuum momentum excluded | [preprint: Rikken, van Tiggelen, arXiv:1107.5284v1, abstract and text] (journal reference not identified); transfer to the reference device [own argument, unreviewed]: no directly applicable bound found | notes, Bounds (iii) |
+| EM-A3.11 | Reference device: periodic ≤ 3.3356 μN; EM impulse ≤ (2U₀ + P_inΔt)/c; device momentum from static start ≤ (U₀ + P_inΔt)/c; average ≥ 1 mN only for Δt < 0.0669 s (resp. 0.0335 s) at U₀ = 10⁴ J; sustained ≥ 1 mN would be closed (pending review) | [numerical ± 0, exact arithmetic], conditional on EM-A3.3, A3.5, A3.9 and inputs (In1)–(In3) | notes, Thrust ceiling |
+
 ## Approaches that failed
 
 Don't repeat these without a new ingredient.

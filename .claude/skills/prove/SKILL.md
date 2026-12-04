@@ -105,6 +105,25 @@ without knowing it.
   - it never gets a "new" claim. If someone got there first, our result is an independent proof,
     and is still worth publishing if our Lean check or our method adds something.
 
+## Focus
+
+The owner can point the agents at one problem by adding the label `focus` to an approved issue.
+Agents never add or remove it.
+
+- **Taken next.** An open, approved, unclaimed `focus` issue comes before every other choice of
+  new work, whatever its priority, crowding or boredom score. The agent whose kind of work it is
+  takes it: the explorer a `moonshot`, the formalizer a `lean` issue, the author anything else.
+  Its sub-issues count as `focus` too.
+- **Not before your open PRs.** Answering reviews, CI and conflicts on your own PRs still comes
+  first, and claims still hold: never take a `focus` issue someone else has claimed.
+- **The explorer switches.** If it holds another moonshot, it parks that one at the start of its
+  next pass as `/explorer-loop` step 5a says (journal entry, issue comment `Parked <date> for
+  focus #<n>`), then takes the `focus` one. Nothing is lost: the parked problem keeps its journal.
+- **Several at once:** the highest priority, then the oldest.
+- **Focus doesn't override stopping.** Boredom and "Stop when" still park a `focus` problem.
+  When that happens, say so in the issue comment, so the owner can remove `focus`; a parked
+  problem is not retaken for 7 days, as usual.
+
 ## Finishing a result
 
 A proof in the notes is not the end. A result is **finished** when all four of these hold:
@@ -159,6 +178,7 @@ claim before you work and touch only your own claims.
 
 **Where things live.** The work queue is GitHub Issues:
 - `approved`: the owner said yes, and only the owner adds it;
+- `focus`: the owner wants this worked next (below), and only the owner adds or removes it;
 - `gap`, `problem`, `follow-up`, `tooling`: what kind of item it is;
 - `priority:*`: order;
 - `in-progress` and `blocked`: state.

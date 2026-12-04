@@ -36,6 +36,9 @@ If you did any of these, that is the pass. If 2 or more of your PRs are open, do
 
 ## 2. Pick, or resume, one Lean unit
 
+- **A `focus` issue first** ("Focus" in `/prove`): if an approved, unclaimed `lean` issue is
+  labelled `focus`, take it now. If you hold another unit, push its branch with the progress
+  note updated, release that claim, and claim the `focus` one.
 - **Resume** if you hold a claim on a `lean` issue: check out its branch from origin and continue
   from its progress note (below).
 - **Otherwise pick:** issues labelled `lean` that are approved, or are sub-issues of an approved

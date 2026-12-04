@@ -180,3 +180,60 @@ It also gives a sharper target: classify 73-codes, or prove every 72-set leaves 
 
 Yield: yes (new lead: the hole-distance dichotomy {1, 5} and the "≥ 2 private words" rigidity of the
 73-codes, which survived a dedicated search for a counterexample)
+
+### 2026-12-03: pass 3, entry 3 (hole-rooted SAT, n = 5 calibration, Fourier divisibility)
+
+**Imagined angles** (subagent, ten). Taken: (1) hole-rooted SAT with DRAT proofs, (4)+(9) the
+anatomy rerun at n = 5 as a calibration, (5)+(6) Fourier divisibility and the signed-code lattice
+relaxation. Not taken, for later passes:
+- (2) cutting-planes proof logging (RoundingSat/Exact with VeriPB) where CDCL stalls on counting;
+- (3) rooted cube-and-conquer: some codeword has ≥ 8 private words by averaging (at M ≤ 72), root
+  it at 0, enumerate its distance-≤2 neighbourhood up to the stabiliser (order 46,080), LRAT
+  per cube; certificate needs no lex-leader justification;
+- (7) mod-p Chvátal–Gomory cuts (now expected useless, see 3 below);
+- (8) unsat cores as human lemmas; (10) Golay-coset origin of the distance-5 near-misses.
+
+**1. Computational: hole-rooted SAT** (`search/football-pool/holesat/`, Sonnet). Encoding
+"uncovered set is exactly H", canonical hole placement only, seqcounter/totalizer/cardnetwork.
+DRAT pipeline works (drat-trim built in WSL; n = 3, 4 UNSAT proofs checked). Everything that
+matters timed out: n = 5 M = 26 (known UNSAT) in 600 s for CaDiCaL and CP-SAT; every n = 6
+M = 72 hole instance (d = 1..6, one hole) in 900 s; even n = 6 M = 76, 80 at d = 1. CP-SAT finds
+the (5,27) code in 2 s where CaDiCaL fails in 10 min. Verdict: plain CDCL (and plain CP-SAT) on
+the 729-variable formulation is hopeless; a certificate needs real structure (slice lemma,
+rooting, cubes). Nothing certified beyond toy cases.
+
+**2. Lateral: the anatomy at n = 4, 5** (`search/football-pool/anatomy5/`).
+- Exact canonical form, validated by rebuilding the 17 (5,27) classes with the right |Aut| list.
+- **SA misses 2 of the 17 classes** (|Aut| 2592 and 72, the most triply covered) while Chao1 says
+  saturated. So pass 2's "14 classes of 73-codes, saturated" is downgraded to **"at least 14
+  classes among SA-reachable codes"**, and the "every 73-code codeword has ≥ 2 private words"
+  evidence covers SA-reachable classes only. SA is biased against concentrated-overlap codes,
+  which is exactly where a redundant codeword would live.
+- Min private count in optimal codes: 9 (n = 4), 7 (n = 5); min holes of (K−1)-sets equals it, and
+  at n = 4, 5 all min-hole sets are "code minus a word". The n = 6 distance-5 near-miss mechanism
+  has no n = 5 analogue. n = 5 predicts little for n = 6.
+
+**3. Radical: Fourier divisibility** (`search/football-pool/fourier/`).
+- Z^729/B·Z^729 ≅ (Z/2)^204 ⊕ (Z/4)^160 ⊕ (Z/5)^76 ⊕ (Z/7)^60 ⊕ Z/13 [own argument, unreviewed;
+  numerically checked]. The lattice conditions mean exactly "each hyperplane holds an integer
+  number of codewords" = the signed-code relaxation Bx ≥ 1, x ∈ Z^729.
+- Best proven: 59 (two-coordinate projections; M = 57 fails by 12/9, M = 58 by Parseval mod 9).
+  Signed optimum = K₃(n,1) for n ≤ 4 (it proves K₃(3,1) = 5 by a mod-4 slice congruence), unknown
+  for n = 5 ([23, 27]) and n = 6 ([59, 73]). No parity explanation of the hole distances.
+- Dead: divisibility is not where real codes fail; non-negativity is.
+
+**Dead ends** (add to passes 1–2): plain CDCL / CP-SAT on the full 729-variable instance, with or
+without rooted holes; mod-p / lattice congruences on projections (cap 59); SA class counts as
+evidence of completeness.
+
+**Next ideas, ranked:**
+1. **Rooted cube-and-conquer (angle 3)** with the LMT slice lemma: calibrate at n = 5, M = 26 first
+   (must finish with LRAT in minutes, else park the SAT route). This is the only certificate route
+   left with a plausible cost story.
+2. **Signed relaxation at n = 5.** If its value is 27 (exact, by a structured solver), the signed
+   relaxation is a genuine new positional bound to try at n = 6, where only [59, 73] is known.
+3. Structure-driven generator for 73-codes (slice profiles, LMT-style) to find classes SA misses,
+   and check their private counts (a codeword with 0 private words is a 72-code).
+4. Cutting-planes proof logging (angle 2) on the n = 5 calibration.
+
+Yield: no

@@ -1,0 +1,10 @@
+cnf/
+drat/
+*.cnf
+*.drat
+*.lrat
+*.proof
+tools/drat-trim
+tools/drat-trim.c
+__pycache__/
+logs/

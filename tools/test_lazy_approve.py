@@ -42,6 +42,17 @@ class RelayLabels(unittest.TestCase):
     def filed(self, body, author="leaning-reviewer", labels=()):
         return {"author": {"login": author}, "body": body, "labels": [{"name": l} for l in labels]}
 
+    def test_probe_must_be_merged_and_promising(self):
+        body = ("Probe: `prospects/2026-12-03-ndesmo-real-rooted-polytope-fourier.md` "
+                "(branch `prospect/ndesmo/2026-12-03`). Part of #150.")
+        path = "prospects/2026-12-03-ndesmo-real-rooted-polytope-fourier.md"
+        self.assertEqual(la.probe_paths(body), [path])
+        self.assertEqual(la.probe_paths("no probe here"), [])
+        self.assertIn("not on main", la.probe_problem(path, None))
+        self.assertEqual(la.probe_problem(path, "---\nverdict: promising\n---\n"), "")
+        self.assertIn("unclear", la.probe_problem(path, "---\nverdict: unclear\n---\n"))
+        self.assertIn("missing", la.probe_problem(path, "no front matter"))
+
     def test_relays_requested_labels(self):
         body = "Text.\n<!-- labels: follow-up, correction -->\n"
         self.assertEqual(la.relay_labels(self.filed(body), "leaning-reviewer"),

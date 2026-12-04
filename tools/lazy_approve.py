@@ -20,7 +20,10 @@ Never approved automatically:
   - issues opened before START (the backlog stays the owner's to decide);
   - issues by anyone not trusted (anyone can open an issue on a public repository);
   - sub-issues (they are approved through their parent already);
-  - issues labelled `rejected`.
+  - issues labelled `rejected`;
+  - proposals whose probe report (`prospects/<file>.md`, named in the body) is not on main yet,
+    or no longer says `verdict: promising` there. The probe merges only after the reviewer finds
+    nothing blocking, and a review can downgrade it; until then the proposal waits.
 """
 from __future__ import annotations
 
@@ -70,6 +73,34 @@ def relay_labels(issue: dict, reviewer: str) -> list:
     return sorted({w for w in wanted if w in RELAYABLE} - have)
 
 
+PROBE_RE = re.compile(r"prospects/[\w.\-]+\.md")
+VERDICT_RE = re.compile(r"(?m)^verdict:\s*(\S+)")
+
+
+def probe_paths(body: str) -> list:
+    """The probe reports a proposal's body names (`prospects/<file>.md`)."""
+    return sorted(set(PROBE_RE.findall(body or "")))
+
+
+def probe_problem(path: str, text: str | None) -> str:
+    """Why a proposal resting on this probe may not be approved automatically, or "" if it may.
+    `text` is the probe file on main, None if it is not there. A proposal is only as good as its
+    probe: the probe must have merged (so the reviewer found nothing blocking) and still say
+    `promising` (a review can downgrade it)."""
+    if text is None:
+        return f"its probe {path} is not on main yet"
+    m = VERDICT_RE.search(text)
+    verdict = m.group(1).strip("`'\"").lower() if m else "missing"
+    return "" if verdict == "promising" else f"its probe {path} says verdict {verdict}"
+
+
+def file_on_main(path: str) -> str | None:
+    r = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw",
+                        f"repos/{{owner}}/{{repo}}/contents/{path}?ref=main"],
+                       capture_output=True, text=True, encoding="utf-8")
+    return r.stdout if r.returncode == 0 else None
+
+
 def gh(*args: str) -> str:
     r = subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
@@ -107,6 +138,11 @@ def main() -> int:
         if not due(issue, now, trusted, False):
             continue                                   # cheap checks first
         if has_parent(issue["number"]):
+            continue
+        why = next((p for p in (probe_problem(path, file_on_main(path))
+                                for path in probe_paths(issue.get("body") or "")) if p), "")
+        if why:
+            print(f"#{issue['number']}: waiting: {why}")
             continue
         print(f"#{issue['number']}: approving ({issue['title'][:60]})")
         if args.dry_run:

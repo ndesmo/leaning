@@ -33,8 +33,10 @@ missing. (On 2026-12-03 it fits; see Lean plan.)
 ### Setting
 
 - Coordinates: ℝ³ with the Euclidean dot product, |v|² = Σ_k v_k². Summation over repeated
-  indices j, k ∈ {1, 2, 3}. Nothing below uses n = 3 except the count "multiplicity 2" in
-  Theorem 1b and the area 24R² in the Corollary; Theorem 1 holds verbatim in ℝⁿ, n ≥ 1.
+  indices j, k ∈ {1, 2, 3}. Uses of n = 3 below: the count "multiplicity 2" in Theorem 1b, the
+  area 24R² in the Corollary, and the cross product (∇×E)×E in the remark after the proof of
+  Theorem 1 (in ℝⁿ read it as the vector with components E_j(∂_j E_i − ∂_i E_j)). Theorem 1b item 1
+  needs n ≥ 2, so that a unit n ⊥ e exists. Theorem 1 holds verbatim in ℝⁿ, n ≥ 1.
 - **L.** L : [0, ∞) → ℝ of class C² (one-sided derivatives at 0). Equivalently, for the
   formalizer, L : ℝ → ℝ with `ContDiff ℝ 2 L`: a C² function on [0, ∞) extends to a C² function on
   ℝ (put L(s) := L(0) + L′(0)s + ½L″(0)s² for s < 0), and only values on [0, ∞) are ever used.
@@ -106,9 +108,13 @@ T := L′(I) e⊗e − L(I) Id (a symmetric 3 × 3 matrix). Put
    So c_L(I) is the sharp constant: no smaller number bounds |Tn| over all unit n.
 2. **Maxwell.** For L(I) = ε₀ I: 2IL′ − L = ε₀ I and L = ε₀ I, so |T n| = ε₀ I = ½ ε₀ |e|² for
    **every** unit n (not only the maximum). For general L, |Tn| is independent of n iff
-   (2IL′ − L)² = L², i.e. I L′(I) = L(I) or I L′(I) = 0 (see the Remark below).
-3. **Force bound.** Let S be a piecewise-flat surface (e.g. ∂V for a box V as in Theorem 1) of
-   total area A, with unit normal n and E continuous on S. Then
+   (2IL′ − L)² = L², i.e. I L′(I) = L(I) or I L′(I) = 0. For L ∈ C¹ this holds at every I > 0
+   iff L is constant or L = κI (see the Remark below).
+3. **Force bound.** Here assume in addition L ∈ C¹ (the Setting's C² suffices). Let S be a compact
+   piecewise-flat surface (e.g. ∂V for a box V as in Theorem 1) of total area A, with unit normal
+   n, which exists except on edges (a set of area zero) and is constant on each flat piece, and
+   let E be continuous on S. Then c_L∘I is continuous on the compact S, so bounded, and Tn is
+   continuous on each flat piece, so integrable, and
 
    | ∫_S T(x) n(x) dS | ≤ ∫_S |T(x) n(x)| dS ≤ A · sup_{x∈S} c_L(I(x)).
 
@@ -131,14 +137,28 @@ at c = 0 (n ⊥ u, which exists in ℝ³) for the second. ∎ In matrix terms: T
 2IL′(I) − L(I) on span(e) and −L(I) on e^⊥ (multiplicity 2), and for a symmetric matrix the
 operator norm is the largest |eigenvalue|.
 
-**Proof of 3.** The first inequality is the norm bound for integrals; the second is item 1 at each
-point plus ∫_S 1 dS = A. ∎
+**Proof of 3.** The integrals exist by the continuity noted in the statement (this is where
+L ∈ C¹ is used: for L merely differentiable, x ↦ L′(I(x)) need not be bounded or measurable). The
+first inequality is the norm bound for integrals; the second is item 1 at each point off the edges
+plus ∫_S 1 dS = A. ∎
 
-**Remark (when the ceiling is direction-free)** [own argument, unreviewed]. Item 2's condition:
-(2IL′ − L)² = L² ⟺ 4IL′(IL′ − L) = 0 ⟺ IL′(I) = 0 or IL′(I) = L(I). On an interval of I > 0, IL′ = L
-means L = κ I (Maxwell-type, any κ). So among smooth L only the linear ones have a stress whose
-magnitude is the same in every direction at every field strength; for nonlinear L the ceiling is
-the maximum c_L(I), attained along E or across it.
+**Remark (when the ceiling is direction-free)** [own argument, unreviewed, elementary] (EM4′).
+Item 2's condition: (2IL′ − L)² = L² ⟺ 4IL′(IL′ − L) = 0 ⟺ IL′(I) = 0 or IL′(I) = L(I).
+
+*Claim.* Let L ∈ C¹([0, ∞)). Then |Tn| is independent of the unit n for every e (equivalently,
+the condition holds at every I > 0) iff L is constant or L = κI for some κ ∈ ℝ.
+
+*Proof.* If L ≡ c then L′ ≡ 0; if L = κI then IL′ = L. Conversely, let U := {I > 0 : L′(I) ≠ 0},
+open in (0, ∞) since L′ is continuous. On U the condition forces IL′ = L, i.e. (L/I)′ =
+(IL′ − L)/I² = 0, so on each component J = (α, β) of U, L = κ_J I with κ_J = L′ ≠ 0 constant on J.
+If α > 0 then α ∉ U, so L′(α) = 0, but L′ = κ_J ≠ 0 on J and L′ is continuous at α: a
+contradiction. So α = 0, and likewise β = ∞. Hence U = ∅ (L′ ≡ 0 on (0, ∞), so L is constant on
+[0, ∞) by continuity) or U = (0, ∞) (L = κI on (0, ∞), hence on [0, ∞) by continuity). ∎
+
+So among C¹ Lagrangians exactly the constant and the linear ones (Maxwell-type, any κ; κ = 0 is
+both) have a stress whose magnitude is the same in every direction at every field strength. A
+constant L ≡ c gives T = −c Id, |Tn| = |c|, which is physically trivial (ρ = 0) but is not
+excluded. For every other C¹ L the ceiling is the maximum c_L(I), attained along E or across it.
 
 ### Corollary (no static self-force)
 
@@ -181,7 +201,8 @@ cancel), so the −L(0) Id part contributes 0, and the proof above applies to T�
 | EM2 Theorem 1.2 on boxes | [own argument, unreviewed, elementary] from EM1′ and the divergence theorem on a box (Mathlib `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable'`, not yet applied in Lean) | Statement |
 | EM3 Theorem 1b.1, sup_n \|Tn\| = max(\|2IL′(I) − L(I)\|, \|L(I)\|), attained | [own argument, unreviewed, elementary] | Statement |
 | EM4 Theorem 1b.2, Maxwell \|Tn\| = ½ε₀\|E\|² for every unit n | [own argument, unreviewed, elementary] (special case of EM3) | Statement |
-| EM5 Theorem 1b.3, force bound A · sup c_L(I) | [own argument, unreviewed, elementary] | Statement |
+| EM4′ Remark after Theorem 1b: for L ∈ C¹, \|Tn\| independent of n at every I > 0 ⟺ L constant or L = κI | [own argument, unreviewed, elementary] | Statement |
+| EM5 Theorem 1b.3, force bound A · sup c_L(I), for L ∈ C¹, E continuous on S | [own argument, unreviewed, elementary] | Statement |
 | EM6 Corollary, ∫ρE = 0 under (C1)–(C4) | [own argument, unreviewed, elementary] | Statement |
 | EM7 Remark, L(0) = 0 removable | [own argument, unreviewed, elementary] | Statement |
 | Novelty | standard result; a Lean proof was not found in the works searched (2026-12-03) | Search scope |
@@ -278,6 +299,8 @@ fetched PDF). Equations in the quotes are transcriptions of flattened text.
   boxes only** (plus intervals and rectangles in ℝ × ℝ). The name in the issue brief,
   `integral_divergence_of_hasFDerivWithinAt_off_countable`, exists only as a **private** auxiliary
   lemma (`..._aux₁`); the public statements are:
+  In both theorems below `a b : Fin (n + 1) → ℝ` are explicit arguments (from `variable (a b …)`
+  at line 246 of the file), coming first: the full form is `… (a b) (hle : a ≤ b) …`.
   - `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable (hle : a ≤ b)
     (f : ℝⁿ⁺¹ → Eⁿ⁺¹) (f' : ℝⁿ⁺¹ → ℝⁿ⁺¹ →L[ℝ] Eⁿ⁺¹) (s : Set ℝⁿ⁺¹) (hs : s.Countable)
     (Hc : ContinuousOn f (Icc a b))
@@ -378,10 +401,26 @@ Suggested statements (names indicative):
    |P| ≤ 24R²·3K·ε²/(2R²). In reach: no limit theorem is needed, only "for every ε, |P| ≤ 36Kε²".
    (C4) as `∀ ε > 0, ∃ r, ∀ x, r ≤ ‖x‖ → ‖x‖ * ‖E x‖ ≤ ε` with a fixed norm; for `Fin 3 → ℝ` the sup
    norm makes "|x| ≥ R on ∂Q_R" exact, and the Euclidean |E| should be used for E.
+   **Mismatch with the paper statement:** measuring x by the sup norm ‖x‖_∞ changes (C4), which
+   uses the Euclidean |x|. The two versions are equivalent, since ‖x‖_∞ ≤ |x| ≤ √3‖x‖_∞ and the
+   factor √3 is absorbed by "for every ε", but the Lean statement must say which norm it uses.
 
 ## Review
 
-None yet.
+Reviewer-loop comment on PR #314 (commit 731ba1e7), answered 2026-12-03:
+
+1. Remark dropped the branch IL′ = 0: constant L also gives a direction-free |Tn| (BLOCKER).
+   **Fixed:** the Remark now states and proves "for L ∈ C¹: constant or L = κI", with the
+   component argument; Theorem 1b item 2 points to it; new ledger row EM4′ (here and `LEDGER.md`).
+2. Item 3 integrated Tn with L only differentiable (FIX). **Fixed:** item 3 now assumes L ∈ C¹,
+   S compact piecewise flat, E continuous on S, normal defined off the edges (area zero); the
+   proof says where C¹ is used. EM5 row updated.
+3. "Nothing below uses n = 3" missed the cross product and n ≥ 2 in Theorem 1b item 1 (MINOR).
+   **Fixed** in the Setting.
+4. Lean plan's sup-norm (C4) not flagged as a mismatch (MINOR). **Fixed:** flagged, with the
+   equivalence ‖x‖_∞ ≤ |x| ≤ √3‖x‖_∞.
+5. Transcribed signatures omitted the explicit `a b` (MINOR). **Fixed:** noted before the list,
+   checked against line 246 of the local Mathlib file.
 
 ## Log
 
@@ -395,3 +434,6 @@ None yet.
   tensor; nothing found on GitHub or arXiv. Not accessed: Griffiths, Jackson, Landau–Lifshitz,
   Feynman (403), Born–Infeld 1934 (403), general web search.
 - 2026-12-03: unit 1 (notes and literature) opened as PR #314.
+- 2026-12-03: answered the reviewer's five findings on PR #314 (see Review): Remark corrected to
+  "constant or linear" with proof (EM4′), item 3 given C¹ and continuity hypotheses, n = 3 uses,
+  sup-norm mismatch and `a b` arguments recorded.

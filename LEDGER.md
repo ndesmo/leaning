@@ -316,7 +316,8 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM2 | Theorem 1.2: ∫_V ρE_i = ∮_∂V T_ij n_j dS for every box V ⊂ Ω | [own argument, unreviewed, elementary], from EM1′ and the box divergence theorem | notes, Statement |
 | EM3 | Theorem 1b: sup_{\|n\|=1} \|Tn\| = max(\|2IL′(I) − L(I)\|, \|L(I)\|), attained (sharp) | [own argument, unreviewed, elementary] | notes, Statement |
 | EM4 | Maxwell: \|Tn\| = ½ε₀\|E\|² for every unit n | [own argument, unreviewed, elementary] | notes, Statement |
-| EM5 | Force through a surface of area A ≤ A · sup max(\|2IL′ − L\|, \|L\|) | [own argument, unreviewed, elementary] | notes, Statement |
+| EM4′ | For L ∈ C¹: \|Tn\| independent of the unit n at every I > 0 ⟺ L constant or L = κI | [own argument, unreviewed, elementary] | notes, Statement |
+| EM5 | For L ∈ C¹, E continuous on a compact piecewise-flat S of area A: force through S ≤ A · sup max(\|2IL′ − L\|, \|L\|) | [own argument, unreviewed, elementary] | notes, Statement |
 | EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
 | EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
 

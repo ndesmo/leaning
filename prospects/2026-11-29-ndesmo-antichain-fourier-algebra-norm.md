@@ -10,7 +10,7 @@ seed: d7a623ae1861b3b4
 verdict: promising
 question: Does every antichain A in the Boolean lattice of rank n have Fourier algebra norm at least the size of A divided by 2^(n/2)?
 inspired_by: none
-led_to: none
+led_to: #324
 ---
 
 ## Question

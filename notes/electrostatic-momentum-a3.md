@@ -2,8 +2,9 @@
 
 Owner-proposed problem #312, row A3, sub-issue #317. Slug `electrostatic-momentum-a3`. Unit for
 row A3 (notes), 2026-12-04. Base notes (notation; the reference device):
-`notes/electrostatic-momentum.md`. Row A2 (radiation; PR #323, not merged when this was written):
-`notes/electrostatic-momentum-a2.md`, cited below as EM-A2.x. Results are by Claude (AI model).
+`notes/electrostatic-momentum.md`. Row A2 (radiation; PR #323, merged to main 2026-12-04 as
+c71ec44d): `notes/electrostatic-momentum-a2.md`, cited below as EM-A2.x with the labels it carries
+there (list below). Results are by Claude (AI model).
 
 Labels: [Lean], [paper: ref, Thm], [preprint: ref, Thm], [standard: ref], [numerical ± err],
 [conjecture], [own argument, unreviewed]. See `.claude/skills/prove/SKILL.md`.
@@ -30,8 +31,10 @@ outgoing-radiation hypothesis even the periodic statement fails (Example A3.4); 
 interval the electromagnetic impulse on the charges is minus the change of total field momentum,
 bounded by (field energy at the start + field energy at the end)/c, and it is zero when the fields
 return to their initial state. With hidden momentum included (centre-of-energy accounting), a
-device that starts from a static state has, at any later time, total momentum at most (EM energy
-that is outside the device region)/c. For the reference device: sustained average ≤ 3.34 μN (as
+device that starts from a static state has, at any later time t₁, total momentum in a ball B_R
+around it (matter, hidden momentum and the field momentum in B_R included) at most (EM energy
+outside B_R at t₁)/c; the matter momentum alone is at most (all EM energy at t₁)/c, which includes
+the stored field energy. For the reference device: sustained average ≤ 3.34 μN (as
 row A2); one-off impulses bounded by stored energy / c (numbers in (iv)).
 
 ### Setting
@@ -59,27 +62,67 @@ Sign conventions as in row A2: Tong's σ_ij = −T_ij; Wikipedia's σ_ij = T_ij.
 
 ### Results used from row A2 (not re-proved here)
 
-- **EM-A2.1** (local law) ∂_jT_ij − ∂_tg_i = f_i on ℝ³ × ℝ [standard: Tong, *Electromagnetism*,
-  ch. 5 PDF, §5.6.1, eqs (5.46)–(5.48), quoted in the A2 notes] + [own argument, unreviewed].
-- **EM-A2.4** |Tv| ≤ u|v| pointwise; **EM-A2.6** |S| ≤ cu, |g| ≤ u/c pointwise.
-- **EM-A2.9** (Poynting) ∂_tu + ∇·S = −J·E [standard: Tong (5.45), quoted in the A2 notes].
-- **EM-A2.10** periodic steady state + (H-rad) ⇒ |⟨F⟩| ≤ P_rad/c, P_rad := ⟨∮_{∂B_R} S·n dS⟩
-  (R > R₀) [own argument, unreviewed]; (H-rad) is the A2 hypothesis "asymptotically outgoing
-  radiation", which in particular excludes incoming radiation.
+Every A2 result cited in this file, with the numbering and the label of the A2 notes' claims
+ledger and of LEDGER.md (row A2, merged 2026-12-04); the own-argument parts are labelled
+"unreviewed" there, and are cited here with that label.
 
-Row A3 inherits their labels. EM-A2.6 written for the field momentum is the pointwise inequality
+- **EM-A2.1** (Theorem A2.1.1, local law) ∂_jT_ij − ∂_tg_i = f_i on ℝ³ × ℝ. Label: [standard:
+  Tong, *Electromagnetism*, ch. 5 PDF, §5.6.1, eqs (5.46)–(5.48), p. 129, quoted in the A2 notes] +
+  [own argument, unreviewed, elementary: derivation written out]; corroborated by Wikipedia.
+- **EM-A2.2** (Theorem A2.1.2) F(t) = ∮_{∂B_R} T n dS − (d/dt)G_R(t) for R > R₀, no decay assumed.
+  Label: [own argument, unreviewed, elementary].
+- **EM-A2.3** (Corollary A2.2) static ⇒ F = lim ∮_{∂B_R} Tn; o(|x|⁻¹) decay ⇒ F = 0; and
+  **Corollary A2.2(b)**: a static device with F ≠ 0 has ∫_{R₀<|x|<R} u dx ≥ |F|(R − R₀) → ∞
+  (infinite field energy). Label: [own argument, unreviewed, elementary].
+- **EM-A2.4** (Lemma A2.4.1) |Tv| ≤ u|v| for every v ∈ ℝ³, pointwise. Label: [own argument,
+  unreviewed, elementary].
+- **EM-A2.6** (Lemma A2.4.3) |S| ≤ cu, |g| ≤ u/c pointwise. Label: [standard: classical, source not
+  fetched] + [own argument, unreviewed, elementary: derivation written out]. (Its g-part is
+  re-derived below as EM-A3.6.)
+- **EM-A2.8** (**Theorem A2.3**) for R > R₀ and τ > 0, ⟨F⟩ = ⟨∮_{∂B_R} T n dS⟩ − (G_R(τ) − G_R(0))/τ
+  and |G_R(t)| ≤ U_R(t)/c; periodic ⇒ ⟨F⟩ = ⟨∮_{∂B_R} T n dS⟩. Label: [own argument, unreviewed,
+  elementary].
+- **EM-A2.9** (Lemma A2.5, Poynting) ∂_tu + ∇·S = −J·E; in a periodic steady state
+  P_rad := ⟨∮_{∂B_R} S·n dS⟩ does not depend on R > R₀. Label: [standard: Tong, *Electromagnetism*,
+  ch. 5 PDF, §5.6.1, eq. (5.45), p. 128, quoted in the A2 notes] + [own argument, unreviewed,
+  elementary: derivation written out; P_rad independent of R].
+- **EM-A2.10** (Theorem A2.6) periodic steady state + (H-rad) ⇒ ⟨F⟩ = −(1/c)lim_k⟨∮_{∂B_{R_k}}
+  (S·n) n dS⟩ and |⟨F⟩| ≤ P_rad/c. Label: [own argument, unreviewed, elementary], conditional on
+  (H-rad).
+- **EM-A2.14** (Theorem A2.9) under (H-rad) and the energy-conservation hypotheses (E1)–(E4) of
+  the A2 notes (internal store at average rate P_in; steady state, nothing enters through ∂B_R;
+  outgoing channel powers sum to P_in; non-EM channels P_ch ≥ 0), |⟨F⟩| ≤ P_rad/c ≤ P_in/c, F the
+  electromagnetic force only. Label: [own argument, unreviewed, elementary], conditional on
+  (E1)–(E4) and (H-rad).
+- **EM-A2.15** reference device: electromagnetic F ≤ 1000/299 792 458 N = 3.3356 μN. Label:
+  [numerical ± 0, exact arithmetic], conditional on [own argument, unreviewed] EM-A2.10 and
+  EM-A2.14 and their hypotheses.
+
+**(H-rad)**, quoted from the A2 notes (Theorem A2.6): "**(H-rad) asymptotically outgoing
+radiation.** There are radii R_k → ∞ such that δ_k := ⟨∮_{∂B_{R_k}} |T n + u n| dS⟩ → 0 and
+ε_k := ⟨∮_{∂B_{R_k}} |u − S·n/c| dS⟩ → 0." (It is a hypothesis, stated in a periodic steady state;
+the A2 notes give a sufficient condition, Proposition A2.7, and do not prove that real sources
+satisfy it. It excludes, in particular, incoming radiation at infinity.)
+
+Row A3 inherits these labels: every A3 claim that uses one of them carries a label no stronger than
+the A2 result's. EM-A2.6 written for the field momentum is the pointwise inequality
 
   |g| = ε₀|E×B| ≤ ε₀|E||B| = (1/c)(√ε₀|E|)(|B|/√μ₀) ≤ (1/(2c))(ε₀|E|² + |B|²/μ₀) = u/c,
 
 using √ε₀ = 1/(c√μ₀) (from c²ε₀μ₀ = 1) and ab ≤ ½(a² + b²). Integrating, **|G_V(t)| ≤ U_V(t)/c**
-for every measurable V with U_V(t) < ∞ (EM-A3.6).
+for every measurable V with U_V(t) < ∞ (EM-A3.6) [own argument, unreviewed, elementary: the
+derivation just given].
 
 ### Theorem A3.1 (momentum balance with field momentum, on a region V)
 
 Assume the Setting (sources need not lie inside V). Let V ⊂ ℝ³ be an open ball or an open box
 (more generally, a bounded open set for which the divergence theorem holds for vector fields C¹ on
-a neighbourhood of V̄; bounded domains with C¹ boundary qualify [standard: classical divergence
-theorem, source not fetched]). Then for every t,
+a neighbourhood of V̄; bounded open sets with C¹ boundary, balls in particular, qualify by the
+Gauss–Green theorem [standard: L. C. Evans, *Partial Differential Equations*, 2nd ed., AMS Graduate
+Studies in Mathematics 19 (2010), Appendix C.2, Theorem 1 (Gauss–Green): for U ⊂ ℝⁿ bounded open
+with C¹ boundary and u ∈ C¹(Ū), ∫_U u_{x_i} dx = ∫_{∂U} u νⁱ dS; statement as recalled, the book's
+text was not re-checked for this unit]; for boxes, Mathlib's box divergence theorem, as in the
+base notes). Then for every t,
 
   F_V(t) = ∮_{∂V} T(x, t) n(x) dS − (d/dt) G_V(t),
 
@@ -106,7 +149,7 @@ are τ-periodic. ∎ (For balls containing the device this is EM-A2.8.) The only
 balance is the lemma "the integral of the derivative of a periodic C¹ function over a period is 0"
 (Lean candidate L1).
 
-### Proposition A3.3 ("zero average force except through radiation": proved in this form)
+### Proposition A3.3 ("zero average force except through radiation": derived in this form)
 
 Assume the Setting and a periodic steady state.
 
@@ -117,9 +160,11 @@ Assume the Setting and a periodic steady state.
 
 Labels: 1 [own argument, unreviewed, elementary] (Theorem A3.2 with V = B_R; = EM-A2.8); 2 is
 EM-A2.10 [own argument, unreviewed], conditional on (H-rad); 3 [own argument, unreviewed,
-elementary]. So the expected statement of #312 row A3 is **proved** in the form "periodic steady
-state + asymptotically outgoing radiation ⇒ |⟨F⟩| ≤ P_rad/c, hence zero when nothing is radiated",
-and **refuted** without the outgoing-radiation hypothesis.
+elementary]. So the expected statement of #312 row A3 is **derived** (own argument, unreviewed;
+item 2 rests on EM-A2.10 of row A2, [own argument, unreviewed, elementary], conditional on (H-rad))
+in the form "periodic steady state + asymptotically outgoing radiation ⇒ |⟨F⟩| ≤ P_rad/c, hence
+zero when nothing is radiated", and **refuted** without the outgoing-radiation hypothesis (item 3,
+[own argument, unreviewed, elementary]). It is not settled until these own arguments pass review.
 
 ### Example A3.4 (periodic, nothing radiated, non-zero force: a background field)
 
@@ -228,22 +273,30 @@ C¹ field x_i s gives ∫_{B_R} s_i = ∫_{B_R} (∇x_i)·s = ∮_{∂B_R} x_i (
 the liminf in (D0) this tends to 0, and ∫_{B_{R_k}} s_i → ∫ s_i by dominated convergence (s ∈ L¹).
 So ∫ s = 0, and P = ∫ π = c⁻²∫ s = 0 by (SE3). The second claim is P = G + ∫π_nem. ∎
 
-Check of (D0) on the standard static case [own argument, unreviewed, elementary]: if outside a ball
+Check of (D0) on the standard static case, **with (SE4)** (which Theorem A3.7 itself does not
+assume) [own argument, unreviewed, elementary]: if (SE4) holds and outside a ball B_{R₁}, R₁ ≥ R₀,
 |E| ≤ K|x|⁻² (net charge allowed) and |B| ≤ K|x|⁻³ (no magnetic monopoles; dipole field), then
-|s| = |S| ≤ μ₀⁻¹K²|x|⁻⁵, so s ∈ L¹ and R³ sup |s| ≤ μ₀⁻¹K²R⁻² → 0. Consistency with Griffiths' coaxial
+for |x| ≥ R₁, s = S by (SE4) (s is continuous inside, so integrable on B̄_{R₁}), and |s| = |S| ≤ μ₀⁻¹K²|x|⁻⁵, so s ∈ L¹ and R³ sup |s| ≤ μ₀⁻¹K²R⁻² → 0. Consistency with Griffiths' coaxial
 cable caveat (quoted below): energy flowing from a battery to a resistor changes w in both, so (St)
 fails and the theorem does not apply, as Griffiths says.
 
 ### Corollary A3.8 (hidden momentum of a magnetic dipole in an electric field)
 
-For an ideal (point) magnetic dipole m in an external electric field E, Griffiths gives the field
-momentum p = (1/c²)(E × m) [standard: Griffiths, Resource Letter EM-1, Sec. IV, eq. (43), quoted
-below]. If the whole configuration (dipole, the sources of E, their fields) is a static closed
+For an ideal (point) magnetic dipole m in an external electric field E, **in the conventional
+current-loop model** (a tiny current loop, not a pair of magnetic monopoles; charges glued to
+nonconductors, not a current in a conducting wire), Griffiths gives the field momentum
+p = (1/c²)(E × m) [standard: Griffiths, Resource Letter EM-1, Sec. IV, eq. (43), quoted below].
+Griffiths restricts this himself, right after eq. (43): "[This is for a conventional magnetic
+dipole--a tiny current loop. If the dipole is made of hypothetical magnetic monopoles, the momentum
+is zero (Ref. 52).]", and for a metal wire the induced surface charges leave "no momentum in the
+fields (and no hidden momentum to cancel it)" (both quoted below). Outside that model this
+Corollary claims nothing. If the whole configuration (dipole, the sources of E, their fields) is a static closed
 system satisfying (SE), (St), (D0), Theorem A3.7 gives non-electromagnetic momentum
 
   ∫ π_nem = −(1/c²)(E × m) = (1/c²)(m × E),
 
-the "hidden momentum". Labels: the value of p [standard: Griffiths RL EM-1, eq. (43)]; the
+the "hidden momentum" (current-loop model, nonconductors, as above). Labels: the value of p
+[standard: Griffiths RL EM-1, eq. (43), current-loop dipole]; the
 cancellation [own argument, unreviewed, elementary] via Theorem A3.7, applicable to smooth
 approximations of the point dipole; that the point-dipole idealisation is the limit of such smooth
 systems is **not proved here**. Griffiths' description of Calkin's model (quoted below: the
@@ -268,18 +321,33 @@ any hidden momentum, and field momentum in B_R), P_R(t₁) := ∫_{B_R} π(x, t�
 
   **P_R(t₁) = −∫_{|x|>R} g(x, t₁) dx,  |P_R(t₁)| ≤ U^ext_R(t₁)/c,**
 
-where U^ext_R(t) := ∫_{|x|>R} u(x, t) dx is the electromagnetic energy outside B_R.
+where U^ext_R(t) := ∫_{|x|>R} u(x, t) dx is the electromagnetic energy outside B_R at time t
+(all of it: radiation emitted during [t₀, t₁] and the static exterior field present from t₀).
+Moreover the **matter momentum alone** (non-electromagnetic, hidden momentum included; field
+momentum excluded), p_nem(t₁) := ∫_{ℝ³} π_nem(x, t₁) dx = ∫_{B_R} π_nem(x, t₁) dx, satisfies
 
-Labels: [own argument, unreviewed, elementary]. **Proof.** Integrate (SE2) over B_{R_k} × [t₀, t₁]
-(Fubini; divergence theorem for the C¹ rows of Π; differentiation under the integral for π, as in
-A3.1): ∫_{B_{R_k}} π(t₁) − ∫_{B_{R_k}} π(t₀) = −∫_{t₀}^{t₁}∮_{∂B_{R_k}} Πn, which → 0; dominated
-convergence gives P(t₁) = P(t₀) = 0. Then 0 = P(t₁) = P_R(t₁) + ∫_{|x|>R} g(t₁) by (SE4), and
-|g| ≤ u/c (EM-A2.6). ∎
+  **p_nem(t₁) = −G(t₁),  |p_nem(t₁)| ≤ U(t₁)/c = (U_{B_R}(t₁) + U^ext_R(t₁))/c,**
 
-Reading: from a static start, the device region's momentum is bounded by (EM energy that is outside
-it)/c, with no stored-energy term: momentum borrowed from static field momentum is matched by hidden
-momentum. A momentum change of the device needs energy to leave it as fields, at the rate "energy /
-c", as in row A2.
+which contains the stored field energy U_{B_R}(t₁) inside B_R.
+
+Labels: [own argument, unreviewed, elementary] (both displays). **Proof.** Integrate (SE2) over
+B_{R_k} × [t₀, t₁] (Fubini; divergence theorem for the C¹ rows of Π; differentiation under the
+integral for π, as in A3.1): ∫_{B_{R_k}} π(t₁) − ∫_{B_{R_k}} π(t₀) = −∫_{t₀}^{t₁}∮_{∂B_{R_k}} Πn,
+which → 0; dominated convergence gives P(t₁) = P(t₀) = 0. Then 0 = P(t₁) = P_R(t₁) +
+∫_{|x|>R} g(t₁) by (SE4), and |g| ≤ u/c (EM-A3.6 / EM-A2.6). Matter momentum: g(·, t₁) is
+continuous, hence integrable on B̄_{R₀}, and equals π(·, t₁) ∈ L¹ outside B̄_{R₀} by (SE4); so
+g(·, t₁) ∈ L¹, π_nem(·, t₁) = π − g ∈ L¹, it vanishes outside B̄_{R₀} (so its integral over ℝ³ equals
+that over B_R), and ∫π_nem(t₁) = P(t₁) − G(t₁) = −G(t₁). Finally |G(t₁)| ≤ ∫|g(t₁)| ≤ U(t₁)/c
+(trivial if U(t₁) = ∞), and U(t₁) = U_{B_R}(t₁) + U^ext_R(t₁) (the sphere ∂B_R has measure 0). ∎
+
+Reading: from a static start, the **total momentum in B_R, field momentum included**, is bounded by
+(EM energy outside B_R at t₁)/c. That energy is not only energy that has left the device: it
+includes the static exterior field energy present at t₀ (small for large R when the static fields
+decay as in the check of (D0)). For the **matter** alone the bound is (U_{B_R}(t₁) + U^ext_R(t₁))/c,
+which does contain a stored-energy term: the matter's momentum can be balanced by field momentum
+inside B_R, which is bounded only by the stored field energy there. So a large matter momentum
+without energy outside B_R is not excluded by A3.9; what A3.9 excludes is a net momentum of the whole
+B_R system (matter plus its fields) beyond (EM energy outside B_R)/c.
 
 ## Bounds (iii)
 
@@ -345,22 +413,26 @@ c = 299 792 458 m s⁻¹ (exact). Inputs that are assumptions, not estimates of 
   the energy of a 5 T field filling the device volume 10⁻³ m³: (5 T)²/(2μ₀) × 10⁻³ m³ = 9.95 × 10³ J
   [numerical ± 0.01 %, μ₀ = 1.25663706127 × 10⁻⁶ N A⁻²]) and a deliberately loose U_max = 1 × 10⁶ J.
 
-Ceilings [numerical ± 0, exact arithmetic; decimals rounded], each conditional on the theorem it
-uses and its hypotheses:
+Ceilings [numerical: exact arithmetic, rounded to the digits shown], each conditional on the
+theorem it uses and its hypotheses:
 
-1. **Periodic steady state** (Proposition A3.3.2 = EM-A2.10/A2.14): |⟨F⟩| ≤ P_in/c = 1000/299 792 458 N
-   = **3.3356 μN**, 299.79× below 1 mN (as row A2, EM-A2.15).
+1. **Periodic steady state** (Proposition A3.3.2 = EM-A2.10, with EM-A2.14 for P_rad ≤ P_in; both
+   [own argument, unreviewed, elementary] in the A2 notes, conditional on (H-rad) and, for EM-A2.14,
+   (E1)–(E4)): |⟨F⟩| ≤ P_in/c = 1000/299 792 458 N = **3.3356 μN**, 299.79× below 1 mN (as row A2,
+   EM-A2.15).
 2. **EM impulse on the charges, any transient** (Theorem A3.5.3 with (In1), (In2)):
    |I| ≤ (2U₀ + P_inΔt)/c, i.e. |I| ≤ 6.671 × 10⁻⁵ N s + (3.3356 μN)·Δt for U_max = 10⁴ J, and
    |I| ≤ 6.671 × 10⁻³ N s + (3.3356 μN)·Δt for U_max = 10⁶ J. Average over Δt:
    ≤ 3.3356 μN + 2U₀/(cΔt), which exceeds 1 mN only if Δt < 2U₀/(c(1 mN − 3.3356 μN)) =
    **0.0669 s** (U_max = 10⁴ J) or **6.69 s** (U_max = 10⁶ J). Field-free start (A3.5.5): ≤ 3.3356 μN
    on average over every interval.
-3. **Device total momentum from a static start** (Theorem A3.9), with the further assumption (In3)
-   that the EM energy outside the device region at t₁ is at most U₀ + P_inΔt (plus the static tail
-   energy outside B_R at t₀, which → 0 as R grows): |P_R(t₁)| ≤ (U₀ + P_inΔt)/c, i.e. ≤ 3.336 × 10⁻⁵
-   N s + (3.3356 μN)·Δt for U_max = 10⁴ J; average ≥ 1 mN only for Δt < 0.0335 s (10⁴ J) or
-   3.35 s (10⁶ J).
+3. **Total momentum in B_R, field momentum included, from a static start** (Theorem A3.9), with
+   the further assumption (In3) that the EM energy outside B_R at t₁ is at most U₀ + P_inΔt (plus
+   the static tail energy outside B_R at t₀, which → 0 as R grows): |P_R(t₁)| ≤ (U₀ + P_inΔt)/c,
+   i.e. ≤ 3.336 × 10⁻⁵ N s + (3.3356 μN)·Δt for U_max = 10⁴ J; average ≥ 1 mN only for
+   Δt < 0.0335 s (10⁴ J) or 3.35 s (10⁶ J). The matter momentum alone (Theorem A3.9, second
+   display) is ≤ U(t₁)/c, which includes the stored field energy in B_R; if (F) also holds on
+   [t₀, t₁], then U(t₁) = U₀ + W ≤ U₀ + P_inΔt (A3.5.2 and (In1)), so the same numbers bound it.
 
 As Δt → ∞ all three averages tend to P_in/c = 3.3356 μN.
 
@@ -374,8 +446,10 @@ As Δt → ∞ all three averages tend to P_in/c = 3.3356 μN.
 - **Short transients:** an average EM force ≥ 1 mN over an interval shorter than about 2U₀/(c·1 mN)
   (0.067 s for U₀ = 10⁴ J) is **not excluded** by these theorems. "Not excluded" is not "possible":
   such an impulse is at most 2U₀/c + P_inΔt/c, is returned when the fields return to their initial
-  state (A3.5.4), and from a static start the device region's total momentum, hidden momentum
-  included, is at most (EM energy that has left it)/c (A3.9). No claim is made that any device
+  state (A3.5.4), and from a static start the total momentum in B_R, field momentum included
+  (matter and hidden momentum too), is at most (EM energy outside B_R at t₁)/c (A3.9), which counts
+  the static exterior field energy as well as what has left; the matter momentum alone is at most
+  (U_{B_R}(t₁) + U^ext_R(t₁))/c, a bound that does contain the stored field energy (A3.9). No claim is made that any device
   produces such an impulse.
 - Example A3.4 shows that without isolation at infinity (a background field) periodic forces need
   not average to zero; that is the background loophole of rows A1, A6 and A7, not of this row.
@@ -385,23 +459,25 @@ As Δt → ∞ all three averages tend to P_in/c = 3.3356 μN.
 Curved spacetime (row A5); new fields (row A6); a vacuum rest frame or vacuum momentum such as the
 Feigel term (row A7); non-stress internal forces (row A4); matter whose stress-energy is not
 symmetric or not conserved ((SE1)–(SE3) are hypotheses about matter, not proved here); fields
-violating (F) or (D) (e.g. incoming radiation); the point-dipole limit in Corollary A3.8.
+violating (F) or (D) (e.g. incoming radiation); the point-dipole limit in Corollary A3.8, and
+dipole models other than a current loop on nonconductors (monopole dipoles, currents in conducting
+wires), for which Griffiths reports different field momenta.
 
 ## Claims ledger
 
 | Claim | Label | Where |
 |---|---|---|
-| EM-A3.1 Theorem A3.1: F_V(t) = ∮_{∂V}Tn dS − (d/dt)G_V for V a ball or box (or a bounded C¹ domain), time-dependent fields, sources anywhere | [own argument, unreviewed, elementary] from EM-A2.1; divergence theorem for C¹ domains [standard: classical, source not fetched] | Statement |
+| EM-A3.1 Theorem A3.1: F_V(t) = ∮_{∂V}Tn dS − (d/dt)G_V for V a ball or box (or a bounded C¹ domain), time-dependent fields, sources anywhere | [own argument, unreviewed, elementary] from EM-A2.1 (label in the A2 notes: [standard: Tong (5.46)–(5.48)] + [own argument, unreviewed, elementary]); divergence theorem for C¹ domains [standard: Evans, *Partial Differential Equations*, 2nd ed. (2010), App. C.2, Thm 1 (Gauss–Green); statement as recalled, text not re-checked] | Statement |
 | EM-A3.2 Theorem A3.2: periodic steady state ⇒ ⟨F_V⟩ = ⟨∮_{∂V}Tn⟩ for every such V | [own argument, unreviewed, elementary] | Statement |
-| EM-A3.3 Proposition A3.3: periodic ⇒ ⟨F⟩ = ⟨∮_{∂B_R}Tn⟩ for all R > R₀; with (H-rad) \|⟨F⟩\| ≤ P_rad/c, so P_rad = 0 ⇒ ⟨F⟩ = 0; false without (H-rad) | [own argument, unreviewed, elementary]; item 2 is EM-A2.10 [own argument, unreviewed], conditional on (H-rad) | Statement |
+| EM-A3.3 Proposition A3.3: periodic ⇒ ⟨F⟩ = ⟨∮_{∂B_R}Tn⟩ for all R > R₀; with (H-rad) \|⟨F⟩\| ≤ P_rad/c, so P_rad = 0 ⇒ ⟨F⟩ = 0; false without (H-rad) | derived, not settled: items 1, 3 [own argument, unreviewed, elementary]; item 2 is EM-A2.10 of row A2 [own argument, unreviewed, elementary], conditional on (H-rad) | Statement |
 | EM-A3.4 Example A3.4: smooth charge in a uniform field E₀: static, P_rad = 0, F = qE₀ ≠ 0 | [own argument, unreviewed, elementary] | Statement |
 | EM-A3.5 Theorem A3.5: under (F), I = −ΔG, U(t₁) = U(t₀) + W, \|I\| ≤ (2U(t₀) + W)/c, I = 0 if G(t₁) = G(t₀), \|I\| ≤ W/c from zero fields; (F) holds if \|E\| + c\|B\| ≤ K\|x\|⁻² far out on [t₀, t₁] | [own argument, unreviewed, elementary], from EM-A2.1, A2.4, A2.6, A2.9 | Statement |
-| EM-A3.6 \|g\| ≤ ε₀\|E\|\|B\| ≤ u/c pointwise, \|G_V\| ≤ U_V/c | = EM-A2.6 [standard: classical, source not fetched] + [own argument, unreviewed, elementary] | Statement |
+| EM-A3.6 \|g\| ≤ ε₀\|E\|\|B\| ≤ u/c pointwise, \|G_V\| ≤ U_V/c | [own argument, unreviewed, elementary] (proof written out in the notes; same inequality as EM-A2.6) | Statement |
 | EM-A3.7 Theorem A3.7: (SE1), (SE3), static w, (D0) ⇒ total momentum P = 0 and ∫π_nem = −G | [own argument, unreviewed, elementary]; the general theorem as stated by [standard: Griffiths, Resource Letter EM-1, Am. J. Phys. 80, 7 (2012), Sec. IV] (Coleman–Van Vleck proof not accessed) | Statement |
-| EM-A3.8 Corollary A3.8: point magnetic dipole m in external E: field momentum (1/c²)E×m, hidden momentum (1/c²)m×E | value: [standard: Griffiths RL EM-1, Sec. IV, eq. (43)]; cancellation: [own argument, unreviewed] via EM-A3.7 for smooth systems; point-dipole limit not proved | Statement |
-| EM-A3.9 Theorem A3.9: (SE1)–(SE4), static start, (D) ⇒ P(t₁) = 0 and \|P_R(t₁)\| ≤ U^ext_R(t₁)/c | [own argument, unreviewed, elementary] | Statement |
+| EM-A3.8 Corollary A3.8: point magnetic dipole m in external E, conventional current-loop model (not a monopole dipole; charges on nonconductors, not a current in a conducting wire): field momentum (1/c²)E×m, hidden momentum (1/c²)m×E | value: [standard: Griffiths RL EM-1, Sec. IV, eq. (43) and the bracketed restriction after it]; cancellation: [own argument, unreviewed] via EM-A3.7 for smooth systems; point-dipole limit not proved | Statement |
+| EM-A3.9 Theorem A3.9: (SE1)–(SE4), static start, (D) ⇒ P(t₁) = 0; total momentum in B_R, field momentum included, \|P_R(t₁)\| ≤ U^ext_R(t₁)/c (EM energy outside B_R at t₁); matter momentum alone \|p_nem(t₁)\| = \|G(t₁)\| ≤ (U_{B_R}(t₁) + U^ext_R(t₁))/c | [own argument, unreviewed, elementary] | Statement |
 | EM-A3.10 Abraham force on gases measured, 3 % systematic accuracy, agreement with theory; Feigel vacuum momentum excluded | [preprint: Rikken, van Tiggelen, arXiv:1107.5284v1, abstract and text]; transfer to the reference device [own argument, unreviewed]: no directly applicable bound found | Bounds (iii) |
-| EM-A3.11 Reference device: periodic ≤ 3.3356 μN; EM impulse ≤ (2U₀ + P_inΔt)/c (6.671 × 10⁻⁵ N s + 3.3356 μN·Δt for U₀ = 10⁴ J); device momentum from static start ≤ (U₀ + P_inΔt)/c; average ≥ 1 mN only for Δt < 0.0669 s (resp. 0.0335 s) at U₀ = 10⁴ J; sustained ≥ 1 mN would be closed (pending review) | [numerical ± 0, exact arithmetic], conditional on EM-A3.3, A3.5, A3.9 and inputs (In1)–(In3) | Thrust ceiling |
+| EM-A3.11 Reference device: periodic ≤ 3.3356 μN; EM impulse ≤ (2U₀ + P_inΔt)/c (6.671 × 10⁻⁵ N s + 3.3356 μN·Δt for U₀ = 10⁴ J); total momentum in B_R (field momentum included) from static start ≤ (U₀ + P_inΔt)/c; average ≥ 1 mN only for Δt < 0.0669 s (resp. 0.0335 s) at U₀ = 10⁴ J; sustained ≥ 1 mN would be closed (pending review) | [numerical: exact arithmetic, rounded to the digits shown], conditional on [own argument, unreviewed] EM-A3.3 (with EM-A2.10, EM-A2.14), A3.5, A3.9 and inputs (In1)–(In3) | Thrust ceiling |
 | Novelty | classical; a Lean proof of EM-A3.5, EM-A3.7 or EM-A3.9 was not found in the works searched (Mathlib, Physlib, GitHub code search; 2026-12-04); L1 is a direct corollary of Mathlib's FTC | Search scope |
 
 ## Lean candidates
@@ -438,7 +514,18 @@ extraction; formulas are marked as transcriptions).
     momentum in such systems."
   - Sec. IV "Hidden momentum", eq. (43), transcription: "An ideal (point) magnetic dipole m in an
     external electric field E (Ref. 51): p = (1/c²)(E × m)" (the × and the fraction were lost in
-    extraction; the order E, m is as printed).
+    extraction; the order E, m is as printed). Directly after eq. (43) (re-extracted 2026-12-04
+    with `pdftotext -layout` from the same PDF): "[This is for a conventional magnetic
+    dipole--a tiny current loop. If the dipole is made of hypothetical magnetic monopoles, the
+    momentum is zero (Ref. 52).]"
+  - On Calkin's model, same section (same extraction): "Vaidman (Ref. 65) considered two more
+    realistic models, an incompressible fluid, and a metal wire. The former carries mechanical
+    momentum because of the remarkable (relativistic) fact that a moving fluid under pressure has
+    "extra" momentum (Ref. 56), whereas the latter, because of induced charges on the surface of
+    the wire, has no momentum in the fields (and no hidden momentum to cancel it). [This applies as
+    well to the examples above; to be safe, we assume that all charges are glued to nonconductors,
+    and the magnetic fields are produced by charged nonconductors in motion (Refs. 51, 65, and
+    57).]"
   - Sec. IV: "Now, there is a very general theorem in relativistic field theory that says If the
     center of energy of a closed system is at rest, then the total momentum is zero." … "a heuristic
     argument is given by Calkin (Ref. 47), and a more formal proof by Coleman and Van Vleck (Ref.
@@ -509,12 +596,53 @@ extraction; formulas are marked as transcriptions).
 
 ## Review
 
+### Review of 849fa89b (PR #332), 6 findings; responses 2026-12-04
+
+1. **Proposition A3.3: "proved" too strong.** Fixed. The statement of row A3 is now "derived (own
+   argument, unreviewed; item 2 rests on EM-A2.10 of row A2, [own argument, unreviewed,
+   elementary], conditional on (H-rad))", with "not settled until these own arguments pass review";
+   the heading, the claims ledger, the LEDGER row and the first Log entry say "derived" too.
+2. **Dependence on the unmerged row A2.** Resolved by the merge: row A2 (PR #323) was merged to main
+   on 2026-12-04 (c71ec44d) and merged into this branch (51481887), so `notes/electrostatic-momentum-a2.md`
+   with the proofs of EM-A2.4 and EM-A2.10 is in the repository. The header now says so. "Results
+   used from row A2" now lists every A2 result these notes cite (EM-A2.1, A2.2, A2.3 with Corollary
+   A2.2(b), A2.4, A2.6, A2.8 = Theorem A2.3, A2.9, A2.10 = Theorem A2.6, A2.14 = Theorem A2.9 with
+   (E1)–(E4) summarised, A2.15), each with its statement, its theorem number and its label exactly as
+   in the merged A2 notes and LEDGER; the numbering was checked against the A2 claims ledger and had
+   not drifted. (H-rad) is quoted verbatim from Theorem A2.6. Claims that use A2 results carry
+   labels no stronger than those results ([own argument, unreviewed] throughout); ceiling 1 now
+   states the labels and the hypotheses ((H-rad), (E1)–(E4)) of EM-A2.10 and EM-A2.14.
+3. **A3.9 described too strongly.** Fixed. The Reading after A3.9, the Significance paragraph, the
+   Verdict bullet, ceiling 3, the claims ledger and LEDGER now say "total momentum in B_R, field
+   momentum included" and "EM energy outside B_R at t₁" (which includes the static exterior field
+   energy present from t₀). "No stored-energy term" is dropped. Added to Theorem A3.9, with proof,
+   the matter-only bound p_nem(t₁) = −G(t₁), |p_nem(t₁)| ≤ (U_{B_R}(t₁) + U^ext_R(t₁))/c [own
+   argument, unreviewed, elementary]; the Reading says that this bound contains the stored field
+   energy, and that A3.9 does not exclude a large matter momentum balanced by field momentum inside
+   B_R.
+4. **(D0) check uses (SE4).** Fixed by stating "with (SE4)" in the check (and that s is integrable
+   on the bounded inner ball by continuity). (SE4) is not added to Theorem A3.7, which does not need
+   it; the check is an example, and Corollary A3.8 and Theorem A3.9 assume all of (SE) anyway.
+5. **Point dipole needs the current-loop qualifier.** Fixed. Corollary A3.8, its labels, the claims
+   ledger, LEDGER EM-A3.8 and "What this row does not cover" now restrict to the conventional
+   current-loop dipole with charges on nonconductors (not a monopole dipole, not a current in a
+   conducting wire). Griffiths' bracket after eq. (43) and his metal-wire / nonconductor sentences
+   were re-extracted from the Reed PDF with `pdftotext -layout` and are quoted verbatim in
+   Literature.
+6. **Minor.** (a) EM-A3.6 relabelled [own argument, unreviewed, elementary] (proof inline). (b) The
+   divergence theorem for C¹ domains now cites Evans, *Partial Differential Equations*, 2nd ed.,
+   App. C.2, Thm 1 (Gauss–Green), with the statement; the book was not re-opened for this unit, and
+   the label says "statement as recalled, text not re-checked" (boxes: Mathlib, as before). (c)
+   "[numerical ± 0, exact arithmetic; decimals rounded]" replaced by "[numerical: exact
+   arithmetic, rounded to the digits shown]" for the A3 ceilings (EM-A2.15's own label is quoted
+   unchanged from row A2). (d) Theorem A2.3 (EM-A2.8) is in the list of A2 results used.
+
 ## Log
 
 - 2026-12-04: Row A3 unit (#317), branch `agent/ndesmo/electrostatic-momentum-a3-dynamic`. Wrote the
   modified statement (time-dependent fields, sources in a bounded region), the balance with field
   momentum on balls and boxes (A3.1), the periodic average (A3.2), the exact form of "zero average
-  force except through radiation" (proved with (H-rad) via row A2, refuted without it by a charge in
+  force except through radiation" (derived with (H-rad) via row A2, refuted without it by a charge in
   a uniform field, A3.3–A3.4), the transient impulse theorem I = −ΔG with |I| ≤ (2U₀ + W)/c (A3.5),
   the static total-momentum theorem from symmetric conserved stress-energy and decay (A3.7), hidden
   momentum (1/c²)m×E (A3.8, value from Griffiths), and the device-momentum bound after a transient
@@ -524,3 +652,10 @@ extraction; formulas are marked as transcriptions).
   (2012), Hu arXiv:1408.4144v3, Rikken–van Tiggelen arXiv:1107.5284v1; Babson et al. 2009,
   Coleman–Van Vleck, Shockley–James, Walker–Lahoz, Graham–Lahoz not accessed. Lean search: Mathlib,
   Physlib, GitHub.
+- 2026-12-04: Answered the 6-finding review of 849fa89b (PR #332; see Review). Relabelled A3.3 as
+  derived, not proved; completed the list of A2 results used (A2 now merged, labels and numbering
+  checked) and quoted (H-rad); corrected the wording of A3.9 (total momentum in B_R, field momentum
+  included; EM energy outside B_R at t₁) and added the matter-only bound with proof; marked the (D0)
+  check as using (SE4); restricted A3.8 to the current-loop dipole on nonconductors, with Griffiths'
+  restriction quoted; relabelled EM-A3.6, cited Evans for the divergence theorem, fixed the
+  numerical label.

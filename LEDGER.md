@@ -321,6 +321,41 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM6 | Corollary: Ω = ℝ³, ρ compactly supported, L(0) = 0, \|L′\| ≤ K near 0, \|E\| = o(\|x\|⁻¹) ⇒ ∫ρE = 0, for every such Φ | [own argument, unreviewed, elementary] | notes, Statement |
 | EM7 | EM6 without L(0) = 0 | [own argument, unreviewed, elementary] | notes, Statement |
 
+### electrostatic-momentum-a1: row A1 of the loophole map (#315, part of #312; classical results)
+
+- Notes: [notes/electrostatic-momentum-a1.md](notes/electrostatic-momentum-a1.md)
+- Target: row A1 "Physics the same at every point (no explicit position dependence)" of #312: let
+  the Lagrangian depend explicitly on position, L(I, x) (a prescribed, non-dynamical background),
+  prove the extra term in the momentum budget, and bound it. **Not new physics:** classical; a Lean
+  proof of the identity with the explicit term was not found in the works searched (Mathlib,
+  Physlib, GitHub; 2026-12-03); the translation-invariant Noether direction is in Lean in PDEAtlas
+  (unrefereed).
+- Result 2026-12-03: ∂_jT_ij = ρE_i − ∂L/∂x_i|explicit, so the budget gains ∫ ∂L/∂x_i (momentum
+  from the background), and it closes for all fields iff L has no explicit x_i dependence. With
+  the Eöt-Wash space-fixed bound (Be–Ti, < 8.8 × 10⁻¹⁵ m s⁻², 95%) and a gradient of α, the
+  reference device's switchable force is ≤ 1.76 × 10⁻¹¹ N even if its whole rest energy switched
+  (≤ 1.69 × 10⁻²⁰ N for 1 kW stored for a day): closed as a loophole
+  for ≥ 1 mN within model class (P) (single static uniform background to which Be and Ti respond
+  with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under (Δf), (S)); no bound found in the works
+  searched outside it. Next:
+  `lean` sub-issue for EM-A1.1 and EM-A1.4 (notes, Lean target).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| EM-A1.1 | ∂_jT_ij = ρE_i − L_{x_i}(I(x), x) for L(I, x) | [own argument, unreviewed, elementary] | notes, Theorem A1.1 |
+| EM-A1.2 | ∫_V ρE_i = ∮_{∂V} T n + ∫_V L_{x_i}(I(x), x) on boxes | [own argument, unreviewed, elementary] | notes, Theorem A1.1 |
+| EM-A1.3 | Whole space: ∫ρE_i = ∫L_{x_i}(I(x), x) under (C1), (C2′), (C3′), (C4), (C5); L(0, x) removable; dielectric example | [own argument, unreviewed, elementary] | notes, Corollary A1.2 |
+| EM-A1.4 | Budget closes in direction i for all Φ ⟺ L_{x_i} ≡ 0 (⟺ local translation invariance along e_i) | [own argument, unreviewed, elementary] | notes, Theorem A1.3 |
+| EM-A1.5 | ∂_μΘ^μ_ν = −(∂L/∂x^ν)\|explicit on Euler–Lagrange solutions; recovers EM-A1.1 with an external charge | [own argument, unreviewed, elementary]; invariant direction [standard: Tong, *Quantum Field Theory*, §1.3.2, eqs (1.41)–(1.42)] and in Lean in PDEAtlas (unrefereed) | notes, Proposition A1.4 |
+| EM-A1.6 | Point body with mass m(x): dp/dt = −c²∇m/γ, at rest −∇(mc²) | [own argument, unreviewed, elementary]; agrees with [paper: Uzan, Living Rev. Relativ. 14, 2 (2011), §2.2.2, eqs (11), (13), (14)] | notes, Proposition A1.5 |
+| EM-A1.7 | Lab-frame switchable force δF = −Σ(∂ΔE/∂λ_k − ΔE f_{E,k})∇λ_k; stored ΔE, not power flow; universal coupling ⇒ 0 | [own argument, unreviewed, elementary], conditional on model (P) | notes, Proposition A1.6 |
+| EM-A1.8 | f_Be ≈ 4.9 × 10⁻⁴, f_Ti ≈ 2.0 × 10⁻³ for λ = ln α; assumption \|f_Be − f_Ti\| ≥ 1.0 × 10⁻³ | [numerical: estimate from the SEMF Coulomb term, a_C = 0.711 MeV from Wikipedia; error not quantified] | notes, Bounds |
+| EM-A1.9 | Space-fixed Be–Ti differential acceleration < 8.8 × 10⁻¹⁵ m s⁻² (95%) | [paper: Schlamminger et al., PRL 100, 041101 (2008), abstract] | notes, Bounds |
+| EM-A1.10 | \|∇ ln α\| ≤ 9.79 × 10⁻²⁹ m⁻¹; \|δF\| ≤ κ(ΔE/c²)Δa_max | [own argument, unreviewed, elementary] + [numerical: exact arithmetic], conditional on model (P), EM-A1.8, EM-A1.9 | notes, Lemma A1.7 |
+| EM-A1.11 | Reference device: \|δF\| ≤ 1.76 × 10⁻¹¹ N (ΔE = m c²), ≤ 1.69 × 10⁻²⁰ N (1 kW × 1 day); closed for ≥ 1 mN within model class (P) (single static uniform background to which Be and Ti respond with contrast κ < 1.14 × 10¹¹; numbers for ∇ln α under (Δf), (S)) | [numerical: exact arithmetic], conditional on EM-A1.7, EM-A1.10 and assumptions (Δf), (S) | notes, Thrust ceiling |
+| EM-A1.12 | Context: quasar dipole 1.16 × 10⁻³¹ m⁻¹ (reported signal); clock drift of α; MICROSCOPE (Earth-directed, row A6) | [paper: King et al., MNRAS 422, 3370 (2012), abstract] + [numerical: exact arithmetic, 1 GLyr = 9.4607 × 10²⁴ m, for the conversion to m⁻¹]; [paper: Lange et al., PRL 126, 011102 (2021), abstract]; [paper: Touboul et al., PRL 129, 121102 (2022), abstract] | notes, Bounds |
+| EM-A1.13 | Constant SME coefficients conserve energy–momentum (row A7, not A1); varying couplings break translations | [paper: Colladay–Kostelecký, PRD 58, 116002 (1998), §I]; [paper: Kostelecký–Lehnert–Perry, PRD 68, 123511 (2003), arXiv:astro-ph/0212003v1, abstract and unnumbered opening text of the body (no section or theorem numbers in the arXiv HTML; located 2026-12-04)] | notes, Bounds |
+
 ### electrostatic-momentum-a2: row A2 of the loophole map (#316, part of #312; classical results)
 
 - Notes: [notes/electrostatic-momentum-a2.md](notes/electrostatic-momentum-a2.md)
@@ -360,6 +395,47 @@ Each gap has a GitHub issue (number in brackets). Approval, priority and progres
 | EM-A2.14 | \|⟨F⟩\| ≤ P_rad/c ≤ P_in/c under (E1)–(E4), F the electromagnetic force only | [own argument, unreviewed, elementary], conditional on energy conservation (E1)–(E4) and (H-rad) | notes, Theorem A2.9 |
 | EM-A2.15 | Reference device: electromagnetic F ≤ 1000/299792458 N = 3.3356 μN; 1 mN is 299.79× larger; row A2 would be closed for ≥ 1 mN (pending review) | [numerical ± 0, exact arithmetic], conditional on [own argument, unreviewed] EM-A2.10 and EM-A2.14 and their hypotheses | notes, Thrust ceiling |
 | EM-A2.16 | Measured radiation recoil: Pioneer 10, a_th = η(Q/mc), η_rtg = 0.0104, η_elec = 0.406 | [preprint: Turyshev et al., arXiv:1204.2507v1, §II, eq. (1)] (read from the v1 HTML, the only arXiv version; abs page: "accepted to Phys. Rev. Letters", journal-ref Phys. Rev. Lett. 108, 241101 (2012); the published text was not compared) | notes, Literature |
+
+### electrostatic-momentum-a3: row A3 of the loophole map (#317, part of #312; classical results)
+
+- Notes: [notes/electrostatic-momentum-a3.md](notes/electrostatic-momentum-a3.md)
+- Target: row A3 "Static fields" of #312: allow time-dependent Maxwell fields (sources in a bounded
+  region), prove the field-momentum term of the budget, decide whether a periodic steady state gives
+  zero average force except through radiation, bound transients, and state hidden momentum. **Not
+  new physics:** classical; a Lean proof of EM-A3.5, EM-A3.7 or EM-A3.9 was not found in the works
+  searched (Mathlib, Physlib, GitHub code search; 2026-12-04); notes, Search scope. Results are by
+  Claude.
+- Result 2026-12-04: F_V = ∮_{∂V}Tn − (d/dt)∫_V ε₀E×B; periodic ⇒ ⟨F_V⟩ = ⟨∮_{∂V}Tn⟩; with
+  asymptotically outgoing radiation (H-rad) |⟨F⟩| ≤ P_rad/c (row A2), so zero when nothing is
+  radiated (derived, own argument, unreviewed; rests on EM-A2.10), and false without (H-rad)
+  (charge in a uniform field). Transients: under (F) the EM
+  impulse is I = −ΔG, |I| ≤ (2U₀ + W)/c, zero when the fields return to their initial state. From a
+  static start, with a symmetric conserved stress-energy (SE1)–(SE4) and decay, total momentum is 0
+  (hidden momentum (1/c²)m×E of a current-loop dipole cancels field momentum); the total momentum
+  in a ball B_R, field momentum included, is ≤ (EM energy outside B_R at t₁)/c, and the matter
+  momentum alone is ≤ (all EM energy at t₁)/c, which includes the stored field energy.
+  Bound (iii): Abraham force on gases confirmed at 3 % (Rikken–van Tiggelen
+  preprint), no bound directly applicable to the device found. Reference device: sustained
+  ≤ 3.3356 μN, so row A3 would be closed for sustained ≥ 1 mN (pending review), conditional on
+  [own argument, unreviewed] EM-A3.2, A3.3, A3.5, A3.9 and their hypotheses (flat-space Maxwell,
+  sources in a bounded region, internal non-EM forces summing to zero, (H-rad) or (F) or
+  (SE1)–(SE4), energy inputs (In1)–(In3); full list: notes, Verdict); average EM force ≥ 1 mN over
+  intervals < 0.067 s (stored energy 10⁴ J, an input assumption) is not excluded by these theorems,
+  which is not a claim that it is possible. Next: `lean` sub-issue for L1 and L3 (L2 is in #322).
+
+| Id | Item | Status | Where |
+|---|---|---|---|
+| EM-A3.1 | F_V(t) = ∮_{∂V}Tn dS − (d/dt)G_V for V a ball or box (or bounded C¹ domain), time-dependent fields | [own argument, unreviewed, elementary] from EM-A2.1 (label in the A2 notes: [standard: Tong (5.46)–(5.48)] + [own argument, unreviewed, elementary]); divergence theorem for C¹ domains [standard: Evans, *Partial Differential Equations*, 2nd ed. (2010), App. C.2, Thm 1 (Gauss–Green); statement as recalled, text not re-checked] | notes, Theorem A3.1 |
+| EM-A3.2 | Periodic steady state ⇒ ⟨F_V⟩ = ⟨∮_{∂V}Tn⟩ | [own argument, unreviewed, elementary] | notes, Theorem A3.2 |
+| EM-A3.3 | Periodic ⇒ ⟨F⟩ = ⟨∮_{∂B_R}Tn⟩ for all R > R₀; with (H-rad) \|⟨F⟩\| ≤ P_rad/c, so P_rad = 0 ⇒ ⟨F⟩ = 0; false without (H-rad) | derived, not settled: items 1, 3 [own argument, unreviewed, elementary]; item 2 is EM-A2.10 of row A2 [own argument, unreviewed, elementary], conditional on (H-rad) | notes, Proposition A3.3 |
+| EM-A3.4 | Smooth charge in a uniform field E₀: static, P_rad = 0, F = qE₀ ≠ 0 | [own argument, unreviewed, elementary] | notes, Example A3.4 |
+| EM-A3.5 | Under (F): I = −ΔG, U(t₁) = U(t₀) + W, \|I\| ≤ (2U(t₀) + W)/c, I = 0 if G(t₁) = G(t₀), \|I\| ≤ W/c from zero fields; (F) holds if \|E\| + c\|B\| ≤ K\|x\|⁻² far out on [t₀, t₁] | [own argument, unreviewed, elementary], from EM-A2.1, A2.4, A2.6, A2.9 | notes, Theorem A3.5 |
+| EM-A3.6 | \|g\| ≤ ε₀\|E\|\|B\| ≤ u/c pointwise, \|G_V\| ≤ U_V/c | [own argument, unreviewed, elementary] (proof written out in the notes; same inequality as EM-A2.6) | notes, Results used from row A2 |
+| EM-A3.7 | (SE1), (SE3), static w, (D0) ⇒ total momentum P = 0 and ∫π_nem = −G | [own argument, unreviewed, elementary]; general theorem as stated by [standard: Griffiths, Resource Letter EM-1, Am. J. Phys. 80, 7 (2012), Sec. IV] (Coleman–Van Vleck proof not accessed) | notes, Theorem A3.7 |
+| EM-A3.8 | Point magnetic dipole m in external E, conventional current-loop model (not a monopole dipole; charges on nonconductors, not a current in a conducting wire): field momentum (1/c²)E×m, hidden momentum (1/c²)m×E | value: [standard: Griffiths RL EM-1, Sec. IV, eq. (43) and the bracketed restriction after it]; cancellation: [own argument, unreviewed] via EM-A3.7 for smooth systems; point-dipole limit not proved | notes, Corollary A3.8 |
+| EM-A3.9 | (SE1)–(SE4), static start, (D) ⇒ P(t₁) = 0; total momentum in B_R, field momentum included, \|P_R(t₁)\| ≤ U^ext_R(t₁)/c (EM energy outside B_R at t₁); matter momentum alone \|p_nem(t₁)\| = \|G(t₁)\| ≤ (U_{B_R}(t₁) + U^ext_R(t₁))/c | [own argument, unreviewed, elementary] | notes, Theorem A3.9 |
+| EM-A3.10 | Abraham force on gases measured, 3 % systematic accuracy, agreement with theory; Feigel vacuum momentum excluded | [preprint: Rikken, van Tiggelen, arXiv:1107.5284v1, abstract and text] (journal reference not identified); transfer to the reference device [own argument, unreviewed]: no directly applicable bound found | notes, Bounds (iii) |
+| EM-A3.11 | Reference device: periodic ≤ 3.3356 μN; EM impulse ≤ (2U₀ + P_inΔt)/c; total momentum in B_R (field momentum included) from static start ≤ (U₀ + P_inΔt)/c; average ≥ 1 mN only for Δt < 0.0669 s (resp. 0.0335 s) at U₀ = 10⁴ J; sustained ≥ 1 mN would be closed (pending review) | [numerical: exact arithmetic, rounded to the digits shown], conditional on [own argument, unreviewed] EM-A3.3 (with EM-A2.10, EM-A2.14), A3.5, A3.9 and inputs (In1)–(In3) | notes, Thrust ceiling |
 
 ## Approaches that failed
 

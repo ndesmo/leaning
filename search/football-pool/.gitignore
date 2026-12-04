@@ -6,3 +6,5 @@ __pycache__/
 *.drat
 *.proof
 bulk/
+slices/bulk/
+anatomy/bulk/

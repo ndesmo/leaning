@@ -115,3 +115,68 @@ neighbouring codewords without placing them on the uncovered words.
    consistency) — the only local variant not yet killed; expected to need large type spaces.
 
 Yield: no
+
+### 2026-12-03: pass 2, entry 2 (hole-transfer slices, anatomy of near-misses)
+
+**Imagined angles** (subagent, ten). Taken: (1) three linked slices with an order-3 "hole transfer"
+symmetry, with (8) lifting the optimal (5,27) codes; (4) the geometry of the 2-hole 72-sets, widened
+into an anatomy of the near-optimal landscape. Planned but not run: (2) SAT with DRAT/LRAT proofs via
+PySAT's CaDiCaL 1.9.5 on LMT's slice lemma at p = 18. The subagent launch was refused by the session's
+permission classifier, so ranked idea 1 of pass 1 is still untested. Not taken, for later passes:
+(3) unions of cosets of 2-dimensional ternary codes (81-coset quotients, exact in seconds; expected a
+clean small negative); (5) Wang–Landau / population-annealing estimate of the number of 0-hole 72-sets;
+(6) exact-IP (VIPR) certificates for LMT's per-sequence IPs, after timing one with a modern solver;
+(7) unions of cosets of a 1-dimensional code (60 s check: best 78, unresolved); (9) mixed binary–ternary
+projection (expected far below 71); (10) port the Kamps–van Lint proof of K₃(5,1) = 27 (expected to hit
+the positional wall of FP2).
+
+**1. Lateral: three linked 5-dimensional slices** (`search/football-pool/slices/`). C = ∪ₐ {a}×Aₐ
+covers iff each slice's internal holes are codewords of the other two slices.
+- Slices of good codes are not near-optimal 5-dimensional codes: in 73-codes a slice has 22–41
+  internal holes and needs 11–15 extra words to cover F₃⁵ alone. Each codeword of a (5,27) code has
+  7–8 private words, so "optimal (5,27) code minus deletions" never removed a word (3024 random
+  isometry triples, all 81) [numerical]. Dead.
+- Symmetric codes A_a = σᵃA₀ with σ³ = 1: the 9 classes T0–T5, P0–P2 (complete list). T0, T1 are
+  infeasible below 81 because σu ∈ B(u) [own argument, unreviewed]. Best: class P0 (coordinate 3-cycle,
+  no shifts), 3 holes in slice 0 at |A₀| = 24 (9 in the code), a 75-code at |A₀| = 25 (checked by two
+  checkers). CP-SAT at |A₀| = 24 was UNKNOWN for every class in 240 s: nothing excluded.
+
+**2. Retrospective/radical: anatomy of the near-optimal landscape** (`search/football-pool/anatomy/`).
+All [numerical, uncertified]: SA samples, classes by an invariant (inequivalence is rigorous, equality
+is assumed).
+- 2-hole 72-sets (197 analysed): the holes are at distance **1 or 5, never 2, 3, 4, 6**; 8 classes,
+  hole distance constant per class. Distance-1 sets are a 73-code minus a word; distance-5 sets are a
+  different near-miss that needs two more words.
+- 73-codes: 370 found, **14 classes**, every class seen ≥ 4 times (Chao1 14: the SA-reachable
+  population looks saturated). Slice profiles 22–27; multiplicities ≤ 4; excess 220.
+- **Every codeword of every 73-code found has ≥ 2 private words** (minimum exactly 2 in all 14
+  classes); deleting one word and moving one other anywhere (exhaustive) leaves ≥ 2 holes. A
+  dedicated anchored SA looking for a codeword with ≤ 1 private word (163 restarts) never got below 2.
+- Reformulation (trivial but useful): K₃(6,1) ≤ 72 iff some 73-code has a codeword with no private
+  word; a 1-hole 72-set exists iff some 73-code has a codeword with ≤ 1 private word.
+
+**3. Computational: SAT + proofs on LMT's slice lemma.** Not run (launch refused, see above).
+
+**Dead ends** (add to pass 1's):
+- lifting optimal (5,27) codes slice by slice: their private sets (7–8 per word) are too large.
+- order-3 slice symmetry with heuristics: best 75; only P0 comes close.
+
+**What this pass says.** The near-optimal landscape SA can reach is small and rigid, and nothing in it
+is closer than 2 holes. That is evidence for K₃(6,1) = 73, so the effort should go to the lower bound.
+It also gives a sharper target: classify 73-codes, or prove every 72-set leaves ≥ 2 holes.
+
+**Next ideas, ranked:**
+1. **SAT + proof on the slice lemma** (pass 1 idea 1, still untested): CaDiCaL inside PySAT
+   (`cadical195`), proof output on Windows, p = 18 at M = 72; calibrate on K₃(5,1) = 27 first.
+2. **"≥ 2 holes" as the target lemma.** Encode "72 words, ≤ 1 uncovered word" (equivalently a 73-code
+   with a codeword with ≤ 1 private word) for SAT/IP; it is a stronger, cleaner statement than ≥ 72 and
+   would explain the landscape. Try it with LMT's slice profile as extra structure.
+3. **Explain the distance-5 near-misses:** take the 2 classes, compute their automorphism groups
+   (build nauty, or a hand-written canonical form), and use the group as a prescribed symmetry for an
+   exact search at 72.
+4. P0 slice symmetry as a seed: one slice free of the symmetry, or a symmetric core plus extras, with
+   CP-SAT given SA hints; slice-wise LNS on 73-codes (fix two slices, re-solve the third one word smaller).
+5. Imagined angle 3 (2-dim coset quotients): cheap clean negative.
+
+Yield: yes (new lead: the hole-distance dichotomy {1, 5} and the "≥ 2 private words" rigidity of the
+73-codes, which survived a dedicated search for a counterexample)

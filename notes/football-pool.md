@@ -237,3 +237,53 @@ evidence of completeness.
 4. Cutting-planes proof logging (angle 2) on the n = 5 calibration.
 
 Yield: no
+
+### 2026-12-04: pass 4, entry 4 (modern MIP on LMT's slice lemma, orbital shrinking)
+
+**Imagined angles** (subagent, ten). Taken: (1) time a modern MIP solver on LMT's slice lemma, with a
+side test of the lemma by SA (7); (3) orbital-shrinking integer relaxations. Not taken, for later passes:
+- (2) PB solving with VeriPB proof logging and dominance-certified symmetry breaking (RoundingSat/Exact);
+- (4) unions of 8 cosets of a [6,2] code (81-element quotient set covers; expected clean negative);
+- (5) an overlap-biased sampler (parallel tempering) calibrated on the 2 missed n = 5 classes;
+- (6) automorphism groups of the distance-5 near-misses as prescribed symmetry; Golay-coset origin;
+- (8) Wang–Landau density of states at h holes (evidence only);
+- (9) Dantzig–Wolfe over pairs of slices (one-slice DW = Östergård–Blass, dead);
+- (10) rainbow domination with private-neighbour LP (expected 57).
+
+**1. Computational/retrospective: modern MIP** (`search/football-pool/mip/`, Sonnet). HiGHS 1.16.1,
+default settings, 22 threads, shared CPU. Model: covering, Σx ≤ M, slice (0,0) minimal among the 3n
+slices (WLOG by symmetry). [numerical, uncertified]
+- n = 5, Σx ≤ 26 with the slice constraints: **Infeasible in 701 s** (23.7k nodes): the first of our
+  solvers to settle K₃(5,1) ≥ 27 (CDCL, CP-SAT failed at 600 s). Without slice constraints, the plain
+  optimisation had dual bound 24.05 at 1475 s.
+- n = 6, p = 18 (LMT's cheapest case): no answer in 1800 s (6.7k nodes). No speedup factor measurable.
+- SA with slice 0 fixed at p = 18..22 reached only 11–17 holes, far above the unconstrained 2: the
+  annealer was too weak, so the side test says nothing about LMT's lemma.
+- Verdict: no evidence that an off-the-shelf MIP makes LMT's route a weeks-scale computation; and no
+  exact certificate path (no exact SCIP/VIPR installed; pyscipopt 6.3.0 is, untried).
+
+**2. Radical: orbital shrinking** (`search/football-pool/orbital/`). Orbit IPs Σ c(O,O') z_{O'} ≥ |O|.
+Dead: at n = 6 the best solved bound is **59** (2-, 3-dim coordinate translation quotients, S₆ gives 58,
+joint linking of all 20 three-coordinate quotients 59). Facts learned [own argument, unreviewed]: the
+symmetric LP equals the full LP for every G; for coordinate translation subgroups the orbit IP *is* the
+Östergård–Blass covering system; bounds are monotone decreasing in G. Only orbits of size 3 (coordinate
+lines) beat positionless models at n = 5 (≥ 26, CP-SAT only), and at n = 6 that 243-variable IP is
+unresolved; as a forget-one-coordinate relaxation it is expected far below 71.
+
+**Dead ends** (add to passes 1–3): orbit-sum relaxations for any group (≤ 59 where solvable, equal to
+Östergård–Blass for coordinate translations); off-the-shelf HiGHS on LMT's p = 18 case (no answer in 30 min).
+
+**What this pass says.** The cheap positional relaxations are now all exhausted: every bound we can
+compute without fixing positions in 5-dimensional slices stays ≤ 61, and the positional route (LMT)
+does not get cheap by swapping in a 2026 solver as a black box. The only certified-route idea left with a
+cost story is structure plus proof logging (PB + VeriPB, or tailored branching with isomorphism pruning).
+
+**Next ideas, ranked:**
+1. VeriPB route (angle 2): calibrate K₃(5,1) ≥ 27 with RoundingSat/Exact + slice constraints, with
+   proof logging; HiGHS needed 701 s, so a PB solver must do it in comparable time to be worth n = 6.
+2. Exact SCIP (or pyscipopt with orbital fixing / orbitopes) on n = 5 M = 26, then n = 6 p = 18 with
+   LMT's aggregation, a longer run outliving the pass with checkpoints.
+3. Angle 6 (prescribed symmetry from the distance-5 near-misses) — the last cheap upper-bound idea.
+4. Angle 4 (8 cosets of a [6,2] code): cheap clean negative.
+
+Yield: no

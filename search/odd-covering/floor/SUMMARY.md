@@ -1,6 +1,6 @@
 # Floor sweep (2026-12-01)
 
-**Claim (conditional only on the per-profile certificates: the implication from them is [Lean]; see Labels).** An odd distinct
+**Claim ([Lean] since 2026-12-04: `OddCoveringOC6.no_odd_distinct_covering`, with every certificate checked in Lean; see Labels).** An odd distinct
 covering of ℤ must have lcm Q ≥ 121,750,145,141,625 ≈ 1.2·10¹⁴. That is, no such covering has lcm ≤ 121,750,145,141,624.
 - Conditional on Lemma B′ and the profile reduction below (OC5), and on the density step named at the end of this bullet: [Lean] since 2026-12-03
   (`OddCoveringAssembly.tree_profile_no_covering`, `cond_profile_no_covering`), before that
@@ -19,7 +19,7 @@ Labels: OC5 (Lemma B′ and the profile reduction) [Lean] (`tree_profile_no_cove
 (`OddCoveringFloor.no_odd_covering`); per-profile checks [numerical: exact
 rationals, checked by an independent script]; of these, the worst certificate (profile
 (5,4,2,2,1,1,1,1), V = 66019241791/66284064000) is [Lean] (`OddCoveringCerts.certified_worst`,
-2026-12-03), and the evaluator it uses is proved equal to V (`OddCoveringCerts.Vsum_eq_VsumQ`). The enumeration (every abundant profile with N_e ≤ X is dominated by a listed profile in `enumAb X`, so that only their certificates are needed) is [Lean] (`OddCoveringEnum.dominated_enumAb`, `OddCoveringEnum.no_odd_covering_enum`, 2026-12-03); that the list has 6,524 profiles, exactly the maximal certified ones, is checked in Python. Of the 6,524 listed certificates, 1,395 are [Lean] (the parts with an empty tail or first tail exponent b = 5, …, 19, in generated files `halfline_lt/Proofs/OddCoveringCerts/` from `lean_certs.py`, checked over ℕ by `OddCoveringCertsNat.certified_treeN`/`certified_condN`, 2026-12-03); the parts b = 1, …, 4 are left (#293).
+2026-12-03), and the evaluator it uses is proved equal to V (`OddCoveringCerts.Vsum_eq_VsumQ`). The enumeration (every abundant profile with N_e ≤ X is dominated by a listed profile in `enumAb X`, so that only their certificates are needed) is [Lean] (`OddCoveringEnum.dominated_enumAb`, `OddCoveringEnum.no_odd_covering_enum`, 2026-12-03); that the list has 6,524 profiles, exactly the maximal certified ones, is checked in Python. Of the 6,524 listed certificates, 1,395 are [Lean] (the parts with an empty tail or first tail exponent b = 5, …, 19, in generated files `halfline_lt/Proofs/OddCoveringCerts/` from `lean_certs.py`, checked over ℕ by `OddCoveringCertsNat.certified_treeN`/`certified_condN`, 2026-12-03); the other 5,129 (b = 1, …, 4, split by tail prefix, `OddCoveringPre`, files `R0` … `R14`) are [Lean] since 2026-12-04, so all 6,524 are (`OddCoveringCertsAll.certs_all`), and the claim is [Lean] (`OddCoveringOC6.no_odd_distinct_covering`, 2026-12-04, #293). That the Lean list has 6,524 profiles is still checked only in Python; the Lean proof does not need it.
 Novelty: web search 2026-12-01 found no lcm bound above Schroeder's claimed 9.7·10⁹ (literature passes 2 and 4 in `../LITERATURE-pass*.md`).
 Re-checked 2026-12-03 (`../LITERATURE-pass8.md`): no public bound ≥ 1.2·10¹⁴ and no resolution
 found. The largest other public claims are Gokalp's Q ≥ 10¹⁰ (Zenodo 24739895 v2, 2 Dec 2026,

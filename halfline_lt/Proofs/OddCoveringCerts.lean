@@ -37,10 +37,8 @@ Left, in order:
 1. Done in `OddCoveringDominate` (`no_odd_covering_dom`): a certificate covers every profile it
    dominates, as `check.py` accepts, so only the maximal certified profiles (6,524 of the 27,887)
    need a kernel check.
-2. **The enumeration**: a decidable check that every profile with `e_i ≥ 1`, `N_e ≤ X` and
-   `σ(N_e) ≥ 2N_e` is dominated by a listed certificate, with its soundness, so that
-   `OddCoveringDominate.no_odd_covering_dom` gives OC6. The certificates go in generated files of a few
-   hundred each, so that `lake` checks them in parallel; time a batch in CI before generating all.
+2. Done in `OddCoveringEnum`, `OddCoveringPre` and `OddCoveringCerts/All.lean`: the enumeration,
+   every listed certificate, and OC6 (`OddCoveringOC6.no_odd_distinct_covering`).
 -/
 
 set_option linter.unusedSectionVars false

@@ -142,7 +142,8 @@ def main() -> int:
         why = next((p for p in (probe_problem(path, file_on_main(path))
                                 for path in probe_paths(issue.get("body") or "")) if p), "")
         if why:
-            print(f"#{issue['number']}: waiting: {why}")
+            if args.dry_run:                  # the supervisor runs this every 5 minutes: stay quiet
+                print(f"#{issue['number']}: waiting: {why}")
             continue
         print(f"#{issue['number']}: approving ({issue['title'][:60]})")
         if args.dry_run:
